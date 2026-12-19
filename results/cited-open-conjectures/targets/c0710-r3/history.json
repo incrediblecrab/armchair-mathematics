@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "It suffices to test the last length before each new square enters the benchmark. This removes the need to scan every N and gives an exact target for a competing progression.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The endpoint searches prescribed a span that a counterexample need not have. A consecutive-root search removes that restriction and can test every length for each modulus, without an arbitrary cutoff on N.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Search by square indices rather than by modulus. For 13\u2264m\u226424, any winning window has four consecutive hits spanning at most \u230a3(b_m\u22121)/(m\u22123)\u230b\u226429 indices: summing all four-hit spans counts each gap at most three times. This gives a finite list of seeds independent of q, without relying on the reported sweep.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Target the first unresolved rank: 13 squares in 57 terms, versus 12 for the benchmark. If the hit indices are n\u2081<\u22ef<n\u2081\u2083, the spans n\u2085\u2212n\u2081, n\u2089\u2212n\u2085 and n\u2081\u2083\u2212n\u2089 sum to at most 56. One is at most 18, leaving only 3,060 translated five-hit shapes to investigate, independently of q.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The forced divisor 7 of q gives a sharper test for the rank-13 survivor S: it suffices to isolate two known points on a genus-two curve, rather than determine every rational point on a five-hit shape.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 6,
+  "action": "synth",
+  "reason": "The six indices used for Chabauty need not be the indices that force p to divide q. Separating those roles lets one certified curve exclude multiple surviving 13-hit patterns at N=57.",
+  "confirmed": false,
+  "sandbox_runs": 72
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the six-index search has a concrete gap: it tested reflections, not reciprocal symmetries. The latter also give elliptic quotients that can determine every possible slope without a bound on q.",
+  "confirmed": false,
+  "sandbox_runs": 91
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the searches at N=57 still have a cutoff on q. Two distinct four-hit subsets can use the same rank-one elliptic curve. Together they can give a finite list of slopes even when neither subset alone gives a bound.",
+  "confirmed": false,
+  "sandbox_runs": 110
+ },
+ {
+  "epoch": 9,
+  "action": "synth",
+  "reason": "The named survivor with no rank-one elliptic pair has a useful constraint: modulo 59, its full index set forces the slope into an infinity disk. Since 59 exceeds the index span, all 1,716 six-index curves have good reduction there. Only one needs to exclude that disk pair.",
+  "confirmed": false,
+  "sandbox_runs": 131
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At N=100, the height-free result stops at eight odd prime factors. A parity argument extends the finite reconstruction to nine: it guarantees a nondegenerate pair equation without bounding q.",
+  "confirmed": false,
+  "sandbox_runs": 132
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The proposed ten-factor search can cover eleven sign coordinates without increasing the numerical scan. The remaining check is whether the existing reconstruction counted every placement before filtering by factor count.",
+  "confirmed": false,
+  "sandbox_runs": 133
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "A distance-eight pair forces a rigid triangle in the twelve-coordinate case. This gives a short, height-free extension of the N=100 result without another numerical scan. It is not a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 134
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "At N=100, the 13-coordinate obstruction reduces to three finite searches with fixed anchors. Ruling out all three would extend the exact maximum of 16 to one more prime-factor regime without a height bound or another arithmetic scan.",
+  "confirmed": false,
+  "sandbox_runs": 138
+ },
+ {
+  "epoch": 14,
+  "action": "synth",
+  "reason": "The evidence favors the conjecture; no progression beats the benchmark. The best final test is at N=57: intersecting the existing exclusions could settle this case for every q, whereas extending the N=100 factor bound would still leave cases open.",
+  "confirmed": false,
+  "sandbox_runs": 164
+ }
+]

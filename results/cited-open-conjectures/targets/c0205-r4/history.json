@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with k=3, the first open case, but also test larger k near n. The key distinction is that an arc leaving a vertex of outdegree k or entering a vertex of indegree k is automatically critical; every other arc needs a cut witness.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The (k,n)=(3,10) search stopped on a syntax error, not a mathematical obstruction. It is the smallest unresolved case, and the pruning bounds leave only four arc-count profiles.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "Prioritize order 11. There is a general reason to skip the proposed (4,10) search: at n=2k+2 the heavy tree has a leaf arc that cannot be critical. Order 11 tests three distinct ways around that obstruction.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Order 11 is the first unresolved order for k=3. The five remaining profiles permit an unrestricted search, unlike the larger-order construction tests.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Order 12 is the first unresolved order for k=3. Only 11 degree profiles remain, and at order 11 most heavy forests were excluded by testing one arc at a time.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "The finite evidence favors the simultaneous-degree conclusion, but does not settle it. Common-head cut disjointness follows from connectivity at every order, so the next searches can use the strongest pruning rule from order 12 without repeating its cut-pair enumeration.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Order 13 is the first unresolved order for k=3. The restricted searches excluded only two role layouts; all 14 feasible degree profiles can be tested without assuming a host graph or symmetry.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 8,
+  "action": "team",
+  "reason": "Order 14 is the first unresolved order for both k=3 and k=4. Split the work into three exhaustive searches. The k=4 search is particularly economical: only four profiles survive, and three force the heavy forest to be two seven-vertex paths.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 9,
+  "action": "synth",
+  "reason": "Combine the leaf-witness test with the component slack bound. At (k,n)=(3,14), this extends the matching-only filter to \u2113=4 and can reject a heavy forest before any adjacency search.",
+  "confirmed": false,
+  "sandbox_runs": 82
+ },
+ {
+  "epoch": 10,
+  "action": "team",
+  "reason": "At n=15, the k=4 search appears reducible to one profile before SAT. The two k=3 remainder classes can be searched independently. An exclusion would raise the minimum order, not settle the conjecture.",
+  "confirmed": false,
+  "sandbox_runs": 86
+ },
+ {
+  "epoch": 11,
+  "action": "synth",
+  "reason": "The size-three leaf test is a special case of a Hall obstruction that applies to internal heavy arcs and survives the split of a remainder vertex. It can prune all remaining order-15 profiles before light-arc placement, without treating the one excluded placement as an excluded profile.",
+  "confirmed": false,
+  "sandbox_runs": 132
+ },
+ {
+  "epoch": 12,
+  "action": "team",
+  "reason": "Split the ten remaining (k,n)=(3,15) zero-remainder profiles into three disjoint searches: q=8 with \u2113=3; q=8 with \u2113=4 or 5; and q=9 or 10. A two-vertex shore consumes a scarce reciprocal pair, giving all three searches a joint pruning rule before SAT.",
+  "confirmed": false,
+  "sandbox_runs": 136
+ },
+ {
+  "epoch": 13,
+  "action": "synth",
+  "reason": "At (k,n)=(3,15), pure shores and shared-end disjointness together exclude all five remaining \u2113=3 profiles without SAT. The four remaining profiles therefore require mixed witnesses, whose light arcs have at most one unit of slack.",
+  "confirmed": false,
+  "sandbox_runs": 176
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "Up to reversal, (p,q,\u2113,h)=(7,8,5,13) is the only unresolved profile at (k,n)=(3,15). The five-light matching bound does not cover nonmatchings, and the splice exclusion does not cover the full profile.",
+  "confirmed": false,
+  "sandbox_runs": 180
+ }
+]

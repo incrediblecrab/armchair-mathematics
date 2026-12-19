@@ -1,0 +1,63 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "It suffices to search for a negative linear coefficient. For the inclusion matrix Z of strict partitions in a fixed staircase, (Z^t)_{\u03bc,\u03bb} counts exactly the requested fillings: the intermediate partitions record the cells below each entry threshold. Thus [t^k](Z^t)=(log Z)^k/k!. If log Z is entrywise nonnegative, every coefficient for every shape in that staircase is nonnegative.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "Test arbitrarily long first rows without extrapolating from a finite scan. For each fixed core, the sign of the linear coefficient is the sign of an explicit integer polynomial in the extension length.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The first-row certificate leaves the second row bounded. Extending two rows together makes \u03bb\u2082 arbitrarily large while keeping the interaction with the core small enough to compute exactly.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "extremes",
+  "reason": "A hook with arms A and L has linear coefficient A!L!/(A+L+1)!, exponentially small when A=L. Test whether replacing the bottom tip by a shifted skew core changes its sign. Unlike extending two rows, this makes the third and later rows unbounded too.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "The first uncovered second-row length is 9. Test that boundary exhaustively, while separately testing whether a gap in a four-row shape or a larger interval outside the certified range produces a negative linear coefficient.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test the entire first uncovered boundary, \u03bb=(10+L,9,\u03bd) for every integer L\u22650, rather than sampling extension lengths. One matrix recurrence computes the exact linear coefficients for all inner shapes and tails at once.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Exhaust the first open boundary, \u03bb\u2082=10, while testing a possible explanation for the positive numerators at \u03bb\u2082\u22649. A change of basis can turn mixed-sign moments into a sum of positive beta integrals and certify every first-row length at once.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Splitting strict partitions by whether they contain the largest part makes three of the four Bernstein-kernel blocks inherit positivity exactly. The fourth block is the only obstruction to an induction, and testing it at b=11 also covers the first open boundary.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 9,
+  "action": "stop",
+  "reason": "The conjecture is true. When a largest part is added, the diagonal blocks of the new matrix logarithm equal the previous log Z, and its upper-right block is the integral of the entrywise nonnegative kernel K\u2080\u2080. Induction therefore gives log Z \u2265 0 entrywise for every staircase. Since the filling polynomial is (Z^t)[\u03bc,\u03bb], its coefficient of t^m is ((log Z)^m)[\u03bc,\u03bb]/m!, a nonnegative rational number. No counterexample exists."
+ }
+]

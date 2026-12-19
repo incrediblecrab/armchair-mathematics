@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Search at the conjectured threshold itself: one avoiding coloring there disproves the formula. Exact SAT is a good first test for small pairs; structured searches can reach larger, asymmetric pairs where exhaustive enumeration is expensive.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The sharp witnesses are one vertex short, and the layer exclusions identify a necessary feature of any hit at (7,4,21). Use both facts rather than widening the same templates.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The K20 witness has longest blue monotone path of order four. The four-layer exclusion on K21 rules out consecutive red cliques, but not four interleaved blue-path ranks. This gives a search beyond the exclusion while retaining an exact rule for cycle closure.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At (7,4), the checked height-four exclusion makes a five-vertex blue path mandatory in any K21 counterexample. Fixing only its first, middle and last vertices covers every remaining coloring with 489 position triples up to reflection.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At (8,4), the conjectured threshold is 24. The 35 consecutive-layer exclusions leave interleaved layers open. A lossless closure rule makes that entire height-at-most-four case searchable without branching on every edge.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At (a,b)=(8,4), the conjectured threshold is 24. The certified height-at-most-four exclusion leaves exactly one case: a coloring of K24 containing an increasing blue path on five vertices. A witness refutes the conjecture; UNSAT completes the K24 upper bound.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "At (9,3,20), a lossless five-cycle anchor gives 12 SAT cases without enumerating all maximal triangle-free graphs or imposing reflection symmetry on the coloring.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test (10,3) at the predicted threshold 22. The earlier K22 exclusion required mirror symmetry; the rooted blue C5 reduction is lossless without it.",
+  "confirmed": false,
+  "sandbox_runs": 70
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At (10,3), both outer vertices can be eliminated exactly. This reduces the K22 search to two cases on the ordered middle K20 without assuming saturation or mirror symmetry.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At (7,5), all consecutive-layer cases on K27 were excluded, but interleaved layers remain open. A blue path partition reduces the entire height-at-most-five branch to 95 grid patterns without assuming any vertex-order symmetry.",
+  "confirmed": false,
+  "sandbox_runs": 76
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "At (7,5,27), only blue height \u22656 remains. A six-vertex path gives just 11 pivot cases up to reflection. Exact-length blue reachability also forces red rectangles whose sizes are bounded by the two forbidden red path orientations.",
+  "confirmed": false,
+  "sandbox_runs": 82
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Search unbounded cycle orders rather than another isolated threshold. With k=a\u22121, a coloring at the conjectured threshold on b consecutive red cliques has total deficit kb\u2212N=\u2308k/2\u2309, independent of b. This makes an all-b search finite for each fixed k.",
+  "confirmed": false,
+  "sandbox_runs": 90
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Target the 18 surviving outer-width profiles for k=11, then the 21 for k=12. Cutting at a narrow interior clique gives an exact search of the consecutive-clique family: it rules out blue cycles by construction and makes red-path detection local.",
+  "confirmed": false,
+  "sandbox_runs": 109
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The K49 seed has only two obstructing vertex sets. Count red-to-blue changes, not total flips: one new blue edge may require many blue-to-red repairs to destroy the cycles it creates. This permits unrestricted repairs beyond the clique-interface family.",
+  "confirmed": false,
+  "sandbox_runs": 115
+ }
+]

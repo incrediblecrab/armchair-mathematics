@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test spherical translation tops in affine G₂ for a positive-defect weight missed by every coroot line through the base point.",
+    "why": "Lemma 6.1 makes q_w constant on each right coset when w is maximal. Thus a positive full-flag neighbor tx remains positive at max(txW_J), which lies between tx and w. Corollaries 1.3 and 1.4 therefore rule out every finite Weyl group and every affine A quotient under the corrected definition. Affine G₂ is not ruled out, and its six coroot directions make the entire neighbor check explicit.",
+    "compute": "Take J to be the finite G₂ nodes, λ = aω₁∨ + bω₂∨ with 0 ≤ a,b ≤ 5, and w = max(W_J t_λ W_J). Generate the cosets P below w as coroot-lattice points: read one reduced word for w from right to left, starting with P = {0} and updating P to P ∪ sP. For each μ in P, sum |P ∩ (μ + Zβ∨)| − 1 over the six positive roots β. This counts all reflection neighbors exactly; subtract ℓ(w) − 6 to obtain the defect. Orient edges by minimal coset length.",
+    "progress_signal": "For each zero-defect μ, find the shortest upward path to any positive-defect ν. A finite distance of at least two is a counterexample; infinity is not. Record λ, the maximal representatives of μ and ν, and the six line counts at μ, at every upward neighbor, and at ν."
+  },
+  {
+    "idea": "Look for a defect increase caused by parallel affine mirrors on the second edge of an interval in affine C₂.",
+    "why": "The affine A Grassmannian proof excludes an infinite-dihedral slice with two maximal elements by using a reflection in W_J. For the affine C₂ chain 0—4—1—4—2 with J = {1}, that argument does not apply to mirror directions absent from W_J. Proposition 3.2 gives an exact diagnostic: a nonprincipal dihedral slice has degrees differing by one across an edge.",
+    "compute": "Enumerate all full-support tops w of length at most 24 with right descent set {1}, using integer affine transformations. Build I_w by subwords. For every v in I_w, delete each letter of one reduced word for v, retaining the product even if the remaining word is not reduced. These are all downward reflection neighbors; reversing the edges supplies all upward ones. Compute q_w from the resulting degrees. For each maximal x with q_w(x) = 0, test its entire projected upward neighbor set before inspecting two-edge paths x → y → z.",
+    "progress_signal": "Seek q_w(z) > 0 with every projected upward neighbor of x at defect zero. To test the proposed mechanism, count incident reflection labels parallel to the mirror of y → z at both endpoints: an increase of one identifies the contributing infinite-dihedral slice. A parallel-mirror increase alone is not a witness."
+  },
+  {
+    "idea": "Test overlapping finite braid relations in the hyperbolic crystallographic triangle with m_ab = 4, m_bc = 6, and m_ac = 2.",
+    "why": "This tests a different mechanism: the reduced block U = ababcbcbc contains the longest B₂ and G₂ braid words sharing the central b. It gives a small family in which to test whether a defect appears above x only after two reflection moves. Rank three is a substantive target: by Theorem 1.2, any failure of ordinary lookup in a crystallographic group entails a failure in some rank-three reflection subgroup.",
+    "compute": "Use the integral Cartan matrix [[2,-1,0],[-2,2,-1],[0,-3,2]]. Enumerate distinct length-additive tops w = pUr with ℓ(p) + ℓ(r) ≤ 6. Build exact subword intervals and reflection adjacency by reduced-word deletion. For each x below w sharing a right descent j with w, take J = {j}; the maximum of uW_J is the longer of u and uj. For each zero-defect x below a positive vertex, count the distinct positive-defect maxima among all upward reflection neighbors of x.",
+    "progress_signal": "The decisive count is zero, not merely a degree increase across one braid. For a hit, output j, reduced words for x,z,w, subword embeddings certifying x ≤ z ≤ w, and the degrees at x, z, and every projected upward neighbor of x. Otherwise report the number of distinct tops exhausted in this family."
+  }
+]

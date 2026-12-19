@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "An integral hive polytope with exactly three lattice points is either a segment of lattice length two or a unimodular triangle. These give exactly the two proposed formulas, so a counterexample requires a fractional vertex.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The noncollinear case has a decisive test: the three tableaux already supply the quadratic count at every stretch, so one rational feasible point outside their triangle disproves both formulas. Testing only at M=2 could miss it.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "The 33,162 collinear triples are the cheapest unexplored cases. Three collinear tableaux need not span the whole polytope, but affine dimension gives a decisive test without having to classify fractional endpoints.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The 33,162 unresolved collinear triples have exact base counts. Computing the affine dimension of each LR polytope gives a decisive test: the stretching polynomial has degree exactly that dimension. Dimension one forces the linear branch; dimension two needs only the count at M=2; dimension at least three rules out both branches.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A fractional hive vertex is necessary for a counterexample. Search from such vertices toward smaller boundary triples: subtracting an integral hive on the same face can lower the LR coefficient without losing the fractional vertex.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Simultaneous conjugation preserves the base coefficient but need not preserve its stretching polynomial. The 1,481,864 classified triples therefore supply base-three candidates whose conjugates can have rank \u22659, beyond both the bounded classification and the parity exclusion.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The sharpest remaining target is a base-three hive polytope of dimension three: its growth rules out both formulas, even if its first few stretch counts agree. Triple-flag dimensions identify a rank-nine family where this can be tested directly.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The 17 conjugates with C(2)=5 admit a decisive all-stretch test. The LR stretching polynomial has degree exactly d=dim P. If d\u22642, the counts 1,3,5 at M=0,1,2 force C(M)=2M+1. If d\u22653, some M between 3 and d must disagree with that line, and C(2)=5 already excludes the quadratic branch.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. Rank seven with denominator three is the next tractable gap: there are only 3^15\u22121 nonzero interior residue patterns before symmetry, and one exact calculation can exclude infinitely many boundaries.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Test exact denominator four at rank seven. Every such vertex projects to a nonzero parity mask, so the rank screen can be reused. The earlier four-hive certificates cannot: applied after halving, they give four hives at twice the boundary, not at the base boundary.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The evidence favors KTT, but a rank-ten family offers a dimension-three test with only eight gap variables. A finite generator calculation can cover all gap sizes in the relative interior, without assuming a vertex-denominator bound.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The rank-ten interior calculation leaves the cone faces open. On a two-dimensional face fiber with C(1)=3, a counterexample has an exact test: C(2)=6+I, where I is the number of integral hives in the relative interior of the fiber. Thus one interior hive suffices; no vertex-denominator search is needed.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors KTT, but exact denominator three at rank eight remains open. A four-hive certificate can exclude many residue patterns at once, so this test need not enumerate all 3^21 patterns separately.",
+  "confirmed": false,
+  "sandbox_runs": 62
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "The evidence favors the conjecture. The reported all-stretch checks found only the two predicted laws, and the explicit rank-eight fractional hive has base coefficient 5, not 3. No triple with base coefficient 3 has a certified violation. Higher ranks and untested vertex denominators remain open, so this is not a proof."
+ }
+]

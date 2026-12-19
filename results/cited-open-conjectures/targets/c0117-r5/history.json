@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with an exhaustive exact search, then extend it independently at both degree extremes. The leading coefficient cancels for every pair, and the lowest coefficient cancels for m \u2265 2, so the neighboring coefficients deserve particular attention.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The diagonal checks leave two distinct gaps: unequal indices at small sizes, and degrees near the typical sum of LIS lengths at larger sizes. A third test can decide an infinite upper-edge region by interpolation rather than sampling.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The complete rows through 129 can settle every degree for 8,128 pairs, a stronger test than another modal window. Two independent extensions target odd degrees and the stable upper tail.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The reported checks leave most off-diagonal coefficients unexamined even though the exact rows through 129 are available. An exhaustive scan can close that gap without assuming the worst degree is near a mode or an edge.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The exact rows already computed through 193 can test an infinite region: every pair of indices in the top 49 degrees. This targets the upper edge, where the observed positive margins are smallest, without repeating the finite scan.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The smallest observed relative margins occur near the diagonal with growing deficit. The infinite certificate stops at h = 48, and the earlier scaling test stopped at h = 32. An exact first-row formula can test this regime at indices in the thousands without computing entire permutation rows.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The shrinking stable-tail margin has an asymptotic explanation. The better counterexample target is just beyond the exhaustive cutoff: near-diagonal pairs with m \u2264 2h, where neither the stable-tail certificate nor the earlier mode-window tests cover every degree.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Degree 5 is the first open degree. A bounded-support moment argument can test it for every pair of indices, including arbitrarily large gaps, rather than extending another finite scan.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Appending one entry gives a new all-degree test for widely separated indices. Unlike extending the fixed-degree certificate from 6 to 7, it can settle entire values of m and bound the degrees worth searching for every m.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "One batch of width certificates can settle every degree through 12 and close all five outstanding tails for m=22,23 without computing permutation rows at six-digit indices. The key is that m\u226421 is already settled, so almost no small-index exceptions remain.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The endpoint test uses the worst terminal rank of a single permutation, but the coefficient only depends on its average. Averaging over RSK shapes can exclude an infinite region for widely separated indices and identify which remaining coefficients to compute exactly.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The far-region certificates still treat one short index at a time; a uniform bound could exclude every sufficiently unbalanced pair and give an exact search cutoff for each remaining degree.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The most informative remaining finite test is at comparable indices: even at n=193, the exhaustive scan has ended and the larger near-diagonal scan misses gaps greater than eight. Testing every degree there is more likely to reveal a missed sign change than extending the far-tail cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "The evidence favors Conjecture 1.3. Exact coefficient checks found no counterexample for any 1\u2264m\u2264n\u2264512, and certificates exclude all degrees d\u226412 and all deficits m+n\u2212d\u226448 for arbitrary indices. A negative coefficient at larger indices in the remaining degrees is still possible; the conjecture is not proved."
+ }
+]

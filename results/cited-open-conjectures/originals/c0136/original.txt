@@ -1,0 +1,681 @@
+                                                                       INTERSECTION NUMBERS AND
+                                                                    AUTOMORPHISMS OF STABLE CURVES
+
+
+
+
+arXiv:math/0608209v5 [math.AG] 22 May 2009
+                                                                                         KEFENG LIU AND HAO XU
+
+
+
+
+                                                                                             1. Introduction
+                                               Denote by Mg,n the moduli space of stable n-pointed genus g complex algebraic curves. We
+                                             have the morphism that forgets the last marked point
+                                                                                           π : Mg,n+1 −→ Mg,n .
+                                             Denote by σ1 , . . . , σn the canonical sections of π, and by D1 , . . . , Dn the corresponding divisors
+                                             in Mg,n+1 . Let ωπ be the relative dualizing sheaf, we have the following tautological classes on
+                                             moduli spaces of curves.
+                                                                                  ψi = c1 (σi∗ (ωπ ))
+                                                                                             X  
+                                                                                                         i+1
+                                                                                  κi = π∗ c1 ωπ       Di
+
+                                                                                      λl = cl (π∗ (ωπ )),    1 ≤ l ≤ g.
+                                             The classes κi were first introduced by Mumford [22] on Mg , their generalization to Mg,n here
+                                             is due to Arbarello-Cornalba [1].
+                                                For background materials about the intersection theory of moduli spaces of curves, we refer
+                                             to the book [19] and the survey paper [25].
+                                                Hodge integrals are intersection numbers of the form
+                                                                                                       Z
+                                                                                       k1       kg                                                 k
+                                                       hτd1 · · · τdn κa1 · · · κam | λ1 · · · λg i :=   ψ1d1 · · · ψndn κa1 · · · κam λk11 · · · λg g ,
+                                                                                                            Mg,n
+
+                                             which are rational
+                                                         P         numbers
+                                                                       P     because
+                                                                                 Pg the moduli space of curves are orbifolds. They are nonzero
+                                             only when ni=1 di + m          a
+                                                                         i=1 i +     i=1 iki = 3g − 3 + n.
+                                                Hodge integrals arise naturally in the localization computation of Gromov-Witten invariants.
+                                             They are extensively studied by mathematicians and physicists. Hodge integrals involving only
+                                             ψ classes can be computed recursively by the the celebrated Witten-Kontsevich theorem [26, 18],
+                                             which can be equivalently formulated by the following DVV recursion relation [5]
+                                                                                      
+                                                                                         n
+                                                                                        X (2k + 2dj + 1)!!
+                                                                              1       
+                                             (1) hτk+1 τd1 · · · τdn ig =                                  hτd1 · · · τdj +k · · · τdn ig
+                                                                          (2k + 3)!!          (2dj − 1)!!
+                                                                                           j=1
+                                                                           1     X
+                                                                       +                  (2r + 1)!!(2s + 1)!!hτr τs τd1 · · · τdn ig−1
+                                                                           2
+                                                                               r+s=k−1
+                                                                                                                                                                               
+                                                                                  1      X                                X                 Y                   Y
+                                                                                +                (2r + 1)!!(2s + 1)!!                 hτr         τdi ig′ hτs         τdi ig−g′ 
+                                                                                  2
+                                                                                      r+s=k−1                                               i∈I                 i∈J
+                                                                                                                              ‘
+                                                                                                                        n=I       J
+
+                                             where n = {1, 2, . . . , n}.
+                                               Now there are several new proofs of Witten’s conjecture [3, 13, 14, 15, 21, 23].
+                                                                                                        1
+2                                        KEFENG LIU AND HAO XU
+
+
+  Let denom(r) denote the denominator of a rational number r in reduced form (coprime nu-
+merator and denominator, positive denominator). For 2g − 2 + n ≥ 1, we define
+                        (           Z                 ! n                 )
+                                                        X
+                                          d1       dn
+              Dg,n = lcm denom           ψ1 · · · ψn       di = 3g − 3 + n ,
+                                               Mg,n                            i=1
+
+and for g ≥ 2,
+                     (        Z                            !     n
+                                                                                                     )
+                                                                 X
+          Dg = lcm denom                 ψ1d1 · · · ψndn               di = 3g − 3 + n, di ≥ 2, n ≥ 1 ,
+                                 Mg,n                            i=1
+                             (                 Z                       !   m
+                                                                                               )
+                                                                           X
+                     eg = lcm denom
+                     D                                κa1 · · · κam                  am = 3g − 3 ,
+                                                Mg                             i=1
+where lcm denotes the least common multiple.
+   Note that Dg was previously defined by Itzykson and Zuber [12].
+   We know that a neighborhood of Σ ∈ Mg,n is of the form U/Aut(Σ), where U is an open
+subset of C3g−3+n . This gives the orbifold structure for Mg,n . Since denominators of intersection
+numbers on Mg,n all come from these orbifold quotient singularities, the divisibility properties
+of Dg,n and Dg should reflect the overall behavior of singularities.
+   In Section 2, we study basic relations between Dg,n , Dg and D    eg . In Section 3, we discuss
+briefly automorphism groups of Riemann surfaces and stable curves. In Section 4, we study
+prime factors of Dg and prove a strong form of a conjecture of Itzykson and Zuber [12] concern-
+ing denominators of intersection numbers. In Section 5, we present a conjectural multinomial
+type property for intersection numbers and verify it in low genera.
+
+  Acknowledgements. We would like to thank Professor Sergei Lando for valuable comments
+and interests in this work. The second author is grateful to Professor Enrico Arbarello, Carel
+Faber, Sean Keel, Rahul Pandharipande and Ravi Vakil for answering several questions on
+moduli spaces of curves. We also thank the referees for very helpful comments.
+
+
+                                       2. Basic properties of Dg
+    If we take k = −1 and k = 0 respectively in DVV formula (1), we get the string equation
+                                        n
+                                        Y              n
+                                                       X         Y
+                                  hτ0         τki ig =   hτkj −1   τki ig
+                                        i=1                j=1          i6=j
+
+and the dilaton equation
+                                       n
+                                       Y                           n
+                                                                   Y
+                                 hτ1         τki ig = (2g − 2 + n)h τki ig
+                                       i=1                                 i=1
+
+Their proof may be found in the book [19].
+Lemma 2.1. If n ≥ 1, then
+       i) D0,n = 1,
+      ii) D1,n = 24,
+     iii) Dg,1 = 24g · g!.
+                   INTERSECTION NUMBERS AND AUTOMORPHISMS OF STABLE CURVES                                              3
+
+
+Proof. The lemma follows from the string equation, the dilaton equation and the following well
+known formulae                                              
+                                                  n−3             (n − 3)!
+                           hτd1 · · · τdn i0 =                 =                 ,
+                                                 d1 · · · dn     d1 ! · · · dn !
+                                            1                        1
+                               hτ1 i1 = ,           hτ3g−2 ig = g .
+                                           24                     24 g!
+Their proofs can be found in [19, 26].                                                      
+   Note that D0,n = 1 is expected since M0,n is a smooth manifold.
+Theorem 2.2. We have
+                                                         Dg,n | Dg,n+1 .
+Proof. Let q s | Dg,n , wherePq is a prime number and q s+1 ∤ Dg,n .
+   We sort {hτd1 . . . τdn ig | ni=1 di = 3g − 3 + n, 0 ≤ d1 ≤ · · · ≤ dn } in lexicographical order, we
+say hτk1 . . . τkn ig ≺ hτm1 . . . τmn ig , if there is some i, such that kj = mj , j < i and ki < mi .
+   Let hτk1 . . . τkn ig be the minimal element with respect to the lexicographical order such that
+its denominator is divisible by q s .
+   There exist integers c, d, ai , bi where i = 1, · · · , n − 1 such that
+                                                                        n−1
+                                                                        X
+                  hτ0 τk1 . . . τkn +1 ig = hτk1 . . . τkn ig +               hτk1 . . . τki −1 . . . τkn−1 τkn +1 ig
+                                                                        i=1
+                                                         n−1
+                                                         X
+                                             c               bi
+                                        =            +              ,
+                                            qsd                ai
+                                                         i=1
+we require q ∤ c, q ∤ d and (ai , bi ) = 1.
+  Since for i = 1, . . . , n − 1, we have hτk1 . . . τki −1 . . . τkn−1 τkn +1 ig ≺ hτk1 . . . τkn ig , so ai = q si ei ,
+where si < l and q ∤ ei . We now have
+                                                     Qn−1
+                                                        Pn−1 s−sj −1 Q
+                                                 c
+                                           i=1 ei + qd( j=1 q          i6=j ei )
+                 hτ0 τk1 . . . τkn +1 ig =               Qn−1
+                                                      s
+                                                     q d i=1 ei
+we see that q can not divide the numerator, so we have proved q s | Dg,n+1 . Since q is arbitrary,
+we proved the theorem.                                                                                                  
+                            eg for all g ≥ 2, n ≥ 1. Moreover D
+Theorem 2.3. We have Dg,n | D                                 eg = Dg,3g−3 .
+
+Proof. Let
+                                      πn : Mg,n −→ Mg,n−1 ,
+be the morphism that forgets the last marked point, then we have [1],
+                                                                      X
+(2)                        (π1 . . . πn )∗ (ψ1a1 +1 . . . ψnan +1 ) =   κσ ,
+                                                                                       σ∈Sn
+
+where κσ is defined as follows. Write the permutation σ as a product of ν(σ) disjoint cycles,
+including 1-cycles: σ = β1 · · · βν(σ) , where we think of the symmetric group Sn as acting on the
+n-tuple (a1 , . . . , an ). Denote by |β| the sum of the elements of a cycle β. Then
+                                             κσ = κ|β1 | κ|β2 | . . . κ|βν(σ) | .
+From the formula (2), we get
+                            Z                                                   X Z
+                                             ψ1a1 +1 · · · ψnan +1 =                        κσ ,
+                                      Mg,n                                     σ∈Sn    Mg
+4                                     KEFENG LIU AND HAO XU
+
+
+so we proved Dg,n | D eg .
+                               R                                               R
+   On the other hand, any Mg κa1 · · · κam can be written as a sum of Mg,n ψ1d1 · · · ψndn ’s. This
+can be seen
+         R by induction on the Rnumber ofa1kappa   classes, for integrals with only one kappa class,
+                                             +1 d1
+we have Mg,n κa1 ψ1d1 · · · ψndn = Mg,n+1 ψn+1 ψ1 · · · ψndn . We also have
+         Z                                  Z
+                               d1      dn               a1 +1         am +1 d1
+               κa1 · · · κam ψ1 · · · ψn =            ψn+1     · · · ψn+m  ψ1 · · · ψndn
+           Mg,n                                   Mg,n+m
+                                              − {integrals with at most m − 1 κ classes}.
+                                                    eg = Dg,3g−3 .
+thus finishing the induction argument. So we proved D                                               
+                                       eg .
+Corollary 2.4. For g ≥ 2, we have Dg = D
+  We have computed Dg for g ≤ 20 using the DVV formula (1) and observed the following
+conjectural exact values of Dg (see also [20]).
+Conjecture 2.5. Let p be a prime number and g ≥ 2. Let ord(p, n) denote the maximum
+integer such that pord(p,n) | n, then
+      i) ord(2, Dg ) = 3g + ord(2, g!),
+     ii) ord(3, Dg ) = g + ord(3, g!),
+                          2g
+    iii) ord(p, Dg ) = ⌊ p−1 ⌋ for p ≥ 5, where ⌊x⌋ denotes the maximum integer that is not larger
+         than x.
+   On the other hand, we may get explicit expressions for multiples of Dg by applying either
+Kazarian-Lando’s formula [14] expressing intersection indices by Hurwitz numbers or Proposition
+4.4.
+
+
+                        3. Automorphism groups of stable curves
+  First we recall some facts about automorphisms of compact Riemann surfaces following [8].
+  Let X be a compact Riemann surface of genus g and Aut(X) the group of conformal auto-
+morphisms of X. It’s a classical theorem of Hurwitz that if g ≥ 2, then |Aut(X)| ≤ 84(g − 1).
+  Let G ⊂ Aut(X) be a group of automorphisms of X, consider the natural map
+                                             π : X → X/G
+we know that π has degree |G| and X/G is a compact Riemann surface of genus g0 .
+  The mapping π is branched only at the fixed points of G and the branching order
+                                           b(P ) = ordGP − 1
+where GP is the isotropy group at P ∈ X which is known to be cyclic.
+   Let P1 , . . . , Pr be a maximal set of inequivalent fixed points of elements of G \ {1}. (that is,
+Pi 6= h(Pj ) for all h ∈ G and all i 6= j.)
+   Let ni = ordGPi , then the total branch number of π is given by
+                                   r
+                                   X                         X   r
+                                          |G|                     1
+                              B=              (ni − 1) = |G|  (1 − )
+                                           ni                     ni
+                                    i=1                     i=1
+the Riemann-Hurwitz formula now reads
+                                              "       r
+                                                               #
+                                                      X     1
+                               2g − 2 = |G| 2g0 − 2 +   (1 − )
+                                                            ni
+                                                           i=1
+                INTERSECTION NUMBERS AND AUTOMORPHISMS OF STABLE CURVES                           5
+
+
+so we have
+(3)                               |G| (2g − 2) · lcm(n1 , . . . , nr ),
+
+this fact is crucial in the study of automorphism groups of compact Riemann surfaces.
+   The following is a special case of a theorem due to W. Harvey (Theorem 6 in [10]).
+Proposition 3.1. [10] The minimum genus g of a compact Riemann surface which admits an
+automorphism of order pr (p is prime) is given by
+                                                        
+                                               p − 1 r−1
+                                  g = max 2,        p      .
+                                                 2
+  In (3), we have ni = ordGPi and GPi is cyclic, so Proposition 3.1 implies the following
+Corollary 3.2. Let X be a compact Riemann surface of genus g ≥ 2 and G = |Aut(X)|. Then
+                                                 2pg
+                           ord(p, |G|) ≤ ⌊logp       ⌋ + ord(p, 2(g − 1)).
+                                                 p−1
+In particular, p ∤ |G| if p > 2g + 1.
+Definition 3.3. A node on a curve is a point that is locally analytically isomorphic to a neigh-
+borhood of the orgin of xy = 0 in the complex plane C2 .
+   If Σ is a nodal curve, define its normalization Σ̃ to be the Riemann surface obtained by
+“ungluing” its nodes. Let p : Σ̃ → Σ denote the canonical normalization map. The preimages
+in Σ̃ of the nodes of Σ are called node-branches.
+   A stable curve is a connected and compact nodal curve, which means that its singular points
+are nodes and satisfy the stability conditions: (i) each genus 0 component has at least three
+node-branches; (ii) each genus 1 component has at least one node-branch.
+    Stability is equivalent to the finiteness of the automorphism group. Suppose Σ is a stable
+curve of arithmetic genus g such that its normalization has m components Σ1 , . . . , Σm of genus
+g1 , . . . , gm .
+Definition 3.4. An automorphism ϕ of the dual graph Γ of Σ will be called geometric, if it is
+induced by an automorphism of the corresponding stable curve Σ. All geometric automorphisms
+of Γ form a group GAut(Γ), which is a subgroup of Aut(Γ).
+   The notion of geometric automorphism is introduced by Opstall and Veliche [24] in their study
+of sharp bounds for the automorphism group of stable curves of a given genus.
+
+Theorem 3.5. Let g
+                 Aut(Σi ) be the group of automorphisms of Σi fixing node-branches on Σi .
+Then we have
+                                                 m
+                                                 Y
+                          |Aut(Σ)| = |GAut(Γ)| ·    g i )|
+                                                   |Aut(Σ
+                                                           i=1
+
+Proof. First note the following fact, if f (x) and g(y) are two holomorphic functions defined near
+the origin of C1 and satisfy f (0) = g(0), then F (x, y) = f (x) + g(y) − f (0) is a holomorphic
+function near the origin of C2 satisfying F (x, 0) = f (x) and F (0, y) = g(y). So to check whether
+a function on a nodal curve is analytic, we need only check it is analytic restricting to each
+connected component.
+   There is a natural map p : Aut(Σ) → GAut(Γ) mapping an automorphism of Σ to the induced
+automorphism on its dual graph Γ.
+6                                         KEFENG LIU AND HAO XU
+
+                                                                           g i ), i = 1 · · · m, we
+  For each b ∈ GAut(Γ), fix a Tb ∈ Aut(Σ) such that p(Tb ) = b. If fi ∈ Aut(Σ
+denote by (f1 , · · · , fm ) ∈ Aut(Σ) the gluing morphism. We define the following map
+                                           m
+                                           Y
+                            GAut(Γ) ×            g i ) −→ Aut(Σ)
+                                                 Aut(Σ
+                                           i=1
+                                        (b, f1 , · · · , fm ) 7−→ Tb ◦ (f1 , · · · , fm ).
+It’s not difficult to see that this map is in fact bijective. Its converse is
+                                                Ym
+                        Aut(Σ) −→ GAut(Γ) ×         g i)
+                                                    Aut(Σ
+                                                 i=1
+                                             −1                         −1
+                             T 7−→ (p(T ), (Tp(T ) ◦ T ) Σ1 , · · · , (Tp(T )
+                                                                              ◦ T ) Σm ).
+So we proved the theorem.                                                                                 
+Proposition 3.6. Let Σ be a stable curve of arithmetic genus g ≥ 2, if a prime number p divides
+|Aut(Σ)|, then p ≤ 2g + 1.
+Proof. Let’s assume that there are δ nodes on Σ and δi node-branches on each Σi . Then we
+have the following relations,
+                                      Xm
+(4)                                g=    (gi − 1) + δ + 1,
+                                                  i=1
+(5)                                       2gi + δi − 2 ≥ 1,
+                                                   m
+                                                   X
+(6)                                       2δ =             δi .
+                                                   i=1
+Sum up (5) for i = 1 to n and substitute (4) and (6) into (5), we get
+                                                   m ≤ 2g − 2.
+  Let eij denote the number of edges between Σi and Σj in the dual graph of Σ, then it’s obvious
+that eij ≤ g + 1.            Q
+  Since |Aut(Γ)| divides m! (i,j) (eij !) which is not divisible by prime numbers greater than
+2g + 1, and gi ≤ g, so the proposition follows from Theorem 3.5 and Corollary 3.2.            
+    We remark that for non-stable nodal curves, Proposition 3.6 may not hold.
+
+
+                                        4. Prime factors of Dg
+Definition 4.1. In [7], the following generating function
+                                                 ∞
+                                                 X            X                             n
+                                                                                            Y
+                        F (x1 , · · · , xn ) =                          hτd1 · · · τdn ig         xdi i
+                                                 g=0                                        i=1
+                                                       P
+                                                           di =3g−3+n
+
+is called the n-point function.
+    In particular, 2-point function has a simple explicit form due to Dijkgraaf (see [7])
+                                          3      ∞                                k
+                                1         x1 x32 X          k!     1
+              F (x1 , x2 ) =         exp     +                       x1 x2 (x1 + x2 ) .
+                             x1 + x2      24 24         (2k + 1)! 2
+                                                                  k=0
+
+Lemma 4.2. Let p be a prime number and g ≥ 2, then
+                INTERSECTION NUMBERS AND AUTOMORPHISMS OF STABLE CURVES                                                               7
+
+
+     i) If p > 2g + 1, then p ∤ Dg,2 ,
+    ii) If g + 1 ≤ p ≤ 2g + 1, then
+                                          p | denomhτ p−1 τ3g−1− p−1 ig ,
+                                                        2             2
+
+    iii) If 2g + 1 is prime, then (2g + 1) | denomhτd τ3g−1−d ig if and only if g ≤ d ≤ 2g − 1.
+    iv) If 2g + 1 is prime, then ord(2g + 1, Dg,2 ) = 1.
+Proof. From the 2-point function, we get
+                             Xg X                     
+                                      g−k           k−1              k!
+            hτd τ3g−1−d ig =
+                                        i      d − 3i − k (g − k)!24 (2k + 1)!2k
+                                                                    g−k
+                             i=0 k
+                                                   
+                                (−1)d mod 3 g − 1
+                             +                        ,
+                                  g!24g      ⌊ d3 ⌋
+
+where the summation range of k is max( d1 −3i+1
+                                           2    , 1) ≤ k ≤ min(g − i, d1 − 3i). Then the lemma
+follows easily.                                                                              
+Theorem 4.3. Let p be a prime number, g ≥ 2 and let ord(p, q) denote the maximum integer
+such that pord(p,q) | q, then
+      i) If p > 2g + 1, then p ∤ Dg ,
+     ii) For any prime p ≤ 2g + 1, we have p | Dg ,
+    iii) If 2g + 1 is prime, then ord(2g + 1, Dg ) = 1,
+    iv) ord(2, Dg ) = 3g + ord(2, g!).
+Proof. For part (i), we use induction on the pair of genus and the number of marked points (g, n)
+to prove that denominators of all ψ class intersection numbers hτd1 · · · τdn ig are not divisible by
+prime numbers greater than 2g + 1. If p > 2g + 1, then p ∤ Dg,2 has been proved in Lemma
+4.2(i). Also D2 = 27 · 32 · 5 is not divisible by p > 5. So we may assume g ≥ 3, n ≥ 3. We rewrite
+the DVV formula here,
+                                     
+                                       n
+                                       X
+                             1            (2d1 + 2dj − 1)!!
+   hτd1 · · · τdn ig =                                       hτd2 · · · τdj +d1 −1 · · · τdn ig
+                       (2d1 + 1)!!            (2dj − 1)!!
+                                          j=2
+                          1     X
+                      +               (2r + 1)!!(2s + 1)!!hτr τs τd2 · · · τdn ig−1
+                          2
+                              r+s=d1 −1
+                                                                                                                                 
+                        1        X                                     X                      Y                   Y
+                      +                   (2r + 1)!!(2s + 1)!!                          hτr         τdi ig′ hτs         τdi ig−g′ 
+                        2
+                              r+s=d1 −1                                                       i∈I                 i∈J
+                                                                                ‘
+                                                                 {2,··· ,n}=I       J
+
+  For n ≥ 3 marked points, we may take d1 ≤ g, then by induction on (g, n) it’s easy to see that
+the denominator of the right hand side is not divisible by prime numbers greater than 2g + 1.
+  For part (ii), it follows from Lemma 2.1(iii), Theorem 2.3 and Lemma 4.2(ii).
+  For part (iii), we again use induction on (g, n) as in the proof of part (i), we may assume
+n ≥ 3. In view of Lemma 4.2(iii)-(iv), we need only prove ord(2g + 1, Dg,n ) ≤ 1. If n > 3, then
+we may take d1 < g in hτd1 · · · τdn ig , whose denominator is not divisible by (2g + 1)2 . This is
+easily seen by induction on the right hand side of the DVV formula. So we are only left to prove
+that the denominator of hτg τg τg ig is not divisible by (2g + 1)2 .
+                                                                                    
+                               1       2(4g − 1)!!
+            hτg τg τg ig =                         hτg τ2g−1 ig + {lower genus terms}
+                           (2g + 1)!! (2g − 1)!!
+8                                        KEFENG LIU AND HAO XU
+
+
+Since the factor 2g+1 in the denominator of hτg τ2g−1 i will be cancelled by (4g−1)!!, by induction
+we proved (iii).
+  For part (iv), since hτ3g−2 ig = 241g g! , we have ord(2, Dg ) ≥ 3g+ord(2, g!), the reverse inequality
+can be seen from the DVV formula by induction on (g, n) and note the following,
+                  1 X                                 X       Y                Y
+                            (2r + 1)!!(2s + 1)!!          hτr      τdi ig′ hτs       τdi ig−g′
+                  2
+                    r+s=k−1                                   i∈I              i∈J
+                                                       ‘
+                                                   n=I J
+                    X                                 X                Y                 Y
+              =           (2r + 1)!!(2s + 1)!!                hτr τd1       τdi ig′ hτs     τdi ig−g′ .
+                   r+s=k−1                                             i∈I           i∈J
+                                                               ‘
+                                                 {2,...,n}=I       J
+
+                                                                                                       
+Lemma 4.4. If 2 ≤ p ≤ g + 1 is a prime number, then ord(p, Dg,3 ) ≥ 2.
+Proof. From Lemma 2.1(3), we have 24g | Dg,3 , so the lemma is obvious for p = 2 or 3. We
+assume p ≥ 5 below.
+   The following formula of the special three-point function is due to Faber [7].
+                             2b
+                            XX
+            Fg (x, y, −y) =     (−1)j hτ3g−2b τj τ2b−j ig x3g−2b y 2b
+                             b≥0 j=0
+                               X                        (a + b)!
+                         =                                                           x3a+3c+b y 2b .
+                                       4a+b 24c (2a + 2b + 1)!!(b − a)!(2a + 1)!c!
+                             a+b+c=g
+                               b≥a
+
+    If p > 2g+1
+             3 , then consider the coefficient of x
+                                                    3g−p+1 y p−1 in F (x, y, −y)
+                                                                     g
+                                          X                        (a + b)!
+            [Fg (x, y, −y)]x3g−p+1 yp−1 =
+                                                4a+b 24c (2a + 2b + 1)!!(b − a)!(2a + 1)!c!
+                                           a+b+c=g
+                                            a≤ p−1
+                                                2
+
+
+where b = p−1 2 . We must have c < p, so it’s not difficult to see that only the term with
+a = b = p−1                     2
+          2 can contain factor p in the denominator.
+         2g+1
+  If p ≤ 3 , we have
+                                                          1
+                              [Fg (x, y, −y)]xg y2g = g           ,
+                                                     4 (2g + 1)!!
+and ord(p, (2g + 1)!!) ≥ 2.
+  So we proved the lemma.                                                               
+Theorem 4.5. Let X be a compact Riemann surface of genus g ′ ≥ 2 and g ≥ g′ , then |Aut(X)|
+divides Dg,3 .
+Proof. We first prove the case g ′ = g.
+   Let p denote a prime number. By Corollary 3.2, it is sufficient to prove
+                                2pg
+(7)                      ⌊logp        ⌋ + ord(p, 2(g − 1)) ≤ ord(p, Dg,3 )
+                               p−1
+for all prime p ≤ 2g + 1.
+                                                   2pg
+   If max(g, 5) ≤ p ≤ 2g + 1, then we have ⌊logp p−1   ⌋ ≤ 1 and ord(p, 2(g − 1)) = 0, so from
+Theorem 4.3(2), the above inequality (8) holds in this case.
+   Now we assume 5 ≤ p ≤ g − 1, the cases p = 2 and p = 3 will be treated at last. We still need
+to divide into three finer cases.
+                INTERSECTION NUMBERS AND AUTOMORPHISMS OF STABLE CURVES                               9
+
+
+  Case i) If p = g − 1 ≥ 5 is prime, then we have (g − 1)(g − 2) > 2g. By Lemma 4.7, we have
+                                    2g(g − 1)
+                          ⌊logg−1             ⌋ + 1 ≤ 2 ≤ ord(g − 1, Dg,3 ).
+                                      g−2
+   Case ii) Otherwise if p ∤ (g − 1), since ord(p, 2(g − 1)) = 0, g! | Dg,3 and ord(p, g!) ≥ ⌊ gp ⌋, so
+in order to check (8), it’s sufficient to prove
+                                                2pg      g
+                                          ⌊logp     ⌋ ≤ ⌊ ⌋.
+                                                p−1      p
+  Let g = kp + r, where −p ≤ r < 0. Then ⌊ pg ⌋ = k − 1. Since for fixed k, the left hand side
+takes its maximum value when g = kp − 1, we need only prove the above identity for g = kp − 1,
+which is equivalent to for all k ≥ 2, p ≥ 5,
+                               2p(kp − 1)
+                         pk >              , i.e. pk − pk−1 − 2kp + 2 > 0,
+                                 p−1
+which is not difficult to check.
+  Case iii) If p | (g − 1) and 5 ≤ p < g − 1. Let ord(p, 2(g − 1)) = r. Then pr | (g − 1), we have
+                                                      g      g       g
+                        ord(p, Dg,3 ) ≥ ord(p, g!) = ⌊ ⌋ + ⌊ 2 ⌋ + ⌊ 3 ⌋ + · · ·
+                                                      p     p       p
+                                                      g
+                                                   ≥ ⌊ ⌋ + r − 1.
+                                                      p
+  So it’s sufficient to prove
+                                             2pg            g
+                                       ⌊logp       ⌋ + 1 ≤ ⌊ ⌋.
+                                             p−1            p
+  Let g = kp + 1, k ≥ 2, we need to prove
+                               2p(kp + 1)
+                         pk >             , i.e. pk − pk−1 − 2kp − 2 > 0.
+                                 p−1
+The above inequality holds except in the case p = 5, k = 2 and g = 11, which should be treated
+separately. We have
+                                                      110
+                                  ord(5, |G|) ≤ ⌊log5     ⌋+1 = 3
+                                                       4
+and ord(5, D11,3 ) = 3, in fact
+                           D11,3 = 241 · 315 · 53 · 72 · 112 · 13 · 17 · 19 · 23.
+We finished checking in this case.
+   Now we consider the remaining two cases, p = 2 and p = 3. Note that 24g g! | Dg,3 .
+   If p = 2, it’s sufficient to prove log2 4g ≤ 3g − 1.
+   If p = 3, it’s sufficient to prove log3 3g ≤ g.
+   Both cases are easy to check. So we conclude the proof of the theorem when g ′ = g.
+   The proof of the cases g ′ < g can be proved by exactly the same argument and using Lemma
+4.7.                                                                                       
+   We remark that there exists a compact Riemann surface X of genus 6 with |Aut(X)| = 150
+(see Table 13 in [2]). While the power of 5 in D6,2 = 222 · 38 · 5 · 7 · 11 · 13 is only 1, so
+|Aut(X)| ∤ D6,2 . In this sense, we may say that Theorem 4.8 is optimal.
+   The following immediate corollary of Theorem 4.8 is a conjecture of Itzykson and Zuber,
+stated at the end of Section 5 of [12].
+Corollary 4.6. For 1 < g′ ≤ g, the order of automorphism group of any compact Riemann
+surface of genus g′ divides Dg .
+10                                              KEFENG LIU AND HAO XU
+
+
+  We remark that the statement of Corollary 4.9 doesn’t hold for stable curves, namely there
+exists some stable curve of genus g, the order of whose automorphism group does not divide Dg .
+                                                             2g
+A counterexample can be constructed as follows. Let n = ⌊ p−1   ⌋ Riemann surfaces of genus p−1
+                                                                                             2
+                                2πi
+attached to a sphere at e n for 0 ≤ i ≤ n − 1. When n ≥ p, the order of automorphism group
+                                                               2g
+of such a stable curve will have the power of p larger than ⌊ p−1 ⌋ (see conjecture 2.5).
+
+
+
+              5. A conjectural numerical property of intersection numbers
+   During our work on intersection numbers, we noticed a multinomial type property for intersec-
+tion numbers. Although still conjectural, we feel they are interesting constraints of intersection
+numbers on moduli spaces, so we briefly present them here.
+   From                                                       
+                                                    n−3             (n − 3)!
+                             hτd1 · · · τdn i0 =                 =                 ,
+                                                   d1 · · · dn     d1 ! · · · dn !
+we see that if d1 < d2 , we have
+                                      hτd1 τd2 · · · τdn i0 ≤ hτd1 +1 τd2 −1 · · · τdn i0 .
+  Now we prove that the same inequality holds in genus 1.
+                     P
+Proposition 5.1. For ni=1 di = n and d1 < d2 , we have
+                                      hτd1 τd2 · · · τdn i1 ≤ hτd1 +1 τd2 −1 · · · τdn i1 .
+Proof. We prove the inequality by induction on n. If n = 2, we have
+                                                              1
+                                     hτ0 τ2 i1 = hτ1 τ1 i1 =    .
+                                                             24
+  Now assume that the proposition has been proved for n − 1. We may also assume d2 − d1 ≥ 2,
+otherwise it is trivial. So by the symmetry property of intersection numbers, we may assume
+without loss of generality that dn = 0 or dn = 1.
+  If dn = 1 then by dilaton equation
+                                hτd1 τd2 · · · τdn i1 = (n − 1)hτd1 τd2 · · · τdn−1 i1
+                          hτd1 +1 τd2 −1 · · · τdn i1 = (n − 1)hτd1 +1 τd2 −1 · · · τdn−1 i1 .
+     So hτd1 τd2 · · · τdn i1 ≤ hτd1 +1 τd2 −1 · · · τdn i1 holds in this case by induction.
+     If dn = 0 then by string equation
+                      hτd1 τd2 · · · τdn i1 = hτd1 −1 τd2 · · · τdn−1 i1 + hτd1 τd2 −1 · · · τdn−1 i1
+                                                      n−1
+                                                      X
+                                                    +    hτd1 τd2 · · · τdi −1 · · · τdn−1 i1
+                                                        i=3
+                 hτd1 +1 τd2 −1 · · · τdn i1 = hτd1 τd2 −1 · · · τdn−1 i1 + hτd1 +1 τd2 −2 · · · τdn−1 i1
+                                                        n−1
+                                                        X
+                                                    +      hτd1 +1 τd2 −1 · · · τdi −1 · · · τdn−1 i1 .
+                                                        i=3
+     So hτd1 τd2 · · · τdn i1 ≤ hτd1 +1 τd2 −1 · · · τdn i1 holds again by induction.                       
+ Now we formulate the following conjecture
+                   P
+Conjecture 5.2. For ni=1 di = 3g − 3 + n and d1 < d2 , we have
+                                      hτd1 τd2 · · · τdn ig ≤ hτd1 +1 τd2 −1 · · · τdn ig .
+                 INTERSECTION NUMBERS AND AUTOMORPHISMS OF STABLE CURVES                                        11
+
+
+   Namely the more evenly 3g − 3 + n be distributed among indices, the larger the intersection
+numbers.
+   By the same argument of Proposition 5.1, we can see that for each g, it’s enough to check
+only those intersection numbers with n ≤ 3g − 1 and d3 ≥ 2, . . . , dn ≥ 2.
+   We checked Conjecture 5.2 for g ≤ 16 with the help of Faber’s Maple program. Moreover,
+for n = 2, we checked all g ≤ 300 using Dijkgraaf’s 2-point function; for n = 3, we checked all
+g ≤ 50 using Zagier’s 3-point function.
+
+
+
+
+                                                References
+ 1. E. Arbarello and M. Cornalba, Combinatorial and Algebro-Geometric cohomology classes on the Moduli
+    Spaces of Curves, J. Alg. Geom. 5 (1996), 705–709.
+ 2. T. Breuer, Characters and automorphism groups of compact Riemann surfaces, London Math. Soc. Lect.
+    Notes 280, Cambridge Univ. Press, 2000.
+ 3. Lin Chen, Yi Li and Kefeng Liu, Localization, Hurwitz Numbers and the Witten Conjecture, preprint,
+    math.AG/0609263.
+ 4. R. Dijkgraaf, Intersection Theory, Integrable Hierarchies and Topological Field Theory, New symmetry prin-
+    ciples in quantum field theory (Cargse, 1991), 95–158, NATO Adv. Sci. Inst. Ser. B Phys., 295, Plenum,
+    New York, 1992.
+ 5. R. Dijkgraaf, H. Verlinde, and E. Verlinde, Topological strings in d < 1, Nuclear Phys. B 352 (1991), 59–86.
+ 6. C. Faber, Algorithms for computing intersection numbers on moduli spaces of curves, with an. application to
+    the class of the locus of Jacobians, in New Trends in Algebraic Geometry (K. Hulek, F. Catanese, C. Peters
+    and M. Reid, eds.), 93–109, Cambridge University Press, 1999.
+ 7. C. Faber, A conjectural description of the tautological ring of the moduli space of curves. In Moduli of curves
+    and abelian varieties, Aspects Math., E33, Vieweg, Braunschweig, Germany, 1999. 109–129.
+ 8. H. M. Farkas and I. Kra, Riemann Surfaces, Springer, Berlin, Heidelberg, New York, 1980.
+ 9. E. Getzler and R. Pandharipande, Virasoro constraints and the Chern classes of the Hodge bundle, Nuclear
+    Phys. B 530 (1998), no. 3, 701–714.
+10. W. Harvey, Cyclic groups of automorphisms of a compact Riemann surface, Quart. J. Math. 17 (1966),
+    86–97.
+11. G. Hardy and E. Wright, An introduction to the theory of numbers, Clarendon press, Oxford, 1980.
+12. C. Itzykson, J.-N. Zuber, Combinatorics of the modular group II: The Kontsevich integrals, Int. J. Mod.
+    Phys. A7, 5661-5705 (1992).
+13. M. E. Kazarian, KP hierarchy for Hodge integrals, preprint, arXiv:0809.3263.
+14. M. E. Kazarian and S. K. Lando, An algebro-geometric proof of Witten’s conjecture, J. Amer. Math. Soc. 20
+    (2007), 1079–1089.
+15. Y.-S. Kim and K. Liu, A simple proof of Witten conjecture through localization, preprint, math.AG/0508384.
+16. R. Kaufmann, Yu. Manin, and D. Zagier, Higher Weil-Petersson volumes of moduli spaces of stable n-pointed
+    curves, Comm. Math. Phys. 181 (1996), 763-787.
+17. F. Knudsen, The projectivity of the moduli space of stable curves. III. The line bundles on Mg,n , and a proof
+    of the projectivity of Mg,n in characteristic 0, Math. Scand. 52 (1983), 200–212.
+18. M. Kontsevich, Intersection theory on the moduli space of curves and the matrix Airy function. Comm. Math.
+    Phys. 147 (1992), no. 1, 1–23.
+19. S. Lando, A. Zvonkin, Graphs on surfaces and their applications, Springer, Berlin, 2004.
+20. K. Liu and H. Xu, New properties of the intersection numbers on moduli spaces of curves, Math. Res. Lett.
+    14 (2007), 1041–1054.
+21. M. Mirzakhani, Weil-Petersson volumes and intersection theory on the moduli space of curves, J. Amer.
+    Math. Soc. 20 (2007), 1–23.
+22. D. Mumford, Towards an enumerative geometry of the moduli space of curves, in Arithmetic and Geometry
+    (M. Artin and J. Tate, eds.), Part II, Birkhäuser, 1983, 271–328.
+23. A. Okounkov and R. Pandharipande, Gromov-Witten theory, Hurwitz numbers, and Matrix models, I,
+    preprint, math.AG/0101147.
+24. M. van Opstall and R. Veliche, Maximally symmetric stable curves, Michigan Math. J. 55 (2007), 513–534.
+12                                       KEFENG LIU AND HAO XU
+
+
+ 25. R. Vakil, The moduli space of curves and Gromov-Witten theory, math.AG/0602347.
+ 26. E. Witten, Two-dimensional gravity and intersection theory on moduli spaces, Surveys in Differential Geom-
+     etry, vol.1, 243–269 (1991)
+
+  Center of Mathematical Sciences, Zhejiang University, Hangzhou, Zhejiang 310027, China; De-
+partment of Mathematics,University of California at Los Angeles, Los Angeles, CA 90095-1555,
+USA
+  E-mail address: liu@math.ucla.edu, liu@cms.zju.edu.cn
+
+     Center of Mathematical Sciences, Zhejiang University, Hangzhou, Zhejiang 310027, China
+     E-mail address: haoxu@cms.zju.edu.cn
+

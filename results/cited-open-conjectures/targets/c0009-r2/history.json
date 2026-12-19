@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "At the conjectured value N, one avoiding coloring of K_N is enough to disprove the equality. Test small cases exactly while two structured searches probe larger parameters.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The K_27 witness for (9,4) is one vertex short, and the (6,6) search yielded a necessary condition without settling K_27. Test both while using the known witnesses to probe larger path orders.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "Two seeds are one vertex or one blue cycle short of a counterexample. At (6,6), seven consecutive red cliques are the first block count not excluded, and the blue-cycle constraints still simplify.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The (9,4) witness is one vertex short of the target 28. Each insertion gap gives an exact 2-SAT problem, and a contradiction identifies which old edges could matter to a repair.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At (4,9), the unique blue perimeter in the K_25 seed gives an exhaustive split, not just a local repair search. Five unrestricted SAT cases can either produce a counterexample or establish equality for this pair.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Target (8,4): the K_24 seed already avoids every blue perimeter, and its displayed red traversal gives an exhaustive seven-way split. Unlike further blow-ups or local repairs, this search can find a counterexample at any distance from the seed.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "At (11,3), the search over all vertex orders can be separated from the search over blue graphs. Saturating the blue graph makes every edge between the two known ten-vertex red cliques recoverable from just five other vertices.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "At (9,4), the explicit K_27 avoider is one vertex short. An unrestricted K_28 search can decide the pair without assuming that a counterexample resembles that seed.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At (14,3), the 32-vertex candidate is only two red edges below the rank bound. This gives an exact deficit budget of four for searching all vertex orders, rather than just block orders.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At (14,3), the eliminated graph had only four units of rank slack. The blue C5 blow-up with cyclic part sizes (7,7,6,6,6) has 205 blue edges, maximum degree 13, and 30 units of slack. Test it first, then use a marked blue edge to search beyond blow-ups.",
+  "confirmed": false,
+  "sandbox_runs": 70
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "At (6,6), every possible K_27 counterexample has a vertex whose blue neighborhood splits into four nearly full red cliques. These cliques need not be consecutive, so this gives an exhaustive split that the earlier block search did not cover.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "At (14,3), the unmarked cases admit a stronger reduction: whenever a degree-13 vertex exists, some blue edge joins degrees 13 and 12. This leaves only seven vertices outside two disjoint red cliques, even at 190 blue edges.",
+  "confirmed": false,
+  "sandbox_runs": 92
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The two unresolved 195-edge graphs share the same 28-vertex ordered search after deleting four vertices and merging twins. A single exhaustive search can test both, and a failed extension can rule out more than one core order.",
+  "confirmed": false,
+  "sandbox_runs": 98
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The 124 unresolved unmarked graphs with 194 blue edges are the smallest remaining unmarked batch. Each has a red 13-clique, which constrains where every outside vertex can appear before a full order search is needed.",
+  "confirmed": false,
+  "sandbox_runs": 117
+ }
+]

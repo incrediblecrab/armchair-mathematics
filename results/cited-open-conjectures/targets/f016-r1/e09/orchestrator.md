@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test coupled row and column margins at N=3 instead of another Heisenberg scaling ray. This family has only 31 candidate graphs. Every member has a unique group-fixed point of denominator 9, and the identity trace for each connected graph can be recovered from just nine ordinary lattice counts.",
+  "hypothesis": {
+    "idea": "Let G act on X=F₃² by (x,y)↦(x+a,y+bx+c). On two copies of X, form a bipartite graph Γ from any nonempty union of the five diagonal G-orbits of edges: three with x′=x and prescribed y′−y, and two with prescribed nonzero x′−x. Test each connected Γ at N=3 on PΓ=conv{(e_u,e_v): uv is an edge}, in the affine lattice where both coordinate sums are 1.",
+    "why": "The two margins are coupled by the missing edges, so the fixed counts need not factor as they do for a product of simplices. Transitivity forces a group-fixed point to have both margins uniform. Averaging all edges attains that point in the relative interior; its denominator is 9. This selects the test regime, not a certificate of failure.",
+    "compute": "For each class representative g, enumerate nonnegative integer margins constant on its cycles, with each side totaling m. Count a margin pair exactly once iff the graph admits a flow with those margins, using Hall inequalities or max flow; do not count the flows themselves. At identity, connectedness gives dimension 16 and codegree 9: interior margins must be positive, and the all-ones pair is interior at m=9. Thus the ordinary Ehrhart numerator has degree 8 and F₁(0),…,F₁(8) determine the identity series. Put q=t^(1/3) and D_g(s)=∏_C(1−s^|C|) over cycles on X. Multiply each fixed-count series by D_g(q³)²/(1−q³), the determinant on the two margin spaces subject to equal totals. Test all nine linear multiplicities through q⁵⁰. Rebuild any negative directly from the uncompressed margin counts at the degrees entering that coefficient."
+  }
+}

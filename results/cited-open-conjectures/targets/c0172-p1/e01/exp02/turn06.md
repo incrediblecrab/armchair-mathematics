@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample exists in the swept family, at any depth.** With no intermediate collar, exactly **72 of 120** labeled rim words of the fully marked pentagonal wheel extend. Each singleton position occurs in 24 words; the terminal collar rejects precisely positions 0 and 2. After any tested sequence of collars, at least **two color-permutation orbits (48 labeled words)** still reach and pass the terminal filter.
+
+The sweep allowed arbitrary rotations and face marks. It covered all 25 collar shapes up to rotation in which \(q_j\) meets \(k_j+1\) consecutive inner vertices, the next interval starts where the previous one ends, \(0\le k_j\le4\), and \(\sum_j k_j=5\). A marked triangle must have three distinct corner colors because its inserted vertex has exactly those neighbors. Giving that vertex the missing fourth color then satisfies all three corners. No properness condition was imposed on unmarked faces.
+
+The all-depth certificate used **280 boundary states** recording a rim word and lower bounds on colors already seen in each open neighborhood, with three colors counted as satisfied. The cap initializes the invariant for either a plain or marked wheel. For each of **56 invariant supports** and **25 shapes**, the intersection of successor supports over all \(2^{10}=1024\) face masks contained another invariant support. All **1,400 closure checks** passed. Every invariant support met the terminal filter; the histogram of accepted orbits per support was \(2:4,\ 3:6,\ 4:32,\ 5:4,\ 6:10\).
+
+For the repeated `OOOIIOIIOI` belt with a plain hub cap, **all 1,024 possible final masks** admitted a completion from every invariant support. Thus the initial 48-word rejection is real, but these collars cannot propagate it into a counterexample. This rules out the hypothesis, not counterexamples among other near-triangulations.

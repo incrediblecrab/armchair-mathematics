@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The degree-two and alternating-mark results leave mixed three-row shapes untested. A highest-weight calculation can test these directly, including collisions and zero residues, without building the full multidegree matrix.",
+  "hypothesis": {
+    "idea": "Look for a rank jump in a three-row highest weight λ with λ₂≥2 and λ₃≥1, starting at n=4 and 2m≤λ₁<3m. This is the first range where two different deletion sizes can obstruct the same classical harmonic.",
+    "why": "On a highest-weight bideterminant of shape λ, replacing column X_j by X_j+tY has t-degree at most λ₁: each minor is linear in X_j. Thus only deletion sizes m and 2m survive in this range. Size m alone cannot give a jump: in a residue block its edge weights 1+q(r_j+ma_j) can be removed by diagonal rescaling, since the product along unit steps is independent of their order. The same rescaling need not remove the size-2m weights.",
+    "compute": "For n=4, m=2,3,4, enumerate sorted mixed residue profiles r containing both zero and nonzero entries, and three-row λ in the stated range with B=(|λ|−Σr_j)/m a nonnegative integer. Use semistandard bideterminants of shape λ and column content r+mb, |b|=B. For k=1,2 and residual content r+ma, sum over j the map from b=a+ke_j given by (1+q(r_j+ma_j))[t^(mk)]f(...,X_j+tY,...). Straighten with Y as a fifth column. The Y coefficients encode every paper operator of size mk, up to nonzero factorials. Compute the stacked classical rank R over Q, skip full-column cases, and screen the rest at integer q modulo a prime. For a strict increase, retain λ,m,r, the tableau indices of an (R+1)-minor, and its nonzero modular determinant. A deficit in this highest weight cannot be offset elsewhere, by specialization on each highest-weight block."
+  }
+}

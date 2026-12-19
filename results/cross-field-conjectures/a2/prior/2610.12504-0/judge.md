@@ -1,0 +1,33 @@
+{
+  "verdict": "settled",
+  "flags": [
+    {"id":"2611.03088","kind":"settles","why":"Under the same normalization N(z) = n, it reports Chalk’s counterexamples for every n ≥ 6 and gives the exact maximum for 6 ≤ n ≤ 9."},
+    {"id":"10.48550/arxiv.2610.12504","kind":"same or special case","why":"This is the quoted source, whose visible abstract considers Mordell’s discriminant inequality for five complex points with squared moduli summing to five."},
+    {"id":"10.48550/arxiv.1312.6193","kind":"related","why":"It identifies the extrema of the Vandermonde determinant under a fixed sum of squares for real coordinates, but does not state Mordell’s bound for complex coordinates."},
+    {"id":"arXiv:1312.6193","kind":"related","why":"This is the arXiv record for the same real-coordinate extremum problem, whose extremizers are given by rescaled Hermite roots."},
+    {"id":"10.48550/arxiv.2502.10152","kind":"related","why":"It studies the same pairwise-distance product for up to six points, but requires each point to lie on a unit sphere rather than fixing only the sum of squared norms."},
+    {"id":"10.48550/arxiv.1902.08348","kind":"related","why":"It maximizes weighted Vandermonde products on the real line and unit circle, with explicit weights rather than Mordell’s normalization."},
+    {"id":"10.5281/zenodo.24803490","kind":"related","why":"Its Fekete diameter maximizes the pairwise-distance product with every point in a prescribed compact planar set, not under a shared sum-of-squares constraint."},
+    {"id":"10.5281/zenodo.24803491","kind":"related","why":"This record likewise compares a compact set’s maximal pairwise-distance product with its logarithmic capacity rather than with Mordell’s bound."},
+    {"id":"10.34657/17788","kind":"related","why":"Its simulations include planar particles with logarithmic interactions and harmonic confinement, but report no exact bound on the distance product."},
+    {"id":"10.48550/arxiv.2610.41660","kind":"related","why":"It explicitly studies products of distances in spherical Fekete configurations, with results on node separation and conditioning rather than Mordell’s planar constraint."},
+    {"id":"10.5281/zenodo.23096924","kind":"related","why":"Its certificates concern logarithmic energy for seven points on the unit sphere, not seven complex points with a prescribed total squared norm."},
+    {"id":"10.5281/zenodo.23086795","kind":"related","why":"It describes certificates for the spherical seven-point pentagonal bipyramid, which is not the planar configuration in Mordell’s problem."},
+    {"id":"10.5281/zenodo.23086385","kind":"related","why":"It concerns the seven-point logarithmic-energy minimum with each point constrained to the unit sphere."},
+    {"id":"10.5281/zenodo.23112901","kind":"related","why":"The formalization targets the spherical seven-point logarithmic-energy problem rather than the normalized complex discriminant."},
+    {"id":"10.5281/zenodo.23123452","kind":"related","why":"The claimed minimizer is for seven points on a sphere, a different admissible set from Mordell’s."},
+    {"id":"10.5281/zenodo.23172633","kind":"related","why":"Its checked statement explicitly places seven points on the two-sphere, so it does not establish a bound for the planar problem."},
+    {"id":"10.5281/zenodo.22148779","kind":"related","why":"It surveys approximation of optimal logarithmic energy on the two-sphere rather than an exact planar discriminant bound."},
+    {"id":"10.5281/zenodo.22148780","kind":"related","why":"This record also concerns the spherical logarithmic-energy problem, with a different constraint and an approximation objective."},
+    {"id":"10.83295/weyb-yr8v","kind":"related","why":"Its conclusions concern renormalized energy for an infinite planar lattice and an asymptotic energy term on the two-sphere, not a finite normalized planar maximum."},
+    {"id":"10.48550/arxiv.1510.08605","kind":"related","why":"It studies how weighted planar Fekete points spread rather than the value of the unweighted distance product at fixed total squared norm."},
+    {"id":"10.48550/arxiv.0807.0035","kind":"related","why":"It proves equidistribution of Fekete points, an asymptotic result rather than the finite inequality at issue."},
+    {"id":"10.48550/arxiv.2210.10682","kind":"related","why":"It studies asymptotic Fekete arrays associated with compact sets and does not state a finite maximum under Mordell’s normalization."},
+    {"id":"10.48550/arxiv.1307.6076","kind":"related","why":"It relates discrete planar energies to equidistribution and compact-set capacity rather than bounding the distance product for every normalized tuple."},
+    {"id":"10.48550/arxiv.1303.2968","kind":"related","why":"It studies a one-dimensional logarithmic gas and the energy of an infinite configuration rather than the finite complex-plane extremum."},
+    {"id":"10.48550/arxiv.2504.19887","kind":"related","why":"It studies Fekete energy and large-particle asymptotics on a prescribed Jordan arc, not the finite planar maximum at fixed total squared norm."},
+    {"id":"10.48550/arxiv.2412.01342","kind":"related","why":"It studies a simplex inequality for a Vandermonde-based metric on complex points, not an upper bound under N(z) = n."},
+    {"id":"arXiv:2412.01342","kind":"related","why":"This arXiv record likewise concerns the simplex inequality rather than the maximum of the squared Vandermonde product."}
+  ],
+  "note":"The bound holds for 2 ≤ n ≤ 5, but already at n = 6 the origin and a regular pentagon of radius √(6/5) give N(z) = 6 and D₆(z)/6⁶ = 6⁹/5¹⁰ > 1."
+}

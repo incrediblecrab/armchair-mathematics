@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The common-head obstruction applies to every shared vertex of two witness shores, not just the splice root. This gives a capacity bound on each heavy-tree component. At k=3, n=13 it eliminates the (4,9) and (5,7) class-size cases and restricts witness sizes in the three remaining cases.",
+  "hypothesis": {
+    "idea": "Search the remaining order-13 heavy forests using branch-specific witness bounds. For a split high vertex v let δ(v) be its corresponding degree minus 3. If removing a heavy arc x→y splits its tree into P containing the tail copy and Q containing the head copy, its witness (U,S,W), with x in U and y in W, must satisfy |U|−1 ≥ Σ_P δ and |W|−1 ≥ Σ_Q δ.",
+    "why": "Take |S|=2. Charge U minus {x} to the head and W minus {y} to the tail: exactly nine units per edge. At a shared head the charged sets are disjoint by the common-head proof, and contain neither the head nor any in-neighbor; reverse this at a tail. Thus each copy v has capacity 9−δ(v). Summing over a tree gives Σδ≤9. Summing over P, its internal edges consume 9(|P|−1), leaving at most 9−Σ_P δ for |W|−1, which proves the branch bound. Total excess is 2(m−39)≥14, so at least two components are needed. Consequently q≤min(a,b)−2t−2, ruling out both stated cases by the matching requirement q≥3−t.",
+    "compute": "Enumerate (a,b;t)=(5,8;0),(6,7;0),(6,6;1) up to reversal, starting with (5,8;0): it forces q=3, h=11, m=47, so its two trees share only two units of unused capacity. Filter degree-labeled forests by component excess, then enumerate compatible witness cuts in the branch-size intervals. Retain replayable orbit and rejection counts. For any survivor, output the arc list, verify strong connectivity after all deletions of at most two vertices, and give a sole-crossing cut for every arc."
+  }
+}

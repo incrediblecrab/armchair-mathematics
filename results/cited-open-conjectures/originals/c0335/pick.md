@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"Stevanović and Ilić first posed the conjecture in their 2010 paper “Distance spectral radius of trees with fixed maximum degree,” which is not among the listed papers."}

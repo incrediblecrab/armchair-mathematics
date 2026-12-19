@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The search through three uncolored vertices rules out small arenas, but not arenas with many switches between the same colored occurrences. Test those switches together: for a fixed sequence of winning-mask families, one explicit arena can be at least as hard for two states as every ordinary arena realizing that sequence.",
+  "hypothesis": {
+    "idea": "A four-color obstruction may appear when Eve can choose which of several Adam decisions to demand after histories have merged. Start with winning-mask profiles from the 13 timed-out orders, then vary the profiles and interleavings rather than enumerating individual edge sets.",
+    "why": "Let W(v) be the post-visit masks from which Adam wins unrestrictedly, and let T(w) = {H : H ∪ col(w) ∈ W(w)}. At an Eve vertex every successor individually covers W(v); at an Adam vertex the successors collectively cover W(v). Thus a two-state controller that handles every minimal cover also handles the original arena: simulate the singleton cover for the edge Eve takes, or a fixed subcover of Adam's legal moves. Updates on the simulated edges compose into one legal update on the original edge.",
+    "compute": "For each profile, retain the ordered vertices, colors, start and sink. At each nonsink v, give Eve one option for every inclusion-minimal nonempty set C of later vertices satisfying W(v) ⊆ ⋃_{w∈C} T(w). A singleton goes directly to its successor; otherwise Eve moves to a fresh uncolored Adam vertex with successor set C. From H ∈ W(v), Adam wins by choosing w with H ∈ T(w). Run the exact edge-update two-state test on this expanded DAG. If UNSAT, minimize it and output the explicit game, backward winning masks and a replayable UNSAT certificate; if SAT, record the profile excluded, not just the seed arena."
+  }
+}

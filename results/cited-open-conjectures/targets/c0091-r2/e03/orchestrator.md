@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test a K5 construction that guarantees a five-colour witness before searching for a four-colour obstruction. Its lower-bound test is exact even when no individual gadget forces its ports to be equal.",
+  "hypothesis": {
+    "idea": "Replace each vertex of K5 by a connected gadget with four distinct degree-two ports and all other vertices cubic. Join one port along each incident K5 edge. Seek gadgets and port orders for which the assembled graph rejects four colours.",
+    "why": "Keep only gadgets admitting the boundary pattern (0000 | 1234): the four ports have colour 0 and their respective exterior neighbours have colours 1,2,3,4. Then any assembly has an explicit five-colouring: in copy i, rename 0 to i and each exterior colour to the index of the adjacent copy. Four-colourability, by contrast, requires five local boundary assignments that agree across all ten joins.",
+    "compute": "Budget 35 runs. Enumerate gadgets by cutting two disjoint edges from cubic census graphs, starting through order 14. This covers every eligible gadget of those orders: the 0000 witness makes its ports independent, so adding a matching on them gives a simple cubic seed. For each gadget retain a five-colour witness for (0000 | 1234) and compute the exact four-colour relation on the eight ordered boundary entries, enforcing the neighbourhood rule at ports using the exterior entries. Prioritise inclusion-minimal relations: a stricter gadget can replace a looser one without losing the five-colour witness. Test repeated gadgets first, then mixed gadgets and port orders, using one colour variable per oriented K5 edge shared consistently by the two endpoint relations. For any rejection, emit the assembled adjacency list and five-colouring, and independently certify four-colour unsatisfiability directly on that graph."
+  }
+}

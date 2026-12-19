@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The first unresolved defect in the A₆ seed T is K=4. Extracting the first two pool coordinates before testing the row turns all three potentially negative pool sizes into nonnegative binomial widths. This makes the full row accessible at large powers without expanding the Laurent polynomial. The remaining risk is that the sum of individually log-concave terms is not log-concave.",
+  "hypothesis": {
+    "idea": "The interior 24-rows in T still pass when pools are negative. Test the full determinant at K=4 first, including simultaneous deficits; a failed summand pairing is not evidence against the hypothesis.",
+    "why": "In the logged extraction, let (j,b,c,f) count marks in the (m,B,C,F) factors, with sum K. Let l_B,l_C,l_F count marked D-choices using (1+x₃)/x₁, and let h count marked U-choices using x₂x₄. Fixing the x₁,x₂ loads forces p=γ−j−l_B−l_C−l_F and r=α+h−K. After collecting powers, the three widths are W₃=(n−p)+(m−j), W₄=(A−r)+(B−b)+(F−f), W₅=p+(B−b)+l_B+(C−c)+l_C. Each is nonnegative for every feasible allocation, regardless of the signs of the original pools.",
+    "compute": "Write C(N,k)=binom(N,k), zero outside 0≤k≤N. Weight each feasible allocation by C(m,j)C(B,b)C(C,c)C(F,f)C(b,l_B)C(c,l_C)C(f,l_F)C(j+c,h)C(n,p)C(A,r). For entry i, multiply by C(W₃,i−p)C(W₄,i+β−m−n−C+j+c)C(W₅,i+ε−m−n), then sum before taking the determinant. Check this identity against direct Ptolemy multiplication on negative-pool controls. Use the long budget on an all-powers shifted-binomial determinant certificate at K=4, where deficits are only 1 or 2. If a basis coefficient is negative, use it to target integer powers and loads, but report a counterexample only after independently reproducing the three full Laurent coefficients at the specified center."
+  }
+}

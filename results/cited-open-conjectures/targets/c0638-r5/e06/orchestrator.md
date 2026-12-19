@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors Chen’s conjecture. All 249 apparent violations in the Charlier approximation had strictly positive gaps when recomputed with exact permutation counts. Every interior width also passed in the five complete rows n = 32², 33², 34², 35², 36². No exact counterexample was found; this is not a proof for all n.","hypothesis":null}

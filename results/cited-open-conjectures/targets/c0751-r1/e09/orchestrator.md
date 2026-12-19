@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The aligned A₁/Aₖ shadows admit a new necessary condition for every k: the reflected lower layer and the upper layer must have identical full difference multisets modulo 2. This constrains all four columns jointly before any middle bits are enumerated.",
+  "hypothesis": {
+    "idea": "Combine this difference identity with the known square condition to reduce the outer masks to a common factor times two reciprocal squares. Test whether the apex and the extreme middle columns rule out every nontrivial reciprocal pair.",
+    "why": "Write A, M, B for the F₂ Laurent polynomials in X,Z of the reflected lower, middle, and upper layers, and let * invert both variables. Set H=AM+BM*. Its coefficient at (s,w) counts lower-to-middle and middle-to-upper pairs of velocity (s,w) modulo 2. Outside −6≤s≤5 these are the only possible pairs, and no triple is possible, so evenness forces that coefficient to vanish. Now (AA*+BB*)M=A*H+BH*. Since A and B have X-support in [−5,4], the right side is supported in [−10,10]. But M attains both −11 and 11, so any nonzero Laurent multiple of M has X-width at least 22. Hence AA*=BB* exactly.",
+    "compute": "Combine AA*=BB* with AB square in the Laurent UFD: after monomial normalization, A=TU² and B=TV² with U,V coprime, so V is a monomial multiple of U*. In the normalized column variable X³, U has degree at most one. Impose the two boundary identities H₅(Z)²=Z⁻¹M₋₁₁(Z⁻¹) and H₋₆(Z)²=Z⁻¹M₁₁(Z⁻¹), where subscripts select X-columns: at those velocities the only additional pair is middle-to-apex. Apply these identities first to the recorded k=10,11 outer pairs, then solve the reduced factor equations for arbitrary k before extending enumeration. Require exact counts in all three normal classes for any survivor."
+  }
+}

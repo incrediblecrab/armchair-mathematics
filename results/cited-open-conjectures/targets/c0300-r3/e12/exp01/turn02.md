@@ -1,0 +1,7 @@
+REPORT:
+
+**No legal gluing exists for the proposed overlaps, so the incompatible-trace hypothesis is ruled out.** For induced paths and cycles on 4–8 vertices, the exact enumeration covered 49,005 labeled pairs of external-degree profiles, or 10,454 up to overlap symmetry and exchange of the cores. Tests on independent pairs eliminated every orbit except one on \(C_8\); an independent four-set eliminated that last orbit. No union remained for a planarity check or trace LP.
+
+The pruning certificate uses the known \(3/8\)-marginal distribution on maximum independent sets of each enumerated tight core \(H\). For any independent \(S\) and maximum independent set \(M\), replacing \(M\cap N_H[S]\) by \(S\) cannot increase its size. Taking expectations gives \(3|N_H[S]|\ge 8|S|\). Thus, for example, on any proposed path overlap numbered from 0, \(S=\{0,2\}\) needs at least six vertices in its closed neighborhood **in each core**. Only four lie on the path, so each core needs two outside neighbors, but vertices 0 and 2 have only three spare incident edges between them across both cores.
+
+On the last \(C_8\) orbit, take \(S=\{0,2,4,6\}\) in cyclic order. Each core needs \(\lceil32/3\rceil=11\) closed-neighborhood vertices, hence at least three outside the cycle. The two cores would need six outside edges from \(S\), but subcubicity allows only four. This excludes the construction before trace compatibility arises; it gives no counterexample to \(\chi_f(G)\le 8/3\) and does not prove that conjecture.

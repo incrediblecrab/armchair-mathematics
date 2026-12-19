@@ -1,0 +1,29 @@
+I know of no pre-paper counterexample. **The signed-cover family at \((5,18)\) can be ruled out:** every signing passes the 8-set matchability test, but every resulting graph has a dispensable edge. This is a deduction from classical tools, not a result I recall seeing in print. It leaves the conjecture and the other two searches open.
+
+**1. Rooted complement at \((4,16)\): Tutte barriers and graph saturation.** By Tutte’s 1-factor theorem (1947), some 8-set is unmatchable exactly when the complement contains a complete multipartite subgraph with one of these part-size lists:
+\[
+(1,7),\quad(3,5),\quad(1,1,5),\quad(1,3,3),\quad(1,1,1,3),\quad(1,1,1,1,1).
+\]
+Indeed, after deleting a Tutte set of size \(t\), merge even components into odd ones and merge triples of odd components until exactly \(t+2\) odd groups remain. Conversely, any listed pattern gives a barrier on extending its vertex set to eight vertices.
+
+Thus the all-matchable search is a **saturation** problem: \(H\) must avoid this list, and *every* missing edge must create a listed pattern, even if inserting it violates the search degree bound. The classical precedent is Erdős–Hajnal–Moon’s clique saturation work (1964), not a theorem of theirs about this particular list. One useful symmetry is forced without assuming the root is induced: in the rooted \(K_{3,5}-xy\), the two unaffected vertices on the three-side have the **same open neighborhood**, since the five required neighbors exhaust their degree bound. Their transposition is therefore an automorphism of the whole graph. For a deletion certificate, the newly created pattern itself certifies failure: the opposite half remains matchable because it contains neither endpoint.
+
+**2. Four rows at \((5,20)\): rook graphs and permutation orbits.** The classical \(4\times5\) rook graph \(K_4\square K_5\) and its complement are useful controls. The latter has degree 12: adjacency means *different row and different label*. The proposed family consists of unions of pair orbits under the simultaneous \(S_5\) action on labels; permuting labels independently in each row would incorrectly identify cases.
+
+For an exact count, use \(p(\varnothing)=1\) and, for one fixed \(u\in S\),
+\[
+p(S)=\sum_{v\in N(u)\cap S}p(S\setminus\{u,v\}).
+\]
+The column-mask histogram is an exact orbit key. When summing by partner type, distinguish the anchor column from other columns with the same mask. Complementing the masks gives the opposite-half key. The closure test compares **positivity**, not counts; count equality is needed only for the forced-edge test \(p(S)=p(S\setminus\{u,v\})>0\).
+
+**3. Signed covers at \((5,18)\): switching and an exclusion proof.** Harary’s signed-graph balance work (1953) and Gross–Tucker’s voltage-graph treatment (1987) are classical sources for the spanning-tree switching reduction. Here the stronger pruning comes from the rungs. Write \(B\) for the simple 4-regular base, \(H\) for the lift with rungs, and \(\bar a\) for the mate of \(a\).
+
+First, **every 8-set is matchable in \(G=\overline H\)**. Mates have no common neighbor, so a complete multipartite subgraph of \(H\) with at least three parts projects injectively to \(B\). Of the listed patterns with at least three parts, only \(K_5\) has maximum degree at most four, and a \(K_5\) would be a whole component of \(B\). Also \(K_{1,7}\) exceeds the lift degree five. In a \(K_{3,5}\), the three vertices on the small side would have identical open neighborhoods. Their three distinct projections would therefore have the same *closed* base neighborhood of size five. Those five base vertices would span at least nine edges. This is impossible: each of the four outside vertices needs at least one edge into the five, leaving at most \((5\cdot4-4)/2=8\) internal edges.
+
+Now consider inserting a missing edge of \(H\) whose endpoints have at most one common neighbor. **Only \(K_{3,5}\) could newly appear.** The star still exceeds the degree bound. In the two three-part patterns, every degree-six vertex must be an endpoint of the inserted edge, forcing at least three common neighbors. In the four- and five-part patterns every edge has at least two common neighbors. At least one missing edge meets this low-common-neighbor test: there are 108 missing edges but only \(18\binom52=180<2\cdot108\) unordered length-two paths.
+
+It remains to exclude \(K_{3,5}\) completion for at least one such edge. In any \(K_{3,5}-cx\) in \(H\), let \(c\) be on the three-side and \(a,b\) its two companions. Then \(a,b\) have identical open neighborhoods, so they project to distinct base vertices \(A,B'\) with identical closed neighborhoods. Also \(\bar a,\bar b\) lie on the five-side and have identical neighborhoods by the global copy swap. Since \(c\) misses only \(x\) on that side, it sees **both** mates. And \(x\) sees both \(a,b\). Consequently the projections of the missing-edge endpoints \(c,x\) have **two distinct common base neighbors**, \(A,B'\).
+
+If there is no such near-pattern, the low-common-neighbor edge already found is dispensable in \(G\). Otherwise take \(X=N_B[A]=N_B[B']\) from one near-pattern. Its five vertices span at least seven edges, so at most six edges leave \(X\). Some vertex \(w\) among the four outside has at most one neighbor in \(X\). Thus \(A,w\) are nonadjacent and have at most one common base neighbor. Any lifts of this pair have at most one common lift neighbor, and inserting their edge cannot complete \(K_{3,5}\) by the two-base-neighbor condition. It creates no forbidden pattern at all.
+
+Deleting the corresponding edge of \(G\) therefore leaves every residual 8-set matchable. The graph remains connected and has a 5-matching since its minimum degree is at least 11. Hence it remains 5-extendable, which rules out minimality for the entire third family.

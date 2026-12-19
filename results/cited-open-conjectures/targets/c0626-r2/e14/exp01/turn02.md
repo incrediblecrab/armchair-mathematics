@@ -1,0 +1,8 @@
+REPORT:
+No counterexample: the eight-site construction has \(N_q=0\) but \(N_{3q}>0\) for every dyadic \(d\ge8\), even when the four vertical steps are chosen independently to be odd. For \(G=C_q^2\oplus C_d\), \(q=2d\), the construction has exactly the required \(3q+D(G)-1\) terms, and \(\lceil D(G)/q\rceil=3\).
+
+For a \(q\)-sum, each Boolean coordinate must sum to either \(0\) or \(q\), so all \(q\) terms must come from one fiber. Only \(q-1\) heavy terms are available there, forcing between \(1\) and \(d-1\) light terms. Their correction is nonzero modulo \(d\) for every odd step. Thus \(N_q=0\) exactly.
+
+For a **\(3q\)-sum certificate**, take \(q\) terms from each of fibers \(00,10,01\), using respectively \(1,1,d-2\) light terms and filling the rest with heavy terms. With unit steps the coordinate totals are \((q,q,d)\), zero in \(G\). This choice alone gives \((d-1)^3\binom{q-1}{d-3}\) indexed subsequences. For arbitrary odd steps, each fiber’s light count ranges from \(1\) to \(d-1\), giving every nonzero correction exactly once. Of the \((d-1)^2\) ordered corrections from the first two fibers, exactly \(d-1\) sum to zero; every other pair admits a unique cancelling third correction. Hence exactly \((d-1)(d-2)\) light-count triples work with these fiber totals.
+
+The full binomial-weighted counts confirmed \(N_q=0<N_{3q}\) at \(d=8,16,32,64\). At \(d=8\) (85 terms), the unit-step sequence has exactly \(136{,}721{,}488{,}610{,}689{,}360\) indexed 48-term zero sums. The minimum over all 256 odd-step assignments was \(68{,}857{,}846{,}192{,}479{,}792\), attained at \((7,1,1,7)\). Parallel differences therefore rule out this family as a counterexample at \(k=3\); the general conjecture is not decided by this test.

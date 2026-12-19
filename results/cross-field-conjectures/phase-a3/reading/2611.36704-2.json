@@ -1,0 +1,120 @@
+{
+ "sid": "2611.36704#2",
+ "paper": "2611.36704v1",
+ "title": "Complete Rectangulations are no Easier to Guard",
+ "field": "Computer science (theory)",
+ "primary": "cs.CG",
+ "tier": 1,
+ "label": "Four-color conjecture (unnumbered, cited in §1)",
+ "extracted_statement": "For every partition of an axis-aligned rectangle into finitely many closed, positive-area, axis-aligned rectangular tiles with disjoint interiors and no four tiles meeting at an interior point, there exists an assignment of colors 1, 2, 3, 4 to the partition vertices such that every tile has all four colors on its boundary. The partition vertices are the corners of all tiles taken together: a vertex in the middle of another tile’s side counts for that tile too.",
+ "statement_quote": "They further conjectured an analogous result for four colors,\nlater conﬁrmed by Horev et al. [18] for guillotine rectangulations (i.e., those\nsliced successively by bisecting lines going from an edge to the opposite) and\nin general by Dimitrov et al. [12].",
+ "page_hint": "§1, Introduction, p. 2, paragraph citing [13,14]",
+ "statement_pdf_page": 2,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "A rectangulation (rectangular partition) R\nis a ﬁnite partition of an axis-aligned rectangular domain Ω into n closed, non-\ndegenerate, interior-disjoint, axis-aligned rectangles R = {r1 , . . . , rn }, such that\nno four rectangles meet at a common interior vertex.",
+  "Let V (R) denote the set of\nvertices of the partition. We assume a standard representation of a rectangulation\nthat gives the vertices of each r ∈ R and the set of incident rectangles C(v) =\n{r ∈ R : v ∈ r} of each v ∈ V (R).",
+  "a polychromatic\n3-coloring (i.e., a vertex 3-coloring in which every rectangle has all three colors\non its boundary)."
+ ],
+ "definition_pdf_pages": [
+  1,
+  2,
+  2
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Z",
+  "definitions": "quoted",
+  "witness_size": "None exists by [12]; a hypothetical uncolorable n-tile partition would have exactly 2n+2 vertices.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "Dinitz, Katz and Krakovski, Guarding Rectangular Partitions (EuroCG 2007 [13]; IJCGA 2009 [14]).",
+  "status": "proved",
+  "status_note": "Dimitrov, Horev and Krakovski proved the general result in Polychromatic Colorings of Rectangular Partitions [12] (2009).",
+  "famous": 1,
+  "one_object": true,
+  "decidable_check": 1,
+  "near_misses": "Requiring four distinct colors at the four corners of each tile tests a stronger property: a missing corner color may occur at a T-junction on the tile’s side.",
+  "where_to_look": "To audit a purported witness, replace coordinates by their ranks on each axis, verify the tiling, and require a checked unsatisfiability proof for the constraints assigning one color per vertex and requiring all four on each tile.",
+  "promise": 0
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.36704",
+    "kind": "same or special case",
+    "why": "This is the quoted source: it reports the general proof as prior work rather than claiming it as a result of its own."
+   },
+   {
+    "id": "10.7302/6490",
+    "kind": "same or special case",
+    "why": "It proves that every rectangle can have all four colors at its four corners for sliceable or one-sided subdivisions, but gives only observations for nonsliceable, two-sided subdivisions."
+   },
+   {
+    "id": "10.60644/3296",
+    "kind": "related",
+    "why": "It studies polychromatic vertex colorings of rectangular partitions, but the abstract states neither the number of colors nor a theorem covering all rectangulations."
+   },
+   {
+    "id": "10.48550/arxiv.2508.18559",
+    "kind": "related",
+    "why": "Its classical grid result gives all four colors on every unit square in dimension two, but a square grid can have four cells meeting at a point, which the source excludes."
+   },
+   {
+    "id": "arXiv:2508.18559",
+    "kind": "related",
+    "why": "This is the same grid-coloring paper, whose cells are unit cubes rather than the rectangles of an arbitrary rectangulation."
+   },
+   {
+    "id": "10.48550/arxiv.2112.02894",
+    "kind": "related",
+    "why": "Its noncolorability result concerns point sets selected by axis-parallel rectangle ranges, not vertices incident to cells of a rectangular partition."
+   },
+   {
+    "id": "10.4230/lipics.socg.2025.19",
+    "kind": "related",
+    "why": "It considers grid vertices and axis-parallel rectangles, but its stated new results color tuples of at least two vertices rather than individual vertices."
+   },
+   {
+    "id": "10.48550/arxiv.2503.22449",
+    "kind": "related",
+    "why": "The preprint gives bounds for polychromatic tuple colorings, not a four-color theorem for vertices of rectangular partitions."
+   },
+   {
+    "id": "10.20382/jocg.v17i1a12",
+    "kind": "related",
+    "why": "The journal record likewise states results for tuples of size at least two rather than for vertex colorings of rectangulations."
+   },
+   {
+    "id": "arXiv:2103.09333",
+    "kind": "related",
+    "why": "It generates the relevant rectangulation classes, including one-sided and guillotine variants, but states no coloring theorem."
+   },
+   {
+    "id": "10.48550/arxiv.1105.3093",
+    "kind": "related",
+    "why": "It uses the same condition that no four rectangles share a corner, but its result enumerates rectangulations rather than coloring them."
+   },
+   {
+    "id": "arXiv:1105.3093",
+    "kind": "related",
+    "why": "This is the arXiv record for the same enumeration of generic rectangulations."
+   },
+   {
+    "id": "10.48550/arxiv.0803.3414",
+    "kind": "related",
+    "why": "It relates guillotine partitions to permutations and counts them without asserting that their vertices admit a four-coloring."
+   },
+   {
+    "id": "arXiv:0803.3414",
+    "kind": "related",
+    "why": "This is the arXiv record for the same work on enumerating guillotine partitions."
+   }
+  ],
+  "note": "The quoted source does not present the conjecture as open: it credits Horev et al. [18] with the guillotine case and Dimitrov et al. [12] with the general proof, but no listed hit is identifiable from its description as that general proof."
+ },
+ "prior_hits_file": "prior/2611.36704-2/hits.json",
+ "pdf": "papers/pdf/2611.36704.pdf"
+}

@@ -1,0 +1,1 @@
+{"id":"arXiv:2403.19573","confidence":"high","why":"Bajo, Beck, and Vindas-Meléndez posed Conjecture 1 for the leading coefficient of the q-chromatic polynomial; their Corollary 18 connects it to the stable principal specialization."}

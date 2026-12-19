@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The evidence favors equality, but the conclusion still depends on unreproduced exclusions. Three independent audits are more informative than another host search, and the t=2 audit can use a fresh bound rather than trusting the original census.",
+  "hypothesis": {
+    "idea": "The t=2 clique screens, the t=3 screens for k=6,7, and the finite exchange argument each exclude their assigned cases without assuming the reported enumeration counts.",
+    "why": "At t=2, take a column of degree R≥3 and let f rows mask it. Every 2-cover contains that column, so the other g=d−f rows have mask size at most one. Their total charge bounds both g and their total H-degree. Screening an incident J-edge forces an (R−1)-clique among those rows; screening the f masked pairs requires at least f(R−1) additional degree there. Thus g≤W and (R−1)(R−2+f)≤W≤4R−4, giving R≤6 and d≤20 independently of the earlier profile bounds.",
+    "compute": "1. Rebuild t=2 from the common-clique condition using one shared row graph H. Use the fresh bound for R≥3. For R≤2, cover number two forces J=2P₃ since no column can be isolated. For J=P₃ plus isolates, zero budget forces full masks and 2-regular H: disjoint-mask rows must be adjacent, since otherwise they need two adjacent common H-neighbors. Test this against the at least three isolated columns needing masks and a row masking both leaves. 2. Independently enumerate t=3 at k=6, m=10,…,17 and k=7, m=14,…,17, using c=1 and recording a checkable rejection for each surviving profile. 3. Re-derive the global parameter bounds and regenerate every exchange-table row with exact integer arithmetic, checking every allowed p rather than only its endpoints. Return the first discrepancy with its parameters; a surviving screen is not a counterexample without exact saturation verification."
+  }
+}

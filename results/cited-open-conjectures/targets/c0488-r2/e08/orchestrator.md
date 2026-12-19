@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A kernel-jump argument appears to close both remaining profiles at r=10. It reduces the six-space multiplication bound to a pencil of coprime quadrics, where the proposed rank estimates reach 27 even in the tight cases.",
+  "hypothesis": {
+    "idea": "Every basepoint-free ten-space V of cubics in S=κ[x₁,…,x₄] satisfies dim S₁V≥27. Subtracting the 16 linear multiples of four regular cubics gives the required six-space bound 11 and would prove u₁₀(3,4)=39.",
+    "why": "Assume dim S₁V≤26. The split-cubic case is covered by the box criterion. Otherwise choose L with U=(V:L)₂ nonzero by taking a zero of det(L:S₂→S₃/V). Every nonzero quadric in U is irreducible, so k=dim U≤3 by the codimension-three split-quadric locus. For δ=dim(S/(L,V))₄, ternary socle pairing gives b₃(δ)≤k, hence δ≤1 and δ=0 if k=1. Restriction gives dim(V+S₁U)≤11+δ. If U=⟨Q⟩, this forces dim(V:Q)₁≥3. On a projective plane of L′ with L′Q∈V, the induced 10-by-9 matrix L′:S₂/⟨Q⟩→S₃/V must drop rank: the rank-deficient locus has codimension two. Thus one can always choose L with k≥2.",
+    "compute": "Take independent Q₁,Q₂∈U and J=(Q₁,Q₂), a complete intersection. For N=V∩J₃, s=dim N≥6 since dim J₃=8 and dim(V+J₃)≤12. For s=6,7,8 verify dim S₁N≥16,18,19 respectively: lift N to S₁⊕S₁, bound its shadow by projecting to one coordinate and taking the kernel, then subtract at most the single quartic Koszul relation. Modulo J choose two regular cubics from V; they contribute eight independent linear multiples. In the resulting (2,2,3,3) Artinian intersection D the remaining cubic space E has dimension 8−s. Verify dim D₁E≥3,2,0 respectively: socle-six duality gives h(2)=dim D₁E and h(3)=dim E in D/ann(E), and strict growth at degree two rules out 0<h(3)≤2 with h(2)≤h(3). The three total rank bounds are 27,28,27, contradicting 26."
+  }
+}

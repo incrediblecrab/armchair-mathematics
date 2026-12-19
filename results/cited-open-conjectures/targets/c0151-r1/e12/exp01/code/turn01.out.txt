@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polytools.py", line 2479, in eval
+    result = f.rep.eval(a, j)
+             ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polyclasses.py", line 741, in eval
+    return f._eval(a)
+           ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polyclasses.py", line 1484, in _eval
+    return dmp_eval_in(f._rep, f.dom.convert(a), 0, f.lev, f.dom)
+                               ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/domain.py", line 456, in convert
+    return self.from_sympy(element)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/rationalfield.py", line 76, in from_sympy
+    raise CoercionFailed("expected `Rational` object, got %s" % a)
+sympy.polys.polyerrors.CoercionFailed: expected `Rational` object, got 5*x/2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 24, in <module>
+    f = poly(16*base - p.eval(5*q*x) - (k-1)*p.eval(-5*x/k)
+                       ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polytools.py", line 2485, in eval
+    new_domain = f.get_domain().unify_with_symbols(a_domain, f.gens)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/domain.py", line 680, in unify_with_symbols
+    raise UnificationFailed("Cannot unify %s with %s, given %s generators" % (K0, K1, tuple(symbols)))
+sympy.polys.polyerrors.UnificationFailed: Cannot unify QQ with QQ[x], given (x,) generators
+[exit 1]

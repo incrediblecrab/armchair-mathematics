@@ -1,0 +1,1 @@
+{"action":"stop","reason":"Petersen is the only certified failure, and it is excluded. All 36,658,743 order-18 cap joins admitted colourings, and even the 522-vertex graph that forces at least 38 radius-3 vertices has a colouring with exactly 38. The evidence favours colourability but does not settle the question.","hypothesis":null}

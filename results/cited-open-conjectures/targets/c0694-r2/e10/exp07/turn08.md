@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample at \(n=36\).** The strongest rule, constructed in Turn 7 with `PCG64(367003)`, selected \(34!\) distinct even centers and passed both Young-block balance tests. Before and after exchanging labels 1 and 8, the count per tested orbit was \(8(6!)^4 3!=12{,}899{,}450{,}880{,}000\). It also covered each of the 5,040 prescribed odd parents exactly once across all \(5{,}040\cdot630\) transposition tests. Nevertheless, uniqueness failed elsewhere.
+
+**Exact collision.** In one-line notation, take \(e=[1,\ldots,12,36,13,35,14,\ldots,34]\). Let \(s=(1\,15)\), \(t=(7\,16)\), and obtain \(f\) from \(e\) by swapping both pairs of positions. Deleting and reinserting the markers with the Turn 7 tables returned \(e\) and \(f\) themselves, with one-based marker slots \(\{13,15\}\) and \(\{1,13\}\), respectively. Thus both are selected centers. In the paper’s convention \(f=ts e\), so **\(s e=t f\)** gives two distinct factorizations of the same odd permutation.
+
+The earlier seeds failed more broadly. For seed `3607`, a parity check on 1,944 odd parents rejected all 630 root colors even with arbitrary slot permutations per seven-star skeleton. For seed `3672`, all 630 colors passed the parity test, but all 630 failed exact-cover propagation. Planting a local cover overcame those tests, not the global collision condition. **The first two seeds and the tested completion of the third are ruled out; other completions of the third seed and the conjecture itself remain unresolved.**

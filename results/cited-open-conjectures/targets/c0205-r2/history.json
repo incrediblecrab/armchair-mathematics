@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "The first target is k=3. If no vertex has degree pair (3,3), some arc must go from a vertex of outdegree >3 to one of indegree >3: otherwise all arcs leaving the high-outdegree vertices end at low-indegree vertices, which cannot absorb them by degree counting. Such arcs are the ones whose minimality needs a nontrivial cut.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At k=3, n=11 is the first order permitting a vertex high in both degrees. With exactly one such vertex, the counting bounds are tight enough to force a tree, making this a targeted exact search rather than another sampling run.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The p=0 case is the only gap at k=3, n=11. Fixing the arcs between X and Y leaves only two internal digraphs to complete, and their prescribed degrees can rule out heavy-arc witnesses before solving for either one.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At k=3, n=12, the p=1 case has exactly 43 arcs and only one degree choice after fixing F and H: which high-indegree vertex has indegree 5. This makes an exact search cheaper than the p=0 cases.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "Split the remaining k=3, n=12 case into three exhaustive searches: (x,y)=(4,8), (5,7), and (6,6), up to reversal. With p=0, the light block F and heavy block H use four disjoint bipartite vertex classes, so they can be classified independently without fixing a diagonal matching.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At (k,n,x,y)=(3,12,4,8), one of the three heavy-tree shapes is impossible. There are nine internal X-arcs, so some x receives arcs from all three other X-vertices. If a heavy tail y sends to all four X-vertices, deleting y\u2192x leaves three internally disjoint paths y\u2192x\u2032\u2192x. No two-vertex deletion can witness criticality of that arc.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Target (k,n,x,y,\u2113,h)=(3,12,5,7,3,10). Here F is a matching, which gives an exact formula for the largest cut witnessing each heavy arc. This lets one test all ten arcs against the same completion without enumerating separators separately.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 8,
+  "action": "team",
+  "reason": "Two spanning-tree cases remain at (x,y)=(5,7). They can be tested independently of the tightest balanced case, (6,6,\u2113,h)=(6,6,3,9), where every high degree is exactly four.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The earlier pruning trials tested one pairing of tail and head copies per digraph. A different pairing can eliminate every (k,k) vertex while preserving minimality. One perfect-matching test checks all pairings at once.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The two remaining (x,y)=(5,7) cases can be tested together without enumerating heavy trees. They both have h=11, and there are only five light-block shapes up to relabeling.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "Split the last open case at (k,n)=(3,12) by the heavy-edge count h. Each worker can reuse its forest classes across all relevant light blocks. An exact cut test on six-element subsets checks whether one completion realizes every heavy-arc witness.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Settle the unrestricted (k,n,\u2113,h)=(3,12,3,9) case. The tournament search found no critical heavy arc, but it did not test arbitrary internal blocks. A joint cut encoding can test all nine witnesses against the same completion without enumerating pairs of blocks.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 13,
+  "action": "team",
+  "reason": "Split the five remaining balanced cases at (k,n)=(3,12) by degree excess. An exact matching test handles all five; in the two zero-excess cases it reduces to testing whether a 7-by-7 graph has a perfect matching.",
+  "confirmed": false,
+  "sandbox_runs": 54
+ },
+ {
+  "epoch": 14,
+  "action": "synth",
+  "reason": "No counterexample has been found, but five cases still separate the reported k=3 lower bound of 12 from 13. One matching-based obstruction works in all five and can rule out many completions at once.",
+  "confirmed": false,
+  "sandbox_runs": 86
+ }
+]

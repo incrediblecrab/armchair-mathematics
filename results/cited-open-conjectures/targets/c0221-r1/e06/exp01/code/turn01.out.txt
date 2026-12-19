@@ -1,0 +1,20 @@
+WORK /home/runner/work/_temp/w/phi_koszul__lkrztwa sympy 1.14.0
+no flint
+(2, 2, 2) C,F,FK shapes (7, 3) (13, 3) (13, 0) ranks F,C,FK (3, 3, 0) gap 0 quotient basis indices in null(C) []
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 130, in <module>
+    T[J,:]=A[R,J].inv()*D[R,:]
+    ~^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/repmatrix.py", line 638, in __setitem__
+    rv = self._setitem(key, value)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 4067, in _setitem
+    i, j = key = self.key2ij(key)
+                 ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 4856, in key2ij
+    return [a2idx(i, n) if not isinstance(i, slice) else i
+            ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 5391, in a2idx
+    raise IndexError("Invalid index a[%r]" % (j,))
+IndexError: Invalid index a[[0, 1, 2]]
+[exit 1]

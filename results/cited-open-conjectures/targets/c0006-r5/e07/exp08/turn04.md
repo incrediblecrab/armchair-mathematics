@@ -1,0 +1,8 @@
+REPORT:
+\(R_{\mathrm{ord}}(\mathrm{MC}_8,\mathrm{AP}_5)=30=\lceil(8-\tfrac12)(5-1)\rceil\). The conjecture holds at \((8,5)\): a 29-vertex colouring avoids both patterns, and the unrestricted search at 30 is UNSAT.
+
+**29-vertex witness.** Partition \([29]\) consecutively into blocks of sizes \(2,4,4,4,4,4,4,3\). Colour all within-block edges blue. Set \(s=1\). For each four-vertex block in order, colour the edges from \(s\) to its three smallest vertices blue, then set \(s\) to its largest vertex. Finally colour \(1\!-\!27,1\!-\!28,2\!-\!27,2\!-\!28,2\!-\!29,26\!-\!29\) blue. All other edges are red. This gives 64 blue edges. Direct enumeration found **0 red \(\mathrm{MC}_8\)** among 4,292,145 eight-subsets and **0 blue \(\mathrm{AP}_5\)** among 118,755 five-subsets, testing the path \(a,e,b,d,c\) for \(a<b<c<d<e\).
+
+**Exclusion at 30.** Fixing the first 24 witness columns gave 11,611 distinct 29-vertex survivors; none extended. The unrestricted SAT search then removed *all* prefix assumptions. Its blue rule forbids taking a marked \(b\) and a smaller \(a\) in the same column \(e\): the mark supplies exactly the earlier blue edges \(bd,cd\) with \(b<c<d<e\). Its red rule forces the closing edge of every increasing red eight-vertex path to be blue. These rules exclude precisely the two forbidden patterns: for any avoiding colouring, its actual marks and red paths satisfy the auxiliary constraints.
+
+Glucose returned UNSAT. A fresh, assumption-free CaDiCaL replay using a different red-path recurrence also returned UNSAT (2,630 variables, 77,023 clauses, 547,221 conflicts; clause-line SHA-256 `54bc84a1fe9d16de30c694646660f50827ca39ec04ed7123f44ddd63e0806c7e`). This rules out a counterexample at the tested parameter, not at other parameters.

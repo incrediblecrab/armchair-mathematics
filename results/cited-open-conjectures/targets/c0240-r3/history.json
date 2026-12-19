@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with an exact search that makes no symmetry assumption on the family, alongside two construction searches that can reach larger n. Affine equivalence reduces the choices of B without excluding a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "A binary linear certificate can settle unrestricted families for both B and its complement at once. Search for these certificates first, then spend clique-search time on the cases they do not settle.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The reported bound through n=16 rules out every construction there. Run three independent tests above that cutoff: one for unrestricted upper bounds, one for counterexamples witnessed by a few translates, and one exact search for sparse complements.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The binary rank certificate is sufficient but not necessary. A fractional certificate can prove the same unrestricted bound without finding a matrix, and its feasibility can be checked in exact arithmetic.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 5,
+  "action": "extremes",
+  "reason": "At the first unresolved length, n=29, any counterexample must have a complement D that is a union of at most five cyclic runs after an affine relabeling. This gives a targeted search without assuming any symmetry of the family.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "A two-shift cover makes the exact family-size problem a weighted bipartite min-cut. Every family containing a two-element witness mask has such a cover, and the same cut gives an upper bound when the smallest mask is larger.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 7,
+  "action": "extremes",
+  "reason": "For fixed complement size d, one finite search can cover every cyclic order, not just n=31. Start with d=4: a counterexample needs 17 holes, but after translation all active points lie among at most 13 candidate positions.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Two-witness anchors cannot give a counterexample, for any n. If the anchor lies in exactly two distinct translates A and B of D, every selected hole lies in A or B. Put O=A\u2229B. Match holes exclusive to A with holes exclusive to B by complementing their part in O and mapping their nonempty exterior part through a fixed bijection A\\B \u2192 B\\A. Each matched union contains O, hence the anchor, but fits in neither A nor B. At most one hole per pair can be selected; adding the common holes gives exactly the upper bound 2^d.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Target complement size five for every cyclic order. A counterexample must contain a pair of holes\u2019 coordinates that occurs together in at least three translates of D. This restricts the shape of D and reduces each family search to at most 160 candidate holes, independently of n.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At n=31, test all families with smallest witness mask at least four together. Disjoint masks give constraints between rotation orbits that the earlier per-orbit bounds miss, without assuming the family itself is rotation-invariant.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Target every three-point pattern at once rather than checking another modulus. A local construction can certify the conjectured density 1/8 for arbitrarily large cyclic groups, leaving only patterns where that construction fails.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "For holes supported on a set X of size d+2, Cauchy\u2013Davenport rules out a counterexample at every prime modulus. Kneser\u2019s theorem then identifies which composite-modulus patterns can escape the same proof.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Test |D|=6 at every cyclic order. This is the first complement size not covered by the reported searches, and a 65-hole counterexample can be detected from equality relations among just 56 triple sums, without imposing a cutoff on n.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. The evidence favors the conjecture: all supersets of a fixed translate of B form a family of density exactly 2^{-|B|}, and no tested family strictly exceeds it. At n=39, the count of 120 holes measures compatibility with one anchor, not pairwise compatibility; the two-witness matching bounds any family containing that anchor by 64=2^6. The general upper bound remains unproved here."
+ }
+]

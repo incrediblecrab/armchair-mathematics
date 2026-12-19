@@ -1,0 +1,15 @@
+/tmp/tmput8_06cs/a.cpp: In member function ‘size_t {anonymous}::BH::operator()({anonymous}::Bits) const’:
+/tmp/tmput8_06cs/a.cpp:12:49: error: ‘uint64_t’ was not declared in this scope
+   12 | struct BH{size_t operator()(Bits x)const{return uint64_t(x)^(uint64_t(x>>64)*0x9e3779b97f4a7c15ull);}};
+      |                                                 ^~~~~~~~
+/tmp/tmput8_06cs/a.cpp:8:1: note: ‘uint64_t’ is defined in header ‘<cstdint>’; this is probably fixable by adding ‘#include <cstdint>’
+    7 | #include <vector>
+  +++ |+#include <cstdint>
+    8 | namespace {
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 210, in <module>
+    subprocess.run([shutil.which("g++") or "clang++","-O3","-std=c++17","-fvisibility=hidden",
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O3', '-std=c++17', '-fvisibility=hidden', '-shared', '-fPIC', '/tmp/tmput8_06cs/a.cpp', '-o', '/tmp/tmput8_06cs/a.so']' returned non-zero exit status 1.
+[exit 1]

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At the 46-point target, the residual Hilbert function forces a reducible cubic in the Artinian ideal, even though no quadric contains the residual points. This gives a new degree-lowering step without assuming EGH.",
+  "hypothesis": {
+    "idea": "Rule out the 35-point residual Y by splitting its Artinian reduction along a forced cubic ℓQ, where Q is a quadric cone and the plane ℓ=0 passes through its vertex.",
+    "why": "Let A be the Artinian reduction of Y and a_i=dim A_i. The 46-point complement Z lies on at most one independent quadric: two coprime quadrics give a Bézout bound of 36 after adjoining two cubics; two sharing a plane factor give at most 27+9 points in a hyperplane and a codimension-two plane. Thus linkage gives Σ_{i≥6}a_i=dim I_Z(2)≤1. Since Σ_{i≥5}a_i≥5, we have a_5≥4. Macaulay growth forces a_4≥4, and equality would force a_5=4, maximal growth. Gotzmann persistence would then contradict the fact that the degree-four truncation already contains a regular sequence of cubics. Hence a_4≥5 and a_3≤10, since 15+a_3+a_4≤30. In the projective space P¹⁹ of quaternary cubics, the family ℓQ described above has dimension 10: choose the vertex (3), a plane through it (2), and a ternary quadric (5). Its closure therefore meets the cubic ideal of A, which has codimension at most 10.",
+    "compute": "Write A=R/I and use the exact sequence with B=R/(I,ℓ) and C=R/(I:ℓ), so a_i=b_i+c_{i−1}. Enumerate Hilbert-vector pairs using the regular sequences of degrees (3,3,3) in B and (2,3,3,3) in C, linkage, and the surjection B→C/ℓC. Test whether any pair gives length 35 and cumulative degree-four dimension ≤30. For surviving pairs, distinguish split Q from an irreducible cone and exploit the common vertex; a surviving numerical pair alone is not a counterexample."
+  }
+}

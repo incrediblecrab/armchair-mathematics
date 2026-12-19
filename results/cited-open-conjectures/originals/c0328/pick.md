@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"No listed paper is identified as the source of Bergeron's nonnegativity question. Zanello credits Bergeron with that question and separately conjectures unimodality."}

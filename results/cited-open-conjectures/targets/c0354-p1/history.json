@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Start with odd slack n-p-q: the best product has exactly the same measure as on n-1 coordinates. This gives a precise target for a construction that uses the extra coordinate conditionally rather than leaving it free.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "There is an infinite near-tie worth targeting: for (n,p,q)=(3t+4,t,2t), t\u22656, the Katona benchmark is B=L(2t+4,2)=2t\u00b2+9t+11, while splitting the two radii gives (t+3)(2t+3)=B\u22122. The gap stays two as t grows, and the proposed search reduces to a single conflict graph independent of t.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The two-set gap at (3t+4,t,2t) is still open for unrestricted families. Anchoring at a minimum-size member gives a no-loss reduction to eight labeled coordinates, so this near-tie can be decided without assuming the whole-type symmetry used last round.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "The slack-four computation can test more than the line q=2p. At slack five, a structural split makes the unrestricted search cheaper: either a degree-two type confines the family to a specific box, or every type has only affine weight.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At (13,2,3), two product splits give 650 and 638, but the orbit search tested only trades with at most three donor orbits. At (14,2,3), the extra coordinate doubles the benchmark to 1300. Both cases admit an exact unrestricted search with only one forbidden partner per set and partner rank.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The shifted conflict test gives an exact graph whose size depends only on the slack d=n\u2212p\u2212q. At d=5 this can settle all p,q at once, including the partial-type families left open by the earlier search.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Test slack seven for all positive p,q. The unrestricted middle-trace graph is independent of p,q, and the best product has only two competing cubic counts. An upper certificate would also settle slack six.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "At slack nine, only ten trace types have quartic weight. Splitting on those types gives a finite exact search for a counterexample without enumerating every maximal clique.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At slack 11, a trace-layer bound rules out every q\u2265300 for p\u2264q. That leaves only 44,551 pairs with 2\u2264p\u2264q\u2264299, and only the zero- and single-quintic branches can win. This also tests slack 10, since a counterexample there doubles at slack 11.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At slack 13, the layer bounds already exclude every q\u2265487 for p\u2264q. This leaves 117,855 parameter pairs and only zero- or single-sextic branches. A slack-12 counterexample would also appear here by adjoining a free coordinate.",
+  "confirmed": false,
+  "sandbox_runs": 66
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test slack 15, which also catches any slack-14 violation by adjoining a free coordinate. Two exact starting cases expose different opportunities: tied product optima at (p,q)=(2,2), and a family only two sets below the benchmark at (3,4).",
+  "confirmed": false,
+  "sandbox_runs": 76
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test slack 17, which also catches any slack-16 counterexample by adjoining a free coordinate. Start at (n,p,q)=(25,4,4): the product has size 1,260,872, and deleting one top type costs just one set. An exact trade search can decide whether that loss can be recovered with a strict gain.",
+  "confirmed": false,
+  "sandbox_runs": 95
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Target the remaining slack-17 pairs before increasing the slack. The existing layer bounds treat trace counts separately; fixing only part of each outer block gives inequalities that couple many layers in a relaxation with just 45 variables.",
+  "confirmed": false,
+  "sandbox_runs": 114
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "No counterexample is known. The remaining gap is whether large trace counts in different layers can occur in the same clique. At (25,4,4), this distinction already rules out an apparent gain of one set: C\u2084\u2080 \u2265 327 forces an outsider, which forces C\u2083\u2083 \u2264 147.",
+  "confirmed": false,
+  "sandbox_runs": 124
+ }
+]

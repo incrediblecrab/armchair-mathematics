@@ -1,0 +1,8 @@
+REPORT:
+**No counterexample.** The proposed \(\mathbb Z/29\) trades cannot beat the principal family for any of the \(29^3=24{,}389\) ordered tuples \((r,u,v)\), or for any of the 21,866 triples of disjoint gap-1-or-7 shift pairs for either choice of \(B\).
+
+For the starting tuple \((28,7,2)\), only the empty code attained \(2^{25}=33{,}554{,}432\) among all \(3^8=6{,}561\) codes. The best nonempty code selected just \(0000\), with shifts \(28,6,13,20\). It gained 6,144 outsiders and lost \(11{,}025\cdot2{,}048=22{,}579{,}200\) principal sets, leaving **10,981,376** members. The loss was independently checked by enumerating the principal traces on \(U\setminus B\) and testing whether their intersection with \(U\), after restoring \(B\), contained any translate.
+
+The obstruction is that **even complete sharing of losses would not suffice**. For \(B=\{0,1,4,6\}\), enumerating all \(\binom{29}{4}=23{,}751\) distinct shift quartets gave minimum singleton loss-to-gain ratio **51** among positive-gain generators. Shifts \((3,4,7,9)\) attain it: \(g=458{,}752\), \(\ell=23{,}396{,}352\). A code selects at most eight generators, so its total gain is at most \(8\max_i g_i\), while its loss is at least \(51\max_i g_i\). A separate exact bound ruled out wins for every tuple with repeated shift positions. For \(B\cup(B+7)\), the minimum ratio over positive-gain generators formed from two disjoint allowed pairs was \(15{,}563/31\), again greater than the three generators available.
+
+This rules out the stated hypothesis, not counterexamples from other constructions. It does not settle the general conjecture or challenge the interval theorem.

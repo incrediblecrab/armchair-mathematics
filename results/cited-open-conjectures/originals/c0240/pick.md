@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"None of the listed papers is the 1986 original by Chung, Frankl, Graham and Shearer, “Some intersection theorems for ordered sets and graphs”; arXiv:0710.1797 gives a later proof of the interval case."}

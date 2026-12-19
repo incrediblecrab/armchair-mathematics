@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. Positivity holds for every k when the source has width at most 3. Exact computations also found no negative coefficient for any dominated pair through size 16 at k=2,3,4. The evidence favors the displayed conjecture but does not prove it in general or settle the separate dual statement.","hypothesis":null}

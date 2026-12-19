@@ -1,0 +1,31 @@
+{
+  "verdict": "settled",
+  "flags": [
+    {"id": "10.5281/zenodo.24657386", "kind": "settles", "why": "It explicitly claims C∞(ℂ^c) = 3c over ℝ for every c ≥ 1 in exact division-free circuits of arbitrary depth and unbounded product fan-in."},
+    {"id": "10.5281/zenodo.24604176", "kind": "settles", "why": "Its stated lower bound requires at least three additional product gates for each independent complex coordinate, matching the three-product construction per coordinate."},
+    {"id": "10.5281/zenodo.24604175", "kind": "settles", "why": "It reports the exact count 3c in the specified model for all c, including nine gates for the first open case c = 3."},
+    {"id": "10.48550/arxiv.2611.23622", "kind": "same or special case", "why": "This is the source of the quoted statement: Theorem E.20 gives 3c for c ≤ 2, while §3 reports only the lower bound 2c + 2 for c ≥ 3."},
+    {"id": "10.5281/zenodo.24625929", "kind": "related", "why": "Its own theorem concerns 2 × 2 matrix multiplication, and it attributes the ℂ^c equality to the division-algebra companion work."},
+    {"id": "10.5281/zenodo.24657434", "kind": "related", "why": "It cites the companion proof of C∞(ℂ^c) = 3c rather than deriving that equality from its seven-gate matrix result."},
+    {"id": "10.5281/zenodo.24625928", "kind": "related", "why": "It names the exact ℂ^c result as companion work, while its stated proof is for the matrix algebra M₂."},
+    {"id": "10.48550/arxiv.2503.17273", "kind": "related", "why": "It determines how many real products can be extracted from multiplication in ℂ^c, not how many real product gates are needed to compute it."},
+    {"id": "arXiv:2503.17273", "kind": "related", "why": "The stated value c is the real subrank of the same multiplication tensor, not its unbounded-fan-in gate count."},
+    {"id": "10.48620/99605", "kind": "related", "why": "It distinguishes subrank from the bilinear cost of evaluating a map but states no gate count for multiplication in ℂ^c."},
+    {"id": "10.48550/arxiv.2608.03987", "kind": "related", "why": "It uses Gauss’s three-product formula in tensor contractions but gives no lower bound ruling out savings across independent complex products."},
+    {"id": "arXiv:2608.03987", "kind": "related", "why": "Its tight cost law is for the tensor-network rewrite it describes, not for arbitrary circuits computing multiplication in ℂ^c."},
+    {"id": "10.48550/arxiv.2611.30275", "kind": "related", "why": "It uses three real matrix products for a complex matrix product and analyzes communication rather than proving a product-gate lower bound."},
+    {"id": "arXiv:2611.30275", "kind": "related", "why": "Parallelizing the three products in the Gauss identity does not establish that 3c gates are necessary for c independent scalar products."},
+    {"id": "10.48550/arxiv.2307.06072", "kind": "related", "why": "It benchmarks the three-real-matrix-product method rather than determining the minimum gate count for componentwise complex multiplication."},
+    {"id": "arXiv:2307.06072", "kind": "related", "why": "The 3M algorithm supplies a construction, not a proof of optimality under unbounded fan-in."},
+    {"id": "10.48550/arxiv.2603.08732", "kind": "related", "why": "It replaces complex multiplications with squarings in matrix multiplication and convolution, a different operation-count question."},
+    {"id": "arXiv:2603.08732", "kind": "related", "why": "Its three-square construction does not bound the number of unbounded-fan-in product gates needed for independent complex products."},
+    {"id": "10.48550/arxiv.1608.07596", "kind": "related", "why": "Its three real multiplications are part of a complex division algorithm that also uses squarings and divisions."},
+    {"id": "arXiv:1608.07596", "kind": "related", "why": "The operation being computed is a quotient, not a division-free componentwise product."},
+    {"id": "10.11575/prism/30483", "kind": "related", "why": "It studies multiplicative lower bounds for associative algebras over finite fields, not the unbounded-fan-in count for ℂ^c over ℝ."},
+    {"id": "10.48550/arxiv.1502.06250", "kind": "related", "why": "It gives a real-multiplication upper bound for hyperbolic octonions rather than an exact count for a product of complex fields."},
+    {"id": "arXiv:2610.26563", "kind": "related", "why": "It studies possible savings across independent matrix products using tensor contractions, not the exact cost of independent complex scalar products."},
+    {"id": "10.48550/arxiv.2402.04134", "kind": "related", "why": "It discusses simultaneous skew-polynomial multiplication in the bilinear model rather than componentwise complex multiplication with unbounded fan-in."},
+    {"id": "arXiv:2402.04134", "kind": "related", "why": "Its bounds concern the bilinear complexity of skew-polynomial products and do not give the requested gate count."}
+  ],
+  "note": "The three settling records describe the same work and report a Lean formalization; the verdict reflects their explicit theorem claim, not an independent check of the proof."
+}

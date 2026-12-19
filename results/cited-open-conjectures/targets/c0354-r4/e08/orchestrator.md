@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Slack five can be tested for every parameter without enumerating all quadratic trace scores. A saturated row confines every possible conflict to one boundary layer; without such a row, only 45 parameter pairs need an exact search.",
+  "hypothesis": {
+    "idea": "At n=p+q+5 the product always attains the maximum. Prove the saturated case by a layer bound and test the unsaturated case by exact weighted clique search.",
+    "why": "For a saturated row A+B=2, the self-tests force its trace to be an initial run of 2A or 2A+1 ones. Reverse-complement reduces the latter to the former. Put d=p+2A, e=q+2B+1, k=B+1. Every set then has at most A holes in the first d positions and at most k ones in the last e. On the boundary with exactly k ones, two sets with disjoint hole sets and disjoint suffixes violate the union condition. Thus, for each fixed hole count i, the direct-product Erdős–Ko–Rado bound gives boundary density at most max(i/d,k/e); for i=0 use ordinary EKR.",
+    "compute": "Check for A=0,1,2 that L(d,A)L(e,k−1)+binom(e,k)Σ_{i=0}^A binom(d,i)max(i/d,k/e) is at most M, retaining both parameter orders after reversal. For unsaturated tables assume p≥q. Their score is c+ap+bq, with a,b≤10 since the hole rows form a 2-intersecting family on five bits and the one rows satisfy the dual bound. Evaluating the same table at p=q=1 gives c+a+b≤32 by Harris. Hence the score is at most 32+20(p−1), which trails or ties the endpoint product 2L(p+4,2) for p≥10, by exactly (p−1)(p−10) between the bounds. For 1≤q≤p≤9, run exact weighted clique search on the 32 traces with budgets (0,0),(1,0),(0,1), excluding incompatible pairs and multiple choices per trace. Retain a checkable upper-bound transcript for each case, or the selected rows, pair minima and exact score if any case beats M."
+  }
+}

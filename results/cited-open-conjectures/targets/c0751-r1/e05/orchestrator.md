@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The polygon lifts are exhausted, but the S18 band search still has a length cutoff. For a common vertical step, each twice-determined base direction gives an exact constraint on unbounded lengths that is stronger than matching widths and midpoints.",
+  "hypothesis": {
+    "idea": "No lift of S18 by one consecutive band per point has all-even plane counts, even with arbitrary real starts and unbounded positive integer lengths.",
+    "why": "Normalize the step to 1. Suppose a base direction has exactly two chords, oriented i→j and k→l with displacements gd and td for positive integers g,t. At every lifted slope, the two chords must contribute the same collision parity. Their minimum slopes must therefore agree. After aligning those minima, equality of the two parity polynomials is equivalent to equality of the exponent multisets {tL_i,tL_j,2g} and {gL_k,gL_l,2t} after repeatedly replacing two copies of e by 2e. This follows from the band polynomial (1+X^L)/(1+X) over F₂. The reduced multisets are unique: after common factors cancel, the smallest remaining exponent distinguishes the products.",
+    "compute": "For every such S18 chord pair impose the multiset constraint and the minimum-slope equation t(a_j−a_i−L_i+1)=g(a_l−a_k−L_k+1), where a_i is the band start. Enumerate the finitely many carry and matching patterns as linear constraints, not the lengths themselves. If branches survive, test them with normals (u,v,1): group the shifted bands by equal fractional part, then count the union of integer intervals in each group. For rational base coordinates this is mixed real–integer linear arithmetic, so an odd count can be excluded or exhibited without a length cutoff. Check horizontal normals separately and certify any explicit survivor with the exhaustive secant and cross-product test."
+  }
+}

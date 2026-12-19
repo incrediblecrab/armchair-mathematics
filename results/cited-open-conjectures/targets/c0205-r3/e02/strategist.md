@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At k=3, n=9, search for the eight heavy arcs as a minimal hitting set of cuts, rather than enumerating spanning trees first.",
+    "why": "The unresolved profile has four low-out vertices A, five low-in vertices B, and a fixed three-arc A→B matching. Once the light arcs are fixed, only cuts with no light crossing matter. A set H of B→A arcs restores connectivity and makes every arc of H critical exactly when H is an inclusion-minimal hitting set of those cuts.",
+    "compute": "There are 27 choices for the arcs inside A and 6³·4² choices inside B: 93,312 light templates before symmetry. For each of the 7,332 ordered cuts with at most two deletions, if no light arc crosses, record the 20-bit mask of possible B→A crossings. Reject an empty mask and discard duplicate masks and strict supersets. Enumerate minimal hitting sets of size eight, requiring B outdegrees all four and A indegrees 5,4,4,4 in some order.",
+    "progress_signal": "A hit gives a private cut for each heavy arc; every light arc has a degree witness. Save the arc list, degree pairs, and forward and reverse reachability trees for all 46 deletion sets. Exhaustion without a hit rules out order nine, not just a chosen tree shape."
+  },
+  {
+    "idea": "At k=3, n=14, test a fixed three-vertex bottleneck: two vertices are high in both directions, and there is only one direct arc from the low-out class A to the low-in class B.",
+    "why": "Deleting the two hubs and the tail of that one arc blocks all A→B paths. This gives an actual separator of size three without repeating any block. Impose symmetry under arc reversal, not ordinary vertex symmetry: it exchanges the six (out,in)=(3,4) vertices with the six (4,3) vertices and fixes the two (4,4) hubs.",
+    "compute": "Use slots 0 through 7. An ordinary slot has T_i=B_i and H_i=A_i; at two slots chosen from 1 through 7, identify T_i=H_i as a hub. Prescribe exactly the heavy arcs T_i→H_j with |i−j|=1 or i=j=0. Choose one ordinary slot d for the sole A→B arc A_d→B_d. In each of the resulting 126 cases, solve for loopless A_i→H_j arcs and their reversed mates. Require the stated degrees, a sole-crossing cut with two deletions for each heavy-arc symmetry representative, and strong connectivity on all 106 deletion sets.",
+    "progress_signal": "Count cases admitting all heavy-arc witnesses simultaneously, then cases passing connectivity. For a hit, expand the symmetry and verify each of the 15 heavy arcs individually. UNSAT across all 126 cases excludes this heavy path, not the two-hub bottleneck in general."
+  },
+  {
+    "idea": "At k=4, augment a bidirected line graph with nine one-way arcs that give every vertex exactly one extra incidence.",
+    "why": "For a connected simple cubic graph G on 12 vertices, its line graph has 18 vertices of degree four. Adding an oriented perfect matching of nonadjacent pairs to the bidirected line graph forces every degree pair to be (4,5) or (5,4), without contracting vertices. The useful bases are those where removing at most three edges of G separates surviving edges: only such separated pairs can be endpoints of a critical added arc.",
+    "compute": "Screen all 85 connected cubic bases on 12 vertices. Over the 988 deletion sets in each line graph, mark nonadjacent pairs that survive in different components at least once. Reject bases whose marked pairs have no perfect matching. Start with the three survivors having the most distinct component cuts. Use SAT to pair and orient the marked endpoints, requiring strong connectivity after every deletion set and a private cut for each added arc. For each heavy base arc u→v, enumerate witness cuts from components after removing the undirected edge uv and the separator; the retained reverse arc crosses only backwards.",
+    "progress_signal": "First count bases that can make all nine added arcs critical simultaneously. That alone is not a counterexample: accept only an oriented matching whose heavy base arcs also have sole-crossing witnesses. Save G, the oriented pairs, and the deletion-set reachability and arc-criticality certificates."
+  }
+]

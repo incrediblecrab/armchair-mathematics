@@ -1,0 +1,1 @@
+{"id":"arXiv:2510.18031","confidence":"high","why":"The attribution identifies Ariana Chin’s 2025 paper [Chi25] as the source of the red-mutation count conjecture; the 2026 homomesy paper proves the simply-laced case."}

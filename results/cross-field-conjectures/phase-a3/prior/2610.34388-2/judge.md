@@ -1,0 +1,22 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"https://github.com/the-omega-institute/trureturing/pull/31201","kind":"related","why":"The PR reports a proof of item 6 for faithful qubit densities, but it does not identify that result as a case of item 25."},
+    {"id":"https://github.com/the-omega-institute/trureturing/pull/27867","kind":"related","why":"The PR addresses the two-contrast Young envelope of item 8 in positive even dimensions, not the item 25 equality in those dimensions."},
+    {"id":"https://github.com/the-omega-institute/trureturing/issues/22658","kind":"related","why":"The preregistration explicitly concerns only item 9, so its all-dimensions scope does not extend to item 25."},
+    {"id":"https://github.com/the-omega-institute/trureturing/issues/22896","kind":"related","why":"The issue preregisters the faithful-qubit question for item 6 and states no qubit case of item 25."},
+    {"id":"https://github.com/the-omega-institute/trureturing/issues/22727","kind":"related","why":"The issue expressly nominates only item 8 of the same conjecture."},
+    {"id":"https://github.com/the-omega-institute/trureturing/issues/22774","kind":"related","why":"The issue preregisters a density-independent boundedness question from §11.2(5) of the same paper, not the equality in Conjecture 11.1 item 25."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Library/QuadraticForms/abednikolaevanovikov2026traces.md","kind":"related","why":"The filename identifies the authors’ 2026 trace paper, but the hit quotes no statement from the file."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Problems/ann-item-six.md","kind":"related","why":"The problem filename names item 6 and shows no claim about item 25."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovItemSix.md","kind":"related","why":"The blueprint filename identifies item 6, with no item 25 statement visible."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovItemSix.scribe.cs","kind":"related","why":"The Scribe filename names item 6, and the hit supplies no theorem about item 25."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Problems/ann2610i8.md","kind":"related","why":"The filename points to item 8 and supplies no statement connecting it to item 25."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovTwoContrastYoung.md","kind":"related","why":"The filename names the two-contrast Young problem identified in the supplied PR as item 8."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Problems/abed-nikolaeva-novikov-2026-af-density-bound.md","kind":"related","why":"The filename points to the AF density-bound problem, which issue 22774 identifies as a separate question in the source paper."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.md","kind":"related","why":"The blueprint filename identifies the AF density bound, not an item 25 equality."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.lean","kind":"related","why":"The Lean module is named for the AF density bound, and no theorem declaration about item 25 is shown."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.scribe.cs","kind":"related","why":"The Scribe filename names the AF density bound and provides no item 25 statement."}
+  ],
+  "note":"No supplied hit states or proves Vₙ = g₂₅(δ) for item 25, even in a restricted dimension, or gives a counterexample."
+}

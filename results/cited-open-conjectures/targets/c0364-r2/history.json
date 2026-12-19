@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "At M=2 the two predictions are 5 and 6, so an exact count outside that pair settles the question immediately. A parallel hive search can also detect failures that first appear at larger scales.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "Search backward from fractional hive vertices rather than forward from triples with coefficient three. A half-integral vertex gives a specific doubled hive that cannot be a sum of two original hives.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "Search for a hive polytope of dimension at least three with exactly three integer hives. That would rule out both proposed polynomials without guessing a vertex denominator. The search can be finite on each boundary cone without imposing an arbitrary bound on partition size.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Search from an integer hive rather than a fractional vertex. This gives a finite test at each rank, with no bound on partition sizes or vertex denominators, and detects both possible failures: dimension at least three, or dimension two with an interior integer hive.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A rank-seven counterexample cannot lie on a genuine Horn facet: there the coefficient factors at every scale into lower-rank coefficients. At scale one the factors must be 3 and 1, so the rank-six result and Fulton\u2019s theorem settle that case. Search the strict-Horn region without enumerating rank-seven hive rays.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The rank-seven sieve stopped at gap excess five, but its translation test has no gap bound. Use 30 runs to turn the known four-hive seeds into exact coverage tests for unresolved patterns of dimensions 7\u201313.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Search bounded width rather than bounded rank. Width four allows target triples of arbitrarily large rank, yet conjugation reduces the base count to a hive with only three interior coordinates. This makes an exact search without a partition-size cutoff plausible.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test width four at scale three, starting with the two box representatives where the doubled count is forced to be five. There the conjecture predicts seven, so eight distinct hives suffice to refute it. This targets a branch mismatch that the scale-two search could not detect.",
+  "confirmed": false,
+  "sandbox_runs": 60
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Rank eight and hive dimension three are the smallest unexcluded rank and dimension in which the degree alone can refute the conjecture. In three displacement coordinates, an exact search need not bound partition sizes or triangulate the full Horn cone.",
+  "confirmed": false,
+  "sandbox_runs": 74
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Search rank eight without enumerating connected triples or bounding partition sizes. Each unsuccessful candidate supplies a reusable four-hive certificate, and Dickson\u2019s lemma makes the resulting sieve exhaustive in principle.",
+  "confirmed": false,
+  "sandbox_runs": 93
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "A Horn margin of one gives an exact decomposition that the seed search did not use: every integer hive has exactly one unit of slack among the rhombi certifying that margin. This targets shallow boundaries even when several margins are small at once.",
+  "confirmed": false,
+  "sandbox_runs": 112
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Two explicit nonbinary seeds close the unmatched rank-eight class at minimum Horn margin \u226521. Their row placements give a finite test for margins 2\u201320 without bounding partition parts. Use 25 runs on that test.",
+  "confirmed": false,
+  "sandbox_runs": 115
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The unmatched rank-eight class is narrow enough for a direct tableau count. This avoids assuming that a four-tableau seed can be subtracted, which fails even on the known coefficient-61 control.",
+  "confirmed": false,
+  "sandbox_runs": 120
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "The evidence favors the conjecture. No explicit triple has both base coefficient 3 and a certified violating stretch; the three rank-eight controls have base coefficients 61, 60, and 63. This is not a proof: even with the reported exclusions, rank-eight cases of hive dimension 10\u201321 and minimum proper rigid Horn margin 1\u20139 remain open."
+ }
+]

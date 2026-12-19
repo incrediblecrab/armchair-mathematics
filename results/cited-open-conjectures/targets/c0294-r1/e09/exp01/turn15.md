@@ -1,0 +1,14 @@
+REPORT:
+
+**The weight hypothesis holds, and 40 is sharp.** Every non-Hamiltonian selection of three vertices from each of five classes has cost at least 40. Consequently, every regular five-partite tournament with class size 10 contains a 3-balanced cycle. This rules out \((c,r,k)=(5,10,3)\) as a counterexample; it does not settle Conjecture 1.2 in general.
+
+**Exact averaging result.** Of the 55 sorted neighborhood profiles summing to 20, the unique maximizer was \((5,5,5,5)\), with expected vertex cost \(550560000/120^4\). The expected total cost is therefore at most \(5735/144=40-25/144\). Since costs are nonnegative and every failed selection costs at least 40, at least \(5/1152\) of all selections are Hamiltonian: **at least 108,000,000 of the \(120^5=24,883,200,000\) selections** in every such tournament.
+
+**Obstruction certificate.** Exact enumeration gave 415 sorted zero-sum score profiles of cost below 40. None admitted the necessary inequalities for a Hall obstruction, so every candidate has a spanning cycle factor. Choose one with the fewest cycles. The certificate then splits as follows:
+
+- **Two cycles:** For each smaller cycle length \(3,4,5,6,7\), forbidding reconnections into a Hamilton cycle gave checked UNSAT. For the unique indegree-two root, the reconnection clauses were also derived from subset-path reachability in all 20 branches: five length splits, two root locations, and same-class versus different-class in-neighbors.
+- **Three or more cycles:** Checked UNSAT proofs for all 16 possible pair types showed that each nonmergeable pair can be ordered with at most as many backward arcs as crossing nonedges. Proofs for all 14 possible triple types excluded a directed triangle in this ordering, so it is transitive. For an end cycle \(Q\) of size \(t\) with \(m\) crossing nonedges, this requires \(2|\sum_{v\in Q}x_v|\ge t(15-t)-3m\). **Zero** of the 415 profiles satisfied the opposite-sign requirements at both ends for any of the 49 ordered factor-length lists.
+
+The UNSAT proofs were independently replayed by reverse unit propagation. These are exhaustive **decomposed** certificates, not claims that the two unsplit rooted SAT runs finished.
+
+**Sharpness witness.** Label five classes modulo 5, initially with five base vertices each, and direct each class toward the next two. Make one base vertex \(v\) a sink by reversing its outgoing arcs. Double every base vertex into layers 0 and 1: retain base directions within layers and reverse them between layers, leaving each class independent. Every vertex now has five out-neighbors and five in-neighbors in each other class, hence degrees \((20,20)\). Select three layer-0 vertices per class, including \(v\). The selection has a sink, so it is non-Hamiltonian; its scores are one \(-6\), six \(+1\), and eight zeros. Its cost is exactly \(34+6=40\). This witnesses equality, not a counterexample to the conjecture.

@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Order 21 is the first exhaustive gap, but a negative result advances the bound by only one vertex. Two structured searches can reach larger orders in parallel: one covers every diameter-four tree in its range, and the other exploits an exact cancellation when paths are redistributed between hubs.",
+  "hypothesis": {
+    "idea": "Test for a collision among (1) all order-21 trees, (2) diameter-four trees of orders 22–50, and (3) trees obtained by distributing the same multiset of paths between two adjacent hubs.",
+    "why": "Each family has a direct nonisomorphism check. An odd-order tree has a unique centroid; a diameter-four tree is determined by the multiset of star branches at its center; and in the two-hub family, requiring at least two arms per hub makes the hubs the only vertices of degree greater than two. For a fixed arm multiset, the equal-hub-color correction is independent of the allocation, so only products of two single-hub series need comparison.",
+    "compute": "1. Enumerate centroid branch multisets totaling 20, with each branch of size at most 10; require 2,144,505 distinct codes. 2. Enumerate partitions of n−1 with at least two parts ≥2. A part s is a rooted star with F_s(z)=z((1−q)^(−1)−z)^(s−1); use the root recurrence to compare all partitions at each order. 3. Enumerate multisets of 4–10 paths of lengths 1–8 totaling at most 48 edges, and all unordered allocations A|B with at least two arms on each side. Within each multiset compare P_A P_B, where P_A is the stable series for one hub bearing arms A. In all three searches, filter at q=3 then q=9 modulo 998244353 after checking denominators. For any surviving pair, output both tree codes and compute the full integer polynomial D_n(P_T−P_T′); only the zero polynomial certifies equality."
+  }
+}

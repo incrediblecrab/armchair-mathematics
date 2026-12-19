@@ -1,0 +1,7 @@
+REPORT: No counterexample. Every bridge tree built from the specified block library is \((1,1,2,3)\)-packing colourable, at arbitrary depth. This rules out the tested hypothesis for this library, not for larger blocks.
+
+The fixed-point computation covered 3,577 rooted block operators, including the single-vertex junction, and found **18 inclusion-minimal signatures** for pieces with all non-root ports filled. Each minimum was independently verified on its expanded witness graph. Checking all **171 unordered pairs**, including self-pairs, found no incompatible bridge: even the most restrictive pair admitted four compatible ordered profile choices, modulo exchange of the two low colours.
+
+The exclusion has a short certificate. Every rooted piece admits a colouring with the simultaneous bounds \(d(r,C)\ge1,\ d(r,D)\ge2\), and another with \(d(r,C)\ge2\). All 3,577 operators reproduced both guarantees using only those guarantees from their children, with child-to-child conflicts checked. At a final bridge, choose the first colouring on both sides. Both roots are low, so their colours can be made different by swapping the low colours on one side. Across the bridge, equal \(C\)'s are then at distance at least \(1+1+1=3\), and equal \(D\)'s at least \(2+1+2=5\).
+
+Unused ports do not change the conclusion: fill each with a fresh once-subdivided \(K_4\), colour the resulting tree, then restrict. Among the 26 portless blocks tested separately by full-distance CNF, only the excluded Petersen graph was uncolourable.

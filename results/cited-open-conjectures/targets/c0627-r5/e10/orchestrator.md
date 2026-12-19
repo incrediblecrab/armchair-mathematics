@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test order-nine perturbations at q=27, r=k=7. With two constant 27-packets reserved, the elementary packet test misses only four zero capacities, and every miss is within one term of an explicit capacity profile. This makes an exhaustive test possible without sampling perturbation matrices.",
+  "hypothesis": {
+    "idea": "Test the 371-term family on 0, e_i, −e_i+3A_i with exactly two constant 27-packets. After reserving them, let z be the zero capacity and a_i,b_i the side capacities. Put U=Σ⌊min(a_i,b_i)/9⌋. Nine terms from each side of a site sum to zero. Since U≥14−⌊(47+z)/9⌋, these 18-term blocks and zeros attain 135 or 162 unless (z,U) is (7,8), (8,8), (25,6), or (26,6). Either attainable length pads to 189 with reserved packets.",
+    "why": "The total deficit of the fourteen side capacities from 26 is 47+z. Each unit lost from the maximum U=14 costs at least nine deficit terms on one side of a site. In the four misses, only zero or one deficit term remains unaccounted for. Thus, up to swapping sides, the seven pairs are (26,26−9d_i), with d_i∈{0,1,2} and Σd_i=14−U, followed by at most one unit decrement. The fuller sides form a basis modulo 3, so rebasing on them preserves the form −e_i+3A_i.",
+    "compute": "Enumerate these profiles up to site permutation. For a first exact screen take y=3w+9u on the smaller sides, with w_i,u_i∈{0,1,2}. The required fuller-side counts are x_i=3w_i+9((u_i−(Aw)_i) mod 3). Filter by capacities and test whether Σ(x_i+y_i)+t is 135, 162, or 189 for 0≤t≤z. Start with w supported at one site: this tests all possible residues of one column of A modulo 3 independently of the others. Combine surviving columns using two-site w. A restricted miss is not a counterexample: restore both packets at explicit sites, specify A modulo 9, and require unrestricted N_189=0 on the full sequence."
+  }
+}

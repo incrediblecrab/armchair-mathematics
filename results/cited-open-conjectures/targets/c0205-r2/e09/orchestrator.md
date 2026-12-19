@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The earlier pruning trials tested one pairing of tail and head copies per digraph. A different pairing can eliminate every (k,k) vertex while preserving minimality. One perfect-matching test checks all pairings at once.",
+  "hypothesis": {
+    "idea": "Search at k=3, n=13–16 for a bipartite expansion core that yields a counterexample after adding zero, one, or two disjoint edges and choosing a new diagonal matching.",
+    "why": "In the diagonal-augmented bipartite graph B, strong k-connectivity is equivalent to |N(U)| ≥ min(n,|U|+k) for every nonempty row set U. Let R be the edges whose deletion preserves this inequality. A perfect matching M gives a counterexample exactly when it contains R and avoids every edge joining two degree-(k+1) endpoints: contracting M and discarding its loops subtracts one from both endpoint degrees, and every off-matching edge is then critical. The core search has a converse: pruning the augmented graph of any counterexample to an inclusion-minimal expander deletes only matching edges, since an already critical edge cannot become removable under further deletions.",
+    "compute": "Replay available pruning seeds or generate fresh inclusion-minimal bipartite expanders. For each distinct core, test it unchanged, then add one nonedge or two vertex-disjoint nonedges. Compute R in one row-subset pass: an edge ub is critical exactly when some tight U contains u and b has exactly one neighbor in U, namely u. Reject if R is not a matching; otherwise force R, forbid degree-(k+1) to degree-(k+1) edges, and test for a perfect matching. For any hit, output the contracted arc list and degree pairs, verify reachability after every deletion of at most two vertices, and give a separator for each deleted arc. Report negative results by cores and augmentations tested, not as order exclusions."
+  }
+}

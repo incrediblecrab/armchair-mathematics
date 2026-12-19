@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with an unrestricted search at small parameters and two structured searches that can reach larger ones. Test at the conjectured value itself: one avoiding colouring there disproves the equality.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The two exact witnesses are each one vertex short of a counterexample. Test both target sizes without requiring the witness to extend. A third search at (4,7) tests an odd path length where the ceiling adds no slack.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At (5,6), the 22-vertex witness and the checked rank exclusions leave one precise question: can an avoiding colouring on 23 vertices have maximum red path rank at least six? This search covers that remainder without fixing a witness prefix or the positions of a red path.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The (5,6) case is settled. At (9,4), the 25-vertex witness leaves an exact decision on 26 vertices, and AP\u2084 avoidance gives a compact constraint for each new vertex without fixing a witness prefix.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At (k,\u2113)=(4,8), the conjectured value is 25 and the verified 24-vertex witness leaves a single unrestricted decision. An avoiding colouring on 25 refutes the conjecture; checked UNSAT establishes equality for this pair.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "Test (10,4) with the established encoding, but use the other two searches on odd path lengths, where the ceiling adds no slack. Both odd cases have a concrete starting point that does not require fixing witness edges.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "The 27-vertex witness at (6,6) is one vertex short. Keep that search, but spend the other two branches on odd path lengths, where there is no ceiling slack. One branch has a compact exact encoding; the other removes the contiguous-block restriction from earlier searches.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 8,
+  "action": "team",
+  "reason": "The (10,4,29) upper bound needs no solver: avoiding a red MC\u2081\u2080 partitions each red neighbourhood into at most eight blue rank cliques in cyclic order, so red degree is at most 24. Minimum blue degree four would require 58 blue edges, but AP\u2084 avoidance allows at most 28+27=55. Search one vertex lower instead.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At (6,6), an avoiding colouring on 28 vertices would refute the conjecture, and the 27-vertex witness already settles the lower side. The degree bounds force a stronger search restriction than the two previously tested pentagons.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The verified 32-vertex word at (3,14) suggests a specific way past the 33-vertex C\u2085 obstruction. Changing one old edge permits a triangle-free extension with 212 red edges, above the necessary 210. The remaining question is whether its vertices can be ordered to avoid blue AP\u2081\u2084.",
+  "confirmed": false,
+  "sandbox_runs": 60
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "At (3,14,33), every avoiding colouring has a red pentagon with total degree deficit at most two. This reduces the unrestricted search to at most three exceptional vertices, without fixing their positions or assuming the earlier marked template.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "At (8,5), the verified upper bound is 30. An exhaustive exclusion on 29 vertices would therefore refute the conjecture downward; an avoiding colouring would establish equality. The band colouring gives a complete eight-branch split without fixing any edges outside one cycle.",
+  "confirmed": false,
+  "sandbox_runs": 78
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "At (8,6), an avoiding colouring on 38 vertices would refute the conjecture. The degree bounds force two adjacent full-degree anchors in one of just 19 prescribed pairs, giving an exhaustive search without fixing any band edges.",
+  "confirmed": false,
+  "sandbox_runs": 87
+ },
+ {
+  "epoch": 14,
+  "action": "team",
+  "reason": "No counterexample is known. At (10,4,28) and (8,6,37), averaging forces an adjacent pair whose red neighbourhoods are both nearly full. This sharpens both downward searches without fixing any edges. The bounded-exception search at (3,16,38) independently tests an upward refutation.",
+  "confirmed": false,
+  "sandbox_runs": 91
+ }
+]

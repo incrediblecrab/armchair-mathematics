@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test four or more agents without searching all labeled histories. Identical unit-valued agents can be pooled exactly, and their joint requirement can jump by several units after one arrival. That gives a specific place to look for incompatible prefixes.",
+  "hypothesis": {
+    "idea": "Use two agents with heterogeneous utilities and k=n−2 identical agents who value every good at +1 and every chore at −1. Search for a prefix where satisfying the two heterogeneous agents leaves too few goods, net of chores, for the k identical agents at the next quota jump.",
+    "why": "Let S be the signed count of all arrivals and B the signed count assigned to the identical agents. Each needs a net count of at least L=ceil(S/n)−1. This is exact: if no unit repair is available, the agent already holds every good and no chore. Giving each pooled good to a minimum-count member and each pooled chore to a maximum-count member keeps counts within one, so B≥kL at every prefix is necessary and sufficient. When S rises from qn to qn+1, the required B jumps by k although the new item can raise B by at most one.",
+    "compute": "Start with n=4,5,6. Search common-sign words with unequal excursions across multiples of n, varying the two heterogeneous rows’ magnitudes independently over {0,1,2,5}. At each item branch on three recipients: either heterogeneous agent or the pool. Track (B,D1,R1,D2,R2); reject exactly when B<kL or Di>nRi, retaining equality. At the same prefix prune states dominated by larger B, smaller deficits and larger repairs. Search especially for words where appending the quota-crossing good empties the frontier, but enforce fairness at every prefix. Verify any empty frontier independently on the expanded n-row integer matrix with the ownership-mask test."
+  }
+}

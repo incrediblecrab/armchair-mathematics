@@ -1,0 +1,32 @@
+[
+  {
+    "idea": "Test ²F₄(8) on cosets of the maximal parabolic with Levi factor SL₂(8) × C₇; then increase q = 2^(2m+1).",
+    "why": "This is the closest structural match to the known equality case: at q = 2, intersecting the corresponding parabolic with the simple Tits group gives δ = 89/325. The q = 8 stabilizer is nonsoluble, and the computation needs only rank-four tori.",
+    "compute": "Let W = W(F₄), J = ⟨s₁,s₄⟩ in Bourbaki numbering, and K_w = T^(wF) for the Ree Frobenius F. On simple roots, F* sends α_i to 2^m c_i α_(5−i), with c = (2,2,1,1). Use Smith normal form to enumerate K_a for a in J, and mark their W-orbits in the algebraic torus; call their union U. Compute δ = 1 − (1/1152) Σ_w |K_w ∩ U|/|K_w|. Marking tests whether the semisimple class meets the Levi. Its centralizer then meets the parabolic in a subgroup containing a Sylow 2-subgroup, so the test includes mixed elements, not just semisimple ones.",
+    "progress_signal": "Return the exact fraction A/B for q = 8. Only 325A < 89B certifies a counterexample; the q = 2 equality is for the derived Tits group and is not one."
+  },
+  {
+    "idea": "Test split E₆(2) on its 139503 cosets of P₁, then reuse the calculation for E₆(2^f).",
+    "why": "The smallest field is also the cheapest place to count nonregular elements exactly. At q = 2 every torus to enumerate has at most 3⁶ = 729 elements, and the parabolic test uses only 27 minuscule weights.",
+    "compute": "Work in the simply connected cover, whose center fixes every coset. For each W(E₆)-class representative w, enumerate T_w = ker(qw−I) on the algebraic torus using the coroot lattice. For t in T_w form R_t from the reflections in roots α with α(t) = 1. Connectedness of the semisimple centralizer gives R_t = Stab_W(t). The class meets the Levi precisely when some element of R_t w fixes a minuscule weight, equivalently when w preserves an R_t-orbit on the 27 weights. Let b_w count the t failing this test. Torus averaging gives δ = Σ_[w] b_w/(|C_W(w)| |T_w|), including commuting unipotent parts.",
+    "progress_signal": "The integer pairs (b_w, |T_w|), indexed by Weyl class, give an auditable certificate for the resulting fraction. The Weyl-group derangement proportion alone is not the answer at q = 2."
+  },
+  {
+    "idea": "Compute both actions of Sp₂ₘ(2) on quadratic refinements of a fixed symplectic form, starting with m = 4, then 5 and 8.",
+    "why": "One fixed-space calculation handles both orthogonal stabilizers. Every symplectic element fixes some refinement, but it need not fix one of each sign. Counting only prime-order or prime-power derangements misses precisely the issue the total proportion must settle.",
+    "compute": "For each sign fix a form Q and put H = O(Q). For uniform h in H let p(T) be the probability that ker(h−I), with restricted Q, has type T. Compute these probabilities in descending dimension from Σ_T N(U,T)p(T) = 1/|O(U)|, where N(U,T) counts U-type subspaces of T; this follows by counting pointwise-fixed embeddings using Witt extension. Obtain N recursively by summing over hyperplanes of T and dividing by 2^(dim T−dim U)−1 for dim U < dim T. If z(T) counts zero vectors of Q in T, including 0, then h fixes exactly z(T) refinements of the chosen sign. Reciprocal fixed-point counting gives δ = 1 − Σ_T p(T)/z(T).",
+    "progress_signal": "Reproduce 4321/13440 for the minus action at m = 3. Then compare both total fractions at each new rank with 89/325; 3/31 at m = 5 minus and 16/257 at m = 8 plus are only partial counts."
+  },
+  {
+    "idea": "Test higher Grassmannians of PSLₙ(q), prioritizing 2-planes of PSL₉(4). Test the subspace action before any refinement that also specifies a complement.",
+    "why": "Fixing a k-space is different from fixing a line once k ≥ 2 and n > 3. The determinant restriction is inexpensive to retain exactly. Forgetting a specified complement can only decrease δ, so the decomposition actions cannot produce a counterexample before their underlying Grassmannians do.",
+    "compute": "For each degree d and norm exponent a modulo q−1, count the nonzero irreducibles N(d,a) by subtracting proper-subfield roots from the norm fibre of size (q^d−1)/(q−1), then dividing by d. Put A_d(z) = Σ_j z^j (q^d)^(j(j−1))/|GL_j(q^d)|, with constant term 1. Process each (d,a) in a rational table tracking total dimension, determinant exponent, and the set S of reachable subspace dimensions up to k. Multiplicity e has weight [z^e]A_d(z)^N(d,a), adds de and ae to the first two coordinates, and replaces S by S + {0,d,…,ed}, truncated at k. This works because a primary module of composition length e has submodules of every length through e. At dimension n, sum entries of determinant exponent zero missing k, and multiply by q−1.",
+    "progress_signal": "Skip n = 6, q = 4 for both k = 2 and 3: irreducible sextics and types 5+1 alone contribute 1332/(6·1365) + 204/1023 > 89/325. The first numerator counts norm-one sextic roots outside the proper subfields: 1365−21−15+3. The second counts (4⁵−4)/5 irreducible quintics, each forcing the complementary scalar. At n = 9, k = 2 the table gives the full fraction rather than this lower-bound sieve."
+  },
+  {
+    "idea": "Close the repeated PSLₙ(q) projective-point proposals by a uniform bound rather than a parameter sweep. This also removes the proposed antiflag refinements.",
+    "why": "The near miss δ(PSL₃(4)) = 2/7 is genuine, but no proposed point action with q ≥ 3 and n ≥ 3 crosses the threshold. An antiflag derangement proportion is at least the point-action proportion.",
+    "compute": "Write D_j for the derangement fraction of S_j, u_j = (q−1)/(q^j−1), and g = gcd(n,q−1). Determinant-one torus averaging gives δ ≥ D_n − Σ_{j=2}^{n−1} D_{n−j}u_j/j − g u_n/n. Indeed, start with Weyl permutations having no singleton cycle. A j-cycle spoils the eigenline test only if its torus coordinate is scalar. For j < n that coordinate is uniform because another cycle can supply any required norm; for a single n-cycle it is uniform in the norm-one torus, with exactly g scalars. The displayed inequality is the union bound over those cycles.",
+    "progress_signal": "For n = 3 the exact value is (1−g/(q²+q+1))/3 ≥ 2/7. For n = 4 the bound is at least 3/8−1/16−1/40 = 23/80. For n ≥ 5 it is at least 11/30−1/16−1/52−1/121 > 89/325: use D_n ≥ 11/30, D_j ≤ 1/2 for j ≥ 1, and Σ_{j≥3}u_j ≤ q/(q³−1). These exclusions support the bound but do not decide the remaining families."
+  }
+]

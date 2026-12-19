@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The D₆ near miss lost seven of eight detectors, but only one parabolic quotient was exhausted there. Search the remaining D₆ tops. In parallel, use the exceptional colength-two data to target colength three, and test affine A₃ where neither rank-two parabolic shape has been covered.",
+  "hypothesis": {
+    "idea": "Test three ways the last eligible detector could disappear: changing the D₆ top's descent set, adding a commuting omission to an exceptional adjacent pair, or using an intermediate parabolic in affine A₃.",
+    "why": "The exceptional search has an exact pruning rule. Write w=w₀u with u=sᵢsⱼsₖ, where i,j are adjacent and k commutes with both. By the subword criterion, u≤b iff sᵢsⱼ≤b and sₖ≤b: the two subwords can be combined in any fixed reduced word for b. For x=w₀b≤w, q_w(x) is therefore 3 minus the size of the union of the two reflection-hit sets that violate these tests. Their sizes are at most 2 and 1, respectively. A zero start requires both bounds to be attained and the hits to be disjoint.",
+    "compute": "1. Exhaust unsettled D₆ tops grouped by K=Des_R(w). For X∈M_K count every reflection t whose maximal coset projection of tX lies below w; for detector eligibility require tX itself to be maximal. 2. In E₆–E₈ join the recorded adjacent-pair zero weights bλⱼ with singleton zero weights bλₖ=tλₖ. Retain pairs realized by the same minimal coset representative b, then apply the disjoint-hit test. 3. In affine A₃ enumerate tops of increasing length with descent set exactly {1,2} or {1,3}; compute degrees in the full interval. In each search propagate positive witnesses along quotient covers, but reject a proposed failure only on an actual eligible reflection edge. For any failure, return x,w,J, a positive witness, and the complete eligible-neighbor degree list including noncovers."
+  }
+}

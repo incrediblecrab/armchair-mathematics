@@ -1,0 +1,8 @@
+REPORT:
+**The nine-prime hypothesis is confirmed: no normalized step with exactly nine distinct prime factors has \(m\ge13\) square hits of index span below \(b_m\).** The exclusion has no cutoff on the step or roots. It does not settle the conjecture for unrestricted steps.
+
+For every \(24\le m\le1024\), the short-pair bound at \(L=512\) gave at least 257 pairs against 256 split labels. The minimum, exactly 257, was attained at \(m=1024\). Deleting the smallest one, two, then three prime powers sharpened the period bound successively to \(m\le256,128,64\): in each case, with \(S\) the product deleted and \(j\) the number deleted, \(T/S^2>b_m\) puts all roots in less than one projected period, with at most \(2^{9-j}\) allowed residues. For \(24\le m\le64\), the largest of the individually smallest sufficient gaps was \(L=391\), at \(m=33\).
+
+The repeated-full-split scan used each \(m\)'s gap and span limits, with overall span at most \(b_{64}-1=1519\). Neither coefficient vanishing gave 196 coprime divisor choices and no admissible seed. Exactly one vanishing gave 29 distinct seeds. Exact square tests found that the maximum hit count in a span of 1519 containing the seed was **four for 20 seeds, five for seven, and six for two**. Both coefficients vanishing repeats the same root pair.
+
+For \(13\le m\le23\), deleting the smallest prime power forces a projected collision at span at most \(b_{23}-1=186\). If its full splits differ, the two-nonzero-coefficient branch gave 5,198 coprime choices; 1,536 had integral \(H\), but **none** fit span 186. With one coefficient zero, \(T\le4\cdot186^3=25,739,424\), below the nine-prime minimum \(223,092,870\). With both zero the endpoints coincide pairwise. Thus no branch produced a candidate counterexample.

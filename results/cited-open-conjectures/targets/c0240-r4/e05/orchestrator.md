@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A matching argument rules out every two-witness anchor whenever no two distinct translates of D differ by a single exchange. This narrows the seven-point search to families in which every hole has at least three witnesses, apart from an explicitly testable exception.",
+  "hypothesis": {
+    "idea": "Test whether any seven-point complement in Z/14 or Z/21 admits 129 compatible holes. Count distinct witness blocks, not shifts, so periodic D causes no duplication.",
+    "why": "If an anchor has just two witness blocks A and A', every hole lies in one of their cubes. Write C=A∩A', L=A∖C, R=A'∖C and r=|L|=|R|. Match holes exclusive to the two cubes by complementing their C-parts. Match full L to full R; their union is too large. For 0<a<r, match a-subsets of L to (r−a)-subsets of R. A pairing is forbidden only if its union with C equals a translate of D. In each row and column, forbidden choices form an independent set in the corresponding Johnson graph: adjacent choices would give two translates differing by one exchange. A regular graph of positive degree has independence number at most half its order. The allowed bipartite graph therefore has minimum degree at least half the part size and has a perfect matching. Each matched pair is incompatible, giving the bound 2^7.",
+    "compute": "Enumerate affine classes with a nonzero overlap of at least four. Discard uniquely witnessed holes. Apply the lemma to discard two-witness holes; in single-exchange classes, test the exclusive cubes directly for a perfect incompatibility matching and retain anchors whose test fails. On the survivors, use minimum-witness anchor bounds followed by exact clique search at threshold 129. For any hit, output D, maximal holes, a covering shift for each pair, and the exact down-closure size."
+  }
+}

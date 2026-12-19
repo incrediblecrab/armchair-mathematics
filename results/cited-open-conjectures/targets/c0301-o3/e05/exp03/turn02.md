@@ -1,0 +1,6 @@
+REPORT:
+No counterexample was found for \((k_0,k_1,k_2)=(0,2,0)\). For every \(t=0,\ldots,64\), with \(L=49t+5\) and \(D=6L+1\), the six-state transfer gave **\([q^D]V_L=3\)**. At the largest test, \(L=3141\) and \(D=18847\), the signed contributions in state order \((0,0),(0,1),(0,2),(1,0),(1,1),(2,0)\) were \((-7,4,1,4,0,1)\).
+
+At degree \(D\), imposing the omitted path inequalities removes exactly three arrays: each has one part of size \(2L+1\) and two of size \(2L\), with the latter split between the two colours as \((0,2),(1,1)\), or \((2,0)\). None are removed below \(D\). The full normalized array coefficient is therefore \(3-3=0\) in every test. The normalized product coefficient is zero on the *entire* progression: a contributing pair would satisfy \((8i-1)^2+(8j)^2=16D+1\equiv7\pmod{49}\), but a sum of two squares divisible by \(7\) must be divisible by \(49\).
+
+The computation also compared every lower coefficient: the array and proposed product agree through degree **18,847**, before as well as after their common normalization. This supports the constant-\(3\) hypothesis and makes the progression unpromising as a source of counterexamples; it does not prove agreement for untested \(t\).

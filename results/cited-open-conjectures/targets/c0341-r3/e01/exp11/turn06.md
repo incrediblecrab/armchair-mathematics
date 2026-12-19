@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample was found. The two-row, period-two search is ruled out for every repeat count**, not just for the weights tested. Of all \(32^4=1{,}048{,}576\) terminal-mask arrays, 259,120 have a 5-cycle that persists under repetition. For each of the remaining 789,456, an exact \((5:2)\)-coloring of the one-period cylinder was checked edge by edge. It lifts to every repeat. Its five color classes are independent and count each vertex twice, so **\(2W\le 5A\) for every nonnegative weight vector**.
+
+The largest \(\chi_f\) among the 155 cylinders with matching exact lower and upper certificates was **\(12/5\)**; 144 had \(\chi_f=7/3\). The lower certificates used the maximum diagonal of the max-plus seam transfer, counting each seam once. The upper certificates used rational covers by independent sets and their period rotations.
+
+The \(12/5\) example is reproducible. Make a cylinder two blocks high and two blocks around, with each block perimeter a 16-cycle. Index it clockwise from 0 at the upper-left corner. In both columns, join the upper hub to \(B=\{0,5,10,12,14\}\) and the lower hub to \(B+6\bmod 16\). In each column give the right seam, top to bottom, weights \((0,1,1,1,2,0,1,1,1)\); give the upper and lower hubs weights 1 and 2. Give the first interior vertex from the left on the bottom horizontal side weight 1, and all remaining vertices weight 0. The odd girth is exactly 7. Both the transfer and a separate include/exclude recurrence gave **\(W=24,\ A=10,\ 2W-5A=-2\)**.
+
+The short-shift sweeps also certified \((5:2)\)-colorings for every eligible repeat across 904 two-row and 37,392 three-row motif entries. Increasing height did not produce a violation. This hypothesis is dead for the swept families; the computations do not decide Conjecture 1 in general.

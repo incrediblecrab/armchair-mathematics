@@ -1,0 +1,47 @@
+p.cpp: In function ‘void finish()’:
+p.cpp:81:5: error: reference to ‘sample’ is ambiguous
+   81 |  if(sample.empty()||h<best){sample=L;best=h;}
+      |     ^~~~~~
+In file included from /usr/include/c++/15/algorithm:63,
+                 from p.cpp:2:
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+p.cpp:21:3: note:                 ‘V sample’
+   21 | V sample;uint64_t best;
+      |   ^~~~~~
+p.cpp:81:29: error: reference to ‘sample’ is ambiguous
+   81 |  if(sample.empty()||h<best){sample=L;best=h;}
+      |                             ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+p.cpp:21:3: note:                 ‘V sample’
+   21 | V sample;uint64_t best;
+      |   ^~~~~~
+p.cpp: In function ‘int main()’:
+p.cpp:132:3: error: reference to ‘sample’ is ambiguous
+  132 |   sample.clear();orbitA=total=labeled=weak=weaklab=0;red(0,0,fix);
+      |   ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+p.cpp:21:3: note:                 ‘V sample’
+   21 | V sample;uint64_t best;
+      |   ^~~~~~
+p.cpp:134:13: error: reference to ‘sample’ is ambiguous
+  134 |   for(int e:sample)cout<<" "<<e;cout<<endl;
+      |             ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+p.cpp:21:3: note:                 ‘V sample’
+   21 | V sample;uint64_t best;
+      |   ^~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 180, in <module>
+    subprocess.run(["c++","-std=c++17","-O3","p.cpp","-o","p"],cwd=td,check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['c++', '-std=c++17', '-O3', 'p.cpp', '-o', 'p']' returned non-zero exit status 1.
+[exit 1]

@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors the statement, but does not prove it. Exact monomial coefficients rule out every counterexample of rank 2≤r≤5 with max(I)+max(J)≤r+15. Higher-rank tests found no negative monomial coefficient, and the negative coefficients in the (a+b, ab) basis do not certify a failure in the required (a,b) basis.","hypothesis":null}

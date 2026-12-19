@@ -1,0 +1,8 @@
+REPORT:
+**The four-bag repair hypothesis is ruled out.** Among strongly 3-connected realizations with the prescribed degrees, the exact minimum is **16 dispensable arcs out of 84**. All four repairs are critical as intended: after deleting \(g_{i-1},g_i\), the repair \(t_i\to h_{i+2}\) is the sole arc leaving \(B_i\). It is the ordinary line-graph arcs that prevent minimality.
+
+The exhaustive test found 736 ordered-port local patterns. Of these, 568 passed the two-local-vertex deletion tests, giving 1,136 patterns after assigning gate degree types. For each selected ordinary heavy arc \(u\to v\), I tested whether deleting that arc and two vertices could destroy every \(u\to v\) path. With both vertices deleted outside the local bag and its gates, every such arc retained a local bypass. For the other deletions, I computed exterior reachability between the two ports and two gates. **Each of the 32 compatible cyclic gate assignments forced at least 16 dispensable arcs.**
+
+A tight example can be rebuilt using local indices \((0,1,2,3,4,5,6)=(a_ic_i,a_id_i,b_ic_i,b_id_i,c_id_i,g_{i-1},g_i)\). In every bag, take both directions of every line-graph edge except the four directed arcs \(0\to2,\ 2\to4,\ 3\to1,\ 5\to0\). Add the repair from vertex \(0\) in bag \(i\) to vertex \(2\) in bag \(i+2\bmod 4\).
+
+This digraph has twelve vertices of each degree type \((4,3)\) and \((3,4)\), and stayed strongly connected under **all 301** deletions of at most two vertices. Repeating those tests after deleting each arc found exactly four dispensable arcs per bag: \(0\to5,\ 1\to3,\ 4\to2,\ 4\to3\). The other 68 arcs are critical. Thus even the tight example is not a counterexample; this exclusion does not settle the general \(k\ge3\) question.

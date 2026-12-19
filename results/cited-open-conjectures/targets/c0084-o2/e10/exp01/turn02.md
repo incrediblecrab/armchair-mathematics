@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample. The last fully exhausted top length was 31** in the \((m_{ab},m_{bc},m_{ac})=(4,6,2)\) group. The search tested all 201,317 tops and every source below each, without a seed filter. Among 2,339,426,095 source–top pairs, exactly 1,920,860 had zero defect at the source and positive defect somewhere above it. **Every one had at least two positive upward reflection neighbors.** At top lengths 15–25 every such source had exactly two; at lengths 26–31 the maximum was four.
+
+The length-30 control reproduced both detectors by direct enumeration. Its interval had 11,520 vertices, with \(d_w(x)=30\) and \(d_w(z)=31\). Of the 13 upward reflection neighbors of \(x\), only `bcbabcbacbacbabcba` and `bcbabcbacbcbacbcba` had degree 31; the other 11 had degree 30. Across all 11,519 proper subtops of the control, all 35,648 zero-source pairs with a positive above had a detector.
+
+The sweep compressed intervals into 421,723,628 descent-block–top pairs. It counted edges by single-letter deletion, retaining nonreduced products, and tested positive reachability separately from positive adjacency. This rules out the proposed missed-source mechanism through length 31, including for the corrected coset-neighbor test: a positive full-flag detector projects to a coset of the same positive defect. The evidence supports the statement in this range; the unbounded case remains open.

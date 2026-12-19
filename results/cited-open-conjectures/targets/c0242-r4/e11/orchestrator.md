@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Two large primes localize four nodes of any six-node hit; three localize five nodes of any seven-node hit. The four moment equations then recover the last two nodes exactly. This gives an all-span search beyond the paper’s cutoff without assuming reflection symmetry.",
+  "hypothesis": {
+    "idea": "Test every profile with six or seven occupied weights, or six or seven cuts, first at 8193≤n≤8224. Use N=n for weights and N=n−1 for cuts.",
+    "why": "Fix the minimum occupied depth d=min_k min(k,N−k), reflecting so d itself is occupied. For each prime N/2<p≤N−d, Lucas leaves only nodes of depth ≤N−p active modulo p. If at most four are active, the four Vandermonde equations force cancellation in each residue class, so every active left node must be paired with its translate by p. In descending prime order the active sets are nested. The same nonempty set cannot be paired at two different primes: its right half would equal its left half translated by both primes. Thus the active counts reach at least 2, 4, and 5 by the first, second, and third primes respectively.",
+    "compute": "For six nodes enumerate the anchor and three others in the depth band [d,N−p₂]; for seven enumerate the anchor and four others through N−p₃. If the required prime is absent, use the whole remaining depth band. For cuts, try the possible signs and require alternation in the completed order. Let S₀,…,S₃ be the missing raw moments in k and H=S₀S₂−S₁². For distinct missing nodes u,v of nonzero masses a,b, H=ab(u−v)²≠0, u+v=(S₀S₃−S₁S₂)/H, and uv=(S₁S₃−S₂²)/H. Sieve modulo a prime q>N² first: a genuine completion has H≠0 mod q and node sum in [0,2N]. Recover integer roots for survivors and verify all four full integer moments on the original Boolean profile. Cross-check the enumerator against brute force at small n before the target interval."
+  }
+}

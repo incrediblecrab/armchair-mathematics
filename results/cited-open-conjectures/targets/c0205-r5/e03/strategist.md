@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test the first unsaturated forward cut: k=3, n=10, |X|=|Y|=5, q=4, h=9. Search heavy trees first rather than thinning strong completions.",
+    "why": "The fourth X→Y arc is the first case at this order where the three-path argument does not forbid a heavy private cut with X meeting P and Y meeting Q. The counts also force every high semidegree to equal 4 and the heavy graph to be a spanning tree.",
+    "compute": "Fix a heavy tree H and a four-arc forward set F of matching number at least three, up to part-preserving isomorphism. The remaining X→X and Y→Y matrices have prescribed row and column sums. Each has at most 6^5 row choices before column pruning. Index the 11,430 ordered cuts (P,S,Q) with |S|=2. For each matrix store the cuts it does not cross. Intersect the two masks: reject if the intersection contains a cut missed by H∪F; for each heavy e require an intersected cut crossed by H∪F only at e. Shard by tree shape, starting with the ten-vertex path.",
+    "progress_signal": "For each exhausted tree shape, report the exact maximum number of simultaneously private heavy arcs among strong completions. Nine is a hit: output the adjacency rows, degree pairs, and nine private cuts. Every other arc is critical by degree."
+  },
+  {
+    "idea": "Remove the sole (3,3) vertex from each of two smaller minimally strongly 3-connected digraphs, then join the two remaining pieces by matched arcs in both directions.",
+    "why": "This removes the degree defect without changing any surviving degree. The three crossing arcs in each direction are automatically critical: deleting one endpoint of each of the other two isolates the crossing. An internal arc also keeps any private cut whose separator avoided the removed vertex: put the entire opposite piece on the shore formerly containing that vertex.",
+    "compute": "Search rooted caps of orders 7 and 9 by SAT, with root z of degree (3,3) and every other degree pair (3,4) or (4,3). Check connectivity and minimality exactly; rank caps by how few internal arcs lack a private cut avoiding z. Pair each cap first with its reversal. Match the three former predecessors of each root to the three former successors of the opposite root, testing all 36 pairs of bijections. On each joined graph check strong connectivity after every deletion of at most two vertices and find a private cut for each arc not already certified.",
+    "progress_signal": "A one-defect cap is a useful intermediate object, not a counterexample. Report its adjacency rows and the internal arcs still needing witnesses after joining. A join with none left gives an explicit order-12 or order-16 counterexample."
+  },
+  {
+    "idea": "At k=4, search for heavy arcs certified mostly by two-vertex shores. Target n=14, |X|=|Y|=7, q=6, h=13, allowing up to four heavy arcs to need larger shores.",
+    "why": "Every high semidegree here is 5. A tail shore {u,w} certifies u→v exactly when N⁺(u)={w,v}∪S and N⁺(w)={u}∪S for the same three other vertices S. Thus the forward arc w→u and its heavy reverse are both present. A forward arc can supply at most one such tail witness and one dual head witness. Consequently at least one of the 13 heavy arcs needs a larger witness; requiring all witnesses to be local would miss the target.",
+    "compute": "Start with F whose underlying graph is two disjoint three-edge paths, giving six forward arcs and a four-matching. Enumerate balanced heavy trees H containing the reverses of at least five arcs of F: fewer cannot support nine local witnesses. For each fixed (F,H), only 84 internal arc bits remain. Encode the neighborhood equalities or their indegree dual for at least nine heavy arcs; allow arbitrary private cuts for the rest. Shard by H and check each candidate against all 470 deletion sets of size at most three.",
+    "progress_signal": "Count local witnesses realized simultaneously in a strongly 4-connected completion, not just compatible pairs in the tree. Nine local witnesses is progress; only an adjacency matrix with all 13 heavy cuts certified is a hit. An exhausted shard excludes only its specified profile."
+  }
+]

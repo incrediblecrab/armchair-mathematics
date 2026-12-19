@@ -1,0 +1,6 @@
+REPORT:
+No counterexample survived the \(02\ne20\) lift. Only 10 downstairs tops met the logged criteria through length 13—the seed and nine others, not fifteen. Each had exactly one distinct top lift. Across 38 qualifying downstairs top–base pairs, I tested all 78 lifted top–base pairs without an upstairs descent restriction. In 58 the base itself had positive defect; in the other 20 every vertex at or above the base had defect zero.
+
+The seed shows why splitting a shortcut was not enough. At \(W=1012101,\ X=01\), the downstairs positive neighbor `021` splits into two upstairs neighbors, `021` and `201`, both of defect zero. But this raises the degree of `01` from 7 to 8, so its upstairs defect is **1**. Its complete upstairs upward-neighbor list (`word:defect`) is `010:1, 012:0, 021:0, 101:1, 201:0, 12101:0`.
+
+I computed degrees on full subword intervals by single-letter deletion from reduced words, retaining nonreduced deletion products and evaluating them in amalgam normal form upstairs. **No zero-defect lift remained below a positive vertex**, so there was no surviving case in which to measure a drop in detecting neighbors. This rules out the proposed mechanism on the specified sample, not in the triangle group generally.

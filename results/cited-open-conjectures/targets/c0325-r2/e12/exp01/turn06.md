@@ -1,0 +1,8 @@
+REPORT:
+**The exhaustive search certifies the safe-private-line hypothesis for \((1,6,b)\), \(b\ge6\).** In fact, if every blue is unsafe, then all blues are parallel and every red is safe. No candidate remained for a base-region test.
+
+After deconing at the singleton \(h\), each unsafe blue must contain a finite red–red crossing. Niceness forbids two blues from covering the same such crossing, so \(b\le\binom62=15\). If the blues are not all parallel, a blue outside any parallel class meets its members at distinct finite points. Each point needs a distinct witness red, and neither red at the outside blue’s own red–red crossing can serve. Thus every parallel class has size at most four. These bounds cover all cases without using Langer’s inequality.
+
+The exact enumeration generated **14,352** marked six-red wiring types. Of these, **14,336** had at least six finite crossings, leaving **3,660** representatives after axis reflections and relabeling. At each step the search chose an uncovered red crossing and enumerated the possible blues through it. A real line gives a path in the chamber sign masks: it flips the mask of one old line at an ordinary crossing, or all incident lines together at a vertex. The search allowed both moves, including nonuniform extensions, and did not prune on the number of unsafe reds.
+
+Across **25,183,684** partial states, the number of completed nonparallel arrangements with every blue unsafe was **zero for each \(b=6,\ldots,15\)**. As a control, the same search recovered a specified nonparallel \((6,5)\) arrangement with all five blues unsafe. The exclusion establishes the six-red pivot claim, not the general region-poset conclusion.

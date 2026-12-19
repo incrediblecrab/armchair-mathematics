@@ -1,0 +1,1 @@
+{"id":"arXiv:1804.03752","confidence":"high","why":"Elphick and Wocjan’s 2018 abstract explicitly conjectures ω ≥ n/(n − √s⁺), with s⁺ summing the squares of all positive adjacency eigenvalues; the later paper with Linz restates it."}

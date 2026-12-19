@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors Sun’s conjecture. The exact search represents every n from 2 through 100,000,000; its only positive omission is 1, which the conjecture excludes. No larger candidate has an omission certificate, and the eventual-representation theorem gives no explicit cutoff here, so this is not a proof.","hypothesis":null}

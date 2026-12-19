@@ -12,5 +12,87 @@
   "reason": "The degree-eight calculations tested only three offsets per block. The existing Schur arrays can test every remaining degree for both shapes, with a finite sign certificate that can cover infinitely many m.",
   "confirmed": false,
   "sandbox_runs": 5
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At \u03bc=(4,3,2) and k=\u22121, all three first-column cells satisfy arm=leg+1. Thus three factors in (1.1) vanish simultaneously. This rules out the leading Schur coefficient but does not determine the lower ones. Size nine is small enough to test every lower coefficient exactly.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The smallest degree not searched across all shapes is more promising than another all-m certificate for one partition. At a fixed generic (q,t), one orthogonalization gives every J_\u03bc of that degree.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The size-12 sweep reconstructed generic Schur coefficients but tested only m=1,2,3. Those arrays can search every remaining block-overlap regime without another Macdonald orthogonalization.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "Size 13 is the first open degree, but a size sweep alone misses two targeted tests: longer Schur shapes omitted by the earlier three-variable extraction, and partitions with several simultaneous resonances.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Size 13 is the first degree not settled for every negative k. Reconstructing the generic Schur coefficients once lets the same calculation test every m=\u2212k, rather than sampling more shapes or degree bands.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 8,
+  "action": "team",
+  "reason": "Size 14 is the first open degree. Pair an exhaustive search there with two tests that reach larger sizes: one retains every q-degree for a targeted family, and one retains every Schur target but tests only q=1.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Rectangular complementation can turn the existing degree-at-most-13 arrays into exact tests of individual Schur coefficients in larger degrees. Prioritize incomparable source shapes: their integral-form ratio has denominator factors, so positivity does not transfer automatically.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Size 14 is the first degree where a counterexample remains possible. Completing that degree tests every Schur target and every negative k; the rectangle sweep, despite reaching larger sizes, omitted targets longer than its rectangles.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The two-row family \u03bc=(2m+2,m+1) has three resonant cells at k=\u2212m. Earlier extraction missed Schur targets of length at least four. A two-variable Cauchy calculation can test every such target: the two-variable restriction is on the Macdonald source, not the Schur target.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The evidence favors Wilson\u2019s conjecture, but size 15 offers a specific untested case: at \u03bc=(6,4,3,2) and k=\u22121, seven factors in (1.1) vanish. This forces the diagonal Schur coefficient to vanish but leaves the signs of the strict lower coefficients open.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors Wilson\u2019s conjecture but does not prove it. Size 16 is the first degree not exhaustively covered. Testing it now leaves the final epoch for independent verification of any witness.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. The reported exact checks and proved cases cover every partition of size at most 16 for every negative integer k. Selected cases up to size 27 also yielded no negative Schur coefficient. This favors Wilson\u2019s conjecture but does not prove it in general."
  }
 ]

@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "The k=1 case follows from Gr\u00f6tzsch\u2019s theorem. For a graph of finite odd girth g\u22657, the strongest applicable test is k=(g\u22123)/2. Search three complementary families, allowing nonuniform vertex weights so that a small obstruction is not hidden by the rest of the graph.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The proposed unit-weight search for a repair with m<t cannot succeed: in fact m\u2265t+1. At the last replacement, the two new pentagons force a hit on their shared path or hits on two distinct spokes. Undo the replacement, discarding the path hits and projecting all spoke hits, if any, to one old edge incident with the replaced vertex. This still hits every old pentagon: one through that vertex either meets the projected edge or has a lift avoiding the shared path. Thus each reversal saves at least one hit, and the original C\u2085 needs one. A better search should allow nonuniform obstructions and both parities of subdivision.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The sharp examples miss by exactly one unit. Gluing at most 2k of them can turn that into a strict violation if the interface forces even one block below its independence maximum. This gives a precise obstruction to search for without guessing vertex weights.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 4,
+  "action": "extremes",
+  "reason": "The chain examples miss by one, but that arithmetic is not specific to chains. Any plane graph with f faces all of length 2k+3 has n=(2k+1)f/2+2 vertices. Since f is even, \u03b1=kf/2+1 misses by one, while \u03b1\u2264kf/2 certifies a counterexample with unit weights. A single parity test can search this threshold for every k\u22652 at once.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The pentagonal bipyramid\u2019s unit-weight census leaves open whether nonuniform weights give a violation. An exact coloring test needs only 128 variables, regardless of subdivision lengths, so this gap can be tested exhaustively for k=2 before moving to k=3.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At k=2, a triangular separator has a finite exact coloring signature. This lets one search nested contacts across several faces, starting with the remaining seven-vertex triangulations and then reusing the same states at greater depth.",
+  "confirmed": false,
+  "sandbox_runs": 53
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "At k=2, one finite-state search can test the pentagonal bipyramid, the new eight-vertex hexagonal bipyramid, and every larger rim. It can return the shortest failing rim rather than guessing a size cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "A cut-decomposition argument makes an all-k search finite on a new eight-vertex core: if its doubled-path family contains a counterexample, it contains one with k\u226417. This reaches beyond the tested bipyramids without guessing a cutoff or mistaking failure of an unscaled coloring for a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Two octahedra sharing a triangle give a nine-vertex core not settled by either octahedron\u2019s coloring test: both sides must extend the same boundary coloring. At k=2 this compatibility can be tested exactly for arbitrarily many pieces, without a size cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 66
+ },
+ {
+  "epoch": 10,
+  "action": "synth",
+  "reason": "At k=2, the rim search handled every bipyramid length, while the triangle-mask search handled arbitrary gluing depth. Neither tested whether octahedral disks attached to several faces of one rim can impose incompatible choices. Combining the searches tests all lengths and depths without a cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 111
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The k=2 test showed that H can be colored as a root, not which colorings it permits on a face shared with a parent. The existing 23 minimal boundary masks give a direct test of whether H adds any restriction at arbitrary gluing depth.",
+  "confirmed": false,
+  "sandbox_runs": 113
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "At k=2, nine-vertex 4-connected triangulations are the first unexhausted roots and cannot be split along a separating triangle. On each root, 512 linear inequalities suffice to search simultaneously for an admissible subdivision and a fractional-coloring obstruction, without enumerating every edge labeling.",
+  "confirmed": false,
+  "sandbox_runs": 116
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Test the hexagonal bipyramid B\u2086 for all k. Its k=2 case is settled, and a cut-decomposition argument reduces every larger k to k\u226417 on B\u2086 or a contraction. This gives a finite search for a fractional obstruction, not just a failed Kneser coloring.",
+  "confirmed": false,
+  "sandbox_runs": 119
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. Gr\u00f6tzsch\u2019s theorem settles k=1. For k\u22652, the sharpest family tested has exact fractional chromatic number (2k+1)/k \u2212 1/(kb), where b=ks+1, so it approaches the bound strictly from below. The evidence favors the conjecture but does not prove it."
+ }
+]

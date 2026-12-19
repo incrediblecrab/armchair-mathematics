@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (36,2,6), the rectangle search left one specific possibility open: within the same five-bit trace, a larger number of left omissions might permit more right inclusions. This can be tested exactly with only 5,184 cells before pruning.",
+  "hypothesis": {
+    "idea": "Partition the coordinates into L, D, R of sizes 5, 5, 26. A cell (a,Z,b) contains every set omitting exactly a points of L, having trace Z on D, and including exactly b points of R. Allow an arbitrary collection of (a,b) pairs for each Z, rather than a rectangle.",
+    "why": "The exact pairwise minimum intersection is max(0,5-a-a')+|Z∩Z'|+max(0,b+b'-26). The exact minimum number of points outside the union is max(0,a+a'-5)+5-|Z∪Z'|+max(0,26-b-b'). Thus extra left omissions can supply the union guarantee, and extra right inclusions can supply the intersection guarantee. Both effects are lost if the two guarantees are imposed separately.",
+    "compute": "Discard cells failing a self-test; join two cells by a conflict edge if the minima fall below 2 or 6, respectively. Weight each cell by C(5,a)C(26,b). Fix a triple K in D. The benchmark A consists of cells with a≤|Z∩K| and b≤11-|Z\\K|, of total weight 4,305,482,709. Search for compatible outside cells T with w(T)>w(N_A(T)), counting each deleted benchmark cell once. Pin a cell with a>|Z∩K|: the fixed-eight-block bound makes such a witness necessary. Bound each branch by a maximum-closure min-cut that ignores conflicts among remaining insertions but charges all forced deletions; if its optimizer contains a conflicting pair, branch on excluding either endpoint. For any positive gain, output T together with A\\N_A(T) and independently recompute the integer weight and both minima over every selected cell pair, including diagonals."
+  }
+}

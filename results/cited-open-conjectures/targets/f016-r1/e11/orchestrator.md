@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test Heisenberg graph polytopes whose fibers are zonotopes rather than margin sets. Their fixed-point series are polynomial in four independent edge lengths, so one exact calculation can test unbounded families at N=3 without interpolating lattice counts.",
+  "hypothesis": {
+    "idea": "Let G act on X=F₃² by (x,y)↦(x+a,y+bx+c). Choose a connected union E of its four nonloop directed-edge orbits. Give each chosen orbit O a positive integer length s_O. For e=(u,v), set b_e=s_O(e_v−e_u) and take P=conv{(e_e,0),(e_e,b_e):e∈E} in the integer affine lattice Σ_e a_e=1, Σ_x y_x=0. Test whether unequal orbit lengths make a linear-character multiplicity negative.",
+    "why": "At a g-fixed dilation point, the edge coordinates are constant on each edge cycle C. If their common value is n_C, averaging the segments over g shows that the fixed fiber is exactly the lattice zonotope Σ_C[0,n_C b_C], where b_C=Σ_{e∈C}b_e. Its lattice count retains the indices of the orbit-sum vectors; replacing them by primitive vectors would lose the length dependence being tested.",
+    "compute": "Write D_Y(g,q)=∏_{C on Y}(1−q^{|C|}). The fixed Ehrhart series is D_E(g,q)^(−1) times Σ_I ind(I)∏_{C∈I}q^{|C|}/(1−q^{|C|}), summed over linearly independent sets of b_C, with ind(I) their index in their saturated span and ind(∅)=1. Multiply by D_E(g,q³)D_X(g,q³)/(1−q³), then take the nine linear-character inner products. Each index is its unit-length value times ∏_{C∈I}s_{O(C)}, so keep the multiplicities symbolic. Nonnegative coefficients after s_O=1+u_O certify a whole orthant; a negative symbolic coefficient alone is not a witness. For any negative integer evaluation, verify the offending degree independently by enumerating fixed fibers and applying the exterior-power convolution."
+  }
+}

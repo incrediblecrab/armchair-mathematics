@@ -1,0 +1,28 @@
+/tmp/tmpitxpq517/a.cpp: In function ‘int ktt_shape(const int*, int, int)’:
+/tmp/tmpitxpq517/a.cpp:120:12: error: reference to ‘sample’ is ambiguous
+  120 |  std::fill(sample,sample+3,false);
+      |            ^~~~~~
+/tmp/tmpitxpq517/a.cpp:80:6: note: candidates are: ‘bool {anonymous}::sample [3]’
+   80 | bool sample[3];
+      |      ^~~~~~
+In file included from /usr/include/c++/15/algorithm:63,
+                 from /tmp/tmpitxpq517/a.cpp:2:
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note:                 ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpitxpq517/a.cpp:120:19: error: reference to ‘sample’ is ambiguous
+  120 |  std::fill(sample,sample+3,false);
+      |                   ^~~~~~
+/tmp/tmpitxpq517/a.cpp:80:6: note: candidates are: ‘bool {anonymous}::sample [3]’
+   80 | bool sample[3];
+      |      ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note:                 ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 244, in <module>
+    subprocess.run([shutil.which("g++") or "clang++","-O3","-std=c++17","-fvisibility=hidden",
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O3', '-std=c++17', '-fvisibility=hidden', '-shared', '-fPIC', '/tmp/tmpitxpq517/a.cpp', '-o', '/tmp/tmpitxpq517/a.so']' returned non-zero exit status 1.
+[exit 1]

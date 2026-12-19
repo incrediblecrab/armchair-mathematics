@@ -1,0 +1,10 @@
+REPORT: The hypothesis holds for the fixed left shore. **Every marked right disk with pairwise nonadjacent interior core vertices admits at least one of the 32 seam words**, with no bound on the number of hubs or private boundary vertices. The bound is sharp: each word is the sole survivor for some disk with exactly two independent hubs. This rules out the family as a source of counterexamples to Conjecture 1.4; it does not settle the conjecture.
+
+| Hub budget | Inclusion-minimal tables retained | Final rule images checked | Minimal root languages |
+|---|---:|---:|---|
+| At most two, tracking exact count | 6,759 | 71,182 | All 32 singletons at each of 0, 1, 2 hubs |
+| Unbounded | 3,772 | 29,397 | All 32 singletons; none empty |
+
+The closure used both root rules: split at a boundary triangle, or remove an interior hub’s wheel and recurse on its rim pockets. These exhaust the family because every neighbor of an interior hub is on the boundary. Tables retained colors and simultaneous open-neighbor masks for both endpoints and any open hub. Masks were united before testing a forgotten vertex at its final degree threshold. With boundary order and forbidden chords enforced, every final rule image contained a retained table of its type. Thus the absence of an empty root table applies at every recursion depth. An independent SAT reconstruction of the 32 uncapped root representatives accepted exactly **32 of 1,024** representative–word pairs, one per representative.
+
+A sharp 24-vertex example uses right boundary `012345670`. Put hub 10 on rim `(2,3,4,5)` and hub 11 on rim `(5,6,7,0,1,2)`, joining each hub to its entire rim. Mark exactly `(2,3,10)`, `(4,5,10)`, `(6,7,11)`, `(0,1,11)`, and `(2,5,11)`. Against the left shore the wheels separately permit 24 and 2 normalized words; their intersection is **`01232102`**. Projecting the unrestricted joined-graph SAT formula onto the seam gave exactly the 24 color permutations of that word. A witness colors vertices 0 through 11 by `012321020303` and every guard by its triangle’s missing fourth color.

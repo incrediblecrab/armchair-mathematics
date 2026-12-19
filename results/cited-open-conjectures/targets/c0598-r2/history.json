@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "The known upper bound for connected P_k-free graphs is k\u22122, so a counterexample must attain exactly k\u22122. Start with the smallest k not already settled in the literature; this also makes exact cop-game calculations cheapest.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The equality family has the required path bound but loses to a dominating triple. Test the gap from both directions: start with graphs where three cops lose and eliminate induced paths, or enforce path exclusion first and search for a robber strategy.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The last search found thousands of P\u2086-free graphs without a dominating triple, but even its strongest examples lost from an unexpected opening in two cop turns. Make survival against such openings a synthesis constraint rather than generating more graphs under the same weak filters.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Order 22 is the first unresolved case at k=6. The order-21 results suggest testing entrance types jointly: two mobile cops may win using several entrances even when no entrance alone suffices.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "Order 23 is the first size not excluded by the reported k=6 search. Splitting by maximum degree gives three exhaustive branches, two of which can reuse smaller residual catalogs.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test the order-23, \u0394=9 branch first. It reuses the 13-vertex residual catalog. A ninth entrance cannot undo a fixed-guard cop win, but the higher degree cap can admit layouts rejected at order 22.",
+  "confirmed": false,
+  "sandbox_runs": 57
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "At order 23, the remaining cases split into three independent branches. The disconnected branch has a short reduction to the reported degree-9 result, so only two branches need new enumeration.",
+  "confirmed": false,
+  "sandbox_runs": 61
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test all cuts of KG(7,3), not just the 16,384 symmetry-restricted ones. The original graph needs at least four cops, and both P\u2086-freeness and the absence of a dominating triple can be encoded exactly using only 34 free cut bits. No assumption that switching preserves cop number is needed.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "A retraction removes the disconnected residual cases at order 23 without enumeration. This leaves three disjoint searches, one of which can reuse the order-14 catalog.",
+  "confirmed": false,
+  "sandbox_runs": 71
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At order 23, the \u0394=8 branch reuses the order-14 residual search. With a cop fixed at g, adding entrances gives the cops more routes but gives a surviving robber no new moves. A winning partial layout can therefore rule out all its completions.",
+  "confirmed": false,
+  "sandbox_runs": 79
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "Only one branch remains at order 23 for k=6. It splits exhaustively by the maximum degree of the connected 15-vertex residual H: at most 5, exactly 6, or exactly 7.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The order-14 catalog gives a symmetry-free route through the entire \u0394(H)\u22645 branch at order 23. Every connected 15-vertex residual has a vertex whose deletion leaves it connected; the parent need not resist two cops.",
+  "confirmed": false,
+  "sandbox_runs": 87
+ },
+ {
+  "epoch": 13,
+  "action": "team",
+  "reason": "The last open branch at k=6, n=23 splits into exactly three cases. Choose h of maximum degree d in H and let m count its neighbors in N(g). Since d+m\u22647, the possible (d,m) are (7,0), (6,0), and (6,1). Assign one case to each search.",
+  "confirmed": false,
+  "sandbox_runs": 90
+ },
+ {
+  "epoch": 14,
+  "action": "synth",
+  "reason": "No counterexample has emerged. The three remaining order-23 cases at k=6 share a useful constraint: fixing cops at g and h confines a surviving robber to seven or eight vertices. This permits pruning before either neighborhood is fully constructed, without assuming the robber\u2019s component contains a C\u2086.",
+  "confirmed": false,
+  "sandbox_runs": 134
+ }
+]

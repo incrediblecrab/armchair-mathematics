@@ -1,0 +1,57 @@
+In file included from /usr/include/c++/15/bits/stl_algobase.h:71,
+                 from /usr/include/c++/15/algorithm:62,
+                 from /tmp/tmpx5neva7v/test.cpp:2:
+/usr/include/c++/15/bits/predefined_ops.h: In instantiation of ‘constexpr bool __gnu_cxx::__ops::_Iter_comp_iter<_Compare>::operator()(_Iterator1, _Iterator2) [with _Iterator1 = int; _Iterator2 = int; _Compare = __int128 unsigned*]’:
+/usr/include/c++/15/bits/stl_algobase.h:2167:22:   required from ‘_ForwardIterator1 std::__search(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2, _ForwardIterator2, _BinaryPredicate) [with _ForwardIterator1 = int; _ForwardIterator2 = int; _BinaryPredicate = __gnu_cxx::__ops::_Iter_comp_iter<__int128 unsigned*>]’
+ 2167 |           while (__predicate(__current, __p))
+      |                  ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/stl_algobase.h:2289:27:   required from ‘_ForwardIterator1 std::search(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2, _ForwardIterator2, _BinaryPredicate) [with _ForwardIterator1 = int; _ForwardIterator2 = int; _BinaryPredicate = __int128 unsigned*]’
+ 2289 |       return std::__search(__first1, __last1, __first2, __last2,
+      |              ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2290 |                            __gnu_cxx::__ops::__iter_comp_iter(__predicate));
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpx5neva7v/test.cpp:135:18:   required from here
+  135 |     return search(0,b,ex,0,dom);
+      |            ~~~~~~^~~~~~~~~~~~~~
+/usr/include/c++/15/bits/predefined_ops.h:158:31: error: invalid type argument of unary ‘*’ (have ‘int’)
+  158 |         { return bool(_M_comp(*__it1, *__it2)); }
+      |                               ^~~~~~
+/usr/include/c++/15/bits/predefined_ops.h:158:39: error: invalid type argument of unary ‘*’ (have ‘int’)
+  158 |         { return bool(_M_comp(*__it1, *__it2)); }
+      |                                       ^~~~~~
+/usr/include/c++/15/bits/predefined_ops.h:158:30: error: expression cannot be used as a function
+  158 |         { return bool(_M_comp(*__it1, *__it2)); }
+      |                       ~~~~~~~^~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/predefined_ops.h: In instantiation of ‘bool __gnu_cxx::__ops::_Iter_comp_to_iter<_Compare, _Iterator1>::operator()(_Iterator2) [with _Iterator2 = int; _Compare = __int128 unsigned*; _Iterator1 = int]’:
+/usr/include/c++/15/bits/stl_algobase.h:2095:42:   required from ‘_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = int; _Predicate = __gnu_cxx::__ops::_Iter_comp_to_iter<__int128 unsigned*, int>]’
+ 2095 |       while (__first != __last && !__pred(__first))
+      |                                    ~~~~~~^~~~~~~~~
+/usr/include/c++/15/bits/stl_algobase.h:2147:23:   required from ‘_ForwardIterator1 std::__search(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2, _ForwardIterator2, _BinaryPredicate) [with _ForwardIterator1 = int; _ForwardIterator2 = int; _BinaryPredicate = __gnu_cxx::__ops::_Iter_comp_iter<__int128 unsigned*>]’
+ 2147 |         return std::__find_if(__first1, __last1,
+      |                ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+ 2148 |                 __gnu_cxx::__ops::__iter_comp_iter(__predicate, __first2));
+      |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/stl_algobase.h:2289:27:   required from ‘_ForwardIterator1 std::search(_ForwardIterator1, _ForwardIterator1, _ForwardIterator2, _ForwardIterator2, _BinaryPredicate) [with _ForwardIterator1 = int; _ForwardIterator2 = int; _BinaryPredicate = __int128 unsigned*]’
+ 2289 |       return std::__search(__first1, __last1, __first2, __last2,
+      |              ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 2290 |                            __gnu_cxx::__ops::__iter_comp_iter(__predicate));
+      |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpx5neva7v/test.cpp:135:18:   required from here
+  135 |     return search(0,b,ex,0,dom);
+      |            ~~~~~~^~~~~~~~~~~~~~
+/usr/include/c++/15/bits/predefined_ops.h:368:31: error: invalid type argument of unary ‘*’ (have ‘int’)
+  368 |         { return bool(_M_comp(*__it2, *_M_it1)); }
+      |                               ^~~~~~
+/usr/include/c++/15/bits/predefined_ops.h:368:39: error: invalid type argument of unary ‘*’ (have ‘int’)
+  368 |         { return bool(_M_comp(*__it2, *_M_it1)); }
+      |                                       ^~~~~~~
+/usr/include/c++/15/bits/predefined_ops.h:368:30: error: expression cannot be used as a function
+  368 |         { return bool(_M_comp(*__it2, *_M_it1)); }
+      |                       ~~~~~~~^~~~~~~~~~~~~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 365, in <module>
+    subprocess.run(["g++","-O3","-std=c++17",str(path),"-o",str(exe)],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-O3', '-std=c++17', '/tmp/tmpx5neva7v/test.cpp', '-o', '/tmp/tmpx5neva7v/test']' returned non-zero exit status 1.
+[exit 1]

@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample was found. The two-twist construction is ruled out for every \(r\equiv1\pmod3\)**, including all proposed ranks \(r=9a+7\). Here \(T=D(C_3^r)=2r+1\) and \(k=T/3\), so a counterexample would require \(N_T(S)=0\) at length \(T+D(G)-1=4r+1\).
+
+The exact computation fixed the mark flag \(\epsilon\) and total twist residue \(t\). At site \(i\), it kept precisely the choices \(p\in\{0,1,2\}\), \(x,y\in\{0,1\}\) satisfying \(p-x-y+tv_i+\epsilon h_i=0\bmod3\), recording length \(p+x+y\) and residue \(\alpha_i x+\beta_i y\bmod3\). Reaching \((T-\epsilon,t)\) is equivalent to a positive indexed subsequence count in that branch. At rank 7, **881 of 346,104** unmarked type histograms avoided a 15-term zero sum, but **all 2,187 marks worked for every one**.
+
+The all-rank conclusion uses two exact reductions. A partial histogram reaching all three twist residues at the required length in one branch stays successful under extension: each added site can supply two letters with any prescribed private residue. Also, a triple supplying length six and residue zero in every viable branch lifts any witness from rank \(r-3\); the \((\epsilon,t)=(0,0)\) branch is impossible by parity. Among the 54 coordinate types up to twist interchange, the computation found 22,848 such neutral triples. After neutral-triple and full-residue pruning, no histogram survived past eight sites. The remaining 54, 3,410, and 1,512 histograms at ranks 1, 4, and 7 respectively all had witnesses.
+
+The variable-multiplicity family was also ruled out exhaustively at ranks **7 and 16**, and at **25** with four terms per site. The shared-\(f\) family was ruled out at ranks **7, 10, 16, and 19**. These results are consistent with the conjecture: the two-twist route is closed, while the other two exclusions are limited to the stated ranks.

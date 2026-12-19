@@ -1,0 +1,26 @@
+Graph verified. Edge-subgroup orbit lengths/options: [(1, 1), (1, 1), (315, 2), (100, 1), (1050, 2), (315, 2)] edge exchange: True
+Base lengths: [0, 1, 2, 3, 4, 5] [1782, 416, 315, 80, 8, 3]
+In file included from /usr/include/c++/15/bits/stl_pair.h:62,
+                 from /usr/include/c++/15/bits/stl_algobase.h:64,
+                 from /usr/include/c++/15/vector:64,
+                 from /tmp/tmpiun4286g/calc.cpp:3:
+/usr/include/c++/15/bits/utility.h: In instantiation of ‘constexpr const std::size_t std::tuple_size_v<int>’:
+/usr/include/c++/15/tuple:2934:24:   required from ‘constexpr decltype(auto) std::apply(_Fn&&, _Tuple&&) [with _Fn = short unsigned int&; _Tuple = int]’
+ 2934 |         = make_index_sequence<tuple_size_v<remove_reference_t<_Tuple>>>;
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpiun4286g/calc.cpp:58:32:   required from here
+   58 |    for(int x=0;x<n;x++)if(apply(p[x],L-1)!=q[apply(x,L-1)])return false;
+      |                           ~~~~~^~~~~~~~~~
+/usr/include/c++/15/bits/utility.h:77:61: error: incomplete type ‘std::tuple_size<int>’ used in nested name specifier
+   77 |     inline constexpr size_t tuple_size_v = tuple_size<_Tp>::value;
+      |                                                             ^~~~~
+/tmp/tmpiun4286g/calc.cpp:68:16: warning: declaration of ‘int conj(P*, P*)’ conflicts with built-in declaration ‘__complex__ double conj(__complex__ double)’ [-Wbuiltin-declaration-mismatch]
+   68 | extern "C" int conj(P*a,P*b){
+      |                ^~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 309, in <module>
+    subprocess.run(["c++","-O3","-std=c++17","-shared","-fPIC",str(root/"calc.cpp"),
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['c++', '-O3', '-std=c++17', '-shared', '-fPIC', '/tmp/tmpiun4286g/calc.cpp', '-o', '/tmp/tmpiun4286g/calc.so']' returned non-zero exit status 1.
+[exit 1]

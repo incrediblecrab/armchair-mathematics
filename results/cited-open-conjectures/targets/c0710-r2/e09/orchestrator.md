@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A seven-bit projection argument could reduce the eight-prime cap from (2H)^3 to 2H: at the two target lengths, the largest weight would be at most 112 or 138. The key combinatorial claim can be checked exactly before enumerating any steps.",
+  "hypothesis": {
+    "idea": "Fold 13 roots to fix the heaviest sign, and color each seven-bit suffix by whether its root was negated. Seek a same-color pair with differing-coordinate set E, of size at most four, and a distinct pair of roots whose suffixes agree on E. Writing W_E for the product of the weights in E, the positive pair forces R ≥ bP/W_E, while the folded pair has signed difference z = m b w₁ W_E. Thus m w₁ ≤ 2H.",
+    "why": "If any same-color pair differs in at most three bits, projection onto E must collide because 13 > 2³. Otherwise take seven roots of one color. Their 21 distances sum to at least 84 and at most 7·12 = 84, so every distance is four. Complement each column to have three ones. Each row then has weight three, and every two rows intersect once: the seven rows are the lines of the Fano plane. Only this one configuration needs a collision check.",
+    "compute": "For the canonical seven Fano lines, form all pairwise difference sets E. Enumerate the 128 suffixes, retaining possible extra words only if their projections on every E differ from those of all seven lines. Check exactly whether six extras can coexist with pairwise distinct projections on every E; repeated suffixes already give a collision. If six cannot coexist, enumerate eight-prime steps with w₁ ≤ 2H, subsets E of size at most four, and m ≤ floor(2H/w₁), pruning when (bP/W_E)² > Hq. Reconstruct seed roots from z and gq/z for 1 ≤ g ≤ H, then count squares exactly in containing windows at H = 56 and 69. A win requires 13 and 14 squares, respectively."
+  }
+}

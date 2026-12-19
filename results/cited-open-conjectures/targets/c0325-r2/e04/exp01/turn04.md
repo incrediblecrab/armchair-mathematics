@@ -1,0 +1,6 @@
+REPORT:
+No real \((1,5,5)\) arrangement satisfies the stated witness condition. **This counterexample search is exhausted:** no admissible sweep completes, so there are no chamber histograms or joins to test. The general nice-partition question remains unresolved.
+
+The exact enumeration gave six one-color incidence profiles up to relabeling. At each finite same-color vertex, niceness forces exactly one opposite-color line through the vertex. Each line must also pass through a crossing of at least two opposite-color lines, so at most three of its five opposite-color incidences remain for its own same-color vertices. Enforcing these constraints, pair uniqueness, and the full-arrangement Melchior inequality left just three incidence orbits.
+
+**All three have the same exact obstruction:** a nonpencil nine-line restriction with \(t_2=3,\ t_3=7,\ t_4=2\) and no higher multiplicities. Melchior requires \(t_2\ge 3+t_4=5\), but there are only three double points. Independently, the sweep enumeration checked all \(241{,}920\), \(161{,}280\), and \(60{,}480\) initial orders for the three representatives. They reached at most \(3\) of \(11\), \(4\) of \(11\), and \(4\) of \(12\) required events, respectively.

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The alternating-mark result excludes collisions, and its positive-residue assumption excludes empty columns. A second row of degree two tests both effects in one family: the mixed operator deleting two marks sees only collisions, while residues 0 and 1 impose different placement constraints.",
+  "hypothesis": {
+    "idea": "Search two-row blocks for n=4, then n=5, with second-row degree 2 and ordered residues containing 0 or 1. Start with m=127 and residues (0,0,1,7) and (0,1,3,11), then vary the residue profiles. Look for a strict rank increase, not merely a classical harmonic that changes with q.",
+    "why": "For a placement c of the two marks, the column totals are r_j+m b_j, and feasibility is exactly b_j≥1 when c_j>r_j. Shifting those b_j down by one identifies the classical pure equations with the ordinary S_n harmonic equations in degree B−#{j:c_j>r_j}, where B=Σb_j. Thus B≤binom(n,2)+2 exhausts every possible classical survivor. The two degrees above binom(n,2) specifically isolate boundary effects.",
+    "compute": "Sweep B downward from binom(n,2)+2, using multidegree (Σr_j+mB−2,2). In divided powers, index columns by feasible (b,c) with |b|=B and |c|=2. For 1≤k≤B and 0≤t≤2, each feasible residual (a,z) with |a|=B−k and |z|=2−t gives a row with entry 1+q(r_j+m a_j) at (a+k e_j,z+t e_j), summed over j. Compute the exact classical rank R by restricting the t=1,2 equations to the shifted pure kernels. Screen the full stack at q=1 modulo 101; residues in [2,102] sample every residue modulo 101 without changing the classical placement constraints. On a jump, retain the explicit parameters and pivot rows and columns of an (R+1)-minor with nonzero determinant modulo 101. That minor and the exact classical rank certify a formal dimension loss."
+  }
+}

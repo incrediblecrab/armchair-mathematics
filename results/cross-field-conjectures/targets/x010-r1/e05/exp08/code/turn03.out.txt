@@ -1,0 +1,15 @@
+k -1 order a 0u Z b 1e c 2e 2f 2v 2a 2b d 3b W e 4u f 5b 5c 5v 5d 5e
+vertex 0 masses a,b,e,f cables a:e,a:f,b:e,b:f,e:f upper ([], ['a', 'b', 'e'], np.int64(0))
+vertex 1 masses a,b,c,d,f cables a:b,a:f,b:d,b:f,b:1e,c:d,c:1e upper ([('b', 'e')], ['a', 'b', 'd', 'e'], np.int64(0))
+vertex 2 masses a,c,d,f cables a:c,a:f,c:d,d:f upper ([], ['a', 'c', 'd'], np.int64(0))
+k 0 order a 0u Z b c 2e 2f 2v 2a 2b d 3b W e 4u f 5b 5c 5v 5d 5e
+vertex 0 masses a,b,e,f cables a:e,a:f,b:e,e:f upper ([], ['a', 'b', 'e'], np.int64(0))
+vertex 1 masses a,b,c,d,f cables a:b,a:f,b:c,b:d,b:f,c:d upper ([('b', '3b')], ['a', 'b', 'd', 'f'], np.int64(0))
+vertex 2 masses a,c,d,f cables a:d,a:f,c:d,c:f upper ([], ['a', 'c', 'd'], np.int64(0))
+k 1 order a 0u Z 0e b c 2e 2f 2v 2a 2b d 3b W e 4u f 5b 5c 5v 5d 5e
+vertex 0 masses a,e,f,0e cables a:e,a:f,e:f,e:0e upper ([('e', 'Z'), ('e', '0e')], ['a', 'b', 'f', 'e', 'Z'], np.int64(0))
+vertex 1 masses a,b,e,f,3b cables a:e,a:f,b:e,b:3b,e:f upper ([('b', '3b'), ('e', 'Z'), ('e', '0e')], ['a', 'b', 'd', 'e', 'Z', 'f'], np.int64(0))
+vertex 2 masses a,b,c,d,e,f cables a:e,a:f,b:c,b:d,b:e,c:d,e:f upper ([('b', '3b'), ('e', 'Z')], ['a', 'b', 'd', 'e', 'f'], np.int64(0))
+vertex 3 masses a,b,c,d,f cables a:f,a:0e,b:c,b:d,b:f,b:0e,c:d upper ([('b', '3b')], ['a', 'b', 'd', 'f'], np.int64(0))
+vertex 4 masses a,c,d,f cables a:c,a:f,c:d,d:f upper ([], ['a', 'c', 'd'], np.int64(0))
+[exit 0]

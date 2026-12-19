@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "At (ν,k)=(20,5), three parallel searches can target the complementary unmatchable halves directly. If each half consists of two odd components, their sizes must be 3+7 or 5+5. In all three pairings, the degree budget forces a cross edge with at most two common complement-neighbors, giving a short, exhaustive witness test.",
+  "hypothesis": {
+    "idea": "No graph with these paired halves and δ≥12 is minimally 5-extendable. Assign one pairing to each search. Verify the boundary-order characterization of non-10-factor-critical 5-extendable graphs before treating the three pairings as exhaustive beyond this class.",
+    "why": "In H=G̅, a vertex in a component of size a has at most a−3 neighbors beyond the mandatory opposite component of its half. For (3+7,3+7), vertices in opposite triples have disjoint H-neighborhoods. For (3+7,5+5), every vertex opposite the triple shares at most two H-neighbors with a triple vertex. For (5+5,5+5), at least 80 cross pairs are G-edges, while the sum of common-H-neighbor counts over all cross pairs is at most 200: each vertex contributes d_inside·d_cross≤10. Thus some cross G-edge has count at most two.",
+    "compute": "Root at such an edge xy. With a maximal Tutte barrier, H+xy must contain K3,7 or K5,5 across xy, or K1,1,i,6−i with i=1 or 3 and xy between the last two parts. In the last case the singleton helpers are adjacent degree-seven vertices with identical closed H-neighborhoods. Enumerate placements into the four component cells, rejecting degree overflow. In the mixed pairing, test all ten vertices opposite the triple: each helper pair in the seven-cell can serve at most three of them, and distinct used pairs must be disjoint. In the double-triple pairing, propagate the first witness and test a second cross edge rather than stopping at a feasible placement. Apply the exact matching-count test to any surviving graph."
+  }
+}

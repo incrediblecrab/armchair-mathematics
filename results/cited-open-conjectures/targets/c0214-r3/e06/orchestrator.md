@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target shapes with at least three diagonal cells. A path-determinant expansion suggests that, regardless of how many diagonal cells there are, only one correction can overturn an explicit positive baseline. This gives a sign target rather than another search for small slopes.",
+  "hypothesis": {
+    "idea": "For a connected shape with no empty rows, put r=ℓ(μ), s=ℓ(λ), k=s−r≥3. The proposed slope formula is F′(0)=r!(λ₁−r−1)!/λ₁! + Q, where Q comes solely from pairs of free path starts. Test whether asymmetric row overlaps can drive Q below the negative of that baseline.",
+    "why": "In the row-path determinant, fixed row i has entry binom(λⱼ−μᵢ+t+j−i−1,λⱼ−μᵢ), zero for negative lower index. The k free rows are chosen in decreasing order from v(z)ⱼ=binom(λⱼ−1+z+j−s,λⱼ−1), 0≤z≤t+k−2. Split off the k−1 base indices 0,…,k−2. For the t extra indices, the decreasing exterior product of (1+v(z)) equals exp(V+D), where V=Σv(z) and D=Σ_{z>w}v(z)∧v(w). Both polynomial sums vanish at t=0, so terms using three or more extra starts have zero derivative. One extra start gives the stated baseline by unit triangular pivots; two give Q.",
+    "compute": "Verify the path encoding and slope identity against known exact slopes first. Compute Q by omitting each base index in turn, inserting the two extra rows in decreasing order, and differentiating their double sum exactly in the binomial basis. Search k=3,…,8, prioritizing last-row lengths m≥3: build λ upward from m with successive drops in {1,p}, and take μᵢ=λᵢ−p for i≤r, with p=3,…,6 and μᵣ>0. This permits one-column and p-column overlaps in either order. Rank by Q/baseline; only a ratio below −1 qualifies, and any hit must be independently certified from its explicit endpoints by the alternating strict-chain sum."
+  }
+}

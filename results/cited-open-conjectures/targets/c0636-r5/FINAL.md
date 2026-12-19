@@ -1,0 +1,16 @@
+NO COUNTEREXAMPLE CONFIRMED: 4 epochs, 8 sandbox runs.
+
+LOG:
+Verdict: No report gives a counterexample. The reported exact checks cover every degree for n=1,…,80: the paper reports n≤60, an earlier scan covers n=61, and the latest full scan covers n=62,…,80. The evidence favors the conjecture; it does not prove nonnegativity for all n.
+
+Established for every n: Put m=5n, a=2m−1, b=3m−1, D=5m²−5m+4, and C(t)=[q^t]Pₙ. Reciprocity of the defining product gives C(t)=C(D−t), so only t≤D/2 matters. The Gaussian polynomial starts 1+q, and a,b>1, hence C(1)=1−2=−1. Reciprocity gives C(D−1)=−1 exactly as well. A counterexample must therefore have C(t)<0 at a lower-half degree t≠1.
+
+Strongest finite evidence: For n=62,…,80, the scan covered exactly Σₙ(D/2+1)=6,005,007 lower-half coefficients. Both C(t) and h(t)=[q^t](1−qᵇ)Pₙ equaled −1 at t=1, vanished exactly at 3,5,7, and were positive elsewhere on the lower half. At n=61 the same pattern was found for C through D/2=231802, giving its second −1 at 463603. No stronger zero pattern is asserted here for n≤60.
+
+Reproducible exact method: Let g(t)=[q^t][6m choose m]q, Δg(t)=g(t)−g(t−1), and use zero for negative indices. Start with x[0]=1 and other entries zero. For j=1,…,m add x[i−j] to x[i] in ascending degree; for d=5m+1,…,6m subtract x[i−d] from x[i] in descending degree. This gives g from the defining product. Then h(t)=Δ²g(t)+h(t−a) and C(t)=h(t)+C(t−b). The scan used integer arithmetic and checked the reflected Gaussian coefficient sum against binom(6m,m).
+
+Proof target: It suffices that h(t)≥0 for 0≤t≤D/2 except at 1, and that h(b+1)≥1. Indeed, any sum C(t)=Σⱼ₌₀^⌊t/b⌋ h(t−jb) containing h(1), other than C(1), also contains h(b+1). The latter increased strictly across n=62,…,80 from 2289324392858396250454739964. This compensation term has a simpler exact formula: if pₘ(t)=[q^t]∏ⱼ₌₁ᵐ(1−qʲ)⁻¹, then h(b+1)=Δ²pₘ(3m)+Δ²pₘ(m+1), since b+1=3m<5m+1 and 2a>3m. A negative h away from 1 would refute the stronger proof target, not necessarily the conjecture.
+
+Dead ends: Splitting numerator selections by parity gives C=E−O. At t=20m+9, one below the first possible four-power sum, C was positive for n=61,…,120 and 150,200,300,450,600; even the closest case had floor(E/O)=3616043164. A cancellation-targeted search reached n=61, t=231635 with 193633≤10⁵⁹C/E<193634: extreme relative cancellation, but an exactly positive coefficient. Negative raw curvature is likewise not a certificate, since C(t)=Σᵢ,ⱼ≥₀ Δ²g(t−ai−bj). At n=61, Δ²g was negative at 7675 of 16089 scanned near-center degrees. Nevertheless all 143169 near-center C values scanned across n=4,61,62,63,64,65,80,100 were positive. The ratio of negative curvature magnitude to positive mass peaked at the midpoint in each scan; its largest observed value, at n=100, t=623752, had floor(10⁹ times ratio)=175332089, below the sign-reversal threshold of 10⁹ on that scale.
+
+Next directions: Resume full lower-half scans at n=81, tracking h and C separately. For a direct proof, group the curvature sum by ℓ=2i+3j. Within each group i+j runs once from ceil(ℓ/3) to floor(ℓ/2), so the group telescopes to Δg(t−mℓ+floor(ℓ/2))−Δg(t−mℓ+ceil(ℓ/3)−1). Bounding the sum of these endpoint differences avoids the disproved requirement of termwise nonnegative curvature.

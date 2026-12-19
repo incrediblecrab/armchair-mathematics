@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Epoch 8 fixed the pinned slopes before optimizing the Bell matrix. At quadratic order those slopes can instead be optimized exactly, leaving two independent searches over free settings. This tests whether any slopes beat CHSH on a given equality face, rather than whether a sampled list does.",
+  "hypothesis": {
+    "idea": "Search rank-one equality faces with three or four pinned settings per party and arbitrarily many free settings. Look for a strictly positive optimized quadratic coefficient; it would imply a violation at sufficiently small finite tilt.",
+    "why": "Flip pinned signs to +1 and normalize β_C=1. Equality for every completion of the free signs forces M=[P R; S 0], with 1ᵀP1=1, 1ᵀR=0 and S1=0. Use W(t)=diag(1,t)/√(1+t²). For free Bob vectors (b_j,y_j), define F(d,R;b,y)=Σ_i (Ry)_i²/(d_i+(Rb)_i), with d=P1. The pinned Alice slope p_i contributes p_i(Ry)_i−p_i²(d_i+(Rb)_i)/2, so completing the square eliminates it exactly. The transpose gives the independent Bob term. Thus twice the best t² coefficient is max F(P1,R)+max F(Pᵀ1,Sᵀ)−1, each maximum over its own unit-circle settings. Use interior free biases; a zero denominator there forces the corresponding coupling row to vanish.",
+    "compute": "Start with 3×3 pinned cores, then 3×4 and 4×4. Split R columns and S rows along sign-arrangement rays restricted to 1⊥; for three pins these are just ±(e_i−e_j). Impose the exact classical constraints sᵀPt+‖Rᵀs‖₁+‖St‖₁≤1 for all pinned signs. Search vertices of this polytope: for fixed free vectors the score is convex in the coefficients by quadratic-over-linear convexity. Optimize the two free-vector terms separately. If their sum exceeds 1, recover the maximizing slopes, choose rational unit vectors by circle parametrization at decreasing dyadic tilts, and report only a finite witness with enumerated β_C and exact ‖UᵀMV‖_F²>β_C²."
+  }
+}

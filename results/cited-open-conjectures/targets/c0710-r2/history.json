@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "The tight cases are the lengths just before the benchmark gains its kth square. Searching for a shorter span of k squares tests every offset for a given step without guessing a or sampling N.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "A 13-square window of span at most 56 must contain a pair of squares at most four indices apart. Factoring their difference makes it possible to search every residue and translate for each tested step without scanning a full root period.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "A 13-square window of span at most 56 must contain five squares in span at most 18: the three spans from square 1 to 5, 5 to 9, and 9 to 13 sum to at most 56. This gives a finite set of offset patterns to test without bounding the step or start.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The apparent bottleneck support S contains {0,14,42,56} = 14\u00b7{0,1,3,4}. This gives a four-offset obstruction independent of the unresolved five-offset pattern P. The same test can be applied to every surviving support, not just S.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Eight indices of the surviving support S form four pairs summing to 59: (3,56), (8,51), (17,42), and (24,35). This gives an exact compatibility test involving six or eight indices at once, beyond what the individual quadruple witnesses establish.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test both N=57 and N=70 for every primitive step with at most five distinct prime factors, without imposing a step-size cutoff. A negative result would force any counterexample at either target to use at least six distinct primes.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Complete the six-prime search at N=57 and N=70. Accounting for the parity of the roots reduces the upper bound on every odd prime power from 4H to H, and leaves at most eight root-difference multipliers per step.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Folding root labels by sign improves the seven-prime cap from H\u00b3 to 2H. It also bounds the seed multiplier by \u230a2H/w\u2081\u230b, giving a finite search at N=57 and N=70 without an arbitrary step cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A seven-bit projection argument could reduce the eight-prime cap from (2H)^3 to 2H: at the two target lengths, the largest weight would be at most 112 or 138. The key combinatorial claim can be checked exactly before enumerating any steps.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The nine-prime collision test has an exact symmetry reduction. Among seven majority-color suffixes, distance at most three forces a projection collision because 13 > 2\u00b3. Their total pairwise distance is at most 8\u00b712 = 96 < 5\u00b721, so any obstruction has a majority pair at distance exactly four. Fixing that pair removes most of the search symmetry.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "A rank bound on the nine sign coordinates reduces the smallest weight t from the fallback cap 4H\u00b3 to at most 25 for H=56 and 21 for H=69. This makes the nine-prime divisor search worth running without assuming the disproved coloring lemma.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "At ten prime factors, one can omit at most one prime power rather than the two proposed in the log. This gives a smaller divisor search at both target lengths without weakening the certificate.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Test eleven factors at N=70 first: its product cap is tighter than at N=57. A five-bit counting argument reduces the divisor search to omissions with product t no larger than the heaviest weight w. No counterexample is known from the reported searches.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the eleven-factor search at N=70 does not exclude a counterexample at N=57: thirteen squares would tie the former benchmark and beat the latter.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ }
+]

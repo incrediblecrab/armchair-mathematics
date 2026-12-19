@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with three complementary searches: test whether the Petersen obstruction survives a local modification, whether colourable fragments become incompatible when joined, and whether an obstruction occurs among small graphs with neither feature.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The bridge search found compatible endpoint colours for every tested lobe. A cut with several edges tests something the bridge search could not: whether one colouring can satisfy all attachments simultaneously.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The bridge search found profiles that always fit across one edge. A three-edge cut tests whether the same colouring can satisfy all three attachments at once. Exact port profiles make this test reusable across many joins.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Test rings of two-port lobes. Compatible pairs need not admit a colouring around a whole ring, and an exact profile calculation can test rings of arbitrary length without enumerating every graph separately.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The ring calculation exhausted all lengths but only nine bases. Transfer containment gives an exact way to screen new lobes before searching more rings.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The three-port search tested two lobes joined to each other. It did not test whether a lobe can satisfy three different neighbours simultaneously. A branching network tests that constraint without extending the exhausted two-port ring search.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Contracting disjoint pentagons puts Petersen and the tested K6 family at opposite extremes: Petersen has five parallel links between two pentagons, while K6 has one link per pair. Four pentagons give a small exhaustive test of the intermediate regime.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Deleting two adjacent vertices from Petersen leaves a four-port core with a known incompatible cap: the deleted edge and its endpoints. Earlier searches attached this core to Petersen-derived hosts. Testing unrelated caps asks directly whether any larger graph preserves the incompatibility.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 9,
+  "action": "synth",
+  "reason": "The sharp cap leaves 20 of 108 Petersen-core colourings. Test whether placing two such caps in series eliminates all survivors. The earlier ring search joined blocks by one edge at a time; a two-edge join couples the port choices.",
+  "confirmed": false,
+  "sandbox_runs": 85
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The earlier noncyclic three-sheet search varied only Petersen seams that left the four-port core intact. Varying all six independent edges tests whether disrupting that core can preserve the obstruction. The search is small enough to exhaust.",
+  "confirmed": false,
+  "sandbox_runs": 86
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The sharp cap leaves only 20 of the 108 Petersen-core colourings. Search directly for a larger cap that eliminates all 108, rather than enumerating larger cubic graphs and cutting them afterward.",
+  "confirmed": false,
+  "sandbox_runs": 91
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "A lobe can be compatible across a single bridge yet forbid both high colours at its external neighbour. Three copies of such a lobe, one attached to each vertex of a triangle, would give a counterexample: the triangle would have only two independent-set colours available.",
+  "confirmed": false,
+  "sandbox_runs": 96
+ },
+ {
+  "epoch": 13,
+  "action": "extremes",
+  "reason": "The cap census tested millions of joins but did not establish a minimum order for a counterexample. An exhaustive small-order search can either find the smallest obstruction or give a lower bound that applies to all connected subcubic graphs, not just cubic graphs.",
+  "confirmed": false,
+  "sandbox_runs": 101
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "Petersen is the only certified failure, and it is excluded. All 36,658,743 order-18 cap joins admitted colourings, and even the 522-vertex graph that forces at least 38 radius-3 vertices has a colouring with exactly 38. The evidence favours colourability but does not settle the question."
+ }
+]

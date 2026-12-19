@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The even quartic result gives a way to test two more infinite families. In parallel, test higher-degree slices directly so that a failure of a separator or of whole-polynomial stability is not mistaken for a counterexample.",
+  "hypothesis": {
+    "idea": "Test three hypotheses: odd quartics admit a universal separator; even sextics admit two universal separators; and adjacent slices of reachable words interlace beyond the exhaustively certified range.",
+    "why": "For a reciprocal slice of degree 2k, write S(t)=t^k Q(t+1/t). Partial γ-positivity gives Q(−2)≥0, so one interior sign for quartics or two for sextics can locate every root of Q in (−∞,−2]. Adjacent-slice interlacing is a separate, stronger prediction of reachable stability and can be tested without computing a pencil discriminant.",
+    "compute": "1. For odd quartics test Q(−8)=62A−8B+C using the raw coefficients of yz⁹, y³z⁷, y⁵z⁵ at x=1. If −8 fails, intersect the exact intervals where Q≤0 for the tested words before choosing another separator. Certify a surviving separator on the weight-10 suffix states. 2. For even sextics form Q(v)=A(v³−3v)+B(v²−2)+Cv+D. Use exact root isolation on small words to seek rational a<b<−2 with Q(a)≥0≥Q(b) uniformly, then test both functionals on weight-12 suffix states. In both suffix searches, prune a branch once its row has the required sign on every compatible state: prepending a nonnegative block transfer preserves that sign. 3. Starting at N=13, test consecutive nonzero slices of adjacent indices by exact interlacing checks, accounting for shared roots. At the first failure, Sturm-count both slices and all slices after appending one block of size 1 through 8. Report a counterexample only with the ordered word, index, exact coefficients, and a real-root count with multiplicity strictly below the degree."
+  }
+}

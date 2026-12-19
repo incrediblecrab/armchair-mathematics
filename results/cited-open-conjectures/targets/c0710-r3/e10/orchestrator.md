@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At N=100, the height-free result stops at eight odd prime factors. A parity argument extends the finite reconstruction to nine: it guarantees a nondegenerate pair equation without bounding q.",
+  "hypothesis": {
+    "idea": "Test whether every primitive q=8P with P odd and exactly nine distinct prime factors has at most 16 hits in 100 terms. Fix 17 putative positive roots. For each split P=AB into five and four prime powers, respectively, two roots agree up to sign modulo A, and two agree modulo B: each partition has at most 16 classes. Thus obtain u=2Ak as a positive root difference or sum, and w=2Bl as a positive root difference.",
+    "why": "The only identically zero reconstruction equation requires the same endpoints for both pairs and uw=qd, where d is their index gap. Since the roots are positive, u must then be their sum. Encode each root by its nine signs modulo the prime powers relative to one fixed root. A degenerate pair differs on exactly A, so it has opposite sign-vector parity and can account for only one split. There are 126 five-factor choices for A but at most 8·9=72 opposite-parity pairs among 17 roots. Hence some split is nondegenerate.",
+    "compute": "Let d,e be the index gaps for u,w and f the second starting index minus the first. For extreme roots x,y, uw≤2y(y−x)≤198q, so s=kl≤396. Enumerate feasible d,e,f in a 100-term window and 1≤s≤396. Keep all positive rational roots R=u/w of (4e²−s²)R²+4s(d−e−2f)R+s²−4d²=0, including linear cases; skip identities by the parity argument. Write sR/2=m/n in lowest terms. At first-pair start i, reconstruct q′=4mn and a′=(dn−m)²−iq′. Count squares exactly at all 100 indices for each feasible placement. A count of 17 beats the benchmark's 16; exhaustion without one excludes the entire nine-factor family."
+  }
+}

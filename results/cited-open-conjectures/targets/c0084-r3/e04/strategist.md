@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Unfold the F₄ parabolic omitting node 2 into E₆. A positive folded detector can become a product of two commuting reflections, so its endpoint remains a possible witness but is no longer a literal neighbor.",
+    "why": "On the E₆ chain 1–2–3–4–5 with 6 attached to 3, take folded generators a=s₁s₅, b=s₂s₄, c=s₃, d=s₆. Table 1 gives a concrete seed: for K={a,c,d} and quotient top cabcab, the quotient degrees at e and b are 6 and 7. After unfolding, the two maximal lifts of e and b differ on the left by s₂s₄, not by a reflection. Whether positivity survives or either individual reflection detects it must be recomputed in E₆.",
+    "compute": "Start with that seed, then use all 96 folded quotient tops and their folded bottoms. Expand each word and take its maximal right lift for J={1,3,5,6}. For each top, count all 36 E₆ reflections before filtering by J. Propagate positive witnesses down Bruhat covers in the entire ideal, including nonfixed vertices.",
+    "progress_signal": "Record zero bottoms where an unfolded split-reflection endpoint still has positive defect. For each, count positive literal J-maximal neighbors, including nonfixed ones. Zero survivors gives a certificate; a positive minimum measures exactly how often unfolding supplies a replacement."
+  },
+  {
+    "idea": "Search spherical tops in affine B₃ for a positive root-string move that crosses several finite chamber walls. Its target weight can have positive defect even when the reflection reaches the wrong alcove over that weight.",
+    "why": "Write the maximal lift over p as m(p)=t_p v_p. A reflection with finite part sα sending p to p′ reaches m(p′) exactly when v_p′=sαv_p. For a spherical top, degree is invariant under finite Weyl symmetry, but this literal-lift test depends on chamber orientation. It separates the two questions without assuming degree monotonicity.",
+    "compute": "Take J to be the finite B₃ nodes and w=max(W_J t_λ W_J), for every integer λ=(a,b,c) with 6≥a≥b≥c≥0 and even sum. Enumerate the weights p in the even-sum lattice with dominant representative p⁺≤λ in dominance order. The full degree is 9 plus the number of other interval weights on the nine coroot strings through p. Obtain v_p by maximizing length over the 48 signed permutations. Test every orientation of each zero bottom and every string move, checking upward length and the finite-part equality separately.",
+    "progress_signal": "Look for a zero bottom with a positive upward image r m(p) but no positive upward image satisfying the finite-part equality. Then z=r m(p) itself is the witness: report its affine mirror, the string counts, and the complete literal neighbor list. A positive weight alone is not a hit."
+  },
+  {
+    "idea": "Test three independently blockable descents in a right-angled Kac–Moody Weyl group. Let J={b₁,b₂,b₃} commute; let aᵢ commute with bⱼ exactly for i≠j, and give every other distinct noncommuting pair Coxeter order ∞.",
+    "why": "Each aᵢ can disrupt a different terminal descent, while the aᵢ do not commute with one another. This allows different positive images to fail different maximality tests without the interval being a product of three dihedral intervals. W_J is finite, of order eight.",
+    "compute": "Use tops w=(bᵢ₁^ε₁aᵢ₁)⋯(bᵢ₆^ε₆aᵢ₆)b₁b₂b₃, with binary exponents and index strings containing each of 1,2,3 twice, with no equal consecutive indices. Quotient by simultaneous color permutation. Each word has length at most 15. Build its subword ideal; from one reduced word per vertex delete each letter and normalize. Strong exchange gives every downward reflection edge this way, including long edges. Reverse these edges to compute full degrees and inspect all J-maximal bottoms.",
+    "progress_signal": "At each zero bottom with positivity above, record the missing J-descents of every positive upward neighbor. Distinct singleton failures show independent blocking is active. Only the absence of any positive neighbor with an empty missing set counts as a hit; retain the witness word and all literal maximal-neighbor degrees."
+  }
+]

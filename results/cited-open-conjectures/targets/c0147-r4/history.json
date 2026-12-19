@@ -1,0 +1,56 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "At k=1 the inner product is the Hall inner product, so P_\u03bc=s_\u03bc. Start at k=2 and test three distinct regimes: small instances exhaustively, large k without a size-dependent cutoff, and shapes with several corners.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The 14 cases with C(1)=0 give a decisive test: a polynomial with nonnegative coefficients can vanish at 1 only if it is identically zero. One exact nonzero evaluation would therefore certify a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The two exact numerators already computed can test every remaining large-k degree for those pairs, rather than sampling more offsets. The key is to test the gaps as whole regions.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The moment tests leave 274 nonzero triples unresolved: positive moments can coexist with a negative coefficient. At each evaluation point, one orthogonality solve gives every Schur coefficient for a fixed \u03bc and k, so six batches cover all 274 triples.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "The two stored numerators can settle their pairs for every remaining k without another orthogonality solve. For new cases, a single Gram factorization at each evaluation point yields every shape of a fixed size, making an exhaustive search preferable to guessing another pair.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The evidence favors positivity, but the size-14 search tested only one shape and one degree window. An all-shape scan at k=2,3 would test the unexamined middle coefficients as well as the support boundaries.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The size-14 scan covered every pair but only two values of k; the all-k method covered only two pairs. A single packed interpolation at size 10 can test every dominated pair over the entire range of k.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 8,
+  "action": "stop",
+  "reason": "The exact checks found no counterexample: every Schur coefficient is nonnegative for every shape of size 10 at every positive integer k, and for every shape of size 14 at k=2,3. Targeted larger cases also showed cancellation without a negative coefficient. The evidence favors Haglund\u2019s conjecture but does not prove it in general."
+ }
+]

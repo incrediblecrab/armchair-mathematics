@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search subsets of a single integer sphere that retain a threefold rotation but break antipodal symmetry. Use x²+y²+z² = r for r in {41,50,65}, selecting whole orbits of (x,y,z) → (y,z,x).",
+    "why": "Each radius has three distinct unordered representations as a sum of squares, giving parallel chords between different coordinate patterns. No line meets a sphere in three points, so the necessary line-parity conditions are exactly quadratic equations, not approximations based on pair counts.",
+    "compute": "Use one Boolean variable per orbit, at most 32 for each radius. Require even size, full affine span and noncentral symmetry. For every primitive unoriented chord direction d, impose XOR over all pairs {p,q} parallel to d of (selected(p) AND selected(q)) = 0. For each surviving mask, count distinct integer dot products at every nonzero cross product of two selected chord directions. An odd count supplies another exact constraint: the XOR of the occupancy indicators of that normal’s levels must be zero.",
+    "progress_signal": "A full-dimensional mask passing the quadratic equations already contradicts the strong conjecture. It answers Question 1.1 only if the cross-product counts are also all even; retain the orbit representatives and the counts indexed by primitive normal."
+  },
+  {
+    "idea": "Change the plane at infinity of a tetrahedral lattice rather than lifting a planar footprint. Start with projective points [a:b:c:d] for nonnegative integers summing to k. At k=3 delete zero or two points; at k=4 delete one.",
+    "why": "A change of affine chart preserves collinear triples and coplanar secants but changes which secants are parallel. Two formerly nonparallel secants become parallel precisely when their intersection lies on the new plane at infinity. The tetrahedral lattice supplies many such intersections.",
+    "compute": "Enumerate planes H: h·p=0 with primitive integer coefficients |h_i|≤6, up to sign and simultaneous coordinate permutation, skipping planes meeting a retained point. For each distinct projective secant line L, put X=L∩H and accumulate |L∩S|−1 at X. Reject any odd total: N minus that total is the generic level count for this secant direction. For survivors, join every two distinct secant points X,Y on H, including those with even totals. Count the distinct planes span(X,Y,p) over retained p; these are exactly the occupied levels for that exceptional direction.",
+    "progress_signal": "A tilted chart passing the secant test is a line-all-even realization in a new affine geometry. If every pencil count is even, the deletion list and h specify the counterexample explicitly: its affine points are p/(h·p) in h·x=1."
+  },
+  {
+    "idea": "Search for a flexible planar all-even set directly, using doubling-invariant index masks on regular n-gons for n in {63,85,127}. Use one height per retained vertex, not columns above a prescribed polygon.",
+    "why": "Doubling symmetry reduces the largest search to 2^19 masks. Chord parallelism depends only on the endpoint sum modulo n, so planar all-evenness can be decided by bit operations before doing any algebraic rank calculation.",
+    "compute": "For each even mask I and one representative s of each doubling orbit, compute |I ∩ (s−I)| minus the indicator that s/2 belongs to I, with division modulo n. Require divisibility by four: this says the number of unordered chords of sum s is even. Discard masks with a contagious triangle, then compute the exact rank of R(I) using cyclotomic chord ratios. If its kernel exceeds the affine heights, lift by each basis vector modulo affine heights and by pairwise sums and differences. For each lift, tabulate distinct dot-product counts at all cross products of nonparallel secant directions.",
+    "progress_signal": "The first decisive intermediate result is an explicit nonaffine kernel vector, not merely failure of contagion: Lemma 3.1 then certifies line-all-evenness. An all-even cross-product table finishes the counterexample. Odd witnesses for the sampled heights do not exclude an unsampled combination in a higher-dimensional kernel."
+  }
+]

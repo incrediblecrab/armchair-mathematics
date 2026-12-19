@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample occurs in the 136 triple-cost classes.** Their exact widths range from 7,371 to **10,604**, so even the best falls 8,844 short of \(\binom{17}{7}=19,448\). Mixing cardinality layers beat the largest single layer in 60 classes, by at most 1,001 members.
+
+Exactly three unordered assignment pairs attain 10,604. Writing \(A=(000,001)\) and \(B=(000,010)\) for the (cost-0, cost-3) words, they are \(AA,AB,BB\). An explicit maximizer for \(AA\) is **every admitted 7-set**: use \(A\) on both triples and retain the 7-sets of total cost at most 7. Direct trace counting found 8,613 shattered 7-sets and no shattered 8-set, so its VC-dimension is exactly 7.
+
+For each class, the integral flow gave a profile chain cover and an incomparable profile selection of equal weight; both certificates were checked. The cover bounds even nonsymmetric families: on a uniformly random maximal chain of ordinary subsets, each member of ordinary rank \(k\) appears with probability \(1/\binom{11}{k}\), so weighting it by \(\binom{11}{k}\) recovers the family size in expectation. Thus the negative result is exact for these deformations, not just for symmetric candidates. It does not settle the conjecture.

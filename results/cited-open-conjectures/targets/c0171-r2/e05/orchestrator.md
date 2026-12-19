@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A minimal counterexample appears to have no degree-two vertex on any cycle. This would force h=c and eliminate all cyclic-chain parity choices at once, rather than extending the enumeration one kernel size at a time.",
+  "hypothesis": {
+    "idea": "Minimize n+m among counterexamples. First exclude two leaves with the same neighbor; then show that every cycle containing a degree-two vertex has an edge whose deletion strictly lowers R. Neither deletion lowers the radius, and the reported h≥5 bound rules out an even path as the deletion result.",
+    "why": "Deleting one of two sibling leaves preserves radius: the surviving leaf witnesses the same distances from every nonleaf. It strictly lowers R, since at a support of degree d the increase on retained edges is at most (d−1)(1/√(d−1)−1/√d)<1/(2√d), less than the removed weight 1/√d. Thus every support has at most one leaf. Now let a degree-two cycle vertex have neighbor degrees b≤c, and delete its edge to the degree-b neighbor. Put ΔR=R(G−e)−R(G). If b=2, both other neighbors on the cycle have degree at least two, so ΔR≤√2−3/2<0. If b≥3, the one-leaf bound gives √(2b)ΔR ≤ (√2−1)√(b/c) + [√(b−1)/(√b+√(b−1))][1+(√2−1)/(b−1)] − 1. This is negative for b=3 by direct substitution and for b≥4 by bounding the bracketed prefactor by 1/2 and b−1 below by 3. Deleting a cycle edge preserves connectivity and cannot reduce radius.",
+    "compute": "Verify the deletion inequalities exactly, then generate only kernels whose nonbridges are simple direct edges; only bridges need length choices 1, 2, or 3. Before expanding those choices, reject any direct cycle edge whose exact deletion change is nonpositive, since its endpoint neighbor degrees are already known once direct bridges are marked. Apply the leaf bound and exact eccentricity test to survivors with k≥18 and c=h≥5. For any violation, retain the edge list, degree-pair counts, and eccentricities."
+  }
+}

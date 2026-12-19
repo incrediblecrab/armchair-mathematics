@@ -1,0 +1,9 @@
+REPORT:
+
+No counterexample occurs in the proposed families. For each prefix \((4),(2,2),(3,1),(2,1,1)\), followed in order by \((2n,1,6n+1,2)\), the slice at \(i=4n-4\) has **eight distinct negative zeros for every integer \(n\ge1\)**.
+
+I computed each octic \(S(t)\) by maximal-label insertion and wrote \(S(t)=(1+t)^8\Gamma(t/(1+t)^2)\). For \(n=1,\ldots,7\), all 28 quartics \(\Gamma\) had four distinct negative roots by exact Sturm counts. For example, at prefix \((4)\), \(n=1\), the ascending \(\Gamma\)-coefficients are \((1,37609,3711382,27025886,12175528)\), with Sturm variations \(4\) at \(-\infty\) and \(0\) at \(0\).
+
+For the infinite tail, raw \(y,z\)-degree never decreases, so truncation at 16 is exact. The \(x\)-column degrees telescope to at most 8, and the two growing blocks each contribute at most 16 more. Thus the values at \(n=8,\ldots,48\) determine every coefficient by degree-\(40\) interpolation. In fact, all five \(\Gamma\)-coefficients had degree 37 in \(H=n-8\). For every prefix, their common polynomial factor had degree 4; after division, the quartic's leading coefficient, constant coefficient, and discriminant had degrees \(33,33,198\). Each of these three polynomials and the common factor had **zero Descartes sign variations** in \(H\) and was nonzero at \(H=0\). There are therefore no exceptional parameters on \(H\ge0\). At \(H=0\) the quartic had Sturm variations \(4\to0\); its four roots cannot collide, cross zero, or escape to infinity along this half-line. Each negative quartic root gives two distinct negative reciprocal octic roots.
+
+The finite screen also passed: all \(4\cdot120\cdot11=5{,}280\) slices for suffixes \((\pi,2)\), with \(\pi\) permuting \((1,2,4,8,16)\) and \(0\le i\le10\), had only simple negative zeros, totaling **68,640**. This rules out the tested hypothesis as a source of counterexamples and supports, but does not prove, the general conjecture.

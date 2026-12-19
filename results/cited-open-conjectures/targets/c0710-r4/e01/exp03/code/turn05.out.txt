@@ -1,0 +1,30 @@
+q=280 shortest: 4 7 [23, 33, 37, 47]
+q=280 shortest: 5 30 [23, 33, 37, 47, 93]
+all ties (k,first N,last N): (2, 3, 6) 3 (280, 249) [(4, 7, 7)]
+all ties (k,first N,last N): (1, 2, 4) 5 (4269720, 418609) [(4, 6, 7)]
+all ties (k,first N,last N): (1, 3, 7) 3 (120, 1) [(5, 9, 12), (6, 15, 15), (7, 21, 22), (9, 32, 35), (13, 70, 70)]
+all ties (k,first N,last N): (1, 3, 7) 5 (727320, 386521) []
+all ties (k,first N,last N): (1, 2, 5) 5 (9240, 2641) [(4, 6, 7)]
+all ties (k,first N,last N): (1, 2, 15) -1 (1320, 1081) []
+all ties (k,first N,last N): (1, 2, 15) 2 (91080, 24289) []
+priority extension m = 27 q bits = 932 ('no affordable prefix', 65536)
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 164, in <module>
+    result = extended(q,v,r)
+             ^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 110, in extended
+    comp = components(q,r)
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 95, in components
+    for p,e in factorint(c,limit=12000).items():
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/ntheory/factor_.py", line 1595, in factorint
+    n, _ = _trial(factors, n, ps, verbose=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/ntheory/factor_.py", line 1058, in _trial
+    factor_cache[n] = d
+    ~~~~~~~~~~~~^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/ntheory/factor_.py", line 718, in __setitem__
+    raise ValueError(f"{factor} is not a prime factor of {n}")
+ValueError: 67118539679 is not a prime factor of 24382264735455530399
+[exit 1]

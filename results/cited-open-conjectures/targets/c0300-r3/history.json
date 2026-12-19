@@ -1,0 +1,91 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "The quotation reports a theorem and a conjecture. A graph with \u03b1(G) < 3n/8 would refute the theorem; a graph with \u03c7_f(G) > 8/3 would refute only the conjectured extension. Search for the latter using nonuniform vertex weights, which the independence bound does not control.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The proposed triple obstruction admits a targeted search that does not assume Hamiltonicity. In a tight 16-vertex graph, such a triple must contain a nonadjacent pair x,y. If their closed neighborhoods cover at most seven vertices, the independence theorem gives four independent vertices outside them, extending x,y to a maximum set of six. Thus their closed neighborhoods must be disjoint claws, and deleting both must leave an eight-vertex graph with independence number exactly three.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Pairwise attainability does not show that maximum sets can be balanced. Testing that balance on tight 16-vertex cores also gives an exact test for 17-vertex obstructions obtained by adding one vertex.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A planar piece with two attachment vertices can force a fractional obstruction even when the piece itself is fractionally colorable. Two short path extensions test this exactly using one joint probability, without requiring the graph to attain the independence bound.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 5,
+  "action": "synth",
+  "reason": "The two-terminal and tight-core results suggest a short way to settle the order-24 triple test without enumerating claw extensions. The same argument would prune the fractional search at every order.",
+  "confirmed": false,
+  "sandbox_runs": 53
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The forbidden-pair test does not settle whether maximum independent sets can be balanced. On a tight 24-vertex graph, the full balance test detects every fractional obstruction, not just those arising from a prescribed set of marks.",
+  "confirmed": false,
+  "sandbox_runs": 57
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Order 32 is the first unresolved tight order. Every nonadjacent pair extends to a maximum independent set there, but that does not imply the maximum sets can be balanced. It suffices to test edge-maximal hosts: adding a legal edge preserves tightness by the independence theorem, and a coloring of the supergraph colors the original.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The tight order-32 census is closed. A more direct test of the fractional conjecture is to add adjacent vertices to a tight core: each endpoint may be available often enough on its own, yet the two may compete for the same samples. This can be tested exactly without enumerating independent sets of every extension.",
+  "confirmed": false,
+  "sandbox_runs": 79
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A three-edge cut gives a joint obstruction that pairwise overlap tests miss: if each side selects at least two of its three ports, some joining edge has both ends selected. This yields an exact test on one piece before constructing the joined graph.",
+  "confirmed": false,
+  "sandbox_runs": 85
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Order 40 is the next tight case, and the forbidden-pair search reduces to just 128 tight residuals on 32 vertices. A forbidden pair alone is not a counterexample, but three vertices meeting every maximum set at most once give an exact fractional certificate.",
+  "confirmed": false,
+  "sandbox_runs": 88
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The four-copy D\u2032 construction attained marginal 11/28, only 1/56 above 3/8. Test whether heterogeneous pieces can erase that margin by forcing incompatible joint port choices. The earlier mixed tests covered selected pieces, not the full small-piece catalogue.",
+  "confirmed": false,
+  "sandbox_runs": 95
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Two tight cores can force a fractional obstruction even when their union is not tight: a coloring must use maximum independent sets on both cores and induce the same joint distribution on their shared vertices. The earlier edge-join tests did not check this compatibility on shared paths or cycles.",
+  "confirmed": false,
+  "sandbox_runs": 96
+ },
+ {
+  "epoch": 13,
+  "action": "stop",
+  "reason": "No counterexample was found. All tight graphs through order 32 admit a distribution with every vertex included with probability 3/8. The 18-vertex example attains \u03c7_f=8/3 exactly: its eight weighted vertices have independence number three, and its masks certify the matching upper bound. The evidence favors the fractional conjecture but does not prove it. A graph with \u03c7_f>8/3 would refute that conjecture, not the quotation\u2019s attribution or the proved independence bound."
+ }
+]

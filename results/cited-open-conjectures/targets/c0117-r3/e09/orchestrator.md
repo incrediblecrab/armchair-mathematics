@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. The exact results favor Conjecture 1.3: they cover every pair with m≤106, every pair with n≤400, and every coefficient of degree d≤21 for all sizes. The negative individual summand at (m,n,d)=(18,18,24) gives a positive coefficient after summation. The unrestricted conjecture remains unproved.","hypothesis":null}

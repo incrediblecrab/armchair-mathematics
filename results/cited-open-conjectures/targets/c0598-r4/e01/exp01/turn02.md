@@ -1,0 +1,7 @@
+REPORT:
+
+Every \(KG(s,2)\) with \(s\ge7\) attains Sivaraman’s bound at \(k=6\): its longest induced path has **5 vertices** and its cop number is **3**. The order \(\binom{s}{2}\) grows, but \(L-c=2\) stays fixed. This family certifies sharpness, not a counterexample.
+
+**Induced paths.** Write \(12=\{1,2\}\), with pairs adjacent exactly when disjoint. The sequence \(12,34,15,23,14\) induces a \(P_5\). In \(KG(12,2)\), exact enumeration found **32** ordered induced \(P_5\)s beginning \(12,34\), and **none** extended to a \(P_6\). This rules out a \(P_6\) for every \(s\): six pairs use at most twelve labels, and their first two disjoint pairs can be relabeled \(12,34\). Each graph is connected because two distinct intersecting pairs have a common disjoint pair.
+
+**Cop number.** Cops on \(12,13,23\) dominate: every unoccupied pair contains at most one of \(1,2,3\), so is disjoint from a cop. For the lower bound, call a robber pair safe if it meets both cop pairs and equals neither. In \(KG(7,2)\), all **231** unordered two-cop placements, including coincident cops, had at least **4** safe starts. From a safe robber pair \(R\), neither cop can move onto \(R\). For all **4,410** triples consisting of unordered cop destinations \(A,B\) and a pair \(R\notin\{A,B\}\), enumeration found at least **one** safe pair disjoint from \(R\). The robber can therefore move there and repeat indefinitely. This certificate applies to every \(s\ge7\): at each turn, choose any seven labels containing \(A\cup B\cup R\), which uses at most six.

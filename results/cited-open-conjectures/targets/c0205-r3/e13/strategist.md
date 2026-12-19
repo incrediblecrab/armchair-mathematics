@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test the balanced order-14 profile with a repeated low-arc tail: k=3, |A|=|B|=7, c=3, and Q={a0→b0,a0→b1,a1→b2,a2→b3}. Here A has outdegree 3 and B has indegree 3.",
+    "why": "Every mixed witness must put a0 in its tail shore U. Otherwise both arcs from a0 belong to the demand entering B∩W, which requires distinct tails. Thus b0,b1 lie outside W. Since tail shores at a common heavy head are disjoint, distinct mixed-witnessed arcs must have distinct heads. The eight-arc pure bound forces at least three such heads among the eleven heavy arcs.",
+    "compute": "Branch on three required mixed heads up to permutations preserving Q, without forbidding additional mixed witnesses. Use one shared adjacency matrix with all high degrees 4 and eleven B→A arcs forming a forest. Encode a sole-crossing partition for each heavy arc; for the three marked arcs require a0∈U and B∩W nonempty. Add connectivity constraints lazily from failed deletion checks.",
+    "progress_signal": "Count closed head-triple cases separately from timeouts. A hit is one matrix with all eleven witnesses and all 106 allowed vertex deletions passing; each light arc has a singleton-shore certificate from its degree-3 endpoint."
+  },
+  {
+    "idea": "Test an order-19 family with no A→B arcs at all. Take k=3, eight vertices on each of A,B, and three independent vertices z0,z1,z2 of indegree and outdegree 4. Give each side a four-vertex source block and a four-vertex sink block, forbidding internal arcs from sink to source.",
+    "why": "Every A→B path must use a z vertex. The A sink therefore needs exits to all three z vertices, and the B source needs entrances from all three. This constrains the light arcs without prescribing reverse paths: a heavy B→A arc can enter the A source from the B sink, precisely the direction the internal blocks cannot supply.",
+    "compute": "On each side index the vertices 0–7 and set G0={0,1}, G1={2,3,4}, G2={5,6,7}. Fix B_Gi→zi and zi→A_Gi for every member, plus exactly four B→A arcs with index pairs (0,2),(1,5),(2,0),(5,1). These twenty heavy arcs form two trees. Start with A source {0,1,2,3} and B sink {0,1,5,6}; then vary one block at a time. Per slice, solve only for internal arcs and the four A→z and four z→B arcs, enforcing degree pairs (out,in)=(3,4) on A and (4,3) on B. Require all twenty cut witnesses jointly.",
+    "progress_signal": "First check whether all four B→A arcs can be sole crossings in the same strongly 3-connected completion, then require the sixteen portal arcs as well. A hit retains the adjacency, all 191 deletion checks, and a partition per arc; an UNSAT slice excludes only its specified block placement."
+  },
+  {
+    "idea": "At k=4, test an order-18 digraph isomorphic to its converse under A_i↔B_i. Use nine index pairs and three branched heavy components rather than paths or cyclic intervals.",
+    "why": "Partition the indices into three centered triples. Within each triple put B_center→A_center and, for each leaf j, both B_center→A_j and B_j→A_center. The heavy graph is three six-vertex trees. Converse symmetry reduces fifteen heavy arcs to nine witness orbits while leaving the internal adjacency on A unrestricted; the witnesses themselves need not be symmetric.",
+    "compute": "Choose three disjoint unordered index pairs {i,j}, adding A_i→B_j and A_j→B_i for each; allow no other cross arcs. There are 1,260 placements before quotienting by triple permutations and leaf swaps. For each representative solve for the 72 loopless internal A entries, with B given by transposition. Internal A row sums are 3 on paired indices and 4 elsewhere; column sums are 2 at centers and 4 at leaves. Encode one cut per heavy orbit and separate failed connectivity constraints by deletion.",
+    "progress_signal": "Record jointly witnessed orbits, not the number individually feasible. A nine-orbit hit expands to fifteen heavy certificates; verify all 988 deletions of at most three vertices and retain the full degree list and singleton-shore certificates for the light arcs."
+  }
+]

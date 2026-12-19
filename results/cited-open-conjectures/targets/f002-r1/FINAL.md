@@ -1,0 +1,13 @@
+NO COUNTEREXAMPLE CONFIRMED: 2 epochs, 1 sandbox runs.
+
+LOG:
+The finite reduction and exact enumeration establish that Stanley's nonnegativity statement for P_lambda(x;-t) is true in exactly four and five variables. No target counterexample exists. The supplied six-variable coefficient of -1 at t^11 is outside the target.
+
+Coefficient rule from the definition: multiplying by the Vandermonde turns the symmetrization into the alternation of x^lambda times the product of (x_i+t x_j) over i<j. Choose one endpoint of each pair; let a_i count choices of i, and k count choices of the right endpoint. Put b=lambda+a. If b has a tie, its alternant vanishes. Otherwise this choice contributes (-1)^I to the coefficient of t^k s_mu, where I counts pairs i<j with b_i<b_j and mu=sort_desc(b)-(n-1,...,0). Thus an odd sorting sign is not itself a counterexample: the exact test is the signed sum at fixed (lambda,mu,k).
+
+Why the search is exhaustive: replace each gap g_i=lambda_i-lambda_{i+1} by min(g_i,n) and set the last part to zero, obtaining L. Write c=lambda-L. At each cut i with g_i>n, for every p<=i<q one has (L_p+a_p)-(L_q+a_q)>=n-(n-1)=1, since every endpoint count lies between 0 and n-1. Thus even after capping, no exponent can tie or cross that cut. Within each resulting block c is constant, and across cuts it is weakly decreasing. Restoring c therefore preserves ties and sorting signs, with sort_desc(lambda+a)=sort_desc(L+a)+c. Every surviving Schur index undergoes the same injective translation mu -> mu+c, so all cancellations are preserved degree by degree. This also handles arbitrary last parts.
+
+Reproducible enumeration: for each gap tuple in {2,...,n}^{n-1}, reconstruct L by suffix sums with L_n=0 and start a fresh integer counter. For each bit string indexed by pairs i<j, choose i for bit 0 and j for bit 1. Compute a, take k to be the bit sum, skip ties in L+a, and increment counter[mu,k] by the sorting sign above. Count bins only after all strings for that L have been processed. The report gives these totals (weights; endpoint strings across weights; tied strings; odd-sign surviving strings; positive / reached-but-zero / negative bins):
+  n=4: 27; 1,728; 264; 54; 1,191 / 3 / 0.
+  n=5: 256; 262,144; 45,576; 15,040; 104,792 / 144 / 0.
+Unreached bins are zero. The earlier searches bounded by lambda_1 were inconclusive because they lacked a reduction for larger gaps; extending those searches is unnecessary. For an independent audit, the same finite calculation can instead multiply the factors successively in a table keyed by (a,k), then apply the alternant rule to the resulting multiplicities. The supplied six-variable example is a useful sign-convention check.

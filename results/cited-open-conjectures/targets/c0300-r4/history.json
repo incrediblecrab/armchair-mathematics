@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "A graph with chi_f(G) > 8/3 would refute the conjectured extension, not the historical claim that Heckman and Thomas conjectured it. Check the attribution separately while testing the numerical bound.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The proposed triple obstruction admits an exact reverse search. In a tight graph with \u03b1(G)=3n/8=k, let u,v be nonadjacent. They occur together in no maximum independent set if and only if their closed neighborhoods are disjoint, both have size four, and deleting their union leaves a graph H with \u03b1(H)=k\u22123. Indeed, the largest independent set containing both has size 2+\u03b1(H); if at most seven vertices were deleted, the independence theorem would give \u03b1(H)\u2265k\u22122.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Test the full fractional condition on the tight graphs already catalogued before generating larger ones. Pair coverage rules out one obstruction; it does not show that a single distribution gives every vertex marginal 3/8.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The tight census leaves a distinct possibility untested: a non-tight graph can satisfy the independence bound with slack but violate the fractional bound for nonuniform weights. Search that gap before extending the tight census to order 32.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A tight 24-vertex core gives a direct test at the first unresolved order, 25. Several attachments can also expose an obstruction that no single attachment detects: they must all extend the same distribution on the core.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Order 25 is the first unresolved order. Every remaining candidate has minimum degree two, and an odd-order graph cannot be cubic. Deleting a degree-two vertex therefore gives an exact extension test that applies to every candidate, not just those with a tight 24-vertex core.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Order 26 is the first unresolved order in the reported census. Deleting both ends of an edge gives an exact extension test on 24 vertices that applies even to cubic candidates.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The reported evidence favors the fractional bound but does not prove it. Noncubic order 26 is the first unresolved class, and edge maximality gives a face constraint that makes its enumeration exhaustive.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The reported census favors the fractional bound but does not prove it. Order 32 is the next order where equality in the independence theorem can force a fractional obstruction. A targeted search there starts from known tight 24-vertex cores rather than another full census.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The evidence favors the fractional bound, but pair coverage does not rule out a six-vertex obstruction. Test that obstruction at order 32 by reversing from a failed independent triple rather than enumerating all 32-vertex graphs.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The reported evidence favors the fractional bound. Order 27 is the first unresolved order, and every vertex-minimal candidate there has a degree-two vertex. Deleting it together with its neighbors gives an exact test on 24 vertices that detects arbitrary weight obstructions, not just subset bonuses.",
+  "confirmed": false,
+  "sandbox_runs": 65
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The reported evidence favors the fractional bound, but the nine-set obstruction at order 32 remains untested. Choosing a maximum independent set of the nine-set, rather than an arbitrary independent four-set, puts all nine marked vertices on one side of the search.",
+  "confirmed": false,
+  "sandbox_runs": 72
+ },
+ {
+  "epoch": 13,
+  "action": "stop-claim-verified",
+  "reason": "The independence bound is a theorem. The quoted sentence attributes the fractional bound \u03c7_f(G) \u2264 8/3 as a conjecture, not as a theorem. The reported searches through order 27 and covers for tight graphs at order 32 favor the conjecture, but do not prove it. No explicit graph and nonnegative integer weights have been found with 8 max_{I independent} w(I) < 3\u2211\u1d65 w(v), the strict inequality needed to refute it.",
+  "confirmed": false,
+  "sandbox_runs": 72
+ },
+ {
+  "epoch": 14,
+  "action": "stop-claim-verified",
+  "reason": "The quoted statement is accurate: Heckman and Thomas proved \u03b1(G) \u2265 3n/8 and conjectured \u03c7_f(G) \u2264 8/3. No eligible graph was found with nonnegative integer weights satisfying 8 max_{I independent} w(I) < 3\u2211\u1d65w(v), the exact certificate needed to refute the fractional bound. The reported searches favor the conjecture but do not prove it.",
+  "confirmed": false,
+  "sandbox_runs": 72
+ }
+]

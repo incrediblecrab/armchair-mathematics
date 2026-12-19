@@ -1,0 +1,50 @@
+/tmp/inherited-p8-nzbkk00b/scan.cpp: In function ‘void limit()’:
+/tmp/inherited-p8-nzbkk00b/scan.cpp:25:17: error: reference to ‘tm’ is ambiguous
+   25 | void limit(){if(tm()>stop){cutoff="time";throw 1;}}
+      |                 ^~
+In file included from /usr/include/time.h:43,
+                 from /usr/include/c++/15/ctime:47,
+                 from /usr/include/c++/15/bits/chrono.h:43,
+                 from /usr/include/c++/15/chrono:45,
+                 from /tmp/inherited-p8-nzbkk00b/scan.cpp:5:
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/inherited-p8-nzbkk00b/scan.cpp:22:8: note:                 ‘double tm()’
+   22 | double tm(){return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count();}
+      |        ^~
+/tmp/inherited-p8-nzbkk00b/scan.cpp: In function ‘int main()’:
+/tmp/inherited-p8-nzbkk00b/scan.cpp:193:9: error: reference to ‘tm’ is ambiguous
+  193 |  finish=tm()+250;
+      |         ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/inherited-p8-nzbkk00b/scan.cpp:22:8: note:                 ‘double tm()’
+   22 | double tm(){return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count();}
+      |        ^~
+/tmp/inherited-p8-nzbkk00b/scan.cpp:195:5: error: reference to ‘tm’ is ambiguous
+  195 |  if(tm()>=finish)break;stop=min(finish,tm()+2.65);nodes=highest=leaves=jointLeaves=0;
+      |     ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/inherited-p8-nzbkk00b/scan.cpp:22:8: note:                 ‘double tm()’
+   22 | double tm(){return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count();}
+      |        ^~
+/tmp/inherited-p8-nzbkk00b/scan.cpp:195:40: error: reference to ‘tm’ is ambiguous
+  195 |  if(tm()>=finish)break;stop=min(finish,tm()+2.65);nodes=highest=leaves=jointLeaves=0;
+      |                                        ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/inherited-p8-nzbkk00b/scan.cpp:22:8: note:                 ‘double tm()’
+   22 | double tm(){return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count();}
+      |        ^~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 227, in <module>
+    subprocess.run([shutil.which("g++") or "clang++","-std=c++20","-O3","-march=native",str(d/"scan.cpp"),"-o",str(d/"scan")],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++20', '-O3', '-march=native', '/tmp/inherited-p8-nzbkk00b/scan.cpp', '-o', '/tmp/inherited-p8-nzbkk00b/scan']' returned non-zero exit status 1.
+[exit 1]

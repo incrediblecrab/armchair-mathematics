@@ -1,0 +1,217 @@
+{
+ "sid": "2611.08517#7",
+ "paper": "2611.08517v1",
+ "title": "On the Volume Conjectures for Dehn-filled $3$-manifolds along fundamental shadow link complements with big volume",
+ "field": "Mathematics (cross-listed)",
+ "primary": "math.GT",
+ "tier": 1,
+ "label": "Unnumbered question following equation (3.23), §3",
+ "extracted_statement": "Does the complex critical point always lie in the domain of the tetrahedron potential? Explicitly, let α∈ℂ⁶ and x_k=Re α_k∈(0,2π). Use the four triples I={123,156,246,345}, where 156 denotes {1,5,6}, and assume for each triple that its x-sum lies in (2π,4π) and that the sum of any two of its x-values minus the third lies in (0,2π). Let τ₁,…,τ₄ be the half-sums of α over the listed triples. Let η₁,η₂,η₃ be its half-sums over 1245,1346,2356 respectively, and η₄=2π. Is there always a ξ∈ℂ with max_i Re τ_i < Re ξ < min_j Re η_j such that Σ_i Log(2sin(ξ−τ_i)) = Σ_j Log(2sin(η_j−ξ))? Here Log is the analytic logarithm real on the positive real axis; each sine argument has real part in (0,π), so each logarithm input is in the right half-plane. This is the unexponentiated equation ∂U(α,ξ)/∂ξ=0. Existence in the strip, not uniqueness there, is the open point.",
+ "statement_quote": "Following the idea of [30], see also [2], it is proved that there is at most one ξα such that (α, ξα ) ∈ BC ;\nand it is not clear that (α, ξα ) is always in BC .",
+ "page_hint": "§3, p. 20, immediately after (3.23). The supplied display for BC prints ξ rather than Reξ in the test for membership in B; the counterexample excludes even the full complex strip.",
+ "statement_pdf_page": 20,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Definition 3.8. A six-tuple (α1 , . . . , α6 ) ∈ (0, 2π)6 is of the hyperideal type if for {i, j, k} = {1, 2, 3},\n{1, 5, 6}, {2, 4, 6} and {3, 4, 5},\n(1) 0 < αi + αj − αk < 2π, and\n\n(2) 2π < αi + αj + αk < 4π.",
+  "      α1 + α2 + α3         α1 + α 5 + α 6         α2 + α4 + α6            α3 + α 4 + α 5\n τ1 =              , τ2 =                 , τ3 =               , τ4 =                    ,\n           2                    2                        2                       2\n      α1 + α2 + α4 + α5        α1 + α 3 + α 4 + α 6        α2 + α 3 + α 5 + α 6\n η1 =                   , η2 =                      , η3 =                      , and η4 = 2π.\n              2                           2                         2",
+  "B = (α1 , . . . , α6 , ξ) ∈ (0, 2π)6 ×R (α1 , . . . , α6 ) is of the hyperideal type, and max{τi } < ξ < min{ηj } ;",
+  "Let log : C∖(−∞, 0] → C be the standard logarithm function defined by\n\n                                         log z = log |z| + i arg z\n\nwith −π < arg z < π.",
+  "The dilogarithm function Li2 : C∖(1, ∞) → C is defined by\n                                              Z z\n                                                  log(1 − u)\n                                  Li2 (z) = −                du\n                                               0      u",
+  "                                                                π2\n                                   L(x) = x2 − πx +                − Li2 e2ix\n                                                                              \u0001\n                                                                                                    (2.18)\n                                                                6",
+  "In light of Proposition 2.15, we define\n                                  4     4                     4                      4\n                          1 XX               X              X\nU (α1 , . . . , α6 , ξ) =      L(ηj − τi ) −   L(ξ − τi ) −   L(ηj − ξ),                                                            (3.11)\n                          2\n                                 i=1 j=1                    i=1                     j=1",
+  "BC = (α1 , . . . , α6 , ξ) ∈ C7 (Reα1 , . . . , Reα6 , ξ) ∈ B .",
+  "For α = (α1 , . . . , α6 ) ∈ C6 such that (Reα1 , . . . , Reα6 ) is of the hyperideal type, we let ξα be such\nthat\n                                           ∂U (α, ξ)\n                                                               = 0.                                    (3.23)\n                                              ∂ξ          ξ=ξα"
+ ],
+ "definition_pdf_pages": [
+  19,
+  18,
+  19,
+  14,
+  14,
+  14,
+  18,
+  20,
+  20
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q(i)",
+  "definitions": "quoted",
+  "witness_size": "One repeated parameter: take all six αk = 5π/4 + i log(5√2), so u = exp(iαk) = −(1+i)/10. The triple sums are 15π/4 and the two-minus-one sums are 5π/4, both strictly admissible.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "This paper, §3 after (3.23); [30] and [2] are cited for the at-most-one argument, not for existence.",
+  "status": "disproved",
+  "status_note": "For this tuple the strip is 15π/8 < Re ξ < 2π, so z = exp(2iξ) has positive real part and w = 2z/u⁴ − 3 has real part less than −3, contradicting the exact quadratic bound below.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "Costantino [9] gives a unique interior critical point for real admissible inputs. A root of the exponentiated equation need not solve the original logarithmic equation, but excluding every such root in the strip is sufficient.",
+  "where_to_look": "Exponentiating the log-sine equality gives (z−u³)⁴=(z−u⁴)³(z−1); cancelling z≠0 and substituting w gives (40−7i)w²+12iw+200+63i=0, which forces |w|<3 by the triangle inequality since 40t²>12t+263 for every t≥3.",
+  "promise": 10
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2308.13864",
+    "kind": "related",
+    "why": "The abstract classifies admissible 6-tuples by their tetrahedral geometry, but does not identify that classification with existence of ξ_α in the required domain."
+   },
+   {
+    "id": "10.48550/arxiv.2606.03653",
+    "kind": "related",
+    "why": "The result concerns complex b-6j asymptotics when the six parameters scale as hyperideal dihedral angles, not whether (α, ξ_α) belongs to BC."
+   },
+   {
+    "id": "arXiv:2606.03653",
+    "kind": "related",
+    "why": "This is the same hyperideal-angle asymptotics result, whose abstract makes no BC membership claim even in that regime."
+   },
+   {
+    "id": "10.48550/arxiv.2511.20953",
+    "kind": "related",
+    "why": "The abstract relates b-6j asymptotics to volumes in several hyperbolic and anti-de Sitter cases without stating a result about ξ_α."
+   },
+   {
+    "id": "arXiv:2511.20953",
+    "kind": "related",
+    "why": "This is the arXiv record for the same volume asymptotics, not a statement that the required pair exists."
+   },
+   {
+    "id": "10.48550/arxiv.2009.03684",
+    "kind": "related",
+    "why": "The small-dihedral-angle theorem concerns Fourier transforms of quantum 6j-symbols and tetrahedral volume; the abstract does not assert BC membership for small angles."
+   },
+   {
+    "id": "10.48550/arxiv.1706.04887",
+    "kind": "related",
+    "why": "The abstract gives two asymptotic terms for tetrahedra with an ideal or ultra-ideal vertex, not an existence result for ξ_α in those cases."
+   },
+   {
+    "id": "10.48550/arxiv.2501.00225",
+    "kind": "related",
+    "why": "Complexified tetrahedra and quantum 6j-symbols are used to prove the volume conjecture for double twist knots, a different conclusion from BC membership."
+   },
+   {
+    "id": "arXiv:2501.00225",
+    "kind": "related",
+    "why": "The same double twist knot result appears here without a statement about (α, ξ_α)."
+   },
+   {
+    "id": "2611.39989",
+    "kind": "related",
+    "why": "This citing paper uses quantum 6j reflection symmetries to prove a volume conjecture for one-edge triangulations, not the quoted existence claim."
+   },
+   {
+    "id": "2612.03121",
+    "kind": "related",
+    "why": "This citing paper proves Turaev–Viro growth results for specified gluings of knot exteriors without asserting existence or nonexistence of ξ_α."
+   },
+   {
+    "id": "10.48550/arxiv.0802.3983",
+    "kind": "related",
+    "why": "The authors use saddle-point analysis for the isosceles SU(2) 6j-symbol, but the abstract does not identify their saddle with a point satisfying (α, ξ_α) ∈ BC."
+   },
+   {
+    "id": "arXiv:0802.3983",
+    "kind": "related",
+    "why": "This duplicate record describes the same isosceles saddle-point calculation without stating a special case of BC membership."
+   },
+   {
+    "id": "10.48550/arxiv.2510.04877",
+    "kind": "related",
+    "why": "Its existence result concerns approximate solutions of Hermitian matrix constraints in the tetrahedral Horn problem, not an exact pair in BC."
+   },
+   {
+    "id": "arXiv:2510.04877",
+    "kind": "related",
+    "why": "The same Horn problem is linked to U(n) 6j asymptotics, but its approximate solutions are not identified with ξ_α."
+   },
+   {
+    "id": "10.48550/arxiv.math/0402087",
+    "kind": "related",
+    "why": "The paper selects a dilogarithm branch giving the correct hyperbolic volume, but the abstract does not say that this selection yields (α, ξ_α) ∈ BC."
+   },
+   {
+    "id": "10.48550/arxiv.math/0309216",
+    "kind": "related",
+    "why": "Its necessary and sufficient condition tests whether numbers are dihedral angles of a generalized hyperbolic simplex, not whether they admit the required ξ_α."
+   },
+   {
+    "id": "arXiv:math/0309216",
+    "kind": "related",
+    "why": "This is the same angle-realizability criterion, with no stated equivalence to the BC condition."
+   },
+   {
+    "id": "10.48550/arxiv.2107.03004",
+    "kind": "related",
+    "why": "The existence criterion is for a compact hyperbolic tetrahedron with given edge lengths, and the abstract gives no implication for ξ_α."
+   },
+   {
+    "id": "10.48550/arxiv.1203.1061",
+    "kind": "related",
+    "why": "The paper treats analytic strata of dilogarithms in a doubly truncated tetrahedron volume formula without stating the BC condition."
+   },
+   {
+    "id": "arXiv:1203.1061",
+    "kind": "related",
+    "why": "This duplicate abstract likewise concerns evaluation of the volume function rather than existence of ξ_α."
+   },
+   {
+    "id": "10.25549/usctheses-ouc111375410",
+    "kind": "related",
+    "why": "The thesis avoids phase choices in truncated tetrahedron volume formulas by using a real-valued dilogarithm, but does not claim the required pair exists."
+   },
+   {
+    "id": "10.48550/arxiv.math/0309187",
+    "kind": "related",
+    "why": "The geometric proof of the Murakami–Yano volume formula and its tetrahedral symmetries does not state a criterion for BC membership."
+   },
+   {
+    "id": "arXiv:math/0309187",
+    "kind": "related",
+    "why": "This is the same volume-formula result for generalized tetrahedra, with no statement about ξ_α."
+   },
+   {
+    "id": "10.48550/arxiv.1409.3355",
+    "kind": "related",
+    "why": "The analytic continuation described is between Jacobian formulas for two truncation types, not an assertion that ξ_α stays in the required domain."
+   },
+   {
+    "id": "10.48550/arxiv.math/0201177",
+    "kind": "related",
+    "why": "The abstract reports classical 6j asymptotics for Euclidean tetrahedra and discusses possible quantum extensions without stating the existence claim."
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/0209134",
+    "kind": "related",
+    "why": "The group-integral calculation gives Euclidean and Lorentzian 6j asymptotics without identifying a point in BC."
+   },
+   {
+    "id": "10.48550/arxiv.0905.4188",
+    "kind": "related",
+    "why": "The reported next-to-leading 6j asymptotics do not include a claim about the domain of ξ_α."
+   },
+   {
+    "id": "10.48550/arxiv.0910.2425",
+    "kind": "related",
+    "why": "The isosceles restriction applies to an asymptotic expansion obtained by recursion, not to a stated special case of the BC question."
+   },
+   {
+    "id": "10.48550/arxiv.2012.10609",
+    "kind": "related",
+    "why": "The paper relates derivatives of spherical tetrahedron angles and lengths motivated by 6j asymptotics, without asserting BC membership."
+   },
+   {
+    "id": "10.48550/arxiv.1905.00348",
+    "kind": "related",
+    "why": "The paper uses tetrahedral 6j asymptotics to locate Fisher zeros of an Ising partition function, not to locate ξ_α in BC."
+   }
+  ],
+  "note": "The quotation establishes at most one ξ_α for each α; no supplied hit states that every α under consideration admits such a point in BC, gives a counterexample, or explicitly establishes membership for a restricted class of α."
+ },
+ "prior_hits_file": "prior/2611.08517-7/hits.json",
+ "pdf": "papers/pdf/2611.08517.pdf"
+}

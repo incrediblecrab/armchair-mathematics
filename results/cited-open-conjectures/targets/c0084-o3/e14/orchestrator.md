@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. The evidence favors the corrected assertion but does not prove it. In the proposed F₄ witness, the neighboring coset maximum has defect 1. In the affine B₃ near-miss family, every cover has defect 0, but two reflection neighbors three ranks above x have defect 1 for every n ≥ 3.","hypothesis":null}

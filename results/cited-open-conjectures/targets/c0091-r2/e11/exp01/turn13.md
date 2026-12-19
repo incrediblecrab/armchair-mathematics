@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample exists among rings of any length built from connected four-port shores of at most 16 vertices with four distinct degree-two ports.** This covers all 304,409 such shores, every port ordering, and either matching at each seam. A counterexample of this form needs a shore of at least 18 vertices. The evidence favours an affirmative answer to Question 4.1 but does not settle it.
+
+For rings of **three or more shores**, the result is stronger: if each shore has a nonempty four-colour relation, the ring admits four colours. I computed the relations by enforcing properness on every edge and exactly two neighbour colours at every vertex, counting the prescribed exterior colour at each port. Closure required returning to the **identical labelled seam state** among 144 states, not merely to a permutation of it.
+
+The proposed containment shortcut almost worked. Of the \(7{,}116^2=50{,}637{,}456\) ordered products of inclusion-minimal oriented relations, exactly **four** contained no seed relation. Adding the exceptional products in all port orders introduced just **three** new relations. Every product of two members of the resulting 7,119-member library contains a library member entrywise. All \(7{,}119^3=360{,}792{,}066{,}159\) ordered triples were certified to have a positive labelled diagonal. Thus any longer word can be shortened to a triple: a closing assignment for the shorter word also closes the original.
+
+The remaining failures were **unrestricted obstructions**, not counterexamples. All 294 four-empty shores were impossible even with an unbounded palette. Among nonempty shores, exactly 30 ordered relation pairs had zero diagonal at length two. Reconstructing all 768 concrete ordered port choices gave only two graphs up to isomorphism, both of order 10. Exhaustive enumeration of proper colour partitions found that each can satisfy at most **nine of its ten** open neighbourhoods.

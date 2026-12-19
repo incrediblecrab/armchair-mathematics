@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "At N=12, the no-three-collinear case splits into three branches. A parity constraint reduces the hardest sweep from ten quotient sites to eight and forces four quotient sites to be collinear in another branch. Neither reduction requires a prescribed planar template.",
+  "hypothesis": {
+    "idea": "Choose a secant direction d supporting the maximum number k of pairs. Test k=2,4,6 in parallel. These are exhaustive for a triple-free counterexample: the pairs form a matching and n(d)=12−k must be even.",
+    "why": "Project along d. In each planar direction, the number of pairs among the singleton quotient sites must be even. Indeed, count spatial pairs projecting to that direction: each spatial direction contributes an even matching size, and each quotient pair involving a double site contributes an even product of fiber sizes. For k=4 this leaves four singleton sites, necessarily collinear: exactly three collinear give an odd class, while four in general position would require all three opposite-edge matchings to be parallel, which is impossible.",
+    "compute": "For k=2, enumerate half-turn sweeps of the eight singleton sites using only events with even total pair count; then insert the two double sites and require every spatial direction to pair exactly two disjoint edges. For k=4, put the four collinear singleton projections on an axis and enumerate incidences of the four double sites, allowing them on the axis too. For k=6, classify the six-site all-even quotient first: every secant orientation must consist of one triple or two disjoint pairs, since two occupied lines are excluded. In each branch solve surviving parallelism constraints with free real spacings and heights. Certify a candidate only with explicit coordinates and exact counts for every n(e) and m(e×f); distinguish unfinished branches from exclusions."
+  }
+}

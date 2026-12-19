@@ -5,5 +5,96 @@
   "reason": "Every cluster monomial is log-concave and unimodal in its own cluster: each nonzero slice is a singleton. Thus one bad slice in any other seed settles the corresponding independence question.",
   "confirmed": false,
   "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The smallest observed log-concavity ratios come from binomial rows that cannot fail. Prioritize slices where distinct contributions peak at different exponents, and use one search to check whether the earlier seed choices missed a failure at low rank.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The A6 midpoint test rules out one high-power binomial factor in the family tested. Two compatible flips give two independently adjustable weights, so we can search arbitrarily large, unequal powers without expanding them.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The even-rank zigzag has a common interval order and an invertible exchange matrix, so the existing interval argument applies beyond the first layers. A better counterexample target combines two features not yet tested together: three incompatible interval orders at a central triangle and a noninjective exponent map.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Search for a support gap on an exposed face. If the exposing weight has zero j-coordinate, moving along a j-slice does not change its weight. A gap on that face is therefore a gap in the full Laurent expansion, not a subtotal that other terms might fill.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Make a hidden height observable by turning one boundary edge into a seed variable. This gives a full coordinate slice in type A10, not a subtotal, and tests interior coefficients beyond the exposed-face screen.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The adjacent-triangle screen tested exposed faces, not interior coefficients. Two triangles sharing a diagonal give a targeted interior test: at a fixed slice position, several matching heights can contribute, and their sum need not inherit log-concavity from the individual contributions.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 8,
+  "action": "extremes",
+  "reason": "The exposed-face tests do not control coefficients just inside a face. In those layers, unequal powers give an exact test: if the middle coefficient grows too slowly relative to its neighbors, log-concavity must fail at a finite power.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The branched A6 seed has an explicit obstruction to the directed-path proof: three compatible factors give a subtotal with E-row (1,0,1). The full row is (2,12,6), not a counterexample. This identifies exactly which omitted terms repair the midpoint and gives a focused test of whether that repair persists at unequal powers.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The A6 subtotal failed because omitted terms repaired its midpoint. Gluing two independently chosen polygon halves gives an exact way to test whether that repair persists: Ptolemy couples the two halves through the same choices, and each half-table can be reused across many seed pairs.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The A11 scan tested all 132\u00b2 seed pairs, but its three crossings had distinct endpoints on both sides of z. Change that incidence pattern before increasing rank: two compatible connectors let neighboring crossings share endpoints, and the known full row 52+12z+z\u00b2 gives an exact baseline.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ },
+ {
+  "epoch": 12,
+  "action": "team",
+  "reason": "The A11 connector grid has been tested extensively. Three different tests have more leverage now: check the smallest unexcluded branching targets, separate the two copies of the doubled A11 crossing, and test the A9 interior beyond the proved projection bounds.",
+  "confirmed": false,
+  "sandbox_runs": 82
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "In the branched A6 seed, an F-step changes all five matching heights on the two central triangles by one, up to overall sign, and fixes the sixth. This tests both three-turn obstructions in the same row. The arbitrary-power result for this target covers E, not F.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 14,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors seed independence for both properties, but does not prove it. In even rank, the two-turn result establishes both at arbitrary powers whenever the factors use at most two turns per seed triangle. Outside that regime, no tested full coordinate slice failed: in particular, the apparent gap (1,0,1) was only a subtotal; the exact slice (2,12,6) is unimodal and satisfies 12\u00b2 \u2265 2\u00b76. The remaining cases are unresolved, not counterexamples.",
+  "confirmed": false,
+  "sandbox_runs": 84
  }
 ]

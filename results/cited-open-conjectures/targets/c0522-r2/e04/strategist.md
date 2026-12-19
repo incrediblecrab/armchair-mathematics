@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (ν,k)=(20,5), test signed two-vertex fibers in which every transversal is isomorphic to its complement.",
+    "why": "Use ten fibers {i+,i−}, each with its internal edge. Between fibers put all four edges when ij belongs to B=C3∪C7 or C5∪C5, and otherwise put a parallel or crossed perfect matching. Every vertex has degree 12. Flipping all signs sends each transversal to its complement, so an unmatchable transversal cannot violate extendability. The two odd cycles also permit a transversal on which a single edge between cycles is forced.",
+    "compute": "Label the cycles consecutively. By relabeling signs within fibers, make the matchings parallel on a fixed spanning tree of K10−B. Test all 351 choices with one or two crossed matchings among the 26 remaining pairs, for each B. First test whether a fixed internal fiber edge has any witness; discard the graph if it has none. For survivors compute perfect-matching counts P by subset DP. Check complementary positivity on every ten-set, including nontransversals, and seek for every edge xy a ten-set S containing x,y with P(Sᶜ)>0 and P(S)=P(S−{x,y})>0.",
+    "progress_signal": "Record witness coverage separately for internal fiber edges, full joins, and signed matchings. Zero positivity mismatches and a witness for every edge certify a counterexample; transversal witnesses alone do not."
+  },
+  {
+    "idea": "At (20,5), plant complementary unmatchable halves whose Tutte barriers are single vertices rather than empty odd cuts.",
+    "why": "Make each half a center joined to three disjoint triangles. Removing its center leaves three odd components, so neither half has a perfect matching. Each triangle vertex already has six nonneighbors within its half: exactly one missing cross edge puts it at the forbidden degree 12.",
+    "compute": "Start with all cross edges. Encode missing triangle-to-triangle edges by a 3×3 nonnegative matrix M with row and column sums at most three: Mij counts disjoint missing pairs between triangles i and j. Give each still-unused triangle vertex its sole missing cross edge to the opposite center. Independently keep or delete the center-center edge, retaining center degrees at least 12. This is exhaustive for the specified family up to relabeling within triangles. There are at most 20³ matrices before column filtering; quotient by row and column permutations and transposition. Run the exact ten-set positivity and per-edge witness tests on each representative.",
+    "progress_signal": "The two planted halves guarantee a complementary bad pair, not minimality. Count how many representatives have no positivity mismatch and, among those, how many cross edges have witnesses. A removable edge per representative excludes the entire family if all extendable representatives are covered."
+  },
+  {
+    "idea": "At strict order ν=22<4k with k=6, test disjointness graphs of irregular, nonbipartite eleven-vertex roots.",
+    "why": "Start with F on Z₁₁ having differences ±1,±s for s=2,3,4,5. Slide one edge 0v to 0w, where w is a nonneighbor distinct from 0. Take the 22 edges of F as vertices of G, adjacent when disjoint. Unlike a rectangular array, the root has odd cycles and unequal star sizes. Its degrees are 5,3 and nine 4s, so δ(G)=23−max{dF(a)+dF(b):ab∈E(F)}=14, outside {7,12,13}.",
+    "compute": "There are at most 96 labeled slides after fixing 0. For each, compute P on even masks through size 12. Scan the 646646 ten-sets S for the directed failure P(Sᶜ)>0 and P(S)=0; the two sides have different sizes, so do not impose equality of positivities. On survivors collect the same forced-edge certificates, now with a twelve-vertex complement.",
+    "progress_signal": "Each candidate has the required order, degree and connectivity before the matching test. Save either a positivity failure, an edge with no witness after the full scan, or the root parameters and a witness for every edge. Only the last outcome with zero positivity failures refutes the conjecture."
+  }
+]

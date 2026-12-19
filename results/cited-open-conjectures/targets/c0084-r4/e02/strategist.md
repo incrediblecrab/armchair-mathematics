@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search the 240-root adjoint quotient of finite E8 for a positive reflected root whose edge disappears on taking maximal representatives, with no other positive edge surviving. Use J = S minus {s7} in the paper’s numbering.",
+    "why": "Table 1 gives a calibration that already passes the hard first filter: for h = w0(J) and w = s7 w0, the ambient degrees at h and s7 h are 119 and 120, while ℓ(w) = 119. That pair is not a counterexample: s7 itself joins the maximal representatives. Other tops can be tested without enumerating E8.",
+    "compute": "Let θ be the highest root. Breadth-first search its orbit, storing the minimal representative uη taking θ to each root η. For each top w = uν h, compute Bν = {bθ : b ≤ uν} by subwords. By Lemma 6.1, the ambient degree at uη h is 63 plus the number of distinct reflected roots tη ≠ η in Bν. For each upward reflected root ζ = tη, the maximal representatives are neighbors exactly when uζ = t uη: the common suffix h cancels, and ζ − η determines the reflection line.",
+    "progress_signal": "For zero-defect bottoms with a positive witness above, count positive upward reflected roots before and after the representative test. A drop from a nonzero count to zero certifies failure; report η, ν, a witness root, and the ambient degrees of all surviving upward neighbors."
+  },
+  {
+    "idea": "Look for a glide-reflection obstruction at the nonspecial vertex of affine C2: a positive quotient neighbor can have the correct length parity for an edge, yet its maximal lift differs from x by a glide rather than a reflection.",
+    "why": "The vertex stabilizer contains a half-turn H about the vertex P. If a mirror reflection r moves P, then rH still takes P to rP, but its square is a nonzero translation. Thus even an orientation-reversing displacement between maximal lifts need not give the required edge.",
+    "compute": "Use s0(a,b) = (1−a,b), s1(a,b) = (b,a), s2(a,b) = (a,−b), J = {s0,s2}, and P = (1/2,0). Enumerate tops in M_J through length 24 using exact affine maps. Build each I_w by subwords and its full reflection graph by deleting each single letter from a reduced word of every vertex, retaining nonreduced deletion products. For positive maximal lifts z above x, test whether the perpendicular bisector of xP and zP is a Coxeter mirror, then classify g = z x⁻¹ by its determinant and square.",
+    "progress_signal": "Seek d_w(x) = ℓ(w) with at least one positive quotient neighbor having det(g) = −1 and g² a nonzero translation, but no positive genuine reflection neighbor in M_J. Certify with reduced words for x, w, z, the glide’s translation vector, and the full eligible-neighbor degree list."
+  },
+  {
+    "idea": "Test a different failure mode: positive defect first appearing two upward reflection edges away even before imposing the parabolic filter. Use the indefinite Weyl group W = S3 * ⟨c⟩, with c² = 1, J = {a,b} generating S3, and h = aba.",
+    "why": "Deleting a separating c can merge two S3 factors, so a second move can expose neighbors unavailable after the first. The finite and affine-A ordinary Lookup theorems do not cover this group. It is crystallographic: take symmetric Cartan off-diagonal entries −1 on ab and −2 on ac and bc.",
+    "compute": "Search every x,w in M_J below h c h c h c h. This single master interval contains every normal form with at most three c syllables: just 6 + 36(1+5+25) = 1,122 elements. Compute ideals by subwords. Distinct u,v are reflection neighbors exactly when (v u⁻¹)² = e: every nonidentity involution in this free product is conjugate to c or to an S3 transposition. Precompute these edges once, then restrict to each I_w for exact ambient degrees.",
+    "progress_signal": "Find x → y → z ≤ w with d_w(z) > ℓ(w), while x and every unfiltered upward neighbor of x have degree ℓ(w). The three normal-form words x,w,z and the unfiltered neighbor-degree list certify the stronger failure; a null run excludes this mechanism throughout the stated master interval."
+  }
+]

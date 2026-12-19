@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At q=4, r=k=5, the unresolved full-rank eight-triple case reduces to three parity types. One forces a 20-sum for every lift and every choice of extras; the other two require only 2,048 normalized packet lifts in total.",
+  "hypothesis": {
+    "idea": "Every threshold sequence of 35 terms with eight triples of full affine parity rank contains a 20-term zero sum.",
+    "why": "A counterexample is 4-sum-free, so packet parities are distinct: two equal parities give a zero sum by taking two copies of each. The binary affine dependency code therefore has dimension two, even weights, and minimum distance at least four. Excluding the settled all-ones dependency, the sorted counts of the three nonzero column types in a generator matrix can only be (1,3,3), (2,2,2), or (2,2,4). For (1,3,3), every even dependency coset contains a weight-four vector. Indeed, either a weight-four generator splits a given pair, or both positions lie in the same triple and the weight-six word contains them. Complementation handles weight six; weights zero and eight are immediate. Thus four-packet XORs cover every parity. Take any eight extras, correct their parity with four packet singles, then cancel the even residual with four packet doubles. Overlap uses at most three copies.",
+    "compute": "For each remaining type, normalize six affinely independent packet lifts to 0,e₁,…,e₅ and enumerate the 32² lifts of the last two. Precompute R_l, the reachable sums of exactly l packet terms. Extend extras in nondecreasing order, allowing multiplicity two. Prune whenever a j-extra subset has sum in −R_{4−j} or −R_{20−j}, ignoring invalid lengths; use the j=1,2 filters as a compatibility graph before testing larger subsets. A 4-sum is a sound prune because the 31 remaining terms force a 16-sum. For any surviving eleven extras, compute the unrestricted indexed N₂₀ on all 35 terms."
+  }
+}

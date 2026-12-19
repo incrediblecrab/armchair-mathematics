@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Even rank changes the coefficient calculation: the type A\u2084 and A\u2086 exchange matrices have determinant 1 on a path seed, and mutation preserves the determinant. Thus distinct F-polynomial exponents remain distinct in the Laurent expansion. This gives an exact search method and a way to diagnose why the A\u2085 witness disappears on lifting.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "Prioritize A\u2086 seed/monomial pairs where the powered diagonals traverse all three pairs of sides at each of two internal triangles. The previous A\u2086 internal-triangle test did not cover this case. There is also a structural reason to separate it from a blind exponent search.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "The finite scans test a few exponent ratios at a time. Instead, test what happens when compatible factors become large enough to average over selected height coordinates. A strict failure in the resulting lower-dimensional test predicts a failure at finite powers and tells us which three coefficients to compute.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A failed row must contain a pair of endpoint configurations whose differences cannot be split evenly. This gives an all-powers test for each seed, target cluster and direction. It also distinguishes a genuine branching obstruction from the near-equalities that earlier scans found.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Target the unresolved central directions in the A\u2086 seed (03,36,06,02,35,68). There is a way to turn a fixed Laurent row into a homogeneous component of a Ferrers permanent. If it works, it covers independently unbounded powers rather than another finite set of centers.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 6,
+  "action": "extremes",
+  "reason": "Test A\u2086 rows at fixed lattice offsets from a Newton vertex while several compatible powers grow independently. In this regime the three coefficients can be computed as exact polynomials in the powers, so a search at small offsets can detect failures at arbitrarily large degree.",
+  "confirmed": false,
+  "sandbox_runs": 61
+ },
+ {
+  "epoch": 7,
+  "action": "synth",
+  "reason": "The two partial-mark results use the same coefficient extraction. Combining their methods gives a candidate all-powers proof for the 03-rows of the six-factor support (15,24,25,57,17,18) in S. The key is to prove log-concavity of (H\u2212m)! S_m, not real-rootedness of the final row. This would address independent powers without claiming to settle the outer directions or all of A\u2086.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Target the outer 02-direction in the A\u2086 seed S. For the six-factor support (15,24,25,57,17,18), one exact inequality tests an unbounded family of powers. Unlike a numerical limit, a strict failure of this test gives a finite exponent explicitly.",
+  "confirmed": false,
+  "sandbox_runs": 99
+ },
+ {
+  "epoch": 9,
+  "action": "extremes",
+  "reason": "Test rows near a long edge of a Newton polytope, rather than near a vertex. Along an exposed binomial edge, one power can grow without bound while the three row entries still have exact finite formulas. This tests oblique projections that averaging an entire factor does not isolate.",
+  "confirmed": false,
+  "sandbox_runs": 103
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Test two adjacent branching triangles in A\u2086. Cutting at their shared diagonal gives an exact way to search high powers: the two endpoints of a row can favor different allocations across the cut, even if each allocation separately gives a log-concave row.",
+  "confirmed": false,
+  "sandbox_runs": 109
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Revisit the unresolved A\u2086 interior 24-rows in T. A monomial change puts the row variable in just two factors, and their determinant is a monomial times the existing factor 37. This gives an exact way to combine the competing allocations before testing log-concavity.",
+  "confirmed": false,
+  "sandbox_runs": 120
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The first unresolved defect in the A\u2086 seed T is K=4. Extracting the first two pool coordinates before testing the row turns all three potentially negative pool sizes into nonnegative binomial widths. This makes the full row accessible at large powers without expanding the Laurent polynomial. The remaining risk is that the sum of individually log-concave terms is not log-concave.",
+  "confirmed": false,
+  "sandbox_runs": 124
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors log-concavity, but A\u2086 remains open. Defect K=5 is the first unresolved layer for the 24-rows in T, and an exact constraint makes its simultaneous-deficit cases smaller than a direct extension of the K=4 search suggests.",
+  "confirmed": false,
+  "sandbox_runs": 128
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "A\u2084 is settled by the reported all-powers proof. A\u2086 remains open. Test defect K=6 in T: in the previously untested three-negative-pool case, all powers except A are bounded, and each row entry is at most affine in A. Thus an exact quadratic test covers that case without an exponent cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 133
+ }
+]

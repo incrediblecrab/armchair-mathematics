@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "Test rows near a long edge of a Newton polytope, rather than near a vertex. Along an exposed binomial edge, one power can grow without bound while the three row entries still have exact finite formulas. This tests oblique projections that averaging an entire factor does not isolate.",
+  "hypothesis": {
+    "idea": "In the A₆ seed (02,24,04,46,68,48), test 37ᴺ·Q with Q=13ᴬ17ᴮ35ᶜ57ᴰ. These five diagonals are compatible. With all powers positive they realize all three turns at both internal triangles, and 37 crosses both branches. Start with the edge of its F-polynomial joining the empty and full ideals: its direction w changes four heights together.",
+    "why": "Near the middle of this edge, terms of Q whose heights differ by a multiple of w contribute to the same coefficient with nearly equal binomial weights. This can expose a competing pair of endpoint contributions. Unlike an asymptotic projection, the edge calculation can certify a failure at a specific finite N.",
+    "compute": "Write F₃₇=Xᵘ(1+Xʷ+R). Choose an integral exposing functional λ with λ·w=0 and λ·z≤−1 on supp R. Write Q also for the product of the four F-polynomial powers. For each Laurent direction j set v=B⁻¹eⱼ. At heights Nu+kw+b+sv, s=−1,0,1, compute a_s=Σ_{d,t} binom(N,d) binom(N−d,k−t) [X^(b+sv+tw)]RᵈQ. Only d≤max_{z∈supp Q} λ·z−λ·(b+sv) can contribute. Enumerate b modulo ℤw from positive endpoint pairs in the first few layers, starting with A,B,C,D∈{1,2,3}. On k:N−k=1:1, 1:2 and 2:1, dividing by binom(N,k) makes each entry rational in the scale once the binomial indices are in range. Test the determinant sign exactly on each ray, checking the finite boundary cases directly. For any negative value, recover the Laurent center using the g-vector shift and independently recompute the three coefficients by Ptolemy."
+  }
+}

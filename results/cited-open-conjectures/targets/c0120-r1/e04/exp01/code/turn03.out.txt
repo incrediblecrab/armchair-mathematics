@@ -1,0 +1,21 @@
+<stdin>: In member function ‘int GB::divisor(const M&) const’:
+<stdin>:47:33: error: reference to ‘divides’ is ambiguous
+In file included from /usr/include/c++/15/functional:51,
+                 from <stdin>:5:
+/usr/include/c++/15/bits/stl_function.h:172:12: note: candidates are: ‘template<class _Tp> struct std::divides’
+  172 |     struct divides;
+      |            ^~~~~~~
+<stdin>:31:6: note:                 ‘bool divides(const M&, const M&)’
+<stdin>: In member function ‘void GB::add(M, M)’:
+<stdin>:93:24: error: reference to ‘divides’ is ambiguous
+/usr/include/c++/15/bits/stl_function.h:172:12: note: candidates are: ‘template<class _Tp> struct std::divides’
+  172 |     struct divides;
+      |            ^~~~~~~
+<stdin>:31:6: note:                 ‘bool divides(const M&, const M&)’
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 307, in <module>
+    subprocess.run([compiler,"-O2","-std=c++17","-x","c++","-","-o",exe],
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O2', '-std=c++17', '-x', 'c++', '-', '-o', '/tmp/tmp9i0yjw1u/lift']' returned non-zero exit status 1.
+[exit 1]

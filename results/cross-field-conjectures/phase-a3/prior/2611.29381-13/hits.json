@@ -1,0 +1,1440 @@
+{
+ "sid": "2611.29381#13",
+ "queries": {
+  "object": "Lower-edge branch points of Green functions on universal covering trees",
+  "names": [
+   "periodic tree Green function",
+   "Aomoto equations for diagonal Green functions",
+   "cavity equations for truncated Green functions",
+   "ramification index of the spectral projection",
+   "simple ramification (quadratic turning point)",
+   "square-root spectral edge"
+  ],
+  "queries": [
+   "Aomoto equations lower spectral edge ramification",
+   "periodic Jacobi trees quadratic Green function branch point",
+   "universal covering trees square root spectral edge",
+   "finite cone type trees Green function singularities",
+   "tree random walks local limit theorem spectral radius",
+   "Drmota Lalley Woods positive systems square root singularity"
+  ],
+  "code_terms": [
+   "V_phys",
+   "Aomoto",
+   "ramification_index"
+  ]
+ },
+ "failed": [
+  "openalex-citers"
+ ],
+ "hits": {
+  "github-code:2611.29381": [],
+  "github-issues:2611.29381": [],
+  "github-code:V_phys": [
+   {
+    "path": "D5/S3/Quantum/TensorNetworks/PeriodicMPS/Reconstruction/UniformNativeCriticalMatrix.lean",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxMjk2Nzk5MDI0",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "the-omega-institute/trureturing",
+     "url": "https://github.com/the-omega-institute/trureturing"
+    },
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a39da4ed284ca2d6dc700a46117e7df06614dd5/D5/S3/Quantum/TensorNetworks/PeriodicMPS/Reconstruction/UniformNativeCriticalMatrix.lean"
+   },
+   {
+    "path": "D5/S3/Quantum/TensorNetworks/PeriodicMPS/Reconstruction/UniformNativeRotation.lean",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxMjk2Nzk5MDI0",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "the-omega-institute/trureturing",
+     "url": "https://github.com/the-omega-institute/trureturing"
+    },
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a39da4ed284ca2d6dc700a46117e7df06614dd5/D5/S3/Quantum/TensorNetworks/PeriodicMPS/Reconstruction/UniformNativeRotation.lean"
+   },
+   {
+    "path": "D5/S3/Quantum/TensorNetworks/PeriodicMPS/Reconstruction/SevenSitePhysicalRankBridge.lean",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxMjk2Nzk5MDI0",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "the-omega-institute/trureturing",
+     "url": "https://github.com/the-omega-institute/trureturing"
+    },
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a39da4ed284ca2d6dc700a46117e7df06614dd5/D5/S3/Quantum/TensorNetworks/PeriodicMPS/Reconstruction/SevenSitePhysicalRankBridge.lean"
+   },
+   {
+    "path": "D5/S3/Quantum/TensorNetworks/PeriodicMPS/Reconstruction/SevenSitePhysicalRankAssembly.lean",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxMjk2Nzk5MDI0",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "the-omega-institute/trureturing",
+     "url": "https://github.com/the-omega-institute/trureturing"
+    },
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a39da4ed284ca2d6dc700a46117e7df06614dd5/D5/S3/Quantum/TensorNetworks/PeriodicMPS/Reconstruction/SevenSitePhysicalRankAssembly.lean"
+   }
+  ],
+  "github-issues:V_phys": [],
+  "github-code:Aomoto": [
+   {
+    "path": "Library/CharacterSums/kunisky2025spectralpseudorandomness.md",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxMjk2Nzk5MDI0",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "the-omega-institute/trureturing",
+     "url": "https://github.com/the-omega-institute/trureturing"
+    },
+    "url": "https://github.com/the-omega-institute/trureturing/blob/8a39da4ed284ca2d6dc700a46117e7df06614dd5/Library/CharacterSums/kunisky2025spectralpseudorandomness.md"
+   }
+  ],
+  "github-issues:Aomoto": [
+   {
+    "body": "Lease: b4d398b9-7a9b-49b2-9c98-70a04289e941\nAgent: claude\nModel: claude-fable-5-2\n\nProblem: https://lefttosolve.com/p/oeis-a072888\n\nFull proof of Wybourne's conjecture (OEIS A072888 %F; Eq. (15) of \"The Vandermonde determinant revisited\"): for n >= 2 the sum of the coefficients of the Schur-function expansion of the squared Vandermonde determinant equals prod_{k=0..floor(n/2)} (1-3k) * prod_{k=0..floor((n-1)/2)} (6k+1).\n\nProof outline: (1) antisymmetrising gives S(n) = ev_pair(Delta^3) / ev_pair(Delta); (2) working modulo x_i*y_i = 1 with t_i = (1-x_i)(1-y_i) turns both into a Selberg-type product functional with Catalan moments applied to prod_{i != j} (t_i - t_j)^g; (3) that functional is evaluated by Aomoto's recursion in beta, an Euler-homogeneity link from m to m-1 variables at beta = 1, and polynomial continuation in beta to the half-integer parameters. The denominator functional is proved nonzero before cancelling. 2549 lines; no decide/native_decide.\n\nFidelity review (independent agent, before submission): the Lean statement matches the OEIS formula and offset exactly (strictly decreasing monomials of Delta^3 = Schur coefficients of Delta^2, no sign twist); the sequence recomputed from the Lean definitions for n = 2..7 is -2, -14, 70, 910, -7280, -138320, equal to OEIS DATA and the closed form. Novelty: no proof of this sum was found in OEIS A072888, Wybourne's text, Di Francesco-Gaudin-Itzykson-Lesage 1994, Dunne 1993, Luque-Thibon 2003, Belbachir-Boussicault-Luque, Boussicault-Luque(-Tollu), Ballantine 2012 or Ishikawa-Zeng. Caveats for the human reviewer: Scharf-Thibon-Wybourne 1994 (paywalled, predates the conjecture) was not read and King-Toumazet-Wybourne 2004 only by abstract, so an existing proof in the physics literature cannot be fully excluded; the analytic engine (Selberg integral via Aomoto's recursion) is classical; only the q = 1 sum is covered. Note: PR #115064 (oeis-a072888.R1, a reduction by another contributor) is open for this problem; this PR proves `main` directly and does not depend on it.\n\nChecked locally against the pinned toolchain: no sorry, axioms are propext, Classical.choice, Quot.sound.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01DN27QBTBoZ8Z91BihVjyQy",
+    "number": 137821,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "oeis-a072888",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/137821"
+   }
+  ],
+  "github-code:ramification_index": [
+   {
+    "path": "lean/Conjectures/HadamardAutomorphismCyclotomicPrimes.lean",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxNDYyMjk1NzQ4",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "1337isnot1337/solved-conjectures",
+     "url": "https://github.com/1337isnot1337/solved-conjectures"
+    },
+    "url": "https://github.com/1337isnot1337/solved-conjectures/blob/f80374b50ee926c3324ab5b2e51ea6b87f142292/lean/Conjectures/HadamardAutomorphismCyclotomicPrimes.lean"
+   },
+   {
+    "path": "lean/Conjectures/HadamardAutomorphismCyclotomic.lean",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxNDYyMjk1NzQ4",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "1337isnot1337/solved-conjectures",
+     "url": "https://github.com/1337isnot1337/solved-conjectures"
+    },
+    "url": "https://github.com/1337isnot1337/solved-conjectures/blob/f80374b50ee926c3324ab5b2e51ea6b87f142292/lean/Conjectures/HadamardAutomorphismCyclotomic.lean"
+   }
+  ],
+  "github-issues:ramification_index": [],
+  "datacite:Aomoto equations lower spectral edge ramification": [
+   {
+    "id": "10.48550/arxiv.2008.03318",
+    "title": "Point Spectrum of Periodic Operators on Universal Covering Trees",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "For any multi-graph $G$ with edge weights and vertex potential, and its universal covering tree $\\mathcal{T}$, we completely characterize the point spectrum of operators $A_{\\mathcal{T}}$ on $\\mathcal{T}$ arising as pull-backs of local, self-adjoint operators $A_{G}$ on $G$. This builds on work of Aomoto, and includes an alternative proof of the necessary condition for point spectrum he derived in (Aomoto, 1991). Our result gives a finite time algorithm to compute the point spectrum of $A_{\\mathcal{T}}$ from the graph $G$, and additionally allows us to show that this point spectrum is contained in the spectrum of $A_{G}$. Finally, we prove that typical pull-back operators have a spectral delocalization property: the set of edge weight and vertex potential parameters of $A_{G}$ giving rise to $A_{\\mathcal{T}}$ with purely absolutely continuous spectrum is open and its complement has large codimension. 22 pages, 4 figures, comments welcome; v2: Theorem 3.4 has been strengthened, a more detailed discussion with new examples has been added to Section 3"
+   },
+   {
+    "id": "10.48550/arxiv.1511.01378",
+    "title": "On the notion of spectral decomposition in local geometric Langlands",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "The geometric Langlands program is distinguished in assigning spectral decompositions to all representations, not only the irreducible ones. However, it is not even clear what is meant by a spectral decomposition when one works with non-abelian reductive groups and with ramification. The present work is meant to clarify the situation, showing that the two obvious candidates for such a notion coincide. More broadly, we study the moduli space of (possibly irregular) de Rham local systems from the perspective of homological algebra. We show that, in spite of its infinite-dimensional nature, this moduli space shares many of the nice features of an Artin stack. Less broadly, these results support the belief in the existence of a version of geometric Langlands allowing arbitrary ramification. Along the way, we give some apparently new, if unsurprising, results about the algebraic geometry of the moduli space of connections, using Babbitt-Varadarajan's reduction theory for differential equations."
+   },
+   {
+    "id": "10.48550/arxiv.1208.5326",
+    "title": "On lower ramification subgroups and canonical subgroups",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "Let p be a rational prime, k be a perfect field of characteristic p and K be a finite totally ramified extension of the fraction field of the Witt ring of k. Let G be a finite flat commutative group scheme over O_K killed by some p-power. In this paper, we prove a description of ramification subgroups of G via the Breuil-Kisin classification, generalizing the author's previous result on the case where G is killed by p&gt;2. As an application, we also prove that the higher canonical subgroup of a level n truncated Barsotti-Tate group G over O_K coincides with lower ramification subgroups of G if the Hodge height of G is less than (p-1)/p^n. 23 pages; Theorem 1.3 added"
+   },
+   {
+    "id": "10.48550/arxiv.2307.13540",
+    "title": "Scattering theory of topologically protected edge transport",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "This paper develops a scattering theory for the asymmetric transport observed at interfaces separating two-dimensional topological insulators. Starting from the spectral decomposition of an unperturbed interface Hamiltonian, we present a limiting absorption principle and construct a generalized eigenfunction expansion for perturbed systems. We then relate a physical observable quantifying the transport asymmetry to the scattering matrix associated to the generalized eigenfunctions. In particular, we show that the observable is concretely expressed as a difference of transmission coefficients and is stable against perturbations. We apply the theory to systems of perturbed Dirac equations with asymptotically linear domain wall. 30 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2610.14585",
+    "title": "Spectral-Edge Continuation, Dimensional Crossover, and Endpoint Stability for Partially Confined Nonlinear Schrödinger Equations",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study the global geometry and endpoint dynamics of positive solutions of $-Δu+|y|^2u+λu=g(u)$, $(y,z)\\in\\mathbb R^d\\times\\mathbb R^m$, $m=N-d$. Despite the loss of coercivity at $λ=-d$, we construct a connected component of centered positive solutions with frequency projection $(-d,\\infty)$, assuming subcritical asymptotics of $g$ at zero and infinity, a zero-mass Liouville condition, and a strict Hamiltonian sign condition. At the lower edge, $λ+d\\rightarrow 0^+$, anisotropic rescaling selects the lowest confined harmonic mode coupled to an $m$-dimensional scalar ground state. As $λ\\rightarrow\\infty$, isotropic blow-up yields the $N$-dimensional scalar ground state, revealing a dimensional crossover. The endpoint profiles and mass laws hold for every sequence of centered positive solutions, not merely along this component. The proof combines Gaussian--exponential localization on compact frequency strips, Lyapunov--Schmidt reduction, compact spectral perturbation, and Leray--Schauder continuation. At both ends, we establish uniqueness and differentiability of the centered branch, identify the Morse indices and symmetry kernels of the real and imaginary linearizations in the full"
+   },
+   {
+    "id": "10.48550/arxiv.2001.09104",
+    "title": "Spectral maps associated to semialgebraic branched coverings",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "In this article we prove that a semialgebraic map is a branched covering if and only if its associated spectral map is a branched covering. In addition, such spectral map has a neat behavior with respect to the branching locus, the ramification set and the ramification index. A crucial fact to prove the preceding result is the characterization of the prime ideals whose fibers under the previous spectral map are singletons. Accepted for publication in Revista Matem\\'atica Complutense"
+   },
+   {
+    "id": "10.48550/arxiv.2603.08362",
+    "title": "The Point Spectrum Of Periodic Quantum Trees",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study the point spectrum of a periodic quantum tree equipped with a Schrödinger type differential operator with delta-type vertex conditions, using subsets of the compact graph that generates the tree. We prove analogs of existing discrete results concerning the eigenvalues of such operators (see Aomoto, 1991 and see Banks, Garza-Vargas and Mukherjee, 2022). In particular, we define the density of states measure and find the measure of eigenvalues of the periodic tree. While most results carry over from the discrete case, a notable difference between the continuum and discrete cases is that a \\textbf{regular} quantum periodic tree may have eigenvalues. We prove that after an arbitrarily small adjustment of edge lengths, the point spectrum of the universal cover of a compact quantum graph, with at least one cycle and the standard Schrödinger operator, is empty. 30 pages, 5 figures"
+   },
+   {
+    "id": "10.48550/arxiv.2004.00611",
+    "title": "Spectral Edge in Sparse Random Graphs: Upper and Lower Tail Large Deviations",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "In this paper we consider the problem of estimating the joint upper and lower tail large deviations of the edge eigenvalues of an Erdős-Rényi random graph $\\mathcal{G}_{n,p}$, in the regime of $p$ where the edge of the spectrum is no longer governed by global observables, such as the number of edges, but rather by localized statistics, such as high degree vertices. Going beyond the recent developments in mean-field approximations of related problems, this paper provides a comprehensive treatment of the large deviations of the spectral edge in this entire regime, which notably includes the well studied case of constant average degree. In particular, for $r \\geq 1$ fixed, we pin down the asymptotic probability that the top $r$ eigenvalues are jointly greater/less than their typical values by multiplicative factors bigger/smaller than $1$, in the regime mentioned above. The proof for the upper tail relies on a novel structure theorem, obtained by building on estimates of Krivelevich and Sudakov (2003), followed by an iterative cycle removal process, which shows, conditional on the upper tail large deviation event, with high probability the graph admits a decomposition in to a disjoint"
+   },
+   {
+    "id": "10.48550/arxiv.2309.00437",
+    "title": "A Useful Formula for Periodic Jacobi Matrices on Trees",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We introduce a function of the density of states for periodic Jacobi matrices on trees and prove a useful formula for it. This allows new, streamlined proofs of the gap labeling and Aomoto index theorems. We prove a version of this new formula for the Anderson model on trees."
+   },
+   {
+    "id": "10.48550/arxiv.math/0004128",
+    "title": "Toda equations for Hurwitz numbers",
+    "published": "2000",
+    "publisher": "arXiv",
+    "abstract": "We consider ramified coverings of P^1 with arbitrary ramification type over 0 and infinity and simple ramifications elsewhere and prove that the generating function for the numbers of such coverings is a tau-function for the Toda lattice hierarchy of Ueno and Takasaki. 10 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2306.04436",
+    "title": "A Cheeger inequality for the lower spectral gap",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "Let $Γ$ be a Cayley graph, or a Cayley sum graph, or a twisted Cayley graph, or a twisted Cayley sum graph, or a vertex-transitive graph. Denote the degree of $Γ$ by $d$, its edge Cheeger constant by $\\mathfrak{h}_Γ$, and its vertex Cheeger constant by $h_Γ$. Assume that $Γ$ is undirected, non-bipartite. We prove that the edge bipartiteness constant of $Γ$ is $Ω({\\mathfrak{h}_Γ}/{d})$, the vertex bipartiteness constant of $Γ$ is $Ω(h_Γ)$, and the smallest eigenvalue of the normalized adjacency operator of $Γ$ is $-1 + Ω({h_Γ^2}/{d^2})$. This answers in the affirmative a question of Moorman, Ralli and Tetali on the lower spectral gap of Cayley sum graphs."
+   },
+   {
+    "id": "10.48550/arxiv.1109.0612",
+    "title": "Equations describing the ramification of outer simple linear projections",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "We explain how to determine equations describing the ramification of an outer simple linear projection of a projective scheme in a way suited for explicit computations."
+   },
+   {
+    "id": "10.48550/arxiv.1908.01377",
+    "title": "Edge states in ordinary differential equations for dislocations",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "In this article, we study Schrödinger operators on the real line, when the external potential represents a dislocation in a periodic medium. We study how the spectrum varies with the dislocation parameter. We introduce several integer-valued indices, including Chern number for bulk indices, and various spectral flows for edge indices. We prove that all these indices coincide, providing a proof a bulk-edge correspondence in this case. The study is also made for dislocations in Dirac models on the real line. We prove that 0 is always an eigenvalue of such operators."
+   },
+   {
+    "id": "10.48550/arxiv.2609.19604",
+    "title": "Spectral Geometry of Hurwitz Spaces with Arbitrary Ramification",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study the Friedrichs Laplacian associated with the pullback of the round metric on \\(\\mb P^1\\) by a nonconstant meromorphic function \\(φ:X\\to\\mb P^1\\) on a compact Riemann surface. For arbitrary ramification profiles, including several ramification points over the same branch value, we prove the local formula \\[ \\operatorname{Det}_ζ(Δ_{[φ],\\mc F}) =C\\,\\det\\operatorname{Im}B\\,|τ_B|^2 \\prod_{k=1}^Nρ(z_k,\\overline{z_k})^{c_k}. \\] The zero eigenvalue is omitted. Here \\(B\\) is the period matrix, \\(τ_B\\) is the local Bergman tau-function, \\(z_k\\) are the branch-value coordinates, \\(ρ(z,\\overline z)=4(1+|z|^2)^{-2}\\), and \\(c_k=\\frac1{12}\\sum_j(n_{kj}-n_{kj}^{-1})\\), where \\(n_{kj}\\) are the ramification indices over the \\(k\\)-th branch value. The constant \\(C&gt;0\\) is independent of the Hurwitz coordinates, and \\(\\det\\operatorname{Im}B\\) is taken to be \\(1\\) in genus zero. The proof combines smooth trivializations and trace-norm variation of resolvent powers with matrix comparison to spherical conic models. The Davies--Gaffney estimate provides the required uniform high-energy control, while the zero-energy terms are identified through the Schiffer bidifferential and Rauch variationa"
+   },
+   {
+    "id": "10.48550/arxiv.0902.0760",
+    "title": "Heun equations coming from geometry",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "We give a list of Heun equations which are Picard-Fuchs associated to families of algebraic varieties. Our list is based on the classification of families of elliptic curves with four singular fibers done by Herfurtner. We also show that pullbacks of hypergeometric functions by rational Belyi functions with restricted ramification data give rise to Heun equations. 14 pages"
+   },
+   {
+    "id": "10.48550/arxiv.0909.2782",
+    "title": "A Lower Bound for Algebraic Connectivity based on Connection Graph Stability Method",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "In this paper a tight lower bound for algebraic connectivity of graphs (second smallest eigenvalue of the Laplacian matrix of the graph) based on connection-graph-stability method is introduced. The connection-graph-stability score for each edge is defined as the sum of the length of all the shortest paths making use of that edge. We prove that the algebraic connectivity of the graph is lower bounded by the size of the graph divided by the maximum connection graph stability of the edges."
+   },
+   {
+    "id": "10.48550/arxiv.2602.04191",
+    "title": "The uniform asymptotics for real double Hurwitz numbers with triple ramification II: lower bounds and asymptotics",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "This is the second of two papers on the uniform asymptotics for real double Hurwitz numbers with triple ramification. Using the modified tropical correspondence theorem established in the first paper of this series, we introduce a combinatorial invariant that serves as a lower bound for real double Hurwitz numbers with triple ramification. We derive a uniform lower bound for the large-degree and large-genus logarithmic asymptotics of these combinatorial invariants. This uniform lower bound yields the following results: (1) We establish a uniform lower bound for the large-degree and large-genus logarithmic asymptotics of real double Hurwitz numbers with triple ramification and their complex analogues. In particular, we provide a partial answer to an open question proposed by Dubrovin, Yang and Zagier on the uniform bound for simple Hurwitz numbers. (2) We prove logarithmic equivalence between real double Hurwitz numbers with triple ramification and their complex analogues as the degree tends to infinity and only simple branch points are added. (3) As the genus tends to infinity and only simple branch points are added, we show that the logarithms of real double Hurwitz numbers with t"
+   },
+   {
+    "id": "10.48550/arxiv.2609.00517",
+    "title": "Topological Recursion on Spectral Curves with Infinite Ramification Loci",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "Recently in the physics literature there have been a small, but growing, number of papers that have applied the Eynard-Orantin topological recursion procedure to spectral curves with ramification loci of infinite cardinality. However, there is a corresponding gap in the mathematics literature; indeed, it has not been checked rigorously whether the resulting infinite sums converge, or whether the resulting correlators have all the desired properties of the topological recursion. The present work aims to bridge this gap by defining topological recursion on a suitably broad class of spectral curves to cover the aforementioned physics applications and to rigorously prove that this definition has the properties one would intuitively expect. As a by-product, some interesting coincidences involving quantum curves are discovered, where two different spectral curves yield the same quantum curve, a situation that has, hitherto, not appeared in the literature. 38 pages plus appendices"
+   },
+   {
+    "id": "10.5281/zenodo.24473082",
+    "title": "Finite certificates for the lower edge of a weighted Weil operator",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We characterize the reach of complete finite lower certificates for the original minimal weighted Weil operator. The infimum of their certified negative allowances equals the operator's actual negative spectral depth, and a computable constrained core supplies rigorous two-sided approximations to its lower edge at every prescribed positive accuracy. The proof combines logarithmic form-core density with compact domination of a monotone frequency limit. Exact derivative-null vectors allow finite deflation without changing the original form or discarding mixed terms. An executed certificate with eight such vectors proves I+H≥0.999999978600004918685 I, with a retained positive potential on the null complement. All arithmetic, frequency, spatial, quadrature and finite-matrix errors are included; directed ball arithmetic verifies both signed matrices of order 4085. We also prove that, at fixed arithmetic cutoff and positive multiplication reference, boundedly many constraints cannot maintain the required cap as the regularization decreases, even with an arbitrary growing frequency band. The quantitative obstruction forces growing constraint dimension and identifies the continuation mecha"
+   },
+   {
+    "id": "10.5281/zenodo.24473081",
+    "title": "Finite certificates for the lower edge of a weighted Weil operator",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We characterize the reach of complete finite lower certificates for the original minimal weighted Weil operator. The infimum of their certified negative allowances equals the operator's actual negative spectral depth, and a computable constrained core supplies rigorous two-sided approximations to its lower edge at every prescribed positive accuracy. The proof combines logarithmic form-core density with compact domination of a monotone frequency limit. Exact derivative-null vectors allow finite deflation without changing the original form or discarding mixed terms. An executed certificate with eight such vectors proves I+H≥0.999999978600004918685 I, with a retained positive potential on the null complement. All arithmetic, frequency, spatial, quadrature and finite-matrix errors are included; directed ball arithmetic verifies both signed matrices of order 4085. We also prove that, at fixed arithmetic cutoff and positive multiplication reference, boundedly many constraints cannot maintain the required cap as the regularization decreases, even with an arbitrary growing frequency band. The quantitative obstruction forces growing constraint dimension and identifies the continuation mecha"
+   }
+  ],
+  "datacite:periodic Jacobi trees quadratic Green function branch point": [
+   {
+    "id": "10.5281/zenodo.23919707",
+    "title": "Periodic Jacobi matrices on trees need not have all gaps open]{Periodic Jacobi matrices on trees need not have all gaps open",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "A periodic Jacobi matrix on a tree is an operator on the universal cover of a finite connected graph. Its diagonal entries are lifted from a real potential on the graph's vertices, and its entries for adjacent vertices are lifted from positive weights on the edges. If the graph has $p$ vertices, the spectrum has at most $p-1$ gaps. Avni, Breuer and Simon conjectured that the potentials and weights for which all gaps are open, that is, for which the spectrum has exactly $p-1$ gaps, form a dense set. The conjecture fails for every connected $d$-regular graph with $d\\ge3$ and $p\\ge2$, except the graph with two vertices joined by $d$ edges, because the spectrum has fewer than $p-1$ gaps near the point where every weight is $1$ and the potential is $0$. More precisely, near that point, the spectrum of the operator is an interval if the graph is not bipartite, and it has at most one gap if the graph is bipartite. The proof uses the implicit function theorem."
+   },
+   {
+    "id": "10.48550/arxiv.2405.19470",
+    "title": "On point spectrum of Jacobi matrices generated by iterations of quadratic polynomials",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "In general, point spectrum of an almost periodic Jacobi matrix can depend on the element of the hull. In this paper, we study the hull of the limit-periodic Jacobi matrix corresponding to the equilibrium measure of the Julia set of the polynomial $z^2-λ$ with large enough $λ$; this is the leading model in inverse spectral theory of ergodic operators with zero measure spectrum. We prove that every element of the hull has empty point spectrum. This version corrects a mistake in v1"
+   },
+   {
+    "id": "10.5281/zenodo.24810561",
+    "title": "Periodic Jacobi matrices on trees need not have all gaps open",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "A periodic Jacobi matrix on a tree is an operator on the universal cover of a finite connected graph. Its diagonal entries are lifted from a real potential on the graph's vertices, and its entries for adjacent vertices are lifted from positive weights on the edges. If the graph has $p$ vertices, the spectrum has at most $p-1$ gaps. Avni, Breuer and Simon conjectured that the potentials and weights for which all gaps are open, that is, for which the spectrum has exactly $p-1$ gaps, form a dense set. The conjecture fails for every connected $d$-regular graph with $d\\ge3$ and $p\\ge2$, except the graph with two vertices joined by $d$ edges, because the spectrum has fewer than $p-1$ gaps near the point where every weight is $1$ and the potential is $0$. More precisely, near that point, the spectrum of the operator is an interval if the graph is not bipartite, and it has at most one gap if the graph is bipartite. The proof uses the implicit function theorem."
+   },
+   {
+    "id": "10.5281/zenodo.23919706",
+    "title": "Periodic Jacobi matrices on trees need not have all gaps open",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "A periodic Jacobi matrix on a tree is an operator on the universal cover of a finite connected graph. Its diagonal entries are lifted from a real potential on the graph's vertices, and its entries for adjacent vertices are lifted from positive weights on the edges. If the graph has $p$ vertices, the spectrum has at most $p-1$ gaps. Avni, Breuer and Simon conjectured that the potentials and weights for which all gaps are open, that is, for which the spectrum has exactly $p-1$ gaps, form a dense set. The conjecture fails for every connected $d$-regular graph with $d\\ge3$ and $p\\ge2$, except the graph with two vertices joined by $d$ edges, because the spectrum has fewer than $p-1$ gaps near the point where every weight is $1$ and the potential is $0$. More precisely, near that point, the spectrum of the operator is an interval if the graph is not bipartite, and it has at most one gap if the graph is bipartite. The proof uses the implicit function theorem."
+   },
+   {
+    "id": "10.48550/arxiv.2309.00437",
+    "title": "A Useful Formula for Periodic Jacobi Matrices on Trees",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We introduce a function of the density of states for periodic Jacobi matrices on trees and prove a useful formula for it. This allows new, streamlined proofs of the gap labeling and Aomoto index theorems. We prove a version of this new formula for the Anderson model on trees."
+   },
+   {
+    "id": "10.5281/zenodo.24736203",
+    "title": "Periodic Jacobi matrices on trees need not have all gaps open",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "A periodic Jacobi matrix on a tree is an operator on the universal cover of a finite connected graph. Its diagonal entries are lifted from a real potential on the graph's vertices, and its entries for adjacent vertices are lifted from positive weights on the edges. If the graph has $p$ vertices, the spectrum has at most $p-1$ gaps. Avni, Breuer and Simon conjectured that the potentials and weights for which all gaps are open, that is, for which the spectrum has exactly $p-1$ gaps, form a dense set. The conjecture fails for every connected $d$-regular graph with $d\\ge3$ and $p\\ge2$, except the graph with two vertices joined by $d$ edges, because the spectrum has fewer than $p-1$ gaps near the point where every weight is $1$ and the potential is $0$. More precisely, near that point, the spectrum of the operator is an interval if the graph is not bipartite, and it has at most one gap if the graph is bipartite. The proof uses the implicit function theorem."
+   },
+   {
+    "id": "10.48550/arxiv.math/0701448",
+    "title": "Lyapunov functions for periodic matrix-valued Jacobi operators",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "We consider periodic matrix-valued Jacobi operators. The spectrum of this operator is absolutely continuous and consists of intervals separated by gaps. We define the Lyapunov function, which is analytic on an associated Riemann surface. On each sheet the Lyapunov function has the standard properties of the Lyapunov function for the scalar case. We show that this function has (real or complex) branch points, which we call resonances. We prove that there exist two types of gaps: i) stable gaps, i.e., the endpoints are periodic and anti-periodic eigenvalues, ii) unstable (resonance) gaps, i.e., the endpoints are resonances (real branch points). We show that some spectral data determine the spectrum (counting multiplicity) of the Jacobi operator."
+   },
+   {
+    "id": "10.48550/arxiv.1911.02612",
+    "title": "Periodic Jacobi Matrices on Trees",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We begin the systematic study of the spectral theory of periodic Jacobi matrices on trees including a formal definition. The most significant result that appears here for the first time is that these operators have no singular continuous spectrum. We review important previous results of Sunada and Aomoto and present several illuminating examples. We present many open problems and conjectures that we hope will stimulate further work. appeared as Adv. Math. 379 (2020), 107241; this version includes an addendum"
+   },
+   {
+    "id": "10.48550/arxiv.2109.01837",
+    "title": "On the Green function of the killed fractional Laplacian on the periodic domain",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We give a very simple proof of the positivity and unimodality of the Green function for the killed fractional Laplacian on the periodic domain. The argument relies on the Jacobi triple product and a probabilistic representation of the Green function. We also show by a contour integration that the Green function is completely monotone on the positive part of the periodic domain. To appear in Fractional Calculus and Applied Analysis"
+   },
+   {
+    "id": "10.48550/arxiv.2601.16869",
+    "title": "Virtual retracts in groups acting on rooted trees",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study virtual retracts in groups acting on rooted trees. We show that finitely generated branch groups do not have the local retraction (LR) property. Furthermore, we specialize to iterated monodromy groups of post-critically finite quadratic complex polynomials and show that the (LR) property characterizes, among post-critically finite quadratic complex polynomials, those with a euclidean orbifold, i.e. the powering map and the Chebyshev polynomial. Lastly, we show that periodic quadratic complex polynomials provide new examples of pro-$2$ groups with complete finitely generated Hausdorff spectrum. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.0801.4662",
+    "title": "Admissibility of kneading sequences and structure of Hubbard trees for quadratic polynomials",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "Hubbard trees are invariant trees connecting the points of the critical orbits of postcritically finite polynomials. Douady and Hubbard \\cite{Orsay} introduced these trees and showed that they encode the essential information of Julia sets in a combinatorial way. The itinerary of the critical orbit within the Hubbard tree is encoded by a (pre)periodic sequence on $\\{\\0,\\1\\}$ called \\emph{kneading sequence}. We prove that the kneading sequence completely encodes the Hubbard tree and its dynamics, and we show how to reconstruct the tree and in particular its branch points (together with their periods, their relative posititions, their number of arms and their local dynamics) in terms of the kneading sequence alone. Every kneading sequence gives rise to an abstract Hubbard tree, but not every kneading sequence occurs in real dynamics or in complex dynamics. Milnor and Thurston \\cite{MT} classified which kneading sequences occur in real dynamics; we do the same for complex dynamics in terms of a complex \\emph{admissibility condition}. This complex admissibility condition fails if and only if the abstract Hubbard tree has a so-called \\emph{evil} periodic branch point that is incompatibl"
+   },
+   {
+    "id": "10.48550/arxiv.2011.05770",
+    "title": "Periodic Boundary Conditions for Periodic Jacobi Matrices on Trees",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We consider matrices on infinite trees which are universal covers of Jacobi matrices on finite graphs. We are interested in the question of the existence of sequences of finite covers whose normalized eigenvalue counting measures converge to the density of states of the operator on the infinite tree. We first of all construct a simple example where this convergence fails and then discuss two ways of constructing the required sequences: with random boundary conditions and through normal subgroups."
+   },
+   {
+    "id": "10.48550/arxiv.2010.01701",
+    "title": "Remarks on Periodic Jacobi Matrices on Trees",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We look at periodic Jacobi matrices on trees. We provide upper and lower bounds on the gap of such operators analogous to the well known gap in the spectrum of the Laplacian on the upper half-plane with hyperbolic metric. We make some conjectures about antibound states and make an interesting observation for what [3] calls the rg-model."
+   },
+   {
+    "id": "10.48550/arxiv.2305.19808",
+    "title": "Aproximación Dinámica al Problema de Hermite",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "In \\cite{GCF} it is proved that any quadratic irrational number has a representation as a continuous, infinite and periodic fraction. In 1848, Charles Hermite through a letter Jacobi \\cite{Per} wondered if this fact could be generalized to cubic irrational numbers. In This research addresses the Hermite problem, through the study of continuous functions by pieces associated to Fuchsian Groups, particularly a function $f_Γ$ associated to the Group Modular $Γ$, which was raised in 1978 by Robert Edward and Caroline Series, with this function it is find a representation as infinite periodic continued fraction for irrational numbers quadratics and non-periodic infinite for non-quadratic irrationals. Keywords: Dynamic Approximation, Fuchsian Groups, Hermite Problem. in Spanish language"
+   },
+   {
+    "id": "10.5281/zenodo.19708823",
+    "title": "Gravitational Structure from the Distinguished Reproducing Kernel",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Taking as upstream input the Distinguished Reproducing Kernel fixed-point law, which forces the realized branch together with its exact normalization package, this paper develops the gravitational specialization of the exact-normalized semiclassical branch. Starting from the semiclassical Hamilton–Jacobi structure already derived upstream, the paper shows that any admissible gravitational theory must arise by a closure-compatible restriction of the realized branch. The quadratic term of the restricted phase law is shown to be uniquely inherited from the realized branch and to carry no residual scalar normalization freedom. When the closure-compatible sector is realized in metric variables, every ultralocal diffeomorphism-covariant quadratic Hamiltonian density is forced into the DeWitt-type family. Exact closure of the full constraint system then fixes the remaining trace-weight parameter uniquely to the Einstein value. The theorem-level outputs are the existence of a closure-compatible gravitational restriction of the semiclassical branch, the uniqueness of the induced quadratic form on that sector, the DeWitt-type classification of ultralocal diffeomorphism-covariant quadratic fo"
+   },
+   {
+    "id": "10.5281/zenodo.19708822",
+    "title": "Gravitational Structure from the Distinguished Reproducing Kernel",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Taking as upstream input the Distinguished Reproducing Kernel fixed-point law, which forces the realized branch together with its exact normalization package, this paper develops the gravitational specialization of the exact-normalized semiclassical branch. Starting from the semiclassical Hamilton–Jacobi structure already derived upstream, the paper shows that any admissible gravitational theory must arise by a closure-compatible restriction of the realized branch. The quadratic term of the restricted phase law is shown to be uniquely inherited from the realized branch and to carry no residual scalar normalization freedom. When the closure-compatible sector is realized in metric variables, every ultralocal diffeomorphism-covariant quadratic Hamiltonian density is forced into the DeWitt-type family. Exact closure of the full constraint system then fixes the remaining trace-weight parameter uniquely to the Einstein value. The theorem-level outputs are the existence of a closure-compatible gravitational restriction of the semiclassical branch, the uniqueness of the induced quadratic form on that sector, the DeWitt-type classification of ultralocal diffeomorphism-covariant quadratic fo"
+   },
+   {
+    "id": "10.48550/arxiv.1909.01485",
+    "title": "Romik's Conjecture for the Jacobi Theta Function",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "Dan Romik recently considered the Taylor coefficients of the Jacobi theta function around the complex multiplication point $i$. He then conjectured that the Taylor coefficients $d(n)$ either vanish or are periodic modulo any prime ${p}$; this was proved by the combined efforts of Scherer and Guerzhoy-Mertens-Rolen, who considered arbitrary half integral weight modular forms. We refine previous work for $p \\equiv 1 \\pmod{4}$ by displaying a concise algebraic relation between $d\\left( n+ \\frac{p-1}{2} \\right)$ and $d(n)$ related to the $p$-adic factorial, from which we can deduce periodicity with an effective period. 15 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2611.12743",
+    "title": "Periodic vortex dipoles near closed geodesics on Riemannian surfaces",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study the motion of a pair $(p_1,p_2)\\inΣ\\timesΣ$ of point vortices with equal magnitude and opposite signs on a closed oriented Riemannian surface $(Σ,g)$. Given a closed geodesic that satisfies a non-degeneracy condition we construct a one-parameter family of periodic solutions $(p_1^\\varepsilon,p_2^\\varepsilon)$, $0&lt;\\varepsilon&lt;\\varepsilon_0$, of the Hamiltonian dynamical system for point vortex pairs whose trajectories converge towards the geodesic curve. The two vortices lie on opposite sides of the geodesic, are separated of order $\\varepsilon$ and have period $2π\\varepsilon$. The proof is based on a differentiated expansion of the Riemannian distance in Fermi coordinates, an augmented Lyapunov--Schmidt reduction, and an intricate contraction argument in scaled variables. The reduced normal equation is governed by the Jacobi operator of the closed geodesic, and the first order correction to the normal center of the dipole is characterized by an inhomogeneous Jacobi equation involving the curvature and the regular part of the Green function of the Laplace-Beltrami operator. 26 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1304.4509",
+    "title": "Analytic Continuation of the Doubly-periodic Barnes Zeta Function",
+    "published": "2013",
+    "publisher": "arXiv",
+    "abstract": "The aim of this work is to study the analytic continuation of the doubly-periodic Barnes zeta function. By using a suitable complex integral representation as a starting point we find the meromorphic extension of the doubly periodic Barnes zeta function to the entire complex plane in terms of a real integral containing the Hurwitz zeta function and the first Jacobi theta function. These allow us to explicitly give expressions for the derivative at all non-positive integer points. 18 pages, Latex, 3 Figures"
+   },
+   {
+    "id": "10.58066/e7yn-2r47",
+    "title": "Logging railroad T.S.X.9. Myrtle Point",
+    "published": "2025",
+    "publisher": "University of Victoria Libraries",
+    "abstract": "A railroad running through a forest of tall trees. Photo Attribution: Mitchell"
+   }
+  ],
+  "datacite:universal covering trees square root spectral edge": [
+   {
+    "id": "10.48550/arxiv.2008.03318",
+    "title": "Point Spectrum of Periodic Operators on Universal Covering Trees",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "For any multi-graph $G$ with edge weights and vertex potential, and its universal covering tree $\\mathcal{T}$, we completely characterize the point spectrum of operators $A_{\\mathcal{T}}$ on $\\mathcal{T}$ arising as pull-backs of local, self-adjoint operators $A_{G}$ on $G$. This builds on work of Aomoto, and includes an alternative proof of the necessary condition for point spectrum he derived in (Aomoto, 1991). Our result gives a finite time algorithm to compute the point spectrum of $A_{\\mathcal{T}}$ from the graph $G$, and additionally allows us to show that this point spectrum is contained in the spectrum of $A_{G}$. Finally, we prove that typical pull-back operators have a spectral delocalization property: the set of edge weight and vertex potential parameters of $A_{G}$ giving rise to $A_{\\mathcal{T}}$ with purely absolutely continuous spectrum is open and its complement has large codimension. 22 pages, 4 figures, comments welcome; v2: Theorem 3.4 has been strengthened, a more detailed discussion with new examples has been added to Section 3"
+   },
+   {
+    "id": "10.48550/arxiv.0707.3609",
+    "title": "Covering R-trees",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "We show that every inner metric space X is the metric quotient of a complete R-tree via a free isometric action, which we call the covering R-tree of X. The quotient mapping is a weak submetry (hence, open) and light. In the case of compact 1-dimensional geodesic space X, the free isometric action is via a subgroup of the fundamental group of X. In particular, the Sierpin'ski gasket and carpet, and the Menger sponge all have the same covering R-tree, which is complete and has at each point valency equal to the continuum. This latter R-tree is of particular interest because it is \"universal\" in at least two senses: First, every R-tree of valency at most the continuum can be isometrically embedded in it. Second, every Peano continuum is the image of it via an open light mapping. We provide a sketch of our previous construction of the uniform universal cover in the special case of inner metric spaces, the properties of which are used in the proof."
+   },
+   {
+    "id": "10.48550/arxiv.1404.7286",
+    "title": "The spectral radius of the square of graphs",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "The square of a connected graph $G$ is obtained from $G$ by adding an edge between every pair of vertices at distance $2$. In this paper we give some upper or lower bounds for the spectral radius of the square of connected graphs, trees and unicyclic graphs respectively.We also investigate the spectral radius of the square of unicyclic graphs with given girth or trees with fixed diameter."
+   },
+   {
+    "id": "10.5281/zenodo.19580857",
+    "title": "From recovered spectral data to selected hosts and positive spectral mass. Recovered capacity geometry, weighted capacity harmonics, and the fixed-host mass theorem in the radial surcharge class",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper is the capstone of Volume Three and the recovered-scalar spectral lane in the SGOC programme. In the declared radial surcharge class, the recovered or imported capacity scalar Sc determines the weighted capacity-harmonic geometry, the selected bounded host, and—under the bounded-host lower-bound criterion—a strictly positive lowest spectral datum whose square root gives the Euclidean decay rate and associated mass-like scale. Read together with the upstream recovery and weighted-harmonic inputs, the paper records a tripartite structure in the declared class. First, spectral data recover a unique radial Sc. Second, the recovered weighted geometry reproduces the same spectral family through its resolvent. Third, on bounded hosts with the stated strong-coverage hypothesis, the recovered operator reproduces a disjoint verification family not used in the recovery step. In this precise restricted sense, the recovered geometry is not merely imported background; it is a uniquely constrained object subject to independent spectral verification. The paper also records the exact four-dimensional curvature–Q identity in self-contained form, writes the weighted geometric operator expl"
+   },
+   {
+    "id": "10.5281/zenodo.19580856",
+    "title": "From recovered spectral data to selected hosts and positive spectral mass. Recovered capacity geometry, weighted capacity harmonics, and the fixed-host mass theorem in the radial surcharge class",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper is the capstone of Volume Three and the recovered-scalar spectral lane in the SGOC programme. In the declared radial surcharge class, the recovered or imported capacity scalar Sc determines the weighted capacity-harmonic geometry, the selected bounded host, and—under the bounded-host lower-bound criterion—a strictly positive lowest spectral datum whose square root gives the Euclidean decay rate and associated mass-like scale. Read together with the upstream recovery and weighted-harmonic inputs, the paper records a tripartite structure in the declared class. First, spectral data recover a unique radial Sc. Second, the recovered weighted geometry reproduces the same spectral family through its resolvent. Third, on bounded hosts with the stated strong-coverage hypothesis, the recovered operator reproduces a disjoint verification family not used in the recovery step. In this precise restricted sense, the recovered geometry is not merely imported background; it is a uniquely constrained object subject to independent spectral verification. The paper also records the exact four-dimensional curvature–Q identity in self-contained form, writes the weighted geometric operator expl"
+   },
+   {
+    "id": "10.5281/zenodo.24804376",
+    "title": "Weighted distributed ADMM and the square-root speedup conjecture",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "França and Bento asked whether distributed alternating direction method of multipliers (ADMM) can achieve an asymptotic spectral gap at least a universal constant times the square root of the best constant-step gradient-descent gap. The objective on a finite connected undirected graph with at least two vertices is \\(\\tfrac12\\sum_{e=\\{i,j\\}}q_e(z_i-z_j)^2\\), where \\(z_i\\) is a scalar at vertex \\(i\\) and every edge weight \\(q_e\\) is strictly positive. The original ADMM allows a positive penalty at each end of each edge and uses one common relaxation parameter \\(\\gamma\\in(0,2)\\). With these choices available, the answer is yes for every such graph. Writing \\(\\tau_A^\\star\\) and \\(\\tau_G^\\star\\) for the best asymptotic spectral factors over the respective fixed parameters, where the factor is the largest eigenvalue modulus apart from stationary consensus, the bound is \\[ 1-\\tau_A^\\star\\ge \\frac{1}{4\\sqrt{2}}\\sqrt{1-\\tau_G^\\star}. \\] Equivalently, the ADMM inverse-gap convergence scale is at most \\(4\\sqrt{2}(1-\\tau_G^\\star)^{-1/2}\\). These are asymptotic spectral rates. França and Bento, *Markov Chain Lifting and Distributed ADMM*, §I Eqs. (3), (5) and (6), and §III Eqs. (9)–(12) and (23"
+   },
+   {
+    "id": "10.5281/zenodo.22169168",
+    "title": "A minimal strict valley in negative square energy under edge addition",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Anonymous unrefereed candidate: exact five-vertex counterexample to universal prescribed-order peak-unimodality, vertex-minimality proof, a favourable order demonstrating the existential boundary, and exhaustive nine-orbit classification. Mixed licence: original prose and records CC0-1.0; original code MIT; attributed AIMPL excerpt under upstream CC BY-SA 3.0. Unrefereed candidate; no priority, unaffiliated-reproduction, specialist-review, or peer-review claim."
+   },
+   {
+    "id": "10.5281/zenodo.24804377",
+    "title": "Weighted distributed ADMM and the square-root speedup conjecture",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "França and Bento asked whether distributed alternating direction method of multipliers (ADMM) can achieve an asymptotic spectral gap at least a universal constant times the square root of the best constant-step gradient-descent gap. The objective on a finite connected undirected graph with at least two vertices is \\(\\tfrac12\\sum_{e=\\{i,j\\}}q_e(z_i-z_j)^2\\), where \\(z_i\\) is a scalar at vertex \\(i\\) and every edge weight \\(q_e\\) is strictly positive. The original ADMM allows a positive penalty at each end of each edge and uses one common relaxation parameter \\(\\gamma\\in(0,2)\\). With these choices available, the answer is yes for every such graph. Writing \\(\\tau_A^\\star\\) and \\(\\tau_G^\\star\\) for the best asymptotic spectral factors over the respective fixed parameters, where the factor is the largest eigenvalue modulus apart from stationary consensus, the bound is \\[ 1-\\tau_A^\\star\\ge \\frac{1}{4\\sqrt{2}}\\sqrt{1-\\tau_G^\\star}. \\] Equivalently, the ADMM inverse-gap convergence scale is at most \\(4\\sqrt{2}(1-\\tau_G^\\star)^{-1/2}\\). These are asymptotic spectral rates. França and Bento, *Markov Chain Lifting and Distributed ADMM*, §I Eqs. (3), (5) and (6), and §III Eqs. (9)–(12) and (23"
+   },
+   {
+    "id": "10.5281/zenodo.22169169",
+    "title": "A minimal strict valley in negative square energy under edge addition",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Anonymous unrefereed candidate: exact five-vertex counterexample to universal prescribed-order peak-unimodality, vertex-minimality proof, a favourable order demonstrating the existential boundary, and exhaustive nine-orbit classification. Mixed licence: original prose and records CC0-1.0; original code MIT; attributed AIMPL excerpt under upstream CC BY-SA 3.0. Unrefereed candidate; no priority, unaffiliated-reproduction, specialist-review, or peer-review claim."
+   },
+   {
+    "id": "10.48550/arxiv.2312.09101",
+    "title": "Edge Laplacians and Edge Poisson Transforms for Graphs",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "For a finite graph, we establish natural isomorphisms between eigenspaces of a Laplace operator acting on functions on the edges and eigenspaces of a transfer operator acting on functions on one-sided infinite non-backtracking paths. Interpreting the transfer operator as a classical dynamical system and the Laplace operator as its quantization, this result can be viewed as a quantum-classical correspondence. In contrast to previously established quantum-classical correspondences for the vertex Laplacian which exclude certain exceptional spectral parameters, our correspondence is valid for all parameters. This allows us to relate certain spectral quantities to topological properties of the graph such as the cyclomatic number and the 2-colorability. The quantum-classical correspondence for the edge Laplacian is induced by an edge Poisson transform on the universal covering of the graph which is a tree of bounded degree. In the special case of regular trees, we relate both the vertex and the edge Poisson transform to the representation theory of the automorphism group of the tree and study associated operator valued Hecke algebras. 46 pages"
+   },
+   {
+    "id": "10.5281/zenodo.19593145",
+    "title": "A Dirac-Type Relativistic Completion of the Capacity-Geometric Schrodinger Action",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper asks for the minimal relativistic square-root completion of the minimally coupled SGOC scalar sector and finds that the answer is Dirac-type. In the linear first-order completion class, the demand that the Hamiltonian square to the relativistic dispersion relation forces the coefficient matrices to satisfy the Clifford algebra relations. The minimal irreducible complex realisation is therefore four-component, and the resulting Hamiltonian is equivalent to the standard Dirac Hamiltonian with total scalar potential V_eff = q Phi + V_phys - alpha Sc + eta. Dirac's equation is classical twentieth-century physics. The point here is narrower and more structural: inside the SGOC fixed-background lane, once one asks for a genuine relativistic square-root completion, the Clifford relations and the resulting Dirac-type operator are forced. The Pauli sector is then recovered as the correct low-velocity limit, so the nonrelativistic and relativistic notes lock together cleanly. The note does not claim a new relativistic quantum theory, does not quantise the Dirac field, and does not derive higher-order radiative corrections. It stays in the fixed-background Hamiltonian setting and i"
+   },
+   {
+    "id": "10.5281/zenodo.24363681",
+    "title": "THEORETICAL INVESTIGATIONS INTO NODE SQUARING AND SQUARE ROOT STRUCTURES IN T3 TREES",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "The square and square root operations are fundamental mathematical concepts, particularly in the study of number structures and their properties. The T3 tree, introduced as a new structure of odd integers, provides an interesting framework for investigating these operations. Previous studies have established some general properties of the square of a node and the square root of a node within the T3 tree. However, several aspects of their structural relationships and mathematical characteristics remain unexplored. This paper further investigates the properties of squares and square roots of nodes in the T3 tree, extending existing findings and providing additional insights into their mathematical behaviour and structural positions. The study contributes to a deeper understanding of the arithmetic and structural properties of the T3 tree and provides a foundation for further research in this area."
+   },
+   {
+    "id": "10.5281/zenodo.24363682",
+    "title": "THEORETICAL INVESTIGATIONS INTO NODE SQUARING AND SQUARE ROOT STRUCTURES IN T3 TREES",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "The square and square root operations are fundamental mathematical concepts, particularly in the study of number structures and their properties. The T3 tree, introduced as a new structure of odd integers, provides an interesting framework for investigating these operations. Previous studies have established some general properties of the square of a node and the square root of a node within the T3 tree. However, several aspects of their structural relationships and mathematical characteristics remain unexplored. This paper further investigates the properties of squares and square roots of nodes in the T3 tree, extending existing findings and providing additional insights into their mathematical behaviour and structural positions. The study contributes to a deeper understanding of the arithmetic and structural properties of the T3 tree and provides a foundation for further research in this area."
+   },
+   {
+    "id": "10.48550/arxiv.2003.10187",
+    "title": "Edge ideals of squares of trees",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We describe all the trees with the property that the corresponding edge ideal of the square of the tree has a linear resolution. As a consequence, we give a complete characterization of those trees $T$ for which the square is co-chordal, that is the complement of the square, $(T^2)^c$, is a chordal graph. For particular classes of trees such as paths and double brooms we determine the Krull dimension and the projective dimension."
+   },
+   {
+    "id": "10.5281/zenodo.22761469",
+    "title": "Spectral Capacity and Edge–Bulk Laws for Berezin Quantization",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We study the distribution of stable information across the spectrum of the Berezin transform associated with coherent-state quantization. An abstract trace–purity identity shows that an informationally complete POVM on an $N$-dimensional Hilbert space may have algebraic rank $N^2$ while carrying only $O(N)$ eigenvalues above any fixed positive threshold. For Berezin–Toeplitz quantization on a compact polarized Kähler manifold of complex dimension $n$, this square-root loss is sharp: for every fixed $s>0$, $$\\frac{1}{N_k}\\,\\mathord{\\#}\\{\\mu_{k,j}\\ge e^{-s}\\}\\longrightarrow\\frac{s^n}{n!}.$$ The proof comes from the fixed-power trace law $$\\frac{\\operatorname{Tr}(B_k^m)}{N_k}\\longrightarrowm^{-n},$$ and yields a universal edge measure. At exponentially deep scale we factor the positive Berezin spectrum as the Gram spectrum of restriction from $X\\times\\bar X$ to its maximally totally-real diagonal. Finski's logarithmic transfer theory then gives a macroscopic depth distribution governed by a Mabuchi transfer function $\\Phi_\\Delta$. Using attached analytic discs and rooftop contact, we prove $$\\Phi_\\Delta(y)\\asymp d(y,\\Delta)^2,\\qquad\\nu_Y\\{\\Phi_\\Delta\\le a\\}\\asymp a^n.$$ Thus the same "
+   },
+   {
+    "id": "10.5281/zenodo.22761470",
+    "title": "Spectral Capacity and Edge–Bulk Laws for Berezin Quantization",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We study the distribution of stable information across the spectrum of the Berezin transform associated with coherent-state quantization. An abstract trace–purity identity shows that an informationally complete POVM on an $N$-dimensional Hilbert space may have algebraic rank $N^2$ while carrying only $O(N)$ eigenvalues above any fixed positive threshold. For Berezin–Toeplitz quantization on a compact polarized Kähler manifold of complex dimension $n$, this square-root loss is sharp: for every fixed $s>0$, $$\\frac{1}{N_k}\\,\\mathord{\\#}\\{\\mu_{k,j}\\ge e^{-s}\\}\\longrightarrow\\frac{s^n}{n!}.$$ The proof comes from the fixed-power trace law $$\\frac{\\operatorname{Tr}(B_k^m)}{N_k}\\longrightarrowm^{-n},$$ and yields a universal edge measure. At exponentially deep scale we factor the positive Berezin spectrum as the Gram spectrum of restriction from $X\\times\\bar X$ to its maximally totally-real diagonal. Finski's logarithmic transfer theory then gives a macroscopic depth distribution governed by a Mabuchi transfer function $\\Phi_\\Delta$. Using attached analytic discs and rooftop contact, we prove $$\\Phi_\\Delta(y)\\asymp d(y,\\Delta)^2,\\qquad\\nu_Y\\{\\Phi_\\Delta\\le a\\}\\asymp a^n.$$ Thus the same "
+   },
+   {
+    "id": "10.15495/epub_ubt_00007459",
+    "title": "Covering families of triangles",
+    "published": "2023",
+    "publisher": "University of Bayreuth",
+    "abstract": ""
+   },
+   {
+    "id": "10.48550/arxiv.2611.38343",
+    "title": "Parallel Edge Coloring in Square-Root Depth",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We give a deterministic parallel algorithm that finds a $(Δ+1)$-edge coloring of an $n$-vertex graph with maximum degree $Δ$ in $\\tilde O(\\min\\{Δ,\\sqrt n\\})$ depth using $O(n^3Δ)$ processors. Achieving sublinear depth across all maximum degrees had remained open since the seminal work of Karloff and Shmoys [J. Algorithms '87]. In terms of $Δ$, this improves upon the recent work of Fineman and Mohammadi [arXiv '26], who obtained $\\tilde O(Δ^2)$ randomized and $\\tilde O(Δ^3)$ deterministic depth. Our algorithm recursively removes $\\tilde O(n/Δ)$ vertices to lower the maximum degree by two and splits the remaining edges along Euler tours into two subgraphs colored in parallel on disjoint palettes. To reinsert the removed stars, we rotate fans before finding finishing paths, tracing alternating paths from both ends to choose rotations deterministically. Restoring stars either one by one in $\\tilde O(n/Δ)$ depth or in independent groups in $\\tilde O(Δ)$ depth gives the final bound."
+   },
+   {
+    "id": "10.5281/zenodo.19593144",
+    "title": "A Dirac-Type Relativistic Completion of the Capacity-Geometric Schrodinger Action",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper asks for the minimal relativistic square-root completion of the minimally coupled SGOC scalar sector and finds that the answer is Dirac-type. In the linear first-order completion class, the demand that the Hamiltonian square to the relativistic dispersion relation forces the coefficient matrices to satisfy the Clifford algebra relations. The minimal irreducible complex realisation is therefore four-component, and the resulting Hamiltonian is equivalent to the standard Dirac Hamiltonian with total scalar potential V_eff = q Phi + V_phys - alpha Sc + eta. Dirac's equation is classical twentieth-century physics. The point here is narrower and more structural: inside the SGOC fixed-background lane, once one asks for a genuine relativistic square-root completion, the Clifford relations and the resulting Dirac-type operator are forced. The Pauli sector is then recovered as the correct low-velocity limit, so the nonrelativistic and relativistic notes lock together cleanly. The note does not claim a new relativistic quantum theory, does not quantise the Dirac field, and does not derive higher-order radiative corrections. It stays in the fixed-background Hamiltonian setting and i"
+   },
+   {
+    "id": "10.48550/arxiv.2511.03524",
+    "title": "Covering graphs by isometric trees",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "A connected subgraph of a graph is isometric if it preserves distances. Recently, graphs admitting a vertex or edge covering by a small number of isometric paths have been studied. In this paper, we consider the analogous problem for isometric trees, focusing on the treewidth of graphs admitting a vertex or edge covering by a small number of such trees. Baste, De Meyer, Giocanti, Objois, and Picavet showed that for coverings by two isometric trees, the treewidth is bounded. We show that already for three isometric trees, the treewidth can be linear in the number of vertices. On the positive side, we show that for graphs of bounded degree coverable by a small number of isometric trees, the treewidth is sublinear in the number of vertices. 18 pages"
+   }
+  ],
+  "datacite:finite cone type trees Green function singularities": [
+   {
+    "id": "10.48550/arxiv.hep-th/9403040",
+    "title": "Point-Like States for Type 2b Superstrings",
+    "published": "1994",
+    "publisher": "arXiv",
+    "abstract": "This paper considers closed-string states of type 2b superstring theory in which the whole string is localized at a single point in superspace. Correlation functions of these (scalar and pseudoscalar) states possess an infinite number of position-space singularities inside and on the light-cone as well as a space-like singularity outside the light-cone.\\foot{This paper was previously produced as preprint QMW-91-02.} 12 pages, DAMTP/94-16"
+   },
+   {
+    "id": "10.48550/arxiv.1001.3600",
+    "title": "On the spectral theory of trees with finite cone type",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "We study basic spectral features of graph Laplacians associated with a class of rooted trees which contains all regular trees. Trees in this class can be generated by substitution processes. Their spectra are shown to be purely absolutely continuous and to consist of finitely many bands. The main result gives stability of absolutely continuous spectrum under sufficiently small radially label symmetric perturbations for non regular trees in this class. In sharp contrast, the absolutely continuous spectrum can be completely destroyed by arbitrary small radially label symmetric perturbations for regular trees in this class. 18 pages, 1 figure"
+   },
+   {
+    "id": "10.48550/arxiv.1109.1959",
+    "title": "Absolutely continuous spectrum for multi-type Galton Watson trees",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "We consider multi-type Galton Watson trees that are close to a tree of finite cone type in distribution. Moreover, we impose that each vertex has at least one forward neighbor. Then, we show that the spectrum of the Laplace operator exhibits almost surely a purely absolutely continuous component which is included in the absolutely continuous spectrum of the tree of finite cone type. to appear in Annales Henri Poincar\\'e"
+   },
+   {
+    "id": "10.48550/arxiv.2502.11403",
+    "title": "AdS gravastar and bulk-cone singularities",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "The horizon of black hole is surrounded by the photon sphere and an outside observer cannot easily examine the geometry inside the photon sphere. In this note, we propose a way to investigate the region from dual conformal field theory by making use of AdS/CFT correspondence. We first construct gravastar geometry as an asymptotic anti-de Sitter spacetime, where the region inside the photon sphere is replaced by a horizon-less geometry. It is known that bulk-cone singularities in the retarded Green function in dual conformal field theory can encode the bulk null geodesics. We then compute numerically the retarded Green function from the bulk theory and observe bulk-cone singularities corresponding to null geodesics traveling into the interior region. In this way, we show that it is possible to examine the region inside the photon sphere from bulk-cone singularities of dual conformal field theory. 30 pages, 23 figures"
+   },
+   {
+    "id": "10.48550/arxiv.2610.31610",
+    "title": "Quantum gravity on the bulk cone",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "Bulk-cone singularities in holographic correlators encode propagation along bulk null geodesics. The prototypical example is an AdS black hole, where incoming null geodesics can wind around the photon sphere and return to the boundary. These singularities appear in real time in the thermal two-point function at finite volume. We show that conformal field theories dual to gravitational theories at finite $G_N$ cannot have such singularities. We rule out these singularities both for individual microstates and for the thermal state. The main thrust of the argument is to invoke an analytic continuation in the temperature. As a microscopic example, we construct an AdS$_3$ geometry with two colliding shocks which exhibits a bulk cone singularity. We show by an explicit calculation in the CFT that this singularity is smoothed out at finite $G_N$. Qualitatively, the singularity resolution is a consequence of the fuzziness of the bulk solution in quantum gravity."
+   },
+   {
+    "id": "10.48550/arxiv.1403.4426",
+    "title": "An invitation to trees of finite cone type: random and deterministic operators",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "Trees of finite cone type have appeared in various contexts. In particular, they come up as simplified models of regular tessellations of the hyperbolic plane. The spectral theory of the associated Laplacians can thus be seen as induced by geometry. Here we give an introduction focusing on background and then turn to recent results for (random) perturbations of trees of finite cone type and their spectral theory. 16 pages, 3 figures"
+   },
+   {
+    "id": "10.48550/arxiv.1507.04970",
+    "title": "Marked length spectrum rigidity in nonpositive curvature with singularities",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "Combining several previously known arguments, we prove marked length spectrum rigidity for surfaces with nonpositively curved Riemannian metrics away from a finite set of cone-type singularities with cone angles $&gt;2π$. With an additional condition, we can weaken the requirement on one metric to `no conjugate points.' 21 pages, 7 figures"
+   },
+   {
+    "id": "10.48550/arxiv.1108.0057",
+    "title": "Absolutely continuous spectrum for random operators on trees of finite cone type",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "We study the spectrum of random operators on a large class of trees. These trees have finitely many cone types and they can be constructed by a substitution rule. The random operators are perturbations of Laplace type operators either by random potentials or by random hopping terms, i.e., perturbations of the off-diagonal elements. We prove stability of arbitrary large parts of the absolutely continuous spectrum for sufficiently small but extensive disorder."
+   },
+   {
+    "id": "10.48550/arxiv.2207.03879",
+    "title": "Type-0 singularities in the network flow -- Evolution of trees",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "The motion by curvature of networks is the generalization to finite union of curves of the curve shortening flow. This evolution has several peculiar features, mainly due to the presence of junctions where the curves meet. In this paper we show that whenever the length of one single curve vanishes and two triple junctions coalesce, then the curvature of the evolving networks remains bounded. This topological singularity is exclusive of the network flow and it can be referred as a Type-0 singularity, in contrast to the well known Type-I and Type-II ones of the usual mean curvature flow of smooth curves or hypersurfaces, characterized by the different rates of blow up of the curvature. As a consequence, we are able to give a complete description of the evolution of tree-like networks till the first singular time, under the assumption that all the tangents flows have unit multiplicity. If the lifespan of such solutions is finite, then the curvature of the network remains bounded and we can apply the results by Ilmanen-Neves-Schulze/Lira-Mazzeo-Pluda-Saez to restart the flow after the singularity. arXiv admin note: text overlap with arXiv:1611.08254"
+   },
+   {
+    "id": "10.48550/arxiv.1303.0437",
+    "title": "Removable singularities for nonlinear subequations",
+    "published": "2013",
+    "publisher": "arXiv",
+    "abstract": "We study the problem of removable singularities for degenerate elliptic equations. Let F be a fully nonlinear second-order partial differential subequation of degenerate elliptic type on a manifold X. We study the question: Which closed subsets E in X have the property that every F-subharmonic function (subsolution) on X-E, which is locally bounded across E, extends to an F-subharmonic function on X. We also study the related question for F-harmonic functions (solutions) which are continuous across E. Main results assert that if there exists a convex cone subequation M such that F+M is contained in F, then any closed set E which is M-polar has these properties. To be M-polar means that E = {f = -\\infty} where f is M-subharmonic on X and smooth outside of E. Many examples and generalizations are given. These include removable singularity results for all branches of the complex and quaternionic Monge-Ampere equations, and a general removable singularity result for the harmonics of geometrically defined subequations. For pure second-order subequations in R^n with monotonicity cone M, the Riesz characteristic p = p(M) is introduced, and extension theorems are proved for any closed sing"
+   },
+   {
+    "id": "10.48550/arxiv.2607.25406",
+    "title": "Categorical absorptions of cone singularities",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study Kuznetsov-Shinder's categorical absorption for certain cone singularities, generalizing their results for nodal singularities. In particular, we give explicit descriptions of the endomorphism algebras of tilting objects for categorical absorptions of cones over certain Fano varieties admitting a geometric exceptional sequence, in the sense of Bridgeland and Stern. In the simplest ``split case'', these algebras are truncations of certain Calabi-Yau completions in the sense of Keller. The split case occurs for anticanonical projective cones over many Fano varieties (like projective spaces, smooth quadrics, del Pezzo surfaces of degree greater than $4$, smooth del Pezzo threefolds of degree five, and finite products of these varieties). In general, the algebras are deformations of the split case. As a consequence, we obtain triangle equivalances between singularity categories of finite dimensional algebras and singularity categories of certain cone singularities, which also yields vanishing results in negative $\\mathsf{K}$-theory. In a joint appendix with Yujiro Kawamata, we give an explicit description of tilting objects for weighted projective spaces $\\mathbb{P}(1^d, m)$. C"
+   },
+   {
+    "id": "10.48550/arxiv.1907.06880",
+    "title": "Finite scale factor and future singularities",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "The main characteristic of the dark energy is its negative pressure. In a homogeneous and isotropic FRW background, we consider several models for the dark energy fluid, which lead to finite time future singularities of the type I-IV, by introducing the pressure density as a function of the scale factor. This approach gives acceptable behavior of the dark energy equation of state. We give various numerical examples of models with type I-IV singularities, that show very similar late time behavior, making it difficult to determine the type of singularity that would take place in the future. 24 pages, 3 figures"
+   },
+   {
+    "id": "10.48550/arxiv.1706.02354",
+    "title": "Is a pole type singularity an alternative to inflation?",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we apply a method of reducing the dynamics of FRW cosmological models with the barotropic form of the equation of state to the dynamical system of the Newtonian type to detect the finite scale factor singularities and the finite-time singularities. In this approach all information concerning the dynamics of the system is contained in a diagram of the potential function $V(a)$ of the scale factor. Singularities of the finite scale factor manifest by poles of the potential function. In our approach the different types of singularities are represented by critical exponents in the power-law approximation of the potential. The classification can be given in terms of these exponents. We have found that the pole singularity can mimick an inflation epoch. We demonstrate that the cosmological singularities can be investigated in terms of the critical exponents of the potential function of the cosmological dynamical systems. We assume the general form of the model contains matter and some kind of dark energy which is parameterized by the potential. We distinguish singularities (by ansatz about the Lagrangian) of the pole type with the inflation and demonstrate that such a sing"
+   },
+   {
+    "id": "10.48550/arxiv.math/0701820",
+    "title": "Almost periodic functions in finite-dimensional space with the spectrum in a cone",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "An almost periodic function in finite-dimensional space extends to a holomorphic bounded function in a tube domain with a cone in the base if and only if the spectrum belongs to the conjugate cone. Also, an almost periodic function in finite-dimensional space has the bounded spectrum if and only if it extends to an entire function of exponential type."
+   },
+   {
+    "id": "10.48550/arxiv.math/0401434",
+    "title": "Fine polar invariants of minimal singularities of surface",
+    "published": "2004",
+    "publisher": "arXiv",
+    "abstract": "We consider the polar curves $\\PSO$ arising from generic projections of a germ $(S,0)$ of complex surface singularity onto $\\C^2$. Taking $(S,0)$ to be a minimal singularity of normal surface (i.e. a rational singularity with reduced tangent cone), we give the $δ$-invariant of these polar curves, as well as the equisingularity-type of their generic plane projections, which are also the discriminants of generic projections of $(S,0)$. These two (equisingularity)-data for $\\PSO$ are described in term, on the one side of the geometry of the tangent cone of $(S,0)$ and on the other side of the limit-trees introduced by T. de Jong and D. van Straten for the deformation theory of these minimal singularities. These trees give a combinatorial device for the description of the polar curve which makes it much clearer than in our previous Note on the subject. This previous work mainly relied on a result of M. Spivakovsky. Here we give a geometrical proof via deformations (on the tangent cone, and what we call Scott deformations) and blow-ups, although we need Spivakovsky's result at some point, extracting some other consequences of it along the way. Janvier 2004"
+   },
+   {
+    "id": "10.48550/arxiv.2603.04386",
+    "title": "The Gaussian Wave for Graphs of Finite Cone Type",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We show that for any infinite tree of finite cone type satisfying a mild expansion condition, the only typical process on its vertices with covariance induced by the Green's function is the Gaussian wave. This generalizes a result of Backhausz and Szegedy, who proved this for the infinite regular tree of degree $d\\geq 3$. We do this by giving a reduction to a statement concerning the distribution of the inner product of our process with columns of the Green's function, which in turn are straightforward to calculate. As a consequence, for random bipartite biregular graphs, the distribution of local neighborhoods of eigenvectors must approximate the Gaussian wave. Moreover, for generic configuration models including random lifts, the local distribution of a uniformly chosen eigenvector from any arbitrarily small spectral window likewise converges to the Gaussian wave. 20 pages, 2 figures"
+   },
+   {
+    "id": "10.48550/arxiv.1003.5099",
+    "title": "Spectral properties of the gauge invariant quark Green's function in two-dimensional QCD",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "The gauge invariant quark Green's function with a path-ordered phase factor along a straight-line is studied in two-dimensional QCD in the large-Nc limit by means of an exact integrodifferential equation. Its spectral functions are analytically determined. They are infra-red finite and lie on the positive real axis of the complex plane of the momentum squared variable, corresponding to momenta in the forward light cone. Their singularities are represented by an infinite number of threshold type branch points with power-law -3/2, starting at positive mass values, characterized by an integer number n and increasing with n. The analytic expression of the Green's function for all momenta is presented. The appearance of strong threshold singularities is suggestive of the fact that quarks could not be observed as asymptotic states. 32 pages, 8 figures."
+   },
+   {
+    "id": "10.48550/arxiv.math/0105239",
+    "title": "Generic singularities of Schubert varieties",
+    "published": "2001",
+    "publisher": "arXiv",
+    "abstract": "We describe the generic singularity of a Schubert variety of type A on each irreducible component of its singular locus. This singularity is given either by a cone of rank one matrices, or a quadratic cone. 5 pages"
+   },
+   {
+    "id": "10.48550/arxiv.gr-qc/0511015",
+    "title": "Revisiting the Light Cone of the Goedel Universe",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "The structure of a light cone in the Goedel universe is studied. We derive the intrinsic cone metric, calculate the rotation coefficients of the ray congruence forming the cone, determine local differential invariants up to second order, describe the crossover (keel) singularities and give a first discussion of its focal points. Contrary to many rotation coefficients, some inner differential invariants attain simple finite standard values at focal singularities. 23 pages, 3 figures, iopart"
+   },
+   {
+    "id": "10.48550/arxiv.2312.03334",
+    "title": "Automorphisms of self-similar trees",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We explicitly determine the automorphism groups of all self-similar trees (a.k.a. trees with finitely many cone types). We show that any such automorphism group is a direct limit of certain finite products of finite symmetric groups, which are parametrized by a certain deterministic finite automaton. 37 pages, 3 figures; comments welcome"
+   }
+  ],
+  "datacite:tree random walks local limit theorem spectral radius": [
+   {
+    "id": "10.6082/m1zg6qc7",
+    "title": "RANDOM WALKS ON CARTESIAN PRODUCTS OF CERTAIN NONAMENABLE GROUPS AND INTEGER LATTICES",
+    "published": "2017",
+    "publisher": "University of Chicago",
+    "abstract": "A random walk on a discrete group satisfies a local limit theorem with power law exponent \\alpha if the return probabilities follow the asymptotic law P{ return to starting point after n steps } ~ C \\rho^n n^{-\\alpha }. A group has a universal local limit theorem if all random walks on the group with finitely supported step distributions obey a local limit theorem with the same power law exponent. Given two groups that obey universal local limit theorems, it is not known whether their cartesian product also has a universal local limit theorem. We settle the question affirmatively in one case, by considering a random walk on the cartesian product of a nonamenable group whose Cayley graph is a tree, and the integer lattice. As corollaries, we derive large deviations estimates and a central limit theorem."
+   },
+   {
+    "id": "10.6082/wbvax-af749",
+    "title": "RANDOM WALKS ON CARTESIAN PRODUCTS OF CERTAIN NONAMENABLE GROUPS AND INTEGER LATTICES",
+    "published": "2017",
+    "publisher": "University of Chicago",
+    "abstract": "A random walk on a discrete group satisfies a local limit theorem with power law exponent \\alpha if the return probabilities follow the asymptotic law P{ return to starting point after n steps } ~ C \\rho^n n^{-\\alpha }. A group has a universal local limit theorem if all random walks on the group with finitely supported step distributions obey a local limit theorem with the same power law exponent. Given two groups that obey universal local limit theorems, it is not known whether their cartesian product also has a universal local limit theorem. We settle the question affirmatively in one case, by considering a random walk on the cartesian product of a nonamenable group whose Cayley graph is a tree, and the integer lattice. As corollaries, we derive large deviations estimates and a central limit theorem."
+   },
+   {
+    "id": "10.48550/arxiv.1209.3217",
+    "title": "Local limit theorem for symmetric random walks in Gromov-hyperbolic groups",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "Completing a strategy of Gouëzel and Lalley, we prove a local limit theorem for the random walk generated by any symmetric finitely supported probability measure on a non-elementary Gromov-hyperbolic group: denoting by $R$ the inverse of the spectral radius of the random walk, the probability to return to the identity at time $n$ behaves like $C R^{-n}n^{-3/2}$. An important step in the proof is to extend Ancona's results on the Martin boundary up to the spectral radius: we show that the Martin boundary for $R$-harmonic functions coincides with the geometric boundary of the group. In an appendix, we explain how the symmetry assumption of the measure can be dispensed with for surface groups."
+   },
+   {
+    "id": "10.48550/arxiv.2211.11128",
+    "title": "Local limit theorem for random walks on symmetric spaces",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We reduce the local limit theorem for a non-compact semisimple Lie group acting on its symmetric space to establishing that a natural operator associated to the measure is quasicompact. Under strong Diophantine assumptions on the underlying measure, we deduce the necessary spectral results for the operator in question. We thereby give the first examples of finitely supported measures satisfying such a local limit theorem. Moreover, quantitative error rates for the local limit theorem are proved under additional assumptions. 46 pages. Accepted Version to appear at Journal d'Analyse Math\\'ematique"
+   },
+   {
+    "id": "10.48550/arxiv.math/0208147",
+    "title": "Good Local Bounds for Simple Random Walks",
+    "published": "2002",
+    "publisher": "arXiv",
+    "abstract": "We give a local central limit theorem for simple random walks on Z^d, including Gaussian error estimates. The detailed proof combines standard large deviation techniques with Cramer-Edgeworth expansions for lattice distributions. 8 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2202.11339",
+    "title": "A local limit theorem for convergent random walks on relatively hyperbolic groups",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We study random walks on relatively hyperbolic groups whose law is convergent, in the sense that the derivative of its Green function is finite at the spectral radius.When parabolic subgroups are virtually abelian, we prove that for such a random walk satisfies a local limit theorem of the form $p_n(e, e)\\sim CR^{-n}n^{-d/2}$, where $p_n(e, e)$ is the probability of returning to the origin at time $n$, $R$ is the inverse of the spectral radius of the random walk and $d$ is the minimal rank of a parabolic subgroup along which the random walk is spectrally degenerate.This concludes the classification all possible behaviour for $p_n(e, e)$ on such groups."
+   },
+   {
+    "id": "10.48550/arxiv.1210.6194",
+    "title": "Local limit theorems for sequences of simple random walks on graphs",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "In this article, local limit theorems for sequences of simple random walks on graphs are established. The results formulated are motivated by a variety of random graph models, and explanations are provided as to how they apply to supercritical percolation clusters, graph trees converging to the continuum random tree and the homogenisation problem for nested fractals. A subsequential local limit theorem for the simple random walks on generalised Sierpinski carpet graphs is also presented."
+   },
+   {
+    "id": "10.48550/arxiv.2212.00958",
+    "title": "A local central limit theorem for random walks on expander graphs",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "There is a long history of establishing central limit theorems for Markov chains. Quantitative bounds for chains with a spectral gap were proved by Mann and refined later. Recently, rates of convergence for the total variation distance were obtained for random walks on expander graphs, which are often used to generate sequences satisfying desirable pseudorandom properties. We prove a local central limit theorem with an explicit rate of convergence for random walks on expander graphs, and derive an improved bound for the total variation distance. 27 pages, 0 figures"
+   },
+   {
+    "id": "10.48550/arxiv.2106.04019",
+    "title": "Random walks on SL_2(C): spectral gap and limit theorems",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We obtain various new limit theorems for random walks on SL_2(C) under low moment conditions. For non-elementary measures with a finite second moment, we prove a Local Limit Theorem for the norm cocycle, yielding the optimal version of a theorem of E. Le Page. For measures with a finite third moment, we obtain the Local Limit Theorem for the matrix coefficients, improving a recent result of Grama-Quint-Xiao and the authors, and Berry-Esseen bounds with optimal rate $O(1 / \\sqrt n)$ for the norm cocycle and the matrix coefficients. The main tool is a detailed study of the spectral properties of the Markov operator and its purely imaginary perturbations acting on different function spaces. We introduce, in particular, a new function space derived from the Sobolev space $W^{1,2}$ that provides uniform estimates. 64 pages. Revised version. To appear in Probab. Theory Relat. Fields"
+   },
+   {
+    "id": "10.48550/arxiv.2603.26228",
+    "title": "A local limit theorem for nonlattice multidimensional random walks in cones",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study the asymptotic behavior of a nonlattice random walk in a general cone of $R^d$ . Following the approach initiated by D. Denisov and V. Wachtel in [8], we use a strong approximation of random walks by the Brownian motion and prove local limit theorems, combining integral theorems for random walks in cones with classical theorems for unrestricted random walks."
+   },
+   {
+    "id": "10.48550/arxiv.2410.05897",
+    "title": "Conditioned random walks on linear groups II: local limit theorems",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "We investigate random walks on the general linear group constrained within a specific domain, with a focus on their asymptotic behavior. In a previous work [38], we constructed the associated harmonic measure, a key element in formulating the local limit theorem for conditioned random walks on groups. The primary aim of this paper is to prove this theorem. The main challenge arises from studying the conditioned reverse walk, whose increments, in the context of random walks on groups, depend on the entire future. To achieve our goal, we combine a Caravenna-type conditioned local limit theorem with the conditioned version of the central limit theorem for the reversed walk. The resulting local limit theorem is then applied to derive the local behavior of the exit time. arXiv admin note: text overlap with arXiv:2410.05812"
+   },
+   {
+    "id": "10.48550/arxiv.2207.06685",
+    "title": "Spectral Radius of Biased Random Walks on Regular Trees",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We consider biased random walk on regular tree and we obtain the spectral radius, first return probability and $n$-step transition probability. arXiv admin note: substantial text overlap with arXiv:1805.01611"
+   },
+   {
+    "id": "10.48550/arxiv.2509.15647",
+    "title": "A local limit theorem for lattice oscillating random walks",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we obtain a local limit theorem for the Kemperman's model of oscillating random walk on $\\mathbb{Z}$; it extends the existing results for classical random walks on $\\mathbb Z$ or reflected random walks on $\\mathbb N_0$. The key technical point is to control the long-term behavior of the embedding subprocess that characterizes the oscillations of the original random walk between $\\mathbb Z^-$ and $\\mathbb Z^+$ in both recurrent and transient cases. Then by combining an extension of \\cite[Theorem 1.4]{gouezel} for the convergence of aperiodic sequence of renewal operators acting on a suitable functional Banach space and the decomposition of the trajectories of the random walk, we obtain the exact asymptotic for the return probability under some mild assumptions on the increment moments."
+   },
+   {
+    "id": "10.48550/arxiv.1203.0446",
+    "title": "On the recurrence set of planar Markov Random Walks",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we investigate the properties of recurrent planar Markov random walks. More precisely, we study the set of recurrent points with the use of local limit theorems. The Nagaev-Guivarc'h spectral method provides several examples for which these local limit theorems are satisfied as soon as the (standard or non-standard) central limit theorem holds."
+   },
+   {
+    "id": "10.48550/arxiv.1405.2462",
+    "title": "Quantitative recurrence results for random walks",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "First, we prove a \\emph{local almost sure central limit theorem} for lattice random walks in the plane. The corresponding version for random walks in the line was considered by the author in \\cite{5}. This gives us a quantitative version of Pólya's Recurrence Theorem \\cite{6}. Second, we prove a \\emph{local almost sure central limit theorem} for (not necessarly lattice) random walks in the line or in the plane, which will also give us quantitative recurrence results. Finally, we prove an \\emph{almost sure central limit theorem} for multidimensional (not necessarly lattice) random walks. This is achieved by exploiting a technique developed by the author in \\cite{5}."
+   },
+   {
+    "id": "10.48550/arxiv.2309.13020",
+    "title": "Annealed local limit theorem for Sinai's random walk in random environment",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We consider Sinai's random walk in random environment $(S_n)_{n\\in\\mathbb{N}}$. We prove a local limit theorem for $(S_n)_{n\\in\\mathbb{N}}$ under the annealed law $\\mathbb{P}$. As a consequence, we get an equivalent for the annealed probability $\\mathbb{P}(S_n=z_n)$ as $n$ goes to infinity, when $z_n=O\\big((\\log n)^2\\big)$. To this aim, we develop a path decomposition for the potential of Sinai's walk, that is, for some random walks with i.i.d. increments. The proof also relies on renewal theory, a coupling argument, a very careful analysis of the environments and trajectories of Sinai's walk satisfying $S_n=z_n$, and on precise estimates for random walks conditioned to stay positive or nonnegative. 82 pages, 9 figures"
+   },
+   {
+    "id": "10.48550/arxiv.math/0606662",
+    "title": "Isotropic random walks on affine buildings",
+    "published": "2006",
+    "publisher": "arXiv",
+    "abstract": "In this paper we apply techniques of spherical harmonic analysis to prove a local limit theorem, a rate of escape theorem, and a central limit theorem for isotropic random walks on arbitrary thick regular affine buildings of irreducible type. To appear in Annales de l'Institut Fourier"
+   },
+   {
+    "id": "10.48550/arxiv.2605.02191",
+    "title": "Local Turán inequalities for walks and the spectral radius",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "Nikiforov's well-known spectral Turán inequality for walks states that, for every graph $G$ with clique number $ω(G)$, $λ^r(G)\\le w_r(G)(1-1/ω(G))$, where $λ(G)$ is the largest eigenvalue of the adjacency matrix of $G$, and $w_r(G)$ is the number of walks with $r$ vertices in $G$. For $r=1$, this is Wilf's inequality; for $r=2$, it gives Nikiforov's spectral Turán theorem. Recently, Liu and Ning proved local versions of these two inequalities, strengthening both Wilf's inequality and Nikiforov's spectral Turán theorem. It is natural to ask whether Nikiforov's spectral Turán inequality for walks also admits a local strengthening. Motivated by this question, Kannan, Kumar, and Pragada conjectured the vertex-local bound $λ^r(G)\\le \\sum_{v\\in V(G)} w_r(v)(1-1/c_G(v))$, where $w_r(v)$ denotes the number of walks with $r$ vertices starting at $v$, and $c_G(v)$ is the maximum order of a clique containing $v$. This conjecture is important because it gives the most natural local form of Nikiforov's spectral Turán inequality for walks. In this paper, we confirm this conjecture. More precisely, for $r\\ge 2$, we prove the stronger edge-local inequality $$λ^r(G) \\le \\sum_{uv\\in E(G)} \\frac{c_G("
+   },
+   {
+    "id": "10.48550/arxiv.1906.00440",
+    "title": "Limit theorem for perturbed random walks",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We consider random walks perturbed at zero which behave like (possibly different) random walks with i.i.d. increments on each half lines and restarts at $0$ whenever they cross that point. We show that the perturbed random walk, after being rescaled in a proper way, converges to a skew Brownian motion whose parameter is defined by renewal functions of the simple random walks and the transition probabilities from $0$. 29 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2304.14551",
+    "title": "Local limit theorems for random walks on nilpotent Lie groups",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We establish the (non-lattice) local limit theorem for products of i.i.d. random variables on an arbitrary simply connected nilpotent Lie group $G$, where the variables are allowed to be non-centered. Our result also improves on the known centered case by proving uniformity for two-sided moderate deviations and allowing measures with a moment of order $2(\\dim G)^2$ without further regularity assumptions. As applications we establish a Ratner-type equidistribution theorem for unipotent walks on homogeneous spaces and obtain a new proof of the Choquet-Deny property in our setting. 64 pages, added a new theorem providing effective control of the error term and revised the path-swap lemmas in Section 3"
+   }
+  ],
+  "datacite:Drmota Lalley Woods positive systems square root singularity": [
+   {
+    "id": "10.48550/arxiv.2212.07741",
+    "title": "Universal asymptotic properties of positive functional equations with one catalytic variable",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "Functional equations with one catalytic appear in several combinatorial applications, most notably in the enumeration of lattice paths and in the enumeration of planar maps. The main purpose of this paper is to show that under certain positivity assumptions the dominant singularity of the solutions have a universal behavior. We have to distinguish between linear catalytic equations, where a dominating square root singularity appears, and non-linear catalytic equations, where we - usually - have a singularity of type 3/2."
+   },
+   {
+    "id": "10.34726/hss.2024.112364",
+    "title": "Singularity analysis of discrete differential equations with one catalytic variable and applications",
+    "published": "2024",
+    "publisher": "TU Wien",
+    "abstract": "In der enumerativen Kombinatorik werden diskrete Strukturen, welche rekursivin kleinere Instanzen zerlegt werden können, oft durch eine funktionalgleichung beschrieben. Die Lösung einer solchen Funktionalgleichung ist die sogenannte generierende Funktion der jeweiligen Struktur. Genauer gesagt, ist sie eine formale Potenzreihe mit Koeffizienten an, die der Anzahl der Instanzen der Größe n der Struktur entspricht. Bender war der erste der bewies, dass Lösungen von Funktionalgleichungen mit nicht-negativen Koeffizienten analytische Funktionen mit nicht-negativen Taylor-Koeffizienten sind und an ihrem Konvergenzradius reine Wurzelsingularität haben. Als Konsequenz erfüllen ihre Koeffizienten die asymptotische Abschätzung c n^(−3/2)r^(−n) wenn n gegen unendlich strebt, wobei c eine berechenbare Konstante ist. Diese Beobachtung wurde auf Systeme von Funktionalgleichungen von Drmota, Lalley und Woods und kürzlich auch auf diskrete Differentialgleichungen erster Ordnung in einer katalytischen Variablen erweitert.In dieser Dissertation untersuchen wir das singuläre Verhalten von Lösungendiskreter Differentialgleichungen höherer Ordnung und wenden unsere Techniken und Ergebnisse auf ein off"
+   },
+   {
+    "id": "10.4230/lipics.aofa.2022.7",
+    "title": "Universal Properties of Catalytic Variable Equations",
+    "published": "2022",
+    "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+    "abstract": "Catalytic equations appear in several combinatorial applications, most notably in the enumeration of lattice paths and in the enumeration of planar maps. The main purpose of this paper is to show that under certain positivity assumptions the dominant singularity of the solution function has a universal behavior. We have to distinguish between linear catalytic equations, where a dominating square-root singularity appears, and non-linear catalytic equations, where we - usually - have a singularity of type 3/2. LIPIcs, Vol. 225, 33rd International Conference on Probabilistic, Combinatorial and Asymptotic Methods for the Analysis of Algorithms (AofA 2022), pages 7:1-7:15"
+   },
+   {
+    "id": "10.48550/arxiv.2105.12881",
+    "title": "Boltzmann sampling of irreducible context-free structures in linear time",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We continue our program of improving the complexity of so-called Boltzmann sampling algorithms, for the exact sampling of combinatorial structures, and reach average linear-time complexity, i.e. optimality up to a multiplicative constant. Here we solve this problem for irreducible context-free structures, a broad family of structures to which the celebrated Drmota--Lalley--Woods Theorem applies. Our algorithm is a rejection algorithm. The main idea is to single out some degrees of freedom, i.e. write $p(x)=p_1(y) p_2(x|y)$, which allows to introduce a rejection factor at the level of the $y$ object, that is almost surely of order $1$. 29 pages"
+   },
+   {
+    "id": "10.5281/zenodo.5767696",
+    "title": "Positive operators. Square root.",
+    "published": "2021",
+    "publisher": "Zenodo",
+    "abstract": "This small chapter is part of my book \"an operator theory problem book\", published in 2018."
+   },
+   {
+    "id": "10.5281/zenodo.24803150",
+    "title": "Exact square-root amplitudes for seven positive implicit generating functions",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Exact square-root amplitudes for seven positive implicit generating functions For seven algebraic generating functions, Le Duy Phuc asked whether a proposed radical gives the exact leading coefficient amplitude. All seven radicals are correct on the formal branches with \\(A(0)=1\\). The OEIS entries already gave the growth polynomials and numerical amplitudes. The exact evaluations below establish Phuc's conjectures of 27 November 2026 and specify which root gives the growth of each sequence. Write \\(a_n=[x^n]A(x)\\) for the coefficient of \\(x^n\\). In each case, \\(a_n\\sim Kd^n n^{-3/2}\\) as \\(n\\to\\infty\\) through all positive integers, where \\(d\\) is the growth factor and \\(K>0\\) is the prefactor. To compute them directly from an equation, let \\(\\Phi(x,y)\\) be its right-hand side with \\(y\\) in place of \\(A(x)\\). The unique characteristic pair with \\(\\rho>0\\) and \\(\\tau>1\\) satisfies \\[ \\Phi(\\rho,\\tau)=\\tau,\\qquad \\Phi_y(\\rho,\\tau)=1,\\qquad d=\\rho^{-1},\\qquad K=\\sqrt{\\frac{\\rho\\Phi_x(\\rho,\\tau)}{2\\pi\\Phi_{yy}(\\rho,\\tau)}}. \\] Here \\(\\rho\\) is the radius of convergence, \\(\\tau=A(\\rho)\\), and the subscripts denote partial derivatives. At the characteristic pair the fixed-point equation "
+   },
+   {
+    "id": "10.14288/1.0364602",
+    "title": "Positive catalytic and non-catalytic polynomial systems of equations",
+    "published": "2018",
+    "publisher": "Banff International Research Station for Mathematical Innovation and Discovery",
+    "abstract": "Several combinatorial objects (including several types of random walks) have a recursive combinatorial description that leads to a (system of) functional equation(s) for the corresponding counting generating function, where the right hand side of the equation has non-negative coefficients; sometimes there also appears a catalytic variable, for example for random walks restricted to some region or for the enumeration of planar maps. The purpose of this talk to show that the positivity condition leads to universal asymptotic properties of the underlying counting problem."
+   },
+   {
+    "id": "10.5281/zenodo.5767695",
+    "title": "Positive operators. Square root.",
+    "published": "2021",
+    "publisher": "Zenodo",
+    "abstract": "This small chapter is part of my book \"an operator theory problem book\", published in 2018."
+   },
+   {
+    "id": "10.5281/zenodo.24803151",
+    "title": "Exact square-root amplitudes for seven positive implicit generating functions",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Exact square-root amplitudes for seven positive implicit generating functions For seven algebraic generating functions, Le Duy Phuc asked whether a proposed radical gives the exact leading coefficient amplitude. All seven radicals are correct on the formal branches with \\(A(0)=1\\). The OEIS entries already gave the growth polynomials and numerical amplitudes. The exact evaluations below establish Phuc's conjectures of 27 November 2026 and specify which root gives the growth of each sequence. Write \\(a_n=[x^n]A(x)\\) for the coefficient of \\(x^n\\). In each case, \\(a_n\\sim Kd^n n^{-3/2}\\) as \\(n\\to\\infty\\) through all positive integers, where \\(d\\) is the growth factor and \\(K>0\\) is the prefactor. To compute them directly from an equation, let \\(\\Phi(x,y)\\) be its right-hand side with \\(y\\) in place of \\(A(x)\\). The unique characteristic pair with \\(\\rho>0\\) and \\(\\tau>1\\) satisfies \\[ \\Phi(\\rho,\\tau)=\\tau,\\qquad \\Phi_y(\\rho,\\tau)=1,\\qquad d=\\rho^{-1},\\qquad K=\\sqrt{\\frac{\\rho\\Phi_x(\\rho,\\tau)}{2\\pi\\Phi_{yy}(\\rho,\\tau)}}. \\] Here \\(\\rho\\) is the radius of convergence, \\(\\tau=A(\\rho)\\), and the subscripts denote partial derivatives. At the characteristic pair the fixed-point equation "
+   },
+   {
+    "id": "10.5281/zenodo.24711689",
+    "title": "The Closure of Syntax",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper evaluates the structural boundary separating natural language from mathematical formalism within the free monoid over a finite alphabet. Through analytic combinatorics and formal language theory, it establishes a three-stratum generating hierarchy spanning unrestricted character sequences, typological grammars, and well-formed formulas; both context-free linguistic and mathematical systems form exponentially thin, tree-branching subsets of that free monoid. An injective syntax-directed embedding from invariant predicate-argument dependency trees into formal syntax reveals that joint ambient sparsification conceals an unbridgeable combinatorial gulf separating formalized natural syntax from Galois-normalized algebraic term languages. Disjoint surface realizations attain relative asymptotic closure solely through structure-preserving metaphorical projection onto a shared non-linear recursive core. Decomposing coupled formal syntax into a recursive predicate-argument spine and flat finite-state algebraic modules further demonstrates that pure operator rules possess no autonomous generative power and operate merely as subtractive filters upon the recursive substrate supplied"
+   },
+   {
+    "id": "10.48550/arxiv.math/0512252",
+    "title": "Critical Scaling for the Simple SIS Stochastic Epidemic",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "We exhibit a scaling law for the critical SIS stochastic epidemic: If at time 0 the population consists of square root N infected and N - square root N susceptible individuals, then when time and number currently infected are both scaled by square root N, the resulting process converges, for large N, to a diffusion process related to the Feller diffusion by a change of drift. As a consequence, the rescaled size of the epidemic has a limit law that coincides with that of a first-passage time for the standard Ornstein- Uhlenbeck process. These results are the analogues for the SIS epidemic of results of Martin-Lof for the simple SIR epidemic."
+   },
+   {
+    "id": "10.5281/zenodo.24711690",
+    "title": "The Closure of Syntax",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper evaluates the structural boundary separating natural language from mathematical formalism within the free monoid over a finite alphabet. Through analytic combinatorics and formal language theory, it establishes a three-stratum generating hierarchy spanning unrestricted character sequences, typological grammars, and well-formed formulas; both context-free linguistic and mathematical systems form exponentially thin, tree-branching subsets of that free monoid. An injective syntax-directed embedding from invariant predicate-argument dependency trees into formal syntax reveals that joint ambient sparsification conceals an unbridgeable combinatorial gulf separating formalized natural syntax from Galois-normalized algebraic term languages. Disjoint surface realizations attain relative asymptotic closure solely through structure-preserving metaphorical projection onto a shared non-linear recursive core. Decomposing coupled formal syntax into a recursive predicate-argument spine and flat finite-state algebraic modules further demonstrates that pure operator rules possess no autonomous generative power and operate merely as subtractive filters upon the recursive substrate supplied"
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/9605061",
+    "title": "Square Root Singularity in Boundary Reflection Matrix",
+    "published": "1996",
+    "publisher": "arXiv",
+    "abstract": "Two-particle scattering amplitudes for integrable relativistic quantum field theory in 1+1 dimensions can normally have at most singularities of poles and zeros along the imaginary axis in the complex rapidity plane. It has been supposed that single particle amplitudes of the exact boundary reflection matrix exhibit the same structure. In this paper, single particle amplitudes of the exact boundary reflection matrix corresponding to the Neumann boundary condition for affine Toda field theory associated with twisted affine algebras $a_{2n}^{(2)}$ are conjectured, based on one-loop result, as having a new kind of square root singularity. 10 pages, latex file"
+   },
+   {
+    "id": "10.48550/arxiv.2605.22241",
+    "title": "Combinatorics and Asymptotics of Positive Systems of Linear Catalytic Equations",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We provide a complete combinatorial and asymptotic analysis of positive linear systems of equations in one catalytic variable that appear in several combinatorial problems such as in lattice path counting or stack-sortable permutation counting. We show that the corresponding generating functions satisfy a positive polynomial system of equations (which is associated to a context-free grammar). Furthermore we prove a universal asymptotic behaviour. 22 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2107.01291",
+    "title": "Exceptional precision of a nonlinear optical sensor at a square-root singularity",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "Exceptional points (EPs) -- spectral singularities of non-Hermitian linear systems -- have recently attracted great interest for sensing. While initial proposals and experiments focused on enhanced sensitivities neglecting noise, subsequent studies revealed issues with EP sensors in noisy environments. Here we propose a single-mode Kerr-nonlinear resonator for exceptional sensing in noisy environments. Based on the resonator's dynamic hysteresis, we define a signal that displays a square-root singularity akin to an EP. In contrast to EP sensors, our sensor has a signal-to-noise ratio that increases with the measurement speed, and a precision enhanced at the square-root singularity. Remarkably, averaging the signal can quickly enhance and then degrade the precision. These unconventional features open up new opportunities for fast and precise sensing beyond the constraints of linear systems. While we focus on optical sensing, our approach can be extended to other hysteretic systems. 8 pages, including 1 page of supplemental material"
+   },
+   {
+    "id": "10.48550/arxiv.1503.07257",
+    "title": "Singularity in the discrete-time model of impacting mechanical systems",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "It is known that many peculiar nonlinear vibration problems in impacting systems are caused by grazing incidences. Such bifurcation phenomena are normally investigated through the Poincare map. The discrete-time map of a simple impact oscillator was derived by Nordmark, which showed that there should be a square-root singularity in the Jacobian matrix close to the grazing condition. In this paper we show that the square root singularity will be expressed only in the trace of the Jacobian matrix, while the determinant remains invariant across the grazing condition. Presented at the 9th International Conference on Vibration Problems"
+   },
+   {
+    "id": "10.25405/ncl.34178418",
+    "title": "Vanishing singularity in hard impacting systems",
+    "published": "2026",
+    "publisher": "Newcastle University",
+    "abstract": "It is known that the Jacobian of the discrete-time map of an impact oscillator in the neighborhood of a grazing orbit depends on the square-root of the distance the mass would have gone beyond the position of the wall if the wall were not there. This results in an infinite stretching of the phase space, known as the square-root singularity. In this paper we look closer into the Jacobian matrix and find out the behavior of its two parameters-the trace and the determinant, across the grazing event. We show that the determinant of the matrix remains invariant in the neighborhood of a grazing orbit, and that the singularity appears only in the trace of the matrix. Investigating the character of the trace, we show that the singularity disappears if the damped frequency of the oscillator is an integral multiple of half of the forcing frequency."
+   },
+   {
+    "id": "10.5281/zenodo.24715083",
+    "title": "The Closure of Syntax",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper evaluates the structural boundary separating natural language from mathematical formalism within the free monoid over a finite alphabet. Through analytic combinatorics and formal language theory, it establishes a three-stratum generating hierarchy spanning unrestricted character sequences, typological grammars, and well-formed formulas; both context-free linguistic and mathematical systems form exponentially thin, tree-branching subsets of that free monoid. An injective syntax-directed embedding from invariant predicate-argument dependency trees into formal syntax reveals that joint ambient sparsification conceals an unbridgeable combinatorial gulf separating formalized natural syntax from Galois-normalized algebraic term languages. Disjoint surface realizations attain relative asymptotic closure solely through structure-preserving metaphorical projection onto a shared non-linear recursive core. Decomposing coupled formal syntax into a recursive predicate-argument spine and flat finite-state algebraic modules further demonstrates that pure operator rules possess no autonomous generative power and operate merely as subtractive filters upon the recursive substrate supplied"
+   },
+   {
+    "id": "10.25405/ncl.34178418.v1",
+    "title": "Vanishing singularity in hard impacting systems",
+    "published": "2026",
+    "publisher": "Newcastle University",
+    "abstract": "It is known that the Jacobian of the discrete-time map of an impact oscillator in the neighborhood of a grazing orbit depends on the square-root of the distance the mass would have gone beyond the position of the wall if the wall were not there. This results in an infinite stretching of the phase space, known as the square-root singularity. In this paper we look closer into the Jacobian matrix and find out the behavior of its two parameters-the trace and the determinant, across the grazing event. We show that the determinant of the matrix remains invariant in the neighborhood of a grazing orbit, and that the singularity appears only in the trace of the matrix. Investigating the character of the trace, we show that the singularity disappears if the damped frequency of the oscillator is an integral multiple of half of the forcing frequency."
+   },
+   {
+    "id": "10.5281/zenodo.24804154",
+    "title": "Positive representations and exact amplitudes for four signed implicit series",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "All four of Phuc's proposed exact amplitudes hold for the original power series. In each case, the defining equation selects a unique formal series \\(A(x)\\) with \\(A(0)=1\\). If \\(a_n=[x^n]A(x)\\) denotes its coefficient of degree \\(n\\), then \\[ a_n\\sim c\\,d^n n^{-3/2}\\qquad(n\\to\\infty) \\] through all integer indices, with \\(d>1\\) and \\(c>0\\). The OEIS entries already recorded the growth polynomials, the \\(n^{-3/2}\\) scale and numerical values of the prefactors. The exact prefactors follow from changes of variable that give nonnegative implicit equations for the same branches. For A200755, defined by \\(A=1+xA^3-x^2A^2\\), the growth factor \\(d\\) is the unique positive root of \\(4d^4-23d^3-5d^2-4d-4=0\\), near \\(5.9911511077\\). The answer to Phuc's question is \\[ c=\\sqrt{\\frac{4308d^3-29335d^2+21720d+708}{29768\\pi}}. \\] With \\(B=A-1-x\\), the exact transformed equation is \\(B=\\Psi(x,B)\\), where \\(\\Psi(x,b)=x\\bigl((1+x+b)^2(1+b)-1\\bigr)\\). OEIS A200755, revision 24, defining equation and Phuc's 27 November 2026 conjecture For A200030, defined by \\(A=1+xA(A-x)^2\\), the growth factor \\(d\\) is the unique root greater than \\(4\\) of \\(4d^6-27d^5+36d^4-8d^3-4d+4=0\\), near \\(5.04628569865\\). Phu"
+   }
+  ],
+  "arxiv:Aomoto equations lower spectral edge ramification": [
+   {
+    "id": "arXiv:2008.03318",
+    "title": "Point Spectrum of Periodic Operators on Universal Covering Trees",
+    "published": "2020",
+    "abstract": "For any multi-graph $G$ with edge weights and vertex potential, and its universal covering tree $\\mathcal{T}$, we completely characterize the point spectrum of operators $A_{\\mathcal{T}}$ on $\\mathcal{T}$ arising as pull-backs of local, self-adjoint operators $A_{G}$ on $G$. This builds on work of Aomoto, and includes an alternative proof of the necessary condition for point spectrum he derived in (Aomoto, 1991). Our result gives a finite time algorithm to compute the point spectrum of $A_{\\mathcal{T}}$ from the graph $G$, and additionally allows us to show that this point spectrum is contained in the spectrum of $A_{G}$. Finally, we prove that typical pull-back operators have a spectral delocalization property: the set of edge weight and vertex potential parameters of $A_{G}$ giving rise to $A_{\\mathcal{T}}$ with purely absolutely continuous spectrum is open and its complement has large codimension. 22 pages, 4 figures, comments welcome; v2: Theorem 3.4 has been strengthened, a more detailed discussion with new examples has been added to Section 3"
+   },
+   {
+    "id": "arXiv:1511.01378",
+    "title": "On the notion of spectral decomposition in local geometric Langlands",
+    "published": "2015",
+    "abstract": "The geometric Langlands program is distinguished in assigning spectral decompositions to all representations, not only the irreducible ones. However, it is not even clear what is meant by a spectral decomposition when one works with non-abelian reductive groups and with ramification. The present work is meant to clarify the situation, showing that the two obvious candidates for such a notion coincide. More broadly, we study the moduli space of (possibly irregular) de Rham local systems from the perspective of homological algebra. We show that, in spite of its infinite-dimensional nature, this moduli space shares many of the nice features of an Artin stack. Less broadly, these results support the belief in the existence of a version of geometric Langlands allowing arbitrary ramification. Along the way, we give some apparently new, if unsurprising, results about the algebraic geometry of the moduli space of connections, using Babbitt-Varadarajan's reduction theory for differential equations."
+   },
+   {
+    "id": "arXiv:1208.5326",
+    "title": "On lower ramification subgroups and canonical subgroups",
+    "published": "2012",
+    "abstract": "Let p be a rational prime, k be a perfect field of characteristic p and K be a finite totally ramified extension of the fraction field of the Witt ring of k. Let G be a finite flat commutative group scheme over O_K killed by some p-power. In this paper, we prove a description of ramification subgroups of G via the Breuil-Kisin classification, generalizing the author's previous result on the case where G is killed by p&gt;2. As an application, we also prove that the higher canonical subgroup of a level n truncated Barsotti-Tate group G over O_K coincides with lower ramification subgroups of G if the Hodge height of G is less than (p-1)/p^n. 23 pages; Theorem 1.3 added"
+   },
+   {
+    "id": "arXiv:2307.13540",
+    "title": "Scattering theory of topologically protected edge transport",
+    "published": "2023",
+    "abstract": "This paper develops a scattering theory for the asymmetric transport observed at interfaces separating two-dimensional topological insulators. Starting from the spectral decomposition of an unperturbed interface Hamiltonian, we present a limiting absorption principle and construct a generalized eigenfunction expansion for perturbed systems. We then relate a physical observable quantifying the transport asymmetry to the scattering matrix associated to the generalized eigenfunctions. In particular, we show that the observable is concretely expressed as a difference of transmission coefficients and is stable against perturbations. We apply the theory to systems of perturbed Dirac equations with asymptotically linear domain wall. 30 pages"
+   },
+   {
+    "id": "arXiv:2610.14585",
+    "title": "Spectral-Edge Continuation, Dimensional Crossover, and Endpoint Stability for Partially Confined Nonlinear Schrödinger Equations",
+    "published": "2026",
+    "abstract": "We study the global geometry and endpoint dynamics of positive solutions of $-Δu+|y|^2u+λu=g(u)$, $(y,z)\\in\\mathbb R^d\\times\\mathbb R^m$, $m=N-d$. Despite the loss of coercivity at $λ=-d$, we construct a connected component of centered positive solutions with frequency projection $(-d,\\infty)$, assuming subcritical asymptotics of $g$ at zero and infinity, a zero-mass Liouville condition, and a strict Hamiltonian sign condition. At the lower edge, $λ+d\\rightarrow 0^+$, anisotropic rescaling selects the lowest confined harmonic mode coupled to an $m$-dimensional scalar ground state. As $λ\\rightarrow\\infty$, isotropic blow-up yields the $N$-dimensional scalar ground state, revealing a dimensional crossover. The endpoint profiles and mass laws hold for every sequence of centered positive solutions, not merely along this component. The proof combines Gaussian--exponential localization on compact frequency strips, Lyapunov--Schmidt reduction, compact spectral perturbation, and Leray--Schauder continuation. At both ends, we establish uniqueness and differentiability of the centered branch, identify the Morse indices and symmetry kernels of the real and imaginary linearizations in the full"
+   },
+   {
+    "id": "arXiv:2001.09104",
+    "title": "Spectral maps associated to semialgebraic branched coverings",
+    "published": "2020",
+    "abstract": "In this article we prove that a semialgebraic map is a branched covering if and only if its associated spectral map is a branched covering. In addition, such spectral map has a neat behavior with respect to the branching locus, the ramification set and the ramification index. A crucial fact to prove the preceding result is the characterization of the prime ideals whose fibers under the previous spectral map are singletons. Accepted for publication in Revista Matem\\'atica Complutense"
+   },
+   {
+    "id": "arXiv:2603.08362",
+    "title": "The Point Spectrum Of Periodic Quantum Trees",
+    "published": "2026",
+    "abstract": "We study the point spectrum of a periodic quantum tree equipped with a Schrödinger type differential operator with delta-type vertex conditions, using subsets of the compact graph that generates the tree. We prove analogs of existing discrete results concerning the eigenvalues of such operators (see Aomoto, 1991 and see Banks, Garza-Vargas and Mukherjee, 2022). In particular, we define the density of states measure and find the measure of eigenvalues of the periodic tree. While most results carry over from the discrete case, a notable difference between the continuum and discrete cases is that a \\textbf{regular} quantum periodic tree may have eigenvalues. We prove that after an arbitrarily small adjustment of edge lengths, the point spectrum of the universal cover of a compact quantum graph, with at least one cycle and the standard Schrödinger operator, is empty. 30 pages, 5 figures"
+   },
+   {
+    "id": "arXiv:2004.00611",
+    "title": "Spectral Edge in Sparse Random Graphs: Upper and Lower Tail Large Deviations",
+    "published": "2020",
+    "abstract": "In this paper we consider the problem of estimating the joint upper and lower tail large deviations of the edge eigenvalues of an Erdős-Rényi random graph $\\mathcal{G}_{n,p}$, in the regime of $p$ where the edge of the spectrum is no longer governed by global observables, such as the number of edges, but rather by localized statistics, such as high degree vertices. Going beyond the recent developments in mean-field approximations of related problems, this paper provides a comprehensive treatment of the large deviations of the spectral edge in this entire regime, which notably includes the well studied case of constant average degree. In particular, for $r \\geq 1$ fixed, we pin down the asymptotic probability that the top $r$ eigenvalues are jointly greater/less than their typical values by multiplicative factors bigger/smaller than $1$, in the regime mentioned above. The proof for the upper tail relies on a novel structure theorem, obtained by building on estimates of Krivelevich and Sudakov (2003), followed by an iterative cycle removal process, which shows, conditional on the upper tail large deviation event, with high probability the graph admits a decomposition in to a disjoint"
+   },
+   {
+    "id": "arXiv:2309.00437",
+    "title": "A Useful Formula for Periodic Jacobi Matrices on Trees",
+    "published": "2023",
+    "abstract": "We introduce a function of the density of states for periodic Jacobi matrices on trees and prove a useful formula for it. This allows new, streamlined proofs of the gap labeling and Aomoto index theorems. We prove a version of this new formula for the Anderson model on trees."
+   },
+   {
+    "id": "arXiv:math/0004128",
+    "title": "Toda equations for Hurwitz numbers",
+    "published": "2000",
+    "abstract": "We consider ramified coverings of P^1 with arbitrary ramification type over 0 and infinity and simple ramifications elsewhere and prove that the generating function for the numbers of such coverings is a tau-function for the Toda lattice hierarchy of Ueno and Takasaki. 10 pages"
+   },
+   {
+    "id": "arXiv:1109.0612",
+    "title": "Equations describing the ramification of outer simple linear projections",
+    "published": "2011",
+    "abstract": "We explain how to determine equations describing the ramification of an outer simple linear projection of a projective scheme in a way suited for explicit computations."
+   },
+   {
+    "id": "arXiv:2306.04436",
+    "title": "A Cheeger inequality for the lower spectral gap",
+    "published": "2023",
+    "abstract": "Let $Γ$ be a Cayley graph, or a Cayley sum graph, or a twisted Cayley graph, or a twisted Cayley sum graph, or a vertex-transitive graph. Denote the degree of $Γ$ by $d$, its edge Cheeger constant by $\\mathfrak{h}_Γ$, and its vertex Cheeger constant by $h_Γ$. Assume that $Γ$ is undirected, non-bipartite. We prove that the edge bipartiteness constant of $Γ$ is $Ω({\\mathfrak{h}_Γ}/{d})$, the vertex bipartiteness constant of $Γ$ is $Ω(h_Γ)$, and the smallest eigenvalue of the normalized adjacency operator of $Γ$ is $-1 + Ω({h_Γ^2}/{d^2})$. This answers in the affirmative a question of Moorman, Ralli and Tetali on the lower spectral gap of Cayley sum graphs."
+   },
+   {
+    "id": "arXiv:1908.01377",
+    "title": "Edge states in ordinary differential equations for dislocations",
+    "published": "2019",
+    "abstract": "In this article, we study Schrödinger operators on the real line, when the external potential represents a dislocation in a periodic medium. We study how the spectrum varies with the dislocation parameter. We introduce several integer-valued indices, including Chern number for bulk indices, and various spectral flows for edge indices. We prove that all these indices coincide, providing a proof a bulk-edge correspondence in this case. The study is also made for dislocations in Dirac models on the real line. We prove that 0 is always an eigenvalue of such operators."
+   },
+   {
+    "id": "arXiv:2609.19604",
+    "title": "Spectral Geometry of Hurwitz Spaces with Arbitrary Ramification",
+    "published": "2026",
+    "abstract": "We study the Friedrichs Laplacian associated with the pullback of the round metric on \\(\\mb P^1\\) by a nonconstant meromorphic function \\(φ:X\\to\\mb P^1\\) on a compact Riemann surface. For arbitrary ramification profiles, including several ramification points over the same branch value, we prove the local formula \\[ \\operatorname{Det}_ζ(Δ_{[φ],\\mc F}) =C\\,\\det\\operatorname{Im}B\\,|τ_B|^2 \\prod_{k=1}^Nρ(z_k,\\overline{z_k})^{c_k}. \\] The zero eigenvalue is omitted. Here \\(B\\) is the period matrix, \\(τ_B\\) is the local Bergman tau-function, \\(z_k\\) are the branch-value coordinates, \\(ρ(z,\\overline z)=4(1+|z|^2)^{-2}\\), and \\(c_k=\\frac1{12}\\sum_j(n_{kj}-n_{kj}^{-1})\\), where \\(n_{kj}\\) are the ramification indices over the \\(k\\)-th branch value. The constant \\(C&gt;0\\) is independent of the Hurwitz coordinates, and \\(\\det\\operatorname{Im}B\\) is taken to be \\(1\\) in genus zero. The proof combines smooth trivializations and trace-norm variation of resolvent powers with matrix comparison to spherical conic models. The Davies--Gaffney estimate provides the required uniform high-energy control, while the zero-energy terms are identified through the Schiffer bidifferential and Rauch variationa"
+   },
+   {
+    "id": "arXiv:0902.0760",
+    "title": "Heun equations coming from geometry",
+    "published": "2009",
+    "abstract": "We give a list of Heun equations which are Picard-Fuchs associated to families of algebraic varieties. Our list is based on the classification of families of elliptic curves with four singular fibers done by Herfurtner. We also show that pullbacks of hypergeometric functions by rational Belyi functions with restricted ramification data give rise to Heun equations. 14 pages"
+   },
+   {
+    "id": "arXiv:0909.2782",
+    "title": "A Lower Bound for Algebraic Connectivity based on Connection Graph Stability Method",
+    "published": "2009",
+    "abstract": "In this paper a tight lower bound for algebraic connectivity of graphs (second smallest eigenvalue of the Laplacian matrix of the graph) based on connection-graph-stability method is introduced. The connection-graph-stability score for each edge is defined as the sum of the length of all the shortest paths making use of that edge. We prove that the algebraic connectivity of the graph is lower bounded by the size of the graph divided by the maximum connection graph stability of the edges."
+   },
+   {
+    "id": "arXiv:1206.3931",
+    "title": "Killing wild ramification",
+    "published": "2012",
+    "abstract": "We compute the inertia group of the compositum of wildly ramified Galois covers. It is used to show that even the $p$-part of the inertia group of a Galois cover of $\\PP^1$ branched only at infinity can be reduced if there is a jump in the ramification filtration at two (in the lower numbering) and certain linear disjointness statement holds. 9 pages"
+   },
+   {
+    "id": "arXiv:2602.04191",
+    "title": "The uniform asymptotics for real double Hurwitz numbers with triple ramification II: lower bounds and asymptotics",
+    "published": "2026",
+    "abstract": "This is the second of two papers on the uniform asymptotics for real double Hurwitz numbers with triple ramification. Using the modified tropical correspondence theorem established in the first paper of this series, we introduce a combinatorial invariant that serves as a lower bound for real double Hurwitz numbers with triple ramification. We derive a uniform lower bound for the large-degree and large-genus logarithmic asymptotics of these combinatorial invariants. This uniform lower bound yields the following results: (1) We establish a uniform lower bound for the large-degree and large-genus logarithmic asymptotics of real double Hurwitz numbers with triple ramification and their complex analogues. In particular, we provide a partial answer to an open question proposed by Dubrovin, Yang and Zagier on the uniform bound for simple Hurwitz numbers. (2) We prove logarithmic equivalence between real double Hurwitz numbers with triple ramification and their complex analogues as the degree tends to infinity and only simple branch points are added. (3) As the genus tends to infinity and only simple branch points are added, we show that the logarithms of real double Hurwitz numbers with t"
+   },
+   {
+    "id": "arXiv:2609.00517",
+    "title": "Topological Recursion on Spectral Curves with Infinite Ramification Loci",
+    "published": "2026",
+    "abstract": "Recently in the physics literature there have been a small, but growing, number of papers that have applied the Eynard-Orantin topological recursion procedure to spectral curves with ramification loci of infinite cardinality. However, there is a corresponding gap in the mathematics literature; indeed, it has not been checked rigorously whether the resulting infinite sums converge, or whether the resulting correlators have all the desired properties of the topological recursion. The present work aims to bridge this gap by defining topological recursion on a suitably broad class of spectral curves to cover the aforementioned physics applications and to rigorously prove that this definition has the properties one would intuitively expect. As a by-product, some interesting coincidences involving quantum curves are discovered, where two different spectral curves yield the same quantum curve, a situation that has, hitherto, not appeared in the literature. 38 pages plus appendices"
+   },
+   {
+    "id": "arXiv:math/0612508",
+    "title": "Classification of Ramification Systems for Symmetric Groups",
+    "published": "2006",
+    "abstract": "We obtain the formula computing the number of isomorphic classes of ramification systems with characters over group $S_n$ ($n \\not=6$) and their representatives. 18pages"
+   },
+   {
+    "id": "arXiv:1211.2302",
+    "title": "Think globally, compute locally",
+    "published": "2012",
+    "abstract": "We introduce a new formulation of the so-called topological recursion, that is defined globally on a compact Riemann surface. We prove that it is equivalent to the generalized recursion for spectral curves with arbitrary ramification. Using this global formulation, we also prove that the correlation functions constructed from the recursion for curves with arbitrary ramification can be obtained as suitable limits of correlation functions for curves with only simple ramification. It then follows that they both satisfy the properties that were originally proved only for curves with simple ramification. 37 pages, v2: published version"
+   },
+   {
+    "id": "arXiv:1701.04351",
+    "title": "Lower bounds for weak approximation errors for spatial spectral Galerkin approximations of stochastic wave equations",
+    "published": "2017",
+    "abstract": "Although for a number of semilinear stochastic wave equations existence and uniqueness results for corresponding solution processes are known from the literature, these solution processes are typically not explicitly known and numerical approximation methods are needed in order for mathematical modelling with stochastic wave equations to become relevant for real world applications. This, in turn, requires the numerical analysis of convergence rates for such numerical approximation processes. A recent article by the authors proves upper bounds for weak errors for spatial spectral Galerkin approximations of a class of semilinear stochastic wave equations. The findings there are complemented by the main result of this work, that provides lower bounds for weak errors which show that in the general framework considered the established upper bounds can essentially not be improved. 9 pages"
+   },
+   {
+    "id": "arXiv:1301.7299",
+    "title": "The biharmonic heat operator on edge manifolds and non-linear fourth order equations",
+    "published": "2013",
+    "abstract": "We construct the biharmonic heat kernel for a suitable self-adjoint extension of the bi-Laplacian on a manifold with incomplete edge singularities. We employ a microlocal description of the biharmonic heat kernel to establish mapping properties of the corresponding biharmonic heat operator on certain Banach spaces. This yields short time existence for a class of semi-linear equations of fourth order, including for example the Cahn-Hilliard equation. We also obtain asymptotics of the solutions near the edge singularity. 23 pages, v2. extensive revision"
+   },
+   {
+    "id": "arXiv:1002.1986",
+    "title": "Band-edge solitons, Nonlinear Schrodinger / Gross-Pitaevskii Equations and Effective Media",
+    "published": "2010",
+    "abstract": "We consider a class of nonlinear Schrodinger / Gross-Pitaevskii (NLS/GP) equations with periodic potentials, having an even symmetry. We construct \"solitons\", centered about any point of symmetry of the potential. For focusing (attractive) nonlinearities, these solutions bifurcate from the zero state at the lowest band edge frequency, into the semi-infinite spectral gap. Our results extend to bifurcations into finite spectral gaps, for focusing or defocusing (repulsive) nonlinearities under more restrictive hypotheses. Soliton nonlinear bound states with frequencies near a band edge are well-approximated by a slowly decaying solution of a homogenized NLS/GP equation, with constant homogenized effective mass tensor and effective nonlinear coupling coefficient, modulated by a Bloch state. For the critical NLS equation with a periodic potential, e.g. the cubic two dimensional NLS/GP with a periodic potential, our results imply that the limiting soliton power, as the spectral band edge frequency is approached, is equal to a constant ζ_* times the minimal mass soliton of the translation invariant critical NLS equation. ζ_* is expressible in terms of the band edge Bloch eigenfunction and"
+   },
+   {
+    "id": "arXiv:1605.02139",
+    "title": "Micropolarity Ramification of Asymmetric Merging Flow",
+    "published": "2016",
+    "abstract": "The steady, asymmetric and two-dimensional flow of viscous, incompressible micropolar fluid through a rectangular channel with a splitter (parallel to walls) was formulated and simulated numerically. The plane Poiseuille flow was considered far from upstream and downstream of the splitter. The geometric parameter that controls the position of splitter was defined as splitter position parameter. A numerical scheme that comprises a fourth order method followed by special finite-difference method was used to solve the boundary value problem. This numerical scheme transforms the governing equations to system of finite difference equations which we have solved by SOR iterative method. Moreover, the results obtained were further refined and upgraded by the Richardson extrapolation method. The results were compared on different grid sizes as well as with the existing results for symmetric flow of Newtonian fluids. The comparisons were satisfactory. The microrotation effects on the splitter plate were significantly high as compared to other locations of the channel. This highest value for the asymmetric channel was higher in magnitude as compared to for the symmetric one. Furthermore, the "
+   }
+  ],
+  "arxiv:periodic Jacobi trees quadratic Green function branch point": [
+   {
+    "id": "arXiv:2405.19470",
+    "title": "On point spectrum of Jacobi matrices generated by iterations of quadratic polynomials",
+    "published": "2024",
+    "abstract": "In general, point spectrum of an almost periodic Jacobi matrix can depend on the element of the hull. In this paper, we study the hull of the limit-periodic Jacobi matrix corresponding to the equilibrium measure of the Julia set of the polynomial $z^2-λ$ with large enough $λ$; this is the leading model in inverse spectral theory of ergodic operators with zero measure spectrum. We prove that every element of the hull has empty point spectrum. This version corrects a mistake in v1"
+   },
+   {
+    "id": "arXiv:2309.00437",
+    "title": "A Useful Formula for Periodic Jacobi Matrices on Trees",
+    "published": "2023",
+    "abstract": "We introduce a function of the density of states for periodic Jacobi matrices on trees and prove a useful formula for it. This allows new, streamlined proofs of the gap labeling and Aomoto index theorems. We prove a version of this new formula for the Anderson model on trees."
+   },
+   {
+    "id": "arXiv:math/0701448",
+    "title": "Lyapunov functions for periodic matrix-valued Jacobi operators",
+    "published": "2007",
+    "abstract": "We consider periodic matrix-valued Jacobi operators. The spectrum of this operator is absolutely continuous and consists of intervals separated by gaps. We define the Lyapunov function, which is analytic on an associated Riemann surface. On each sheet the Lyapunov function has the standard properties of the Lyapunov function for the scalar case. We show that this function has (real or complex) branch points, which we call resonances. We prove that there exist two types of gaps: i) stable gaps, i.e., the endpoints are periodic and anti-periodic eigenvalues, ii) unstable (resonance) gaps, i.e., the endpoints are resonances (real branch points). We show that some spectral data determine the spectrum (counting multiplicity) of the Jacobi operator."
+   },
+   {
+    "id": "arXiv:1911.02612",
+    "title": "Periodic Jacobi Matrices on Trees",
+    "published": "2019",
+    "abstract": "We begin the systematic study of the spectral theory of periodic Jacobi matrices on trees including a formal definition. The most significant result that appears here for the first time is that these operators have no singular continuous spectrum. We review important previous results of Sunada and Aomoto and present several illuminating examples. We present many open problems and conjectures that we hope will stimulate further work. appeared as Adv. Math. 379 (2020), 107241; this version includes an addendum"
+   },
+   {
+    "id": "arXiv:2109.01837",
+    "title": "On the Green function of the killed fractional Laplacian on the periodic domain",
+    "published": "2021",
+    "abstract": "We give a very simple proof of the positivity and unimodality of the Green function for the killed fractional Laplacian on the periodic domain. The argument relies on the Jacobi triple product and a probabilistic representation of the Green function. We also show by a contour integration that the Green function is completely monotone on the positive part of the periodic domain. To appear in Fractional Calculus and Applied Analysis"
+   },
+   {
+    "id": "arXiv:2601.16869",
+    "title": "Virtual retracts in groups acting on rooted trees",
+    "published": "2026",
+    "abstract": "We study virtual retracts in groups acting on rooted trees. We show that finitely generated branch groups do not have the local retraction (LR) property. Furthermore, we specialize to iterated monodromy groups of post-critically finite quadratic complex polynomials and show that the (LR) property characterizes, among post-critically finite quadratic complex polynomials, those with a euclidean orbifold, i.e. the powering map and the Chebyshev polynomial. Lastly, we show that periodic quadratic complex polynomials provide new examples of pro-$2$ groups with complete finitely generated Hausdorff spectrum. 17 pages"
+   },
+   {
+    "id": "arXiv:0801.4662",
+    "title": "Admissibility of kneading sequences and structure of Hubbard trees for quadratic polynomials",
+    "published": "2008",
+    "abstract": "Hubbard trees are invariant trees connecting the points of the critical orbits of postcritically finite polynomials. Douady and Hubbard \\cite{Orsay} introduced these trees and showed that they encode the essential information of Julia sets in a combinatorial way. The itinerary of the critical orbit within the Hubbard tree is encoded by a (pre)periodic sequence on $\\{\\0,\\1\\}$ called \\emph{kneading sequence}. We prove that the kneading sequence completely encodes the Hubbard tree and its dynamics, and we show how to reconstruct the tree and in particular its branch points (together with their periods, their relative posititions, their number of arms and their local dynamics) in terms of the kneading sequence alone. Every kneading sequence gives rise to an abstract Hubbard tree, but not every kneading sequence occurs in real dynamics or in complex dynamics. Milnor and Thurston \\cite{MT} classified which kneading sequences occur in real dynamics; we do the same for complex dynamics in terms of a complex \\emph{admissibility condition}. This complex admissibility condition fails if and only if the abstract Hubbard tree has a so-called \\emph{evil} periodic branch point that is incompatibl"
+   },
+   {
+    "id": "arXiv:2011.05770",
+    "title": "Periodic Boundary Conditions for Periodic Jacobi Matrices on Trees",
+    "published": "2020",
+    "abstract": "We consider matrices on infinite trees which are universal covers of Jacobi matrices on finite graphs. We are interested in the question of the existence of sequences of finite covers whose normalized eigenvalue counting measures converge to the density of states of the operator on the infinite tree. We first of all construct a simple example where this convergence fails and then discuss two ways of constructing the required sequences: with random boundary conditions and through normal subgroups."
+   },
+   {
+    "id": "arXiv:2010.01701",
+    "title": "Remarks on Periodic Jacobi Matrices on Trees",
+    "published": "2020",
+    "abstract": "We look at periodic Jacobi matrices on trees. We provide upper and lower bounds on the gap of such operators analogous to the well known gap in the spectrum of the Laplacian on the upper half-plane with hyperbolic metric. We make some conjectures about antibound states and make an interesting observation for what [3] calls the rg-model."
+   },
+   {
+    "id": "arXiv:2305.19808",
+    "title": "Aproximación Dinámica al Problema de Hermite",
+    "published": "2023",
+    "abstract": "In \\cite{GCF} it is proved that any quadratic irrational number has a representation as a continuous, infinite and periodic fraction. In 1848, Charles Hermite through a letter Jacobi \\cite{Per} wondered if this fact could be generalized to cubic irrational numbers. In This research addresses the Hermite problem, through the study of continuous functions by pieces associated to Fuchsian Groups, particularly a function $f_Γ$ associated to the Group Modular $Γ$, which was raised in 1978 by Robert Edward and Caroline Series, with this function it is find a representation as infinite periodic continued fraction for irrational numbers quadratics and non-periodic infinite for non-quadratic irrationals. Keywords: Dynamic Approximation, Fuchsian Groups, Hermite Problem. in Spanish language"
+   },
+   {
+    "id": "arXiv:1909.01485",
+    "title": "Romik's Conjecture for the Jacobi Theta Function",
+    "published": "2019",
+    "abstract": "Dan Romik recently considered the Taylor coefficients of the Jacobi theta function around the complex multiplication point $i$. He then conjectured that the Taylor coefficients $d(n)$ either vanish or are periodic modulo any prime ${p}$; this was proved by the combined efforts of Scherer and Guerzhoy-Mertens-Rolen, who considered arbitrary half integral weight modular forms. We refine previous work for $p \\equiv 1 \\pmod{4}$ by displaying a concise algebraic relation between $d\\left( n+ \\frac{p-1}{2} \\right)$ and $d(n)$ related to the $p$-adic factorial, from which we can deduce periodicity with an effective period. 15 pages"
+   },
+   {
+    "id": "arXiv:2611.12743",
+    "title": "Periodic vortex dipoles near closed geodesics on Riemannian surfaces",
+    "published": "2026",
+    "abstract": "We study the motion of a pair $(p_1,p_2)\\inΣ\\timesΣ$ of point vortices with equal magnitude and opposite signs on a closed oriented Riemannian surface $(Σ,g)$. Given a closed geodesic that satisfies a non-degeneracy condition we construct a one-parameter family of periodic solutions $(p_1^\\varepsilon,p_2^\\varepsilon)$, $0&lt;\\varepsilon&lt;\\varepsilon_0$, of the Hamiltonian dynamical system for point vortex pairs whose trajectories converge towards the geodesic curve. The two vortices lie on opposite sides of the geodesic, are separated of order $\\varepsilon$ and have period $2π\\varepsilon$. The proof is based on a differentiated expansion of the Riemannian distance in Fermi coordinates, an augmented Lyapunov--Schmidt reduction, and an intricate contraction argument in scaled variables. The reduced normal equation is governed by the Jacobi operator of the closed geodesic, and the first order correction to the normal center of the dipole is characterized by an inhomogeneous Jacobi equation involving the curvature and the regular part of the Green function of the Laplace-Beltrami operator. 26 pages"
+   },
+   {
+    "id": "arXiv:1304.4509",
+    "title": "Analytic Continuation of the Doubly-periodic Barnes Zeta Function",
+    "published": "2013",
+    "abstract": "The aim of this work is to study the analytic continuation of the doubly-periodic Barnes zeta function. By using a suitable complex integral representation as a starting point we find the meromorphic extension of the doubly periodic Barnes zeta function to the entire complex plane in terms of a real integral containing the Hurwitz zeta function and the first Jacobi theta function. These allow us to explicitly give expressions for the derivative at all non-positive integer points. 18 pages, Latex, 3 Figures"
+   },
+   {
+    "id": "arXiv:2611.29381",
+    "title": "Gaussian Belief Propagation and Periodic Jacobi Matrices on Trees: Spectral Curve, Antibound Poles, and Fixed Points",
+    "published": "2026",
+    "abstract": "Diagonal Green functions of a periodic Jacobi operator on a universal covering tree satisfy the scalar Gaussian belief propagation covariance equations on the finite connected loopless base multigraph. At cycle rank at least two, the Green functions continue to simple antibound poles at both Perron values for arbitrary real potentials and nonzero real weights. This proves the conjecture of Christiansen, Simon and Zinchenko. For positive weights the pole result includes self-loops. On loopless graphs the lower pole is the walk-summability threshold. Each energy strictly between it and the spectral bottom has at least two fixed points with positive definite local beliefs. On a connected simple graph, some coefficients yield a compact component of positive solutions exactly when the graph contains two vertex-disjoint connected subgraphs of cycle rank at least two. The covariance curve is generically irreducible, with one sheet per edge subset with no vertex of degree one. For cycle rank at least two and generic real coefficients, the diagonal Green functions, infinite half-tree $m$-functions and the density-of-states Stieltjes transform all have this degree, answering a question of Av"
+   },
+   {
+    "id": "arXiv:math/0606087",
+    "title": "Quadratic Uniformity of the Mobius Function",
+    "published": "2006",
+    "abstract": "This paper is a part of our programme to generalise the Hardy-Littlewood method to handle systems of linear questions in primes. This programme is laid out in our paper Linear Equations in Primes [LEP], which accompanies this submission. In particular, the results of this paper may be used, together with the machinery of [LEP], to establish an asymptotic for the number of four-term progressions p_1 &lt; p_2 &lt; p_3 &lt; p_4 &lt;= N of primes, and more generally any problem counting prime points inside a ``non-degenerate'' affine lattice of codimension at most 2. The main result of this paper is a proof of the Mobius and Nilsequences Conjecture for 1 and 2-step nilsequences. This conjecture is introduced in [LEP] and amounts to showing that if G/Γis an s-step nilmanifold, s &lt;= 2, if F : G/Γ-&gt; [-1,1] is a Lipschitz function, and if T_g : G/Γ-&gt; G/Γis the action of g \\in G on G/Γ, then the Mobius function μ(n) is orthogonal to the sequence F(T_g^n x) in a fairly strong sense, uniformly in g and x in G/Γ. This can be viewed as a ``quadratic'' generalisation of an exponential sum estimate of Davenport, and is proven by the following the methods of Vinogradov and Vaughan. 60 pag"
+   },
+   {
+    "id": "arXiv:1407.1333",
+    "title": "Periodic solutions to a mean-field model for electrocortical activity",
+    "published": "2014",
+    "abstract": "We consider a continuum model of electrical signals in the human cortex, which takes the form of a system of semilinear, hyperbolic partial differential equations for the inhibitory and excitatory membrane potentials and the synaptic inputs. The coupling of these components is represented by sigmoidal and quadratic nonlinearities. We consider these equations on a square domain with periodic boundary conditions, in the vicinity of the primary transition from a stable equilibrium to time-periodic motion through an equivariant Hopf bifurcation. We compute part of a family of standing wave solutions, emanating from this point. 9 pages, 5 figures"
+   },
+   {
+    "id": "arXiv:math-ph/0204054",
+    "title": "A Generalization of Landen's Quadratic Transformation Formulas for Jacobi Elliptic Functions",
+    "published": "2002",
+    "abstract": "Landen formulas, which connect Jacobi elliptic functions with different modulus parameters, were first obtained over two hundred years ago by making a suitable quadratic transformation of variables in elliptic integrals. We obtain and discuss significant generalizations of the celebrated Landen formulas. Our approach is based on some recently obtained periodic solutions of physically interesting nonlinear differential equations and numerous remarkable new cyclic identities involving Jacobi elliptic functions. 11 pages"
+   },
+   {
+    "id": "arXiv:2402.07202",
+    "title": "Spectral Gaps for Jacobi Matrices on Graphs",
+    "published": "2024",
+    "abstract": "We study bounds on eigenvalue gaps for finite quotients of periodic Jacobi matrices on trees. We prove an Alon-Boppana type bound for the spectral gap and a comparison result for other eigenvalue gaps."
+   },
+   {
+    "id": "arXiv:2012.05466",
+    "title": "EFIX: Exact Fixed Point Methods for Distributed Optimization",
+    "published": "2020",
+    "abstract": "We consider strongly convex distributed consensus optimization over connected networks. EFIX, the proposed method, is derived using quadratic penalty approach. In more detail, we use the standard reformulation { transforming the original problem into a constrained problem in a higher dimensional space { to define a sequence of suitable quadratic penalty subproblems with increasing penalty parameters. For quadratic objectives, the corresponding sequence consists of quadratic penalty subproblems. For the generic strongly convex case, the objective function is approximated with a quadratic model and hence the sequence of the resulting penalty subproblems is again quadratic. EFIX is then derived by solving each of the quadratic penalty subproblems via a fixed point (R)-linear solver, e.g., Jacobi Over-Relaxation method. The exact convergence is proved as well as the worst case complexity of order O(epsilon^-1) for the quadratic case. In the case of strongly convex generic functions, a standard result for penalty methods is obtained. Numerical results indicate that the method is highly competitive with state-of-the-art exact first order methods, requires smaller computational and commun"
+   },
+   {
+    "id": "arXiv:1212.0171",
+    "title": "Message-Passing Algorithms for Quadratic Minimization",
+    "published": "2012",
+    "abstract": "Gaussian belief propagation (GaBP) is an iterative algorithm for computing the mean of a multivariate Gaussian distribution, or equivalently, the minimum of a multivariate positive definite quadratic function. Sufficient conditions, such as walk-summability, that guarantee the convergence and correctness of GaBP are known, but GaBP may fail to converge to the correct solution given an arbitrary positive definite quadratic function. As was observed in previous work, the GaBP algorithm fails to converge if the computation trees produced by the algorithm are not positive definite. In this work, we will show that the failure modes of the GaBP algorithm can be understood via graph covers, and we prove that a parameterized generalization of the min-sum algorithm can be used to ensure that the computation trees remain positive definite whenever the input matrix is positive definite. We demonstrate that the resulting algorithm is closely related to other iterative schemes for quadratic minimization such as the Gauss-Seidel and Jacobi algorithms. Finally, we observe, empirically, that there always exists a choice of parameters such that the above generalization of the GaBP algorithm converg"
+   },
+   {
+    "id": "arXiv:2603.08362",
+    "title": "The Point Spectrum Of Periodic Quantum Trees",
+    "published": "2026",
+    "abstract": "We study the point spectrum of a periodic quantum tree equipped with a Schrödinger type differential operator with delta-type vertex conditions, using subsets of the compact graph that generates the tree. We prove analogs of existing discrete results concerning the eigenvalues of such operators (see Aomoto, 1991 and see Banks, Garza-Vargas and Mukherjee, 2022). In particular, we define the density of states measure and find the measure of eigenvalues of the periodic tree. While most results carry over from the discrete case, a notable difference between the continuum and discrete cases is that a \\textbf{regular} quantum periodic tree may have eigenvalues. We prove that after an arbitrarily small adjustment of edge lengths, the point spectrum of the universal cover of a compact quantum graph, with at least one cycle and the standard Schrödinger operator, is empty. 30 pages, 5 figures"
+   },
+   {
+    "id": "arXiv:1706.05352",
+    "title": "Critical orbits of polynomials with a periodic point of specified multiplier",
+    "published": "2017",
+    "abstract": "Answering a question posed by Adam Epstein, we show that the collection of conjugacy classes of polynomials admitting a parabolic fixed point and at most one infinite critical orbit is a set of bounded height in the relevant moduli space. We also apply the methods over function fields to draw conclusions about algebraically parametrized families, and prove an analogous result for quadratic rational maps."
+   },
+   {
+    "id": "arXiv:1510.04726",
+    "title": "Quadratic maps with a periodic critical point of period 2",
+    "published": "2015",
+    "abstract": "We provide a complete classification of possible graphs of rational preperiodic points of endomorphisms of the projective line of degree 2 defined over the rationals with a rational periodic critical point of period 2, under the assumption that these maps have no periodic points of period at least 7. We explain how this extends results of Poonen on quadratic polynomials. We show that there are 13 possible graphs, and that such maps have at most 9 rational preperiodic points. We provide data related to the analogous classification of graphs of endomorphisms of degree 2 with a rational periodic critical point of period 3 or 4. Updated theorem 2 to rule out the cases of quadratic maps with a rational periodic critical point of period 2 and a rational periodic point of period 5 or 6"
+   },
+   {
+    "id": "arXiv:1905.11113",
+    "title": "Removing all periodic boundary conditions: Efficient non-equilibrium Green function calculations",
+    "published": "2019",
+    "abstract": "We describe a method and its implementation for calculating electronic structure and electron transport without approximating the structure using periodic super-cells. This effectively removes spurious periodic images and interference effects. Our method is based on already established methods readily available in the non-equilibrium Green function formalism and allows for non-equilibrium transport. We present examples of a N defect in graphene, finite voltage bias transport in a point-contact to graphene, and a graphene-nanoribbon junction. This method is less costly, in terms of CPU-hours, than the super-cell approximation. 8 pages, 7 figures"
+   },
+   {
+    "id": "arXiv:2101.09797",
+    "title": "Independent Spanning Trees in Eisenstein-Jacobi Networks",
+    "published": "2021",
+    "abstract": "Spanning trees are widely used in networks for broadcasting, fault-tolerance, and securely delivering messages. Hexagonal interconnection networks have a number of real life applications. Examples are cellular networks, computer graphics, and image processing. Eisenstein-Jacobi (EJ) networks are a generalization of hexagonal mesh topology. They have a wide range of potential applications, and thus they have received researchers' attention in different areas among which interconnection networks and coding theory. In this paper, we present two spanning trees' constructions for Eisenstein-Jacobi (EJ). The first constructs three edge-disjoint node-independent spanning trees, while the second constructs six node-independent spanning trees but not edge disjoint. Based on the constructed trees, we develop routing algorithms that can securely deliver a message and tolerate a number of faults in point-to-point or in broadcast communications. The proposed work is also applied on higher dimensional EJ networks."
+   }
+  ],
+  "arxiv:universal covering trees square root spectral edge": [
+   {
+    "id": "arXiv:2008.03318",
+    "title": "Point Spectrum of Periodic Operators on Universal Covering Trees",
+    "published": "2020",
+    "abstract": "For any multi-graph $G$ with edge weights and vertex potential, and its universal covering tree $\\mathcal{T}$, we completely characterize the point spectrum of operators $A_{\\mathcal{T}}$ on $\\mathcal{T}$ arising as pull-backs of local, self-adjoint operators $A_{G}$ on $G$. This builds on work of Aomoto, and includes an alternative proof of the necessary condition for point spectrum he derived in (Aomoto, 1991). Our result gives a finite time algorithm to compute the point spectrum of $A_{\\mathcal{T}}$ from the graph $G$, and additionally allows us to show that this point spectrum is contained in the spectrum of $A_{G}$. Finally, we prove that typical pull-back operators have a spectral delocalization property: the set of edge weight and vertex potential parameters of $A_{G}$ giving rise to $A_{\\mathcal{T}}$ with purely absolutely continuous spectrum is open and its complement has large codimension. 22 pages, 4 figures, comments welcome; v2: Theorem 3.4 has been strengthened, a more detailed discussion with new examples has been added to Section 3"
+   },
+   {
+    "id": "arXiv:1404.7286",
+    "title": "The spectral radius of the square of graphs",
+    "published": "2014",
+    "abstract": "The square of a connected graph $G$ is obtained from $G$ by adding an edge between every pair of vertices at distance $2$. In this paper we give some upper or lower bounds for the spectral radius of the square of connected graphs, trees and unicyclic graphs respectively.We also investigate the spectral radius of the square of unicyclic graphs with given girth or trees with fixed diameter."
+   },
+   {
+    "id": "arXiv:0707.3609",
+    "title": "Covering R-trees",
+    "published": "2007",
+    "abstract": "We show that every inner metric space X is the metric quotient of a complete R-tree via a free isometric action, which we call the covering R-tree of X. The quotient mapping is a weak submetry (hence, open) and light. In the case of compact 1-dimensional geodesic space X, the free isometric action is via a subgroup of the fundamental group of X. In particular, the Sierpin'ski gasket and carpet, and the Menger sponge all have the same covering R-tree, which is complete and has at each point valency equal to the continuum. This latter R-tree is of particular interest because it is \"universal\" in at least two senses: First, every R-tree of valency at most the continuum can be isometrically embedded in it. Second, every Peano continuum is the image of it via an open light mapping. We provide a sketch of our previous construction of the uniform universal cover in the special case of inner metric spaces, the properties of which are used in the proof."
+   },
+   {
+    "id": "arXiv:2312.09101",
+    "title": "Edge Laplacians and Edge Poisson Transforms for Graphs",
+    "published": "2023",
+    "abstract": "For a finite graph, we establish natural isomorphisms between eigenspaces of a Laplace operator acting on functions on the edges and eigenspaces of a transfer operator acting on functions on one-sided infinite non-backtracking paths. Interpreting the transfer operator as a classical dynamical system and the Laplace operator as its quantization, this result can be viewed as a quantum-classical correspondence. In contrast to previously established quantum-classical correspondences for the vertex Laplacian which exclude certain exceptional spectral parameters, our correspondence is valid for all parameters. This allows us to relate certain spectral quantities to topological properties of the graph such as the cyclomatic number and the 2-colorability. The quantum-classical correspondence for the edge Laplacian is induced by an edge Poisson transform on the universal covering of the graph which is a tree of bounded degree. In the special case of regular trees, we relate both the vertex and the edge Poisson transform to the representation theory of the automorphism group of the tree and study associated operator valued Hecke algebras. 46 pages"
+   },
+   {
+    "id": "arXiv:2003.10187",
+    "title": "Edge ideals of squares of trees",
+    "published": "2020",
+    "abstract": "We describe all the trees with the property that the corresponding edge ideal of the square of the tree has a linear resolution. As a consequence, we give a complete characterization of those trees $T$ for which the square is co-chordal, that is the complement of the square, $(T^2)^c$, is a chordal graph. For particular classes of trees such as paths and double brooms we determine the Krull dimension and the projective dimension."
+   },
+   {
+    "id": "arXiv:2611.38343",
+    "title": "Parallel Edge Coloring in Square-Root Depth",
+    "published": "2026",
+    "abstract": "We give a deterministic parallel algorithm that finds a $(Δ+1)$-edge coloring of an $n$-vertex graph with maximum degree $Δ$ in $\\tilde O(\\min\\{Δ,\\sqrt n\\})$ depth using $O(n^3Δ)$ processors. Achieving sublinear depth across all maximum degrees had remained open since the seminal work of Karloff and Shmoys [J. Algorithms '87]. In terms of $Δ$, this improves upon the recent work of Fineman and Mohammadi [arXiv '26], who obtained $\\tilde O(Δ^2)$ randomized and $\\tilde O(Δ^3)$ deterministic depth. Our algorithm recursively removes $\\tilde O(n/Δ)$ vertices to lower the maximum degree by two and splits the remaining edges along Euler tours into two subgraphs colored in parallel on disjoint palettes. To reinsert the removed stars, we rotate fans before finding finishing paths, tracing alternating paths from both ends to choose rotations deterministically. Restoring stars either one by one in $\\tilde O(n/Δ)$ depth or in independent groups in $\\tilde O(Δ)$ depth gives the final bound."
+   },
+   {
+    "id": "arXiv:2006.14469",
+    "title": "Covering $3$-edge-coloured random graphs with monochromatic trees",
+    "published": "2020",
+    "abstract": "We investigate the problem of determining how many monochromatic trees are necessary to cover the vertices of an edge-coloured random graph. More precisely, we show that for $p\\gg n^{-1/6}{(\\ln n)}^{1/6}$, in any $3$-edge-colouring of the random graph $G(n,p)$ we can find three monochromatic trees such that their union covers all vertices. This improves, for three colours, a result of Bucić, Korándi and Sudakov. 16 pages, 5 figures"
+   },
+   {
+    "id": "arXiv:2609.24017",
+    "title": "Square-Root Higher-Order Exceptional Points with Symmetry-Induced Multiple Spectral Responses",
+    "published": "2026",
+    "abstract": "We generalize square-root procedure to non-Hermitian systems with finite lattices, providing a spectral operation scheme applicable to arbitrary tight-binding models. Via this generalized square-root approach, we construct novel chiral-symmetric higher-order exceptional points (EPs) with multiple spectral responses. By taking square-root of a parent Hamiltonian hosting an $n$th-order EP (EP$_n$), an EP$_{2n+1}$ chiral-symmetric square-root system is obtained, whose lattice sites are inherited from both the parent system and an auxiliary residual system. The chiral-symmetry-induced structure of the generalized eigenspace enables onsite and coupling perturbations to selectively generate spectral responses of different orders. The proposed scheme is universal, applicable to any existing tight-binding EP system and iterable to generate EPs of arbitrarily high order. With enriched ultrasensitive spectral responses, the chiral-symmetric higher-order EP system provides a promising platform for signal amplification, detection and non-Hermitian control. 6 pages, 3 figures"
+   },
+   {
+    "id": "arXiv:2511.03524",
+    "title": "Covering graphs by isometric trees",
+    "published": "2025",
+    "abstract": "A connected subgraph of a graph is isometric if it preserves distances. Recently, graphs admitting a vertex or edge covering by a small number of isometric paths have been studied. In this paper, we consider the analogous problem for isometric trees, focusing on the treewidth of graphs admitting a vertex or edge covering by a small number of such trees. Baste, De Meyer, Giocanti, Objois, and Picavet showed that for coverings by two isometric trees, the treewidth is bounded. We show that already for three isometric trees, the treewidth can be linear in the number of vertices. On the positive side, we show that for graphs of bounded degree coverable by a small number of isometric trees, the treewidth is sublinear in the number of vertices. 18 pages"
+   },
+   {
+    "id": "arXiv:2610.40150",
+    "title": "Packing and covering random trees",
+    "published": "2026",
+    "abstract": "We study the sizes of optimal packings and coverings of conditioned branching processes by balls with growing radii. We find a universal limiting constant, and thereby establish universality of packing and covering numbers across different scales and different offspring distributions. To be precise, for $μ$ an offspring distribution with mean $1$ and finite variance $σ^2$ we let $T_n$ be a Bienaymé tree with offspring distribution $μ$ conditioned to have size $n$. We prove that the packing number (resp. covering number) of $T_n$ with balls of radii $1\\ll γ_n \\ll n^{1/2}$ is asymptotically equivalent to $\\mathfrak{C} n /(σ^2 γ_n^2)$ (resp. $\\mathfrak{C} n /(4σ^2 γ_n^2)$), for a universal constant $\\mathfrak{C}$. We also show that the order of limits can be exchanged and that the same limit occurs when we first consider the limiting covering number of $T_n$ by balls of fixed radius $R$, and thereafter let $R$ tend to $\\infty$. We then extend these results to the Brownian continuum random tree conditioned to have mass $1$. For this model, we prove that the packing (resp. covering) number with balls of radii $\\varepsilon$ are asymptotically equivalent to $\\mathfrak{C}/\\varepsilon^2$ (r"
+   },
+   {
+    "id": "arXiv:2109.02569",
+    "title": "Covering random graphs with monochromatic trees",
+    "published": "2021",
+    "abstract": "Given an $r$-edge-coloured complete graph $K_n$, how many monochromatic connected components does one need in order to cover its vertex set? This natural question is a well-known essentially equivalent formulation of the classical Ryser's conjecture which, despite a lot of attention over the last 50 years, still remains open. A number of recent papers consider a sparse random analogue of this question, asking for the minimum number of monochromatic components needed to cover the vertex set of an $r$-edge-coloured random graph $\\mathcal{G}(n,p)$. Recently, Bucić, Korándi and Sudakov established a connection between this problem and a certain Helly-type local to global question for hypergraphs raised about 30 years ago by Erdős, Hajnal and Tuza. We identify a modified version of the hypergraph problem which controls the answer to the problem of covering random graphs with monochromatic components more precisely. To showcase the power of our approach, we essentially resolve the $3$-colour case by showing that $(\\log n / n)^{1/4}$ is a threshold at which point three monochromatic components are needed to cover all vertices of a $3$-edge-coloured random graph, answering a question posed"
+   },
+   {
+    "id": "arXiv:2410.10337",
+    "title": "Entropy and the growth rate of universal covering trees",
+    "published": "2024",
+    "abstract": "This work studies the relation between two graph parameters, $ρ$ and $Λ$. For an undirected graph $G$, $ρ(G)$ is the growth rate of its universal covering tree, while $Λ(G)$ is a weighted geometric average of the vertex degree minus one, corresponding to the rate of entropy growth for the non-backtracking random walk (NBRW). It is well known that $ρ(G) \\geq Λ(G)$ for all graphs, and that graphs with $ρ=Λ$ exhibit some special properties. In this work we derive an easy to check, necessary and sufficient condition for the equality to hold. Furthermore, we show that the variance of the number of random bits used by a length $\\ell$ NBRW is $O(1)$ if $ρ= Λ$ and $Ω(\\ell)$ if $ρ&gt; Λ$. As a consequence we exhibit infinitely many non-trivial examples of graphs with $ρ= Λ$. Revised version, changed the proof of Theorem 15 (Section 3) and fixed some errors and typos"
+   },
+   {
+    "id": "arXiv:1310.5469",
+    "title": "Parameterized Algorithms for Finding Square Roots",
+    "published": "2013",
+    "abstract": "We show that the following two problems are fixed-parameter tractable with parameter k: testing whether a connected n-vertex graph with m edges has a square root with at most n-1+k edges and testing whether such a graph has a square root with at least m-k edges. Our first result implies that squares of graphs obtained from trees by adding at most k edges can be recognized in polynomial time for every fixed k&gt;=0; previously this result was known only for k=0. Our second result is equivalent to stating that deciding whether a graph can be modified into a square root of itself by at most k edge deletions is fixed-parameter tractable with parameter k."
+   },
+   {
+    "id": "arXiv:cond-mat/0510627",
+    "title": "Universality in edge-source diffusion dynamics",
+    "published": "2005",
+    "abstract": "We show that in edge-source diffusion dynamics the integrated concentration N(t) has a universal dependence with a characteristic time-scale tau=(A/P)^2 pi/(4D), where D is the diffusion constant while A and P are the cross-sectional area and perimeter of the domain, respectively. For the short-time dynamics we find a universal square-root asymptotic dependence N(t)=N0 sqrt(t/tau) while in the long-time dynamics N(t) saturates exponentially at N0. The exponential saturation is a general feature while the associated coefficients are weakly geometry dependent. 4 pages including 4 figures. Minor changes. Accepted for PRE"
+   },
+   {
+    "id": "arXiv:2207.04701",
+    "title": "Spectral radius and edge-disjoint spanning trees",
+    "published": "2022",
+    "abstract": "The spanning tree packing number of a graph $G$, denoted by $τ(G)$, is the maximum number of edge-disjoint spanning trees contained in $G$. The study of $τ(G)$ is one of the classic problems in graph theory. Cioabă and Wong initiated to investigate $τ(G)$ from spectral perspectives in 2012 and since then, $τ(G)$ has been well studied using the second largest eigenvalue of the adjacency matrix in the past decade. In this paper, we further extend the results in terms of the number of edges and the spectral radius, respectively; and prove tight sufficient conditions to guarantee $τ(G)\\geq k$ with extremal graphs characterized. Moreover, we confirm a conjecture of Ning, Lu and Wang on characterizing graphs with the maximum spectral radius among all graphs with a given order as well as fixed minimum degree and fixed edge connectivity. Our results have important applications in rigidity and nowhere-zero flows. We conclude with some open problems in the end. 16 pages"
+   },
+   {
+    "id": "arXiv:2610.18259",
+    "title": "Square-Root Profiles and Sharp Fourier Decay of Quasiperiodic Spectral Measures",
+    "published": "2026",
+    "abstract": "We study spectral measures of one-dimensional quasiperiodic Schrödinger operators. For subcritical Schrödinger operator with Diophantine frequency, we prove sharp measurable-set bounds, answering a question of Avila and Jitomirskaya \\cite{AJ}; we prove optimal Fourier decay and the sharp decay order of the time-averaged quantum return probability, confirming a conjecture of Aloisio, Carvalho, and de Oliveira \\cite{ACO} and a prediction of Zhong and Mosseri \\cite{ZhongMosseri}. For the subcritical almost Mathieu operator, we establish summable square-root envelopes for the spectral density, with an optimal density-one formulation of the lower bound, thereby answering a question of Avila \\cite{Aqi}. These results follow from a general theorem for reflectionless measures under a summable square-root Craig-type condition. We establish an exact residue expansion of the squared Borel transform, which connects local density blow-up with long-time averaged return probabilities: the endpoint residues determine both the square-root edge profiles and the leading coefficient of the time-averaged return probability."
+   },
+   {
+    "id": "arXiv:1502.02591",
+    "title": "Orbit counting in conjugacy classes for free groups acting on trees",
+    "published": "2015",
+    "abstract": "In this paper we study the action of the fundamental group of a finite metric graph on its universal covering tree. We assume the graph is finite, connected and the degree of each vertex is at least three. Further, we assume an irrationality condition on the edge lengths. We obtain an asymptotic for the number of elements in a fixed conjugacy class for which the associated displacement of a given base vertex in the universal covering tree is at most $T$. Under a mild extra assumption we also obtain a polynomial error term. 13 pages, additional section discusses error terms, revised exposition"
+   },
+   {
+    "id": "arXiv:2610.31980",
+    "title": "Coefficient Positivity for Arborescence Ratios of Covering Digraphs",
+    "published": "2026",
+    "abstract": "For a directed graph with a chosen root, the arborescence polynomial sums the products of edge weights over all spanning trees directed toward that root. In a finite graph cover, each lifted edge inherits the variable of its base edge. At corresponding roots, the ratio of the cover's arborescence polynomial to the base polynomial is known to be an integer polynomial. We prove that every coefficient of this ratio is nonnegative, resolving the positivity conjecture of Pylyavskyy. The key to the proof is to allow fibers of unequal size and replace the permutations defining a cover by arbitrary maps. For these more general systems, we prove a stronger coefficient-positivity theorem for a determinant derived from the graph Laplacian. The enlarged class is closed under two reductions: contraction of an edge over a base loop and elimination of a base vertex. Both yield nonnegative recurrences for the relevant coefficients in terms of smaller systems, allowing an inductive proof. We also pose the problem of finding a direct combinatorial interpretation of the coefficients. 16 pages, 5 figures. Lean formalization: https://github.com/muchenju-math/positivity-lean"
+   },
+   {
+    "id": "arXiv:2610.05146",
+    "title": "Pólya's conjecture for Neumann eigenvalues of annuli",
+    "published": "2026",
+    "abstract": "We prove strict Pólya inequalities for every positive Neumann eigenvalue of every Euclidean annulus. The proof preserves the exact Weyl area term through a radial action identity and combines variational bounds with uniform Bessel-phase and angular-sum estimates. Explicit polynomial positivity arguments and angular-layer comparisons cover the remaining finite spectral ranges. We also obtain a positive counting surplus uniform in the radius ratio, an explicit subtraction of order $\\sqrt{k}/(R^2-r^2)$ for all $k\\ge1604$, and a positive square-root correction over the entire spectrum with a universal, non-explicit coefficient. The square-root order is sharp, and the first positive pair and the low-energy count admit optimal constants expressed by the first positive zero of $J_1'$. Neumann inequalities for annular products and congruent annular sectors follow by established transfer principles."
+   },
+   {
+    "id": "arXiv:1402.1989",
+    "title": "Universal non-equilibrium states at the fractional quantum Hall edge",
+    "published": "2014",
+    "abstract": "Integrability of electron dynamics in one dimension is manifested by the non-equilibrium stationary states. They emerge near a point contact coupling two quantum Hall edges with different chemical potentials. I use the non-equilibrium bosonization technique to show that the effective temperature of such states at the fractional quantum Hall edges has a universal linear dependence on the current through the contact. In contrast, the temperature at eventual equilibrium scales as the square root of the power dissipating at the point contact. I propose to use this distinction to detect these intriguing non-equilibrium states. 6+ pages, 4 figures; accepted version"
+   },
+   {
+    "id": "arXiv:2507.15394",
+    "title": "Tauberian Theorem: Square-root singularity and Ramified covering of degree two",
+    "published": "2025",
+    "abstract": "We prove a Tauberian theorem concerning power series admitting square root singularities. More precisely we give an asymptotic expansion to any order of the coefficients of a power series admitting square-root type singularities. This article is one of a triptych with [Che25b] and [Che25c] that aims at proving an asympototic expansion to any order of the passage probability of an irreducible finite range random walk on free groups."
+   },
+   {
+    "id": "arXiv:2601.16535",
+    "title": "Covering a square by congruent squares",
+    "published": "2026",
+    "abstract": "The main goal of this paper is to address the following problem: given a positive integer $n$, find the largest value $S(n)$ such that a square of edge length $S(n)$ in the Euclidean plane can be covered by $n$ unit squares. We investigate also the variant in which the goal is to cover only the boundary of a square. We show that these two problems are equivalent for $n \\leq 4$, but not for $n=5$. For both problems, we also present the solutions for $n=5$. 13 pages, 6 figures, made a slight modification in the proof of Theorem 1.3"
+   },
+   {
+    "id": "arXiv:0904.3767",
+    "title": "Covering R-trees, R-free groups, and dendrites",
+    "published": "2009",
+    "abstract": "We prove that every length space X is the orbit space (with the quotient metric) of an R-tree T via a free action of a locally free subgroup G(X) of isometries of X. The mapping f:T-&gt;X is a kind of generalized covering map called a URL-map and is universal among URL-maps onto X. T is the unique R-tree admitting a URL-map onto X. When X is a complete Riemannian manifold M of dimension n&gt;1, the Menger sponge, the Sierpin'ski carpet or gasket, T is isometric to the so-called \"universal\" R-tree A_{c}, which has valency equal to the cardinality of the continuum at each point. In these cases, and when X is the Hawaiian earring H, the action of G(X) on T gives examples in addition to those of Dunwoody and Zastrow that negatively answer a question of J. W. Morgan about group actions on R-trees. Indeed, for one length metric on H, we obtain precisely Zastrow's example. This paper is the result of splitting off some of the results in the preprint \"Covering R-trees\" and adding additional applications to R-free groups"
+   },
+   {
+    "id": "arXiv:cond-mat/9402026",
+    "title": "Universal Spectral Correlations at the Mobility Edge",
+    "published": "1994",
+    "abstract": "We demonstrate the level statistics in the vicinity of the Anderson transition in $d&gt;2$ dimensions to be universal and drastically different from both Wigner-Dyson in the metallic regime and Poisson in the insulator regime. The variance of the number of levels $N$ in a given energy interval with $\\langle N\\rangle\\gg1$ is proved to behave as $\\langle N\\rangle^γ$ where $γ=1-(νd)^{-1}$ and $ν$ is the correlation length exponent. The inequality $γ&lt;1$, shown to be required by an exact sum rule, results from nontrivial cancellations (due to the causality and scaling requirements) in calculating the two-level correlation function. REVTeX, 12pages, +1 postscript figure (included)"
+   },
+   {
+    "id": "arXiv:2211.02699",
+    "title": "Characterizing and recognizing exact-distance squares of graphs",
+    "published": "2022",
+    "abstract": "For a graph $G=(V,E)$, its exact-distance square, $G^{[\\sharp 2]}$, is the graph with vertex set $V$ and with an edge between vertices $x$ and $y$ if and only if $x$ and $y$ have distance (exactly) $2$ in $G$. The graph $G$ is an exact-distance square root of $G^{[\\sharp 2]}$. We give a characterization of graphs having an exact-distance square root, our characterization easily leading to a polynomial-time recognition algorithm. We show that it is NP-complete to recognize graphs with a bipartite exact-distance square root. These two results strongly contrast known results on (usual) graph squares. We then characterize graphs having a tree as an exact-distance square root, and from this obtain a polynomial-time recognition algorithm for these graphs. Finally, we show that, unlike for usual square roots, a graph might have (arbitrarily many) non-isomorphic exact-distance square roots which are trees. 15 pages, 6 figures. References added and small changes according to referees' comments"
+   }
+  ],
+  "s2-citers": []
+ }
+}

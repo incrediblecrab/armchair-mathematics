@@ -1,0 +1,19 @@
+REPORT:
+
+**No counterexample exists with a seven-point complement in a cyclic group of prime order.** For every prime \(p\ge7\) and every \(D\subseteq\mathbb Z/p\) of size seven, the maximum hole-family size is exactly **128**. Thus for \(B=(\mathbb Z/p)\setminus D\), the maximum density is \(128/2^p=2^{-|B|}\). The principal family \(2^D\) attains the bound. This confirms the tested hypothesis, not the conjecture for arbitrary \(B\).
+
+**Why four equal displacements are necessary.** Write \(W(X)=\{t:X\subseteq D+t\}\). By the one- and two-witness obstruction, every hole in a strict winner has at least three witnesses. Its down-closure must contain a pair: otherwise, translating an active point to zero puts every active point in \(D-D\), giving at most \(1+|D-D|\le44\) holes.
+
+Suppose every nonzero displacement occurs at most three times. Then each pair hole has exactly three witnesses, and every eligible hole has size at most three. In a fixed block \(D\), at most seven triples have three witnesses: each needs two other blocks meeting \(D\) in that triple, and there are at most \(42/3=14\) such blocks because \(\sum_{t\ne0}|D\cap(D+t)|=42\). So each block contains at most \(1+7+21+7=36\) eligible holes. Every family member lies in one of the three blocks witnessing the chosen pair, giving at most \(108<128\). Hence a strict winner needs four pairs of the same displacement.
+
+**Exact finite census.** Scaling that displacement to one leaves at most three runs. For all 24 primes \(11\le p\le107\), the enumeration tested **98,504** run shapes modulo translation and reflection. Minimum-witness counting bounds eliminated 98,355; direct enumeration of compatible anchor pools eliminated 146 more. The only three remaining shapes were at \(p=11\), all affine images of \(\{0,\ldots,6\}\). Their nine unresolved pools each contained 142 holes, but proper colorings of their compatibility graphs used at most **71 colors**, ruling out a 129-clique without branching. At \(p=7\), \(D\) is the whole group and the maximum is trivially 128.
+
+**Transfer for \(p>108\).** The four unit edges form a forest, so their incidence vectors \(v_0,\ldots,v_3\) are independent. Extend the three rows \(v_i-v_0\) to a rank-\(r\) rational basis of the three-term-sum relations, allowing repetitions. Every \(r\)-row minor has absolute value at most \(4\cdot3^{r-3}\le108\): in the first three rows at most four expansion terms avoid repeating \(v_0\), and each subsequent row is a sum of three incidence vectors. The resulting incidence minors are \(0,\pm1\). A nonzero pivot minor therefore stays invertible modulo \(p\). Fixing the free coordinates to their given residues and solving for the pivots gives rational lifts; clearing denominators by a multiple congruent to one modulo \(p\) gives integer lifts \(a_i\equiv d_i\) preserving every relation.
+
+On \(K=D-D\), the map \(F(d_i-d_j)=a_i-a_j\) is well-defined by the padded two-term relations and injective by reduction modulo \(p\). The key trace check is that if \(x=d_i-d_j=d_k+t\) and \(y=d_u-d_v=d_\ell+t\), then
+\[
+d_i+d_v+d_\ell=d_u+d_j+d_k.
+\]
+The lifted equality gives \(F(x)-a_k=F(y)-a_\ell\). Thus each trace maps into one integer translate of the lifted \(D\). Assign seven-bit columns in increasing lifted order: at each point the seven block positions forbid at most \(1+2+4+\cdots+64=127\) columns in total. The resulting columns are independent on every trace. Distinct compatible holes therefore have distinct column XORs, proving the bound of 128.
+
+As an exact check at the first prime above the cutoff, \(p=109\), \(D=\{0,1,2,36,37,73,74\}\) gave relation rank **5** and pivot determinant **−3**. The computation verified the common lifted shift on all **22** nonempty traces of the **15** points of \(D-D\), and verified all **1,320** nonempty trace-subset XORs were nonzero.

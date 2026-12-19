@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (a,b,N)=(7,4,21), keep 19 vertices of the logged K20 witness and add two new extreme vertices with unrestricted incident colors.",
+    "why": "This retains most of a verified avoiding coloring without requiring the result to have four consecutive red cliques. Placing the new vertices at opposite ends makes the completion exactly solvable by 2-SAT: whenever a forbidden copy uses both extremes, their mutual edge belongs to the copy.",
+    "compute": "Delete each possible vertex of the K20 witness and try all 19 cyclic cuts of the remaining order. A cut preserves blue monotone cycles; discard cores containing either red path orientation. For each surviving core, fix the new outer edge red or blue and simplify the paper's avoidance clauses. Each clause has at most two unknown spokes: a copy using one extreme has degree at most two there, and a copy using both already has their mutual edge fixed. This gives at most 760 instances on 38 variables each.",
+    "progress_signal": "For a satisfying assignment, output the ordered K21 blue adjacency matrix and independently count both red orientations on all 116280 seven-subsets and blue cycles on all 5985 four-subsets. Three zeros refute the conjecture. If none extends, report the number of admissible cores and retain 2-SAT implication contradictions for both outer-edge colors."
+  },
+  {
+    "idea": "At (5,7,26), look for an avoiding coloring within six arbitrary edge flips of the coloring in which ij is red exactly when |i-j|<4.",
+    "why": "The starting coloring already has zero red paths in both orientations: the outer edge of any five-subset spans at least four. It has exactly eight blue monotone 7-cycles. Six blue steps need total span at least 24; there are two cycles of span 24 and six of span 25, according to which step has length five. This gives a small, explicit set of defects without imposing any span rule on the repairs.",
+    "compute": "Branch on an actual forbidden copy, flipping one of its not-yet-flipped edges. Stop a branch at depth six or when no such edge remains. This exhausts the Hamming ball: any avoiding target extending the current flips must differ on an edge of the displayed copy. Branch on a red path first when available, since it has only four edges. Find blue copies by length-six reachability in the increasing blue graph, testing the closing edge separately.",
+    "progress_signal": "A hit gives an explicit flip list; verify it by counting both red orientations on five-subsets and blue cycles on seven-subsets. Exhaustion instead certifies that every counterexample at this parameter differs from the stated coloring on at least seven edges, not that none exists."
+  },
+  {
+    "idea": "At (10,3,22), search reflection-invariant colorings in which each of the 11 mirror pairs {i,21-i} is blue.",
+    "why": "The blue mirror edges block potential outer red edges, and reflection makes the two red path counts equal. Between two mirror pairs, triangle avoidance and symmetry allow exactly three blue relations: no edges, the parallel matching, or the crossed matching. These are blue pairs, not the red-clique blow-ups tested in the log.",
+    "compute": "Encode one ternary relation per pair of pairs. For any three pairs with all three relations nonempty, require an odd number of crossed matchings: even parity is exactly when a blue triangle lifts. Add the direct red P10 avoidance clauses. For a bounded first run, label pairs modulo 11 and occupy exactly the relations at cyclic distances 1, 2 and 3. Triangle parity determines the distance-2 and distance-3 signs from the 11 distance-1 signs. Enumerate at most 2048 assignments for each left-half label order 0,r,2r,...,10r modulo 11, for r=1 through 5, before trying unrestricted ternary relations by SAT.",
+    "progress_signal": "Record the minimum exact red maximum for each completed order. A maximum at most nine gives a candidate: output the ordered relation table and independently verify zero blue triangles and zero red ten-subsets in each orientation. A failed bounded run excludes only those quotients and orders."
+  }
+]

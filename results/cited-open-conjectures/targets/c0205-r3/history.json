@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Search the proved k=2 claim separately from the proposed k\u22653 analogue. A counterexample at k\u22653 would settle that analogue negatively, not contradict the k=2 theorem.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "At k=3, order 9 has a rigid untested profile, order 10 is the first with slack in the heavy-arc count, and order 11 is the first that can contain a vertex with both degrees above 3. Test these three regimes in parallel rather than sampling more graphs from the same family.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The earlier contraction search required the perfect matching to lie in the bipartite base. That restriction is not necessary: a counterexample could use matching edges absent from the base, so the low-low pairing bound does not exclude it.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "At k=3, order 13 is the first not excluded by the reported bounds and searches. Its five surviving degree profiles split into three exact searches; together they cover the order up to arc reversal.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "An eight-vertex rooted block could yield a 14-vertex counterexample, beyond the reported exclusions through order 12. This reduces the search to one half of the proposed digraph and gives a way to lift criticality witnesses without enumerating the other half.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The common-head obstruction applies to every shared vertex of two witness shores, not just the splice root. This gives a capacity bound on each heavy-tree component. At k=3, n=13 it eliminates the (4,9) and (5,7) class-size cases and restricts witness sizes in the three remaining cases.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "Test all eleven surviving order-14 profiles in three parallel searches. A sharper leaf bound applies to ten of them and rules out tight leaves whenever the heavy forest has at most three components. A positive result would refute the k=3 analogue, not the quoted k=2 theorem.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 8,
+  "action": "synth",
+  "reason": "Combine the sparse A\u2192B count with the heavy-arc witness cuts. This gives a new restriction on seven of the eleven order-14 profiles and a quantitative filter for the other four. The target is the k=3 analogue, not the proved k=2 statement.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "A degree count appears to exclude all six order-14 profiles with t=0 and q=3 without enumerating completions. Verify that deduction, test its one-exception version at t=1, and concentrate the remaining search on the four t=0 profiles with q>3. None of these deductions challenges the k=2 theorem.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ },
+ {
+  "epoch": 10,
+  "action": "synth",
+  "reason": "At order 14, three unresolved profiles have t=0 and q=4. For these, equality in the mixed-cut bound constrains all heavy-arc witnesses simultaneously, not just one prescribed cut. This gives an exact search reduction for the k=3 analogue without assuming symmetry.",
+  "confirmed": false,
+  "sandbox_runs": 133
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "Split the ten remaining order-14 profiles by q: six at q=3, three at q=4, and one at q=5. A forest constraint links witnesses for different heavy arcs before any light arcs inside A or B are chosen. No counterexample is known from the reported searches.",
+  "confirmed": false,
+  "sandbox_runs": 137
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Target all six remaining order-14 profiles with q=3. Their pure-shore restriction lets the two sides be searched independently before pairing the three matching arcs. A single tight shore per used endpoint suffices, so there is no need to guess a separate cut for every heavy arc.",
+  "confirmed": false,
+  "sandbox_runs": 138
+ },
+ {
+  "epoch": 13,
+  "action": "team",
+  "reason": "Test the three remaining order-14 profiles in parallel. Each has only four low-arc patterns up to relabeling: choose a matching of size three, then classify the fourth arc by which of its endpoints are already matched. This includes every repeated-endpoint case missed by a matching-only search.",
+  "confirmed": false,
+  "sandbox_runs": 145
+ },
+ {
+  "epoch": 14,
+  "action": "team",
+  "reason": "The logged bounds reduce order 15 at k=3 to two degree profiles, both requiring at least four heavy arcs with mixed witnesses. This gives three targeted searches for a counterexample to the k=3 analogue; none of the evidence challenges the k=2 theorem.",
+  "confirmed": false,
+  "sandbox_runs": 154
+ }
+]

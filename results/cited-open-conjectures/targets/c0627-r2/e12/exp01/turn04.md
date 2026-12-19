@@ -1,0 +1,11 @@
+REPORT:
+
+The flat criterion holds for all \(0\le h\le5\), including repeated projected labels. Together with the earlier packet screen, it rules out **every length-85 sequence on thirteen support points of maximum multiplicity seven**, and **129 of the 270** maximum-eight multiplicity patterns for every placement and lift. No counterexample to Conjecture 1.1 was found.
+
+For \(h=1,\ldots,5\), fixing an affine basis left respectively \(1,9,729,531441,3486784401\) ordered packet templates. Exact indexed subset counts found **zero missing targets** when selecting exactly \(2h\) of the \(4h\) packets. The rank-five total includes 411,083,721 templates with repeated labels. This also verifies the proposed reduction: prescribing coordinate \(2\bmod3\) in a fresh direction forces exactly two of its four packets, leaving exactly \(2h\) selections in the original flat. For \(h=0\), the empty selection covers the sole target.
+
+After translating the flat to linear, reserve \(4h\) packets and set aside \(14-2h\) more. The remaining \(43-6h\) terms exactly meet the tagged Davenport bound. They supply a subsequence summing into \(W\) of length \(L\in\{3,6,\ldots,42-6h\}\). Padding to \(45-6h\) uses between one and \(14-2h\) set-aside packets; the reserved selection then cancels the sum and brings the length to 45.
+
+At maximum seven, all 11 sorted multiplicity patterns passed. On every rank-four miss of the earlier screen, at most one label lay outside the heavy span and at least 22 packets lay inside. At maximum eight, the flat criterion alone covered 57 patterns for every placement; the earlier screen added 72. The remaining **141 patterns** have only 20–22 packets, and each admits a placement missing both screens.
+
+Those misses are not counterexamples. For all 141, assign multiplicities in descending order to \(0,e_1,\ldots,e_5,-e_1,\ldots,-e_5,s,-s\), where \(s=\sum_i e_i\). No proper affine \(h\)-flat contains more than \(2h+1\) of these projected labels. Yet exact indexed counting on these fixed lifts gave a minimum \(N_{45}=45{,}224{,}562{,}935{,}338{,}784{,}918\), attained at \((8,8,8,8,8,8,8,8,5,5,5,5,1)\). Five zeros, eight copies each of \(\pm e_1,\pm e_2\), and four each of \(\pm e_3\) already give 19,600 indexed witnesses. Other lifts of the 141 patterns remain unresolved.

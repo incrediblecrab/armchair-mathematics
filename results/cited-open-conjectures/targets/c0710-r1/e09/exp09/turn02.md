@@ -1,0 +1,6 @@
+REPORT:
+The prescribed-prime hypothesis is **ruled out for all 32 specified multiples**. At \(N=57\), the benchmark \(1+24j\) has exactly 12 square terms, at indices \(0,1,2,5,7,12,15,22,26,35,40,51\). A counterexample needs 13. The sieve left at most **four** possible hits in each of the \(32\cdot52=1664\) tested windows.
+
+The orders of \(T\) at \(7,11,13,17,19,23,29,31,37\), respectively, were \(6,6,10,10,12,8,18,8,22\), giving \(M=3960\). For each \(P_k=(1+3960k)T\), \(1\le k\le32\), I intersected the allowed indices \(j\in[-51,56]\) over all primes \(41\le p\le193\). At each prime where \(P_k\) was finite, I retained \(j\) exactly when \(1+jX(P_k)/10\) was a square modulo \(p\), including zero; poles imposed no restriction. This is necessary for a hit: writing \(X(P_k)/10=A/B\), at these finite reductions \(p\nmid B\), so if \(B\) and \(B+jA\) are squares, their ratio is a square modulo \(p\).
+
+By \(p=131\), every candidate was already excluded: the largest remaining count in any window was 11. By \(p=193\), the surviving index set was exactly \(\{0,1,2,5\}\) for **each** \(k\). No candidate required expansion over the integers. This finite family gives no counterexample; it does not settle the unrestricted conjecture.

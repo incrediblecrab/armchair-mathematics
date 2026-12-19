@@ -1,0 +1,10 @@
+REPORT:
+
+**All four templates are infeasible at \((n,d)=(10,4)\).** Each forces nine members and needs 202 more to reach 211. The exact certificate bounds the number of additional members by **201** in every case. In fact, the certificate does not need the templates: every Sperner family on \([10]\) with VC-dimension at most four has size at most 210. The complete four-layer attains 210.
+
+The certificate assigns one independent vector to each selected member in a space of dimension 210. Its columns are the 252 five-sets \(A\). Let \(W\) be the rational span of the 210 rows \(L_P(A)=\mathbf1_{P\subseteq A}\), one per four-set \(P\). The computed Gram determinant is \(93\bmod 101\), so these rows are independent.
+
+- **Members outside rank five.** Extend each low member \(X\) to a four-set \(P\) along a chain partition of ranks zero through four, and assign it \(L_P\). For a high member \(Y\), extend \(Y^c\) to \(Q\) the same way and use \(H_Q(A)=\mathbf1_{A\cap Q=\varnothing}\). The checker verified that all \(H_Q\) lie in \(W\) and are independent. In each group, selected members use distinct chains by the Sperner condition. The two groups have disjoint supports: a shared column would give \(X\subseteq A\subseteq Y\). All these rows vanish on selected five-set columns.
+- **Members of rank five.** For each selected five-set \(M\), choose a missing trace \(T\subseteq M\). The checker verified that \(g_{M,T}(A)=\mathbf1_{A=M}-(-1)^{5-|T|}\mathbf1_{A\cap M=T}\) lies in \(W\) for **all 8,064** pairs \((M,T)\), by exact integer identities on all 252 columns. On selected five-set columns the second term vanishes, so the \(g_{M,T}\) restrict to distinct unit vectors. They are therefore independent modulo the outer rows.
+
+Thus 211 members would require 211 independent vectors in \(W\). The checkable certificate and verifier were retained in `/tmp/sperner10-rank-cert-6l6bfj0n/` (`python certificate.py verify`). The SAT runs timed out; the rank certificate, not the timeouts, excludes the roots. This settles the tested parameter, not the full conjecture.

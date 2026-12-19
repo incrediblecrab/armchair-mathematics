@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Put the asymmetry in the middle: use a connector tree K with two vertices u,v that are cospectral but are not exchanged by any automorphism. Attach identical star hubs to u and v by equal-length handles.",
+    "why": "The identity χ(K−u)=χ(K−v) makes the two diagonal resolvent entries equal at every energy, not just at a fitted Perron root. The transmission between the terminals is a different quantity: it is χ(K−P)/χ(K), where P is the entire u–v path. This tests whether a branched connector can reduce splitting enough to pay for its vertices without detuning the hubs.",
+    "compute": "Enumerate unrooted K through 15 vertices. Group vertices by their deletion characteristic polynomial and retain pairs with distinct rooted-tree canonical codes. From each terminal run a path of d=1,…,8 edges to a new hub with k=4,…,10 leaves; the order is |K|+2(d+k). Keep n≥22. Compute the full tree polynomial by leaf recurrence and isolate its two largest eigenvalues with multiplicity-aware Sturm counts.",
+    "progress_signal": "Record the closest gap ratio and the labeled connector and terminals, not merely a cospectral pair. For this and the other searches, a win requires a dyadic upper bound on the candidate gap strictly below the dyadic lower bound for every legal same-order comet. A cospectral tie does not count."
+  },
+  {
+    "idea": "Search the integer-floor exception: an edge-centered tree at n=22,23,24 whose two component radii satisfy r₁<√m≤r₂ for some integer m≥5.",
+    "why": "This targets a specific failure of the common-integer-degree rigidity argument. It does not rank pairs by an infinite-path approximation: the center inequalities put both finite component radii in a provably narrow window before any attachment vertices are chosen.",
+    "compute": "Use U=2^(12−n), the Theorem 3.1 bound for C(5,n−10). A beating tree must have g<U, so β<rᵢ<R forces both radii within U of √m. Then rᵢ²>m−1, so each component has at least m+1 vertices. Thus m≤floor(n/2)−1 and no component exceeds 18 vertices. Enumerate unrooted halves, isolate their Perron roots in the qualifying bands, retaining equality on the upper side. For order-compatible pairs, try attachment-root orbits; discard when the product of their unit Perron root coordinates is certified ≥U by Lemma 6.2. Test the remaining edge joins by exact inertia.",
+    "progress_signal": "Either produce a certified winning join or exclude the entire mixed-floor edge-center sector at a named order. Report counts on both sides of each √m threshold so that exact integer-radius halves cannot silently disappear."
+  },
+  {
+    "idea": "Search trees with all branching on one bipartition class and a genuinely forked skeleton. Take an eight-vertex tree S with at least two vertices of degree ≥3, subdivide every edge once, and attach private leaves to the original vertices.",
+    "why": "A skeleton junction contributes to the local squared adjacency eigenvalue without purchasing pendant leaves. Distributing leaves independently could balance two forked regions without identical end clusters. Unlike a periodic comb or a prescribed Y, this sector admits an exhaustive search over every leaf allocation.",
+    "compute": "At n=25,26,27 enumerate all nonnegative allocations a with sum aᵥ=n−15, modulo automorphisms of S. If B is the tree's biadjacency matrix with the original vertices as rows, then BBᵀ=diag(deg_S(v)+aᵥ)+A(S). The gap is exactly √μ₁−√μ₂ for the top two eigenvalues of this eight-by-eight integer matrix. Count adjacency eigenvalues above any positive dyadic t by inertia at t², avoiding subtraction of approximate square roots. Even before symmetry reduction there are fewer than 2.3 million allocations across these orders and skeletons.",
+    "progress_signal": "Return the best skeleton and allocation with a certified gap ratio, or a uniform lower bound above one for the entire sector. The existing evidence favors the conjecture; a strict separation here would exclude a branching pattern rather than just another parameter grid of comets."
+  }
+]

@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample exists in the two-plane branch.** For all 1,024 normalized lifts, the 15-term packet sumset is the entire group \(C_4^5\). Thus **any** eleven extras give a 20-term zero sum, even without the multiplicity restriction.
+
+The exact certificate is a 56-subset calculation. Encode the eight packet parities as \(P=(0,1,2,3,16,20,24,28)\) in five-bit coordinates. The XORs of the \(\binom85=56\) five-element subsets attain all 32 values. For any target \(g\in C_4^5\), take one term from each of five packets whose parities XOR to \(g\bmod 2\). The residual is \(2h\). Choose five packets whose parities XOR to \(h\) and take two more terms from each. This adds exactly \(2h\), independently of the lifts. Overlap is valid: no packet supplies more than three terms. Hence every five-extra subset can be completed to a 20-term zero sum.
+
+The packet-only screen left 301 lifts with neither a 4-hit nor a 20-hit; none survives five extras. Using all eleven extras, the indexed packet counts give the uniform lower bound **\(N_{20}\ge 7{,}393\)** by summing, for each extra-subset size, the minimum number of packet completions over its possible target sums. This excludes the specified family, not counterexamples elsewhere.

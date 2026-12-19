@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target all inner-diagonal twists of PSLₙ(q) at once. Restriction to an invariant subspace tests the original twist, not a power, and can detect a failed latin row even when the subspace has no invariant complement.",
+  "hypothesis": {
+    "idea": "For T = PSLₙ(q) simple and every nonidentity α = [A] in PGLₙ(q), the class αᵀ is nonlatin. The previous length-one lifting lemma would then exclude every factor-cycle length for these twists.",
+    "why": "For an A-invariant subspace W, let P be its stabilizer in T. The class αᴾ is a finite subquandle of αᵀ. Its image under restriction to PGL(W) contains the PSL(W)-class of [A|W], since determinant-one maps on W extend to determinant-one maps on the full space. Finite latin quandles pass latinity to subquandles and homomorphic images. Thus a collision on W excludes α itself.",
+    "compute": "Prove the restriction lemma, then split by the characteristic polynomial of A. For an irreducible factor of degree d > 1, take an irreducible W, write B = A|W as multiplication by λ on F_(q^d), and let F(x) = x^q. If [B^q] differs from [B], it is a distinct commuting conjugate. Otherwise λ^q/λ is a scalar of order d, so B has minimal polynomial X^d−λ^d. Choose v of norm λ^d and verify that x ↦ v x^q has the same characteristic polynomial, is projectively distinct from B, and commutes with it projectively. In both cases correct the conjugator determinant using the surjective norm from the centralizer of B. If A splits with two distinct eigenvalues, use their eigenlines: swapping them gives a distinct commuting projective conjugate unless their ratio is −1; for B = diag(a,−a), use ((0,1),(a²,0)) instead. If A splits with just one eigenvalue, [A] has prime-power order and the earlier defining-characteristic obstruction applies. Check each claimed collision in PSL(W)-conjugacy, not merely PGL(W)-conjugacy."
+  }
+}

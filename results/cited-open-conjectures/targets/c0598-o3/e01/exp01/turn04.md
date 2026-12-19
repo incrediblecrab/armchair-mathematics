@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample for \(k=6\).** Of the 512 mask triples, 497 give connected graphs. For \(n=6,7,8,9,10,11,12\), respectively, the induced-path search found **51, 47, 46, 40, 40, 40, 40** connected \(P_6\)-free masks. Three cops won in all 304 surviving parameter cases.
+
+The exact capture attractor included passes, held the robber fixed during the three cop moves, and tested each initial cop placement against every robber start. In 297 cases, some placement guaranteed capture on the first cop turn. The only exception was mask `700` at each \(n\): two turns were necessary and sufficient. Here adjacent layers are completely joined and other distinct layers have no edges between them. Start cops in layers \(0,2,4\). An odd-layer robber is caught immediately. For a robber in an even layer \(i\), keep its cop there and move the other two to \(i-1\) and \(i+1\). Every legal robber reply is then adjacent to a cop.
+
+**The exclusion extends to every finite \(n\ge6\).** An induced \(P_6\) uses at most 12 ground labels; a staged game transition uses at most 10. Thus beyond \(n=12\), neither a new path pattern nor a new tuple-orbit transition can appear. This rules out the entire six-layer mask family at \(k=6\), not the conjecture in general.

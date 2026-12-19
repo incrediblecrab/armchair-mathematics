@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (q,r,k)=(4,6,6), one 8-term zero sum already guarantees 24. The remaining 34 terms lift to C₄⁶⊕C₁₆ (D=34), giving 16 or 32 zero-sum terms. Inside a 32-block, lifting 26 terms to C₄⁶⊕C₈ (D=26) gives 8, 16 or 24: complement the 8 inside 32, or join the 16 to the reserved 8. The same 26-term lift inside a 40-term zero sum gives 8, 16 or 24, and the complement of 16 is 24. Thus a counterexample must avoid all three lengths 8, 24 and 40.",
+  "hypothesis": {
+    "idea": "Test mixed packings of equal-parity pairs and parity-zero quartets. Their divided sums form a short binary code in which three weighted kernel sizes are forbidden, independently of how the original terms were lifted.",
+    "why": "Maximally pair terms of equal parity, obtaining m pairs and 42−2m distinct leftover parities. The pair labels in F₂⁶ cannot have four indexed terms with XOR zero. Hence m≤11: at most one label repeats, at most three times, and ten distinct labels are impossible. Translating one of ten to zero would make the other nine a parity-check matrix for a binary code of dimension at least three and distance at least five, violating the Griesmer bound 5+3+2>9. The same ten-point bound greedily gives at least t=ceil((42−2m−8)/4) disjoint parity-zero quartets among the leftovers.",
+    "compute": "For each m=11 down to 0, classify binary kernels of codimension at most six on m pair positions of weight 1 and t quartet positions of weight 2, up to permutations within each type. The columns are block sums divided by two. Reject any kernel containing a word of weighted size 4, 12 or 20: it gives an actual zero sum of length 8, 24 or 40. An empty class rules out that m for every lift. For surviving classes, impose the same test after repacking the original indexed terms; a surviving kernel alone is not a counterexample. Verify any resulting 42-term sequence by the unrestricted integer coefficient N₂₄."
+  }
+}

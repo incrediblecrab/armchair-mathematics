@@ -1,0 +1,8 @@
+REPORT:
+No counterexample was found at \((a,b)=(10,5)\). The conjecture predicts \(40\), and no 40-vertex coloring returned the required certificate \((I,R,C)=(0,0,0)\).
+
+The strongest exclusion is for a **degree-27 blue anchor whose neighbors form one cyclic interval**. With the three red 9-cliques arbitrarily interleaved, all **520 of 520** linear-cut and anchor-position cases were excluded. For each of the last 14 cases up to reflection, 2,116 level words survived the initial red-path test; forced edges rejected 288, and SAT proved the remaining 1,828 had no completion. A complementary search excluded the level word \(0^9 1^9 2^9\) at all 28 projected cuts **without** requiring a contiguous neighborhood: its 12 nonneighbors could occupy arbitrary gaps.
+
+The two-clique reduction pruned sharply but did not settle the general case. Of 4,862 Dyck words for two full levels, only 476 **word–cut pairs** survived both red path orientations. After inserting the third level and checking rank attainability, 25,236 pairs remained at degree 27. At degree 26 the counts were 47,666, 72,009 and 47,961 according as the 8-vertex level was first, middle or last. These are surviving cores, not colorings.
+
+At **maximum degree 25**, the search allowed unrestricted interleavings of the two forced red 9-cliques, without a Dyck constraint. When their union fills 18 consecutive positions, both orientations were excluded for window starts \(0\)–\(4\) and \(18\)–\(22\), numbered from zero. Interior windows and more dispersed placements remain unresolved. The evidence favors the predicted value in the tested families; it does not prove \(R_{\mathrm{ref}}=40\) or settle Conjecture 4.7.

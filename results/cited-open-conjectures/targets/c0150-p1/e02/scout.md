@@ -1,0 +1,15 @@
+I don’t know a pre-paper construction that gives a counterexample to Conjecture 2.11. The closest precedents give exact agreement on **part** of Stanley’s edge-subset expansion. For the subdivision search, that viewpoint also sharpens the baseline: agreement through Taylor order \(L+1\), not just \(L-1\), is forced.
+
+1. **Leaf bundles — mark the root component in Stanley’s expansion.** Stanley’s 1995 inclusion–exclusion formula gives an independent exact check on the rooted recurrence. For \(S\subseteq E(B)\), let \(\mathcal C(S)\) be the components of \((V(B),S)\), and let \(C_u\) contain \(u\). Then
+   \[
+   M_u(j)=\sum_{S\subseteq E(B)}(-1)^{|S|}
+   \frac{1}{1-q^{|C_u|+j}}
+   \prod_{C\in\mathcal C(S)\setminus\{C_u\}}\frac{1}{1-q^{|C|}}.
+   \]
+   Indeed, when the root has color \(c\), the marked component contributes \(q^{c(|C_u|+j)}\); summing over \(c\ge0\) gives the displayed factor. At \(b=12\) there are only \(2^{11}\) subsets. One enumeration per base therefore checks all sites and all 31 moments, without constructing the leaf bundles.
+
+2. **Three hubs — use restricted-\(U\) constructions as controls for partial agreement.** Aliste-Prieto, de Mier and Zamora connected trees with the same restricted \(U\)-polynomial to the Prouhet–Tarry–Escott problem: matching sums of like powers is a way to make distinct branch distributions agree on specified cut statistics. The important distinction is that their restriction on trees bounds the number of **deleted edges**; it is not a bound on the number of perturbed branch slots or a proof of equality at \(t=1\). A concrete triple within your search is \(A,B,C=P_5\) rooted respectively at an endpoint, its neighbor, and the middle vertex. All three have exactly the same unrooted \(F\), so every branch-message difference comes from the root choice alone.
+
+3. **Subdivisions — use path and subtree counts.** Martin, Morin and Wagner’s *On distinguishing trees by their chromatic symmetric functions* is a precedent for using these statistics. Here there is a direct local deduction. In an expanded tree on \(n\) vertices, the number of unoriented \(r\)-edge paths is \(n-1+(r-1)(h-1)\) for \(1\le r\le L+1\). To see the increment, extend oriented paths by one edge: for \(r\le L\), exactly \(\deg(v)\) paths end at each core vertex \(v\), and degree-two endpoints contribute no net change. A connected nonpath pattern with at most \(L+1\) edges that embeds must be a three-legged spider. Each leg has length at most \(L-1\), so its count depends only on \(h\) and the leg lengths. Disconnected forest counts then follow by counting tuples of connected copies and subtracting overlaps. Thus every selected-edge contribution through \(L+1\) edges agrees. Since a term with \(s\) selected edges in \((1-q)^nF\) vanishes to order \(s\) at \(q=1\), **\(L+2\) is the first Taylor order that could discriminate**, not a guaranteed split.
+
+None of these partial agreements is evidence of a stable collision by itself. A modular tie would still need the two nonisomorphic edge lists and identical integer coefficient vectors of \(D_n(q)F\); I have no such pair.

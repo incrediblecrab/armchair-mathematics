@@ -1,0 +1,8 @@
+REPORT:
+**No counterexample.** The proposed nine-site family has \(N_q=0\) but \(N_{4q}>0\) for every \(q=3^a\), \(a\ge2\), and every deficit profile \(\sum_i d_i=q-5\). This rules out the hypothesis at the conjectured onset \(k=4\); it does not decide the conjecture for other sequences.
+
+**An exact finite certificate covers all exponents.** In column order \((0,U_j,V_j)\), enumerate the vectors \(v\in\{0,1,2\}^9\) with \(\sum_i v_i=12\) and \(\sum_i v_i g_i=0\bmod 3\) in all four coordinates. There are exactly **15**. For each of the **45** nonnegative nine-vectors \(e\) with \(\sum_i e_i=2\), count those \(v\) satisfying \(v_i\le2-e_i\) at every site. The minimum count is **one**; no profile is uncovered.
+
+To lift this certificate, write \(q=3r\) and \(m_i=q-1-d_i\). Then \(\lfloor m_i/r\rfloor=2-\lfloor d_i/r\rfloor\). Since \(\sum_i d_i=3r-5\), the vector \((\lfloor d_i/r\rfloor)_i\) has sum at most two and can be enlarged coordinatewise to a tested \(e\). Its certified table \(v\) gives \(rv_i\le m_i\), length \(12r=4q\), and coordinate sum zero modulo \(3r=q\). It contributes at least \(\prod_i\binom{m_i}{rv_i}>0\) indexed subsequences. In contrast, a \(q\)-sum would have to lie in one column, and that column’s determinant-one triangle forces it onto one site, whose capacity is less than \(q\).
+
+At \(q=9\), exact binomial counting over all **495** critical profiles gave minimum **\(N_{36}=306{,}518{,}530{,}981{,}194\)**, attained at capacities \((8,7,8;\ 8,7,8;\ 6,8,8)\) with 1,740 feasible tables. The minimum *unweighted* table count was 1,566, attained by concentrating the deficit at the last site. Thus table count and indexed count give different minimizers, but neither approaches zero.

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A rotation argument rules out every weighted blow-up of the complement of C₁₁. Partition the cycle into one consecutive triple and four consecutive pairs. With cell masses w, let I be the product at the triple’s endpoints (the sole internal edge) and C the sum of the five boundary products (the missing cross edges). The five-part PSD certificate succeeds when 3C ≥ 13I. For positive masses, AM–GM gives ∏(C/5) ≥ ∏I over all eleven rotations: each cycle edge occurs on five boundaries, and each vertex occurs twice as a triple endpoint. Thus some rotation has C ≥ 5I; zero masses follow by continuity. The certificate survives edge deletions, so this also excludes every clique-number-five graph admitting a homomorphism to the complement of C₁₁.",
+  "hypothesis": {
+    "idea": "Test the next circular complete core, K₁₇/₃: vertices are residues modulo 17, adjacent when their cyclic distance is at least 3. Its clique number is exactly five.",
+    "why": "Partitions into consecutive blocks of lengths 4,4,3,3,3 have two internal edges and fifteen missing cross edges. Uniform masses pass easily, but the one-edge AM–GM proof no longer controls the sum of two internal products. This gives a concrete test beyond the newly certified family.",
+    "compute": "For each cyclic placement of the two length-four blocks, form the exact quadratic 3C−13I, with C and I the sums of missing-cross and internal-edge mass products. Test whether their maximum is nonnegative throughout the mass simplex. If a mass vector defeats every partition, test the actual spectral objective there rather than treating certificate failure as a violation. For any strict spectral excess, round to integer cell sizes, verify the occupied clique number, and isolate the quotient’s positive roots with multiplicities to certify the squared sum."
+  }
+}

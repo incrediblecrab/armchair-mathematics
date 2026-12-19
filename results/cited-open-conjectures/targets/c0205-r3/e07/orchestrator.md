@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Test all eleven surviving order-14 profiles in three parallel searches. A sharper leaf bound applies to ten of them and rules out tight leaves whenever the heavy forest has at most three components. A positive result would refute the k=3 analogue, not the quoted k=2 theorem.",
+  "hypothesis": {
+    "idea": "For k=3 and t=0, a tight tail leaf forces two isolated high-out copies, each of excess one. The reverse holds for a tight head leaf.",
+    "why": "Let x→y be the leaf's heavy arc, T=U−{x}, and r=|T|=d⁺(x)−3. Tightness forces x to hit all of T∪S. Since x is a leaf, these heads have indegree three; x also has indegree three because t=0. Thus P=T∪S∪{x} lies in B. Every vertex of T sends at least four arcs into P, and x sends r+2. At least three more arcs enter P from outside: otherwise deleting their tails separates P from a surviving outside vertex. The indegree capacity of P gives 4r+(r+2)+3≤3(r+3), so r≤2. For r=1 the vertex of T has only three possible heads. For r=2 both vertices of T must hit all four possible heads in P, so each has excess one and no heavy arc. At n=14, if c≤3, these two isolated copies leave at most one tree for the remaining excess. Total excess is then at most 1+1+10=12, below the required 14.",
+    "compute": "Split the forest-orbit search into (1) t=0 with (a,b)=(5,9) or (6,8), (2) t=0 with (7,7), and (3) t=1 with (6,7). In the first two arms charge at least one unit of slack per leaf when c≤3; when c=4 enforce the two forced isolates for any tight leaf. Do not apply the t=0 rule in the third arm. For any survivor, output its arc list, verify strong connectivity after every deletion of at most two vertices, and give a sole-crossing cut for every arc. For exclusions, retain orbit counts and replayable rejection certificates; record timeouts separately."
+  }
+}

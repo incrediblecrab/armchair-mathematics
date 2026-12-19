@@ -1,0 +1,11 @@
+REPORT:
+
+**No counterexample exists at \(k=6\) on at most 21 vertices.** The two-cycle search, completed by residual-component exclusions, found no finite simple connected \(P_6\)-free graph in that range that defeats three cops. Order 22 and above remain open in this experiment.
+
+For exterior cycle lengths \(4,5,6\), respectively, there were **165, 247, and 795** \(P_6\)-free seed orbits, including the seeds with no cross-edges. Extensions allowed unrestricted new vertices and overlapping witnesses for the five guard pairs. A guard win rejected the completed graph, not its extensions.
+
+The final order bound did not rely on treating timed-out SAT runs as exhaustive. Parking a cop at a maximum-degree vertex \(v\) reduces the search to components \(R\) outside \(N[v]\). With a neighbor \(x\) of \(v\) available to the two roaming cops, the smallest resistant \(R\) had 12 vertices, with exactly two possibilities up to isomorphism; neither defeated three mobile cops. At order 21 the remaining maximum degrees were six and seven. The irreducible residual searches excluded both, and the five branches extending smaller resistant components examined **143 residual presentations**. None admitted enough jointly compatible neighbors of \(v\) to complete a counterexample.
+
+**The guard condition is necessary but not sufficient, even in its stronger game-theoretic form.** A sharp control has vertices \((S,i)\), where \(S\) is a two-element subset of \(\{0,1,2,3,4\}\) and \(i\in\{0,1\}\); two vertices are adjacent exactly when their subsets are disjoint. This 20-vertex graph has exterior cycle witnesses for all five guard pairs. In fact, **every one of the 190 distinct pairs fails** if those two cops stay parked, even when the third cop may roam anywhere.
+
+Exhausting chordless paths gave \(60,300,960,1920,0\) induced vertex sets of orders \(2,3,4,5,6\), respectively. With passes allowed, the exact two-cop evasion trap contained **1,560 states covering all 210 initial placements**. The three-cop trap was empty across all **1,540** placements; indeed, any one cop can remain parked if the other two move. Thus the control has **\(c(G)=3\), not 4**. The search supports the conjecture in the excluded range and shows why surviving the two-guard filter alone is not evidence of a violation.

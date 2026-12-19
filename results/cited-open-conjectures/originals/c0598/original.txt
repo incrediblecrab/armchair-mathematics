@@ -1,0 +1,93 @@
+                                                           An application of the Gyárfás path argument
+                                                                                    Vaidy Sivaraman
+
+
+
+
+arXiv:1903.01338v1 [math.CO] 4 Mar 2019
+                                                                                      March 6, 2019
+
+
+                                                                                         Abstract
+                                                   We adapt the Gyárfás path argument to prove that t − 2 cops can capture a robber, in at
+                                               most t − 1 moves, in the game of cops and robbers played in a graph that does not contain the
+                                               t-vertex path as an induced subgraph.
+
+                                              The game of cops and robbers is played on a finite simple graph G. There are k cops and a single
+                                          robber. Each of the cops chooses a vertex to start, and then the robber chooses a vertex. And then
+                                          they alternate turns starting with the cop. In the turn of cops, each cop either stays on the vertex
+                                          or moves to a neighboring vertex. In the robber’s turn, he stays on the same vertex or moves to a
+                                          neighboring vertex. The cops win if at any point in time, one of the cops lands on the robber. The
+                                          robber wins if he can avoid being captured. The cop number of G, denoted c(G), is the minimum
+                                          number of cops needed so that the cops have a winning strategy in G. The question of what makes
+                                          a graph to have high cop number is not clearly understood. Some fundamental results were proved
+                                          in [1] and [7]. The book by Bonato and Nowakowski [3] is a fantastic source of information on the
+                                          game of cops and robbers. (A quick primer on the cop number is [2].)
+
+                                               All graphs in this article are finite and simple. For graphs H, G we say that G is H-free if G
+                                          does not contain H as an induced subgraph. For a vertex v, the closed neighborhood of v, denoted
+                                          by N [v], is the set of all neighbors of v, including v itself. For a positive integer t, Pt will denote
+                                          the path graph on t vertices. The Gyárfás path argument was first used by Gyárfás [5] to prove that
+                                          Pt -free are “χ-bounded”. Since then it has become a standard proof technique in graph coloring
+                                          (see [8]). Maria Chudnovsky and Paul Seymour (private communication) point out that there is a
+                                          very nice adaptation of the Gyárfás path argument by Bousquet, Lagoutte, and Thomasse [4] to a
+                                          notoriously hard problem on induced subgraphs, the “Erdös-Hajnal conjecture”. The purpose of this
+                                          note is show another application of it outside graph coloring to prove results quickly and efficiently.
+                                          Joret, Kaminski, and Theis [6] proved that t − 2 cops can capture a robber in a Pt -free graph. Their
+                                          proof proceeds in rounds and uses induction, and some essential details are missing. We prove a
+                                          strengthening of their theorem. Our proof has the advantage of being conceptually simple, with the
+                                          robber being captured very quickly, and for readers familiar with the Gyárfás path argument, can
+                                          be summarized compactly as “Place the t − 2 cops on a Gyárfás path”.
+                                          Theorem 0.1. Let G be a connected Pt -free graph (t ≥ 3). Then t − 2 cops can capture the robber
+                                          in at most t − 1 moves.
+                                          Proof. Let v0 ∈ V (G). In the first move player C (the cop player) places all the t − 2 cops in v0 . One
+                                          of the cops is going to be stationary at v0 and the other t − 3 cops will move in the next turn. The
+
+                                                                                             1
+robber will choose a vertex in V (G) \ N [v0 ]. Let v1 be a neighbor of v0 that has a neighbor in the
+component C1 of G − N [v0 ] containing the robber vertex. Now player C moves t − 3 of his cops from
+v0 to v1 . Now the robber moves to some vertex, and let v2 be a neighbor of v1 that has a neighbor
+in the component C2 of G[C1 ] − N [v1 ] containing the robber vertex. Player C moves t − 4 of his cops
+from v1 to v2 . This procedure is repeated so that at the end of t − 2 moves, we have an induced path
+v0 − v1 − · · · − vt−3 , a nested sequence of connected vertex sets C1 ⊇ C2 · · · ⊇ Ct−3 , where vi 6∈ Ci
+but vi has a neighbor in Ci . We claim that that the robber can move only to a neighbor of some
+vi . For, if the robber is not in the neighborhood of any vi after his move, then v0 − · · · vt−3 together
+with a shortest path from vt−3 to the current robber vertex in Ct−3 (such a path exists because
+Ct−3 is connected and vt−3 has a neighbor in Ct−3 ) is an induced path with at least t vertices, a
+contradiction. The robber is caught in the next move, completing the proof.
+
+    The path constructed in the proof is called a Gyárfás path, but in graph coloring, the component
+is chosen to be the one with the largest chromatic number rather than the component containing
+the robber. The simplicity of the argument presented immediately suggests: Can we do better if we
+understand more about the structure of Pt -free graphs? We conclude with a conjecture.
+Conjecture 0.1. Let G be a connected Pt -free graph (t ≥ 5). Then t − 3 cops can capture the
+robber.
+    The first case, namely that 2 cops can capture a robber in a P5 -free graph looks particularly
+interesting. The absence of a structure theorem for P5 -free graphs, together with the class’ stubborn
+resistance to the famous “Erdös-Hajnal conjecture” makes it all the more attractive.
+Acknowledgements. I would like to thank Maria Chudnovsky, Alex Scott, and Paul Seymour, for
+teaching me the Gyárfás path argument, and Gwenaël Joret for discussion on the cop number and
+the proof in [6].
+
+
+References
+ [1] M. Aigner, M. Fromme, A game of cops and robbers, Discrete Appl. Math. 8 (1984) 1-11.
+ [2] A. Bonato, What is ... cop number?, Notices Amer. Math. Soc. 59 no. 8, (2012), 1100-1101.
+ [3] A. Bonato, R. J. Nowakowski, The game of cops and robbers on graphs, American Mathematical Society,
+     2011.
+ [4] N. Bousquet, A. Lagoutte, S. Thomass,The Erdös-Hajnal conjecture for paths and antipaths, J. Comb.
+     Theory Ser. B 113 (2015) 261-264.
+ [5] A. Gyárfás, Problems from the world surrounding perfect graphs, Zastosowania Matematyki Applica-
+     tionies Mathematicae XIX, 3-4 (1987), 413-441.
+
+ [6] G. Joret, M. Kaminski, D. O. Theis, The cops and robber game on graphs with forbidden (induced)
+     subgraphs, Contributions to discrete mathematics 5, Number 2, (2010) 40-51.
+
+ [7] R. Nowakowski, P. Winkler, Vertex-to-vertex pursuit in a graph, Discrete Math. 43 (1983), 235-239.
+ [8] A.    Scott,  P.    Seymour,     A   survey of     χ-boundedness,       submitted.    (available     at
+     https://web.math.princeton.edu/ pds/papers/chibounded/paper.pdf)
+
+
+
+                                                    2
+

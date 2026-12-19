@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Diameter 5 is the first possible failure. Search known graphs in increasing diameter while separately testing unbounded families and looking for a recurrence inequality that rules out failures.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "The missing test is a systematic comparison on realized graphs. Start with diameter 5, where only distance 3 can win, then screen catalogued larger diameters for the ratio max(interior scores)/max(endpoint scores) closest to or above 1.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The last round found a genuine last-step drop at diameter seven, but did not report a systematic scan of realized graphs. An antipodal identity gives a sharp filter for that scan.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Search from the folded graph rather than the cover. A realized diameter-5 graph can expose candidate covers at diameters 10 and 11 even if those covers appear in no catalogue. The fold also gives a small matrix for testing the scores before attempting a construction.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 6,
+  "action": "synth",
+  "reason": "The Golay Cartesian square has the desired strict reversal but fails distance-regularity. Changing its adjacency can change both properties. The orbital-union method from the flag search lets us test these changes exactly using only 36 relation classes.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "For graphs that are Q-polynomial with respect to the actual second eigenvalue, the Leonard recurrence reduces the entire search to one comparison: a counterexample exists in this class exactly when a realized graph has R_{d-2}>R_{d-1} for d\u22655. This gives a targeted test beyond another catalogue scan.",
+  "confirmed": false,
+  "sandbox_runs": 62
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Search bipartite graphs by their halved graphs rather than their antipodal folds. This needs neither antipodality nor a Q-polynomial ordering. A last-step drop in a halved graph is especially useful: for a parent of even diameter d, it gives R_{d\u22122}>R_d exactly, leaving only R_{d\u22121} to beat.",
+  "confirmed": false,
+  "sandbox_runs": 66
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Search binary Cayley graphs backwards from the second eigenspace. This makes the weight enumerator an exact rejection test before constructing a graph, and reaches nonantipodal coset graphs without guessing their intersection arrays.",
+  "confirmed": false,
+  "sandbox_runs": 67
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the array audit was incomplete. A census of primitive permutation actions targets realized graphs outside the bipartite and antipodal searches. It can detect distance-regular graphs even when the chosen group is not distance-transitive.",
+  "confirmed": false,
+  "sandbox_runs": 86
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The closest binary weight lists occurred at or beyond the ambient rank. At diameter equal to rank, only the cube is possible. One or two dimensions below rank, a diameter geodesic still constrains every generator. This gives a search over connection sets without assuming an automorphism group.",
+  "confirmed": false,
+  "sandbox_runs": 88
+ },
+ {
+  "epoch": 12,
+  "action": "extremes",
+  "reason": "The last round bounded binary Cayley graphs by ambient rank. A different extremal parameter, excess valency k\u22122d, can be tested without a rank cutoff: at excess 0 or 1 there is a Fourier rigidity argument, and at excess 2 there is a root-system constraint.",
+  "confirmed": false,
+  "sandbox_runs": 92
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "No realized counterexample is known. A moment bound can narrow the binary Cayley search for every rank at once: throughout k\u22122d<\u221ak, only minimum dual weights 1, 2, and 3 need examination.",
+  "confirmed": false,
+  "sandbox_runs": 92
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "The evidence favors the conjecture without proving it. Across 209 distinct realized intersection arrays, no eligible interior score exceeded even the smaller endpoint score. The diameter-7 Golay double shows why both endpoints matter: R\u2086 = 63/4 > 343/23 = R\u2087, but 6 = d\u22121. No realized graph has an exact certificate beating both endpoints."
+ }
+]

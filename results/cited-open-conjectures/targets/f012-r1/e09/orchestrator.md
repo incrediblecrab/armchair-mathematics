@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target the penultimate degree. Equivariant Ehrhart reciprocity computes the full character there from just two finite sets, without either failed C₁₂ pooling bound. When the ordinary h*-degree is three, this is the only degree still eligible for a counterexample.",
+  "hypothesis": {
+    "idea": "Test whether vanishing in the penultimate degree forces the entire coefficient to vanish, by tracking which minimum interior faces share a coface in each box star.",
+    "why": "Let r be the codegree, s=d+1−r, V the extended representation, and I_j the homogenized interior lattice points of grade j. Reciprocity gives h*_{s−1}=C[I_{r+1}]−V⊗C[I_r]. If I_r={u}, translation by u embeds the grade-one lattice points equivariantly in I_{r+1}, so h*_{s−1} is h*_1 plus a permutation representation. The unresolved case therefore needs multiple minimum-grade interior points.",
+    "compute": "For each box star reaching degree s, work under its box stabilizer B. Let a be the minimum interior face size of the star. Form the bipartite multigraph of B-orbits of interior faces τ of size a and γ of size a+1, with one edge per flag orbit τ⊂γ. Derive the penultimate trivial multiplicity as #γ-orbits minus Σ_[τ] dim(V/span(τ))^{B_τ}: repeated-vertex monomials cancel span(τ). The complete link of τ positively spans the quotient, so its averaged rays give dim(V/span(τ))^{B_τ} ≤ deg([τ])−1. Thus a forest component forces an invariant there; focus on cyclic components and test whether zero multiplicity can coexist with positive ordinary dimension. Start with degree-three C₁₂ examples, discarding any with a box ending in degree s−1. For a surviving object independently compute every trace as |I_{r+1}^g|−tr(g|V)|I_r^g| and certify the invariant triangulation before reporting a hit."
+  }
+}

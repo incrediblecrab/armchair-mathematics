@@ -1,0 +1,1 @@
+{"id":"arXiv:math/0608209","confidence":"high","why":"This is Liu and Xu’s “Intersection numbers and automorphisms of stable curves,” whose published Conjecture 2.5(iii) is the source Holmes cites for the valuation formula."}

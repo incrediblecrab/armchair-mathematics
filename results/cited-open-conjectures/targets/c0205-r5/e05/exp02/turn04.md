@@ -1,0 +1,8 @@
+REPORT:
+**The exact maximum is 0 of 10 private heavy arcs.** Every strongly 3-connected completion of the `XXXYYYXXXYYY` template has exactly **32 of 42 critical arcs**. This rules out the template as a counterexample, not the general \(k\ge3\) case.
+
+I enumerated every two-vertex separator \(S\) and every ordered partition of the ten survivors into nonempty shores \(P,Q\). A heavy arc \(u\to v\) is critical exactly when it is the sole \(P\to Q\) crossing for some such cut. Two deletions suffice: a smaller witness can be padded while retaining \(u\) and \(v\).
+
+The fixed cycle left **528 candidate cuts for heavy chords and 324 for heavy cycle arcs**, counting triples \((e,S,P)\). Forcing \(e\) to be the sole crossing left too few available heads for a tail, or tails for a head, in all 528 chord cases and 316 cycle cases. The remaining eight are equivalent under cycle symmetries, reversing arcs when exchanging \(X\) and \(Y\). A representative is \(e=3\to2\), \(S=\{6,10\}\), \(P=\{3,4,5\}\). Tails 4 and 5 need four chords between them. Their only available chord heads are 3, 6 and 10. Heads 3 and 10 each accept only one chord; only tail 4 can add a chord to 6 because \(5\to6\) is already on the cycle. That gives **three slots for four chords**. Thus the degree requirements alone exclude every heavy private cut.
+
+An attaining completion has outgoing row masks `(2114, 133, 11, 54, 1066, 92, 416, 324, 704, 3344, 2689, 1793)`, with vertices numbered \(0,\ldots,11\) in cycle order and bit \(j\) denoting head \(j\). Direct reachability passed **all 79** deletion sets of size at most two. Deleting each arc in turn confirmed that exactly the 32 nonheavy arcs are critical.

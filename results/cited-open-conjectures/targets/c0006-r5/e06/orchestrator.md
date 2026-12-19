@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (3,14), the previous search excluded one weighted graph, not all red graphs on 33 vertices. A five-cycle reduction makes an unrestricted search plausible: every candidate has an induced red C5 with at most five vertices outside its five neighbourhood types.",
+  "hypothesis": {
+    "idea": "Search all maximal triangle-free red graphs around this C5, then test their vertex orders. A graph outside the excluded modulo-8 family may admit an avoiding order.",
+    "why": "The deletion bound gives at least 210 red edges. Red independence number and maximum degree are at most 13, so the total degree deficit Σ(13−deg v) is at most 9. There are two vertex-disjoint red C5s: before and after removing the first C5, the remaining graph is nonbipartite since it has 33 or 28 vertices and independence number at most 13. A shortest odd cycle of length r receives at most two red neighbours from each vertex, since three would give a shorter odd cycle. Thus 13r−9≤66 initially and 11r−9≤56 after removal; both force r=5. One of the two cycles therefore has total deficit s≤4. For this anchor C, Σ_v(2−|N(v)∩C|)=1+s≤5, so at most five vertices have fewer than two neighbours on C.",
+    "compute": "Enumerate the exceptional set X of at most five vertices, its red graph, and its anchor incidences. Group every other vertex by its pair of nonconsecutive C-neighbours and its neighbourhood in X. The five pair types form a C5: red edges are possible only between consecutive types, and there maximal triangle-freeness forces an edge exactly when the two X-neighbourhoods are disjoint. Enumerate type multiplicities subject to the degree and independence bounds, deduplicate, and search all orders without fixing the anchor's order. For a hit, output the ordered red adjacency list, the exact red-triangle count, and the exact left-starting blue AP14 count."
+  }
+}

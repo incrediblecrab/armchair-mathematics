@@ -1,0 +1,9 @@
+REPORT:
+
+No counterexample occurs in this family. For every \(k\ge2\), the Petersen-minus-edge ring \(G_k\) is \((1,1,2,3)\)-packing colourable. Every colouring uses exactly \(k\) radius-3 vertices, and the minimum number of radius-2 vertices is \(k+(k\bmod 2)\).
+
+**Exact lower bound.** Exhaustive enumeration of the ten-vertex block \(L\) gave 16 labelled colourings with \((|A|,|B|)=(1,1)\), 32 with \((2,1)\), and no others, where \(A,B\) are the radius-2 and radius-3 classes. The only two-vertex deletions leaving \(L\) bipartite are \(\{13,14\},\{13,23\},\{14,24\},\{23,24\}\). Each leaves the ports connected at distance four, forcing them to have the same low colour. If every block uses only two high vertices, that low colour must alternate around the ring, which is impossible for odd \(k\).
+
+**Certificate attaining the bound.** In vertex order `12 13 14 15 23 24 25 34 35 45`, use `0231001011` on every block, swapping low colours `0` and `1` on odd-indexed blocks (indices start at zero). For odd \(k\), replace block zero by `2302101010`. Its `12` port is high, breaking the parity constraint. In a regular block both high vertices are distance two from both ports; in the exceptional block the radius-3 vertex is also distance two from both ports. These distances protect the high colours across each seam. Since \(d_L(12,34)=4\), no path of length at most three crosses two seams. Exact labelled colouring counts for \(k=2,3,4\) were respectively \(640,\ 10{,}752,\ 253{,}952\).
+
+The budget profile is **\(F_{G_k}(b)=\max(k-b,0)\)**. With at most \(b<k\) radius-3 vertices, at least \(k-b\) blocks retain a local odd cycle after deleting \(A\cup B\). Conversely, dropping \(k-b\) radius-3 vertices from the certificate makes those same vertices a residual odd-cycle transversal. The family therefore obstructs every fixed radius-3 budget, but not unrestricted colourability; it does not resolve the general question.

@@ -1,0 +1,11 @@
+REPORT:
+
+**No counterexample was found.** For one family of 12,960 oriented three-wire tiles, exact computation rules out the hypothesis at **every word length**. The wider search also found no counterexample, but it does not settle Question 4.1.
+
+**All-length result.** Use two parents. For \(H\), subdivide edges \(02,03,12,13,23\) of \(K_4\) by vertices \(4,5,6,7,8\), respectively; add the cycle \((9,10,11,12,13)\) and the five spokes \(i(i+5)\), \(4\le i\le8\). For the second parent, take cycles \((0,1,2),(5,8,9),(3,6,4,7)\) and joins \(03,14,25,68,79\). Delete three spokes or three joins, keeping the tile connected. This gives 18 cut choices; allow all \(6!\) orders of their six ports.
+
+Every ring of two or more such tiles admits four colours. The certificate uses 1,728 labelled seam states, in 74 palette-permutation orbits. All 381,924 two-tile closure tests after symmetry reduction had a nonempty labelled diagonal. For longer rings, the orbit relations of nonempty suffixes had 343 inclusion-minimal products. In **all 21,833,322** prefix–suffix comparisons, the two-tile prefix contained an entire labelled orbit rectangle and the suffix admitted a transition back across it. This certifies closure on the **same palette**, not merely a return to the same orbit. The only simple singleton failures up to isomorphism were the two parents; exhaustive equal-neighbour-pair branching excluded both even without a palette bound.
+
+**Wider search.** For 21 small tile shapes with 45 shore splits and six seam permutations, all **5,314,410,000** ordered four-tile words admitted four colours. At lengths one through three, the simple four-failures reduced to five graphs; none admitted an unrestricted colouring.
+
+Finally, a 90-letter search allowing repeated ports on a shore tracked realizable equality partitions alongside exact four-colour products. Its nonreducing graph was strongly connected, with 7,628 arcs. Of 146 witness-bearing closure comparisons at lengths 4–18, **140 had at least five distinct witness colours on the sewn seams**, yet all 146 had a nonempty four-colour diagonal. Thus neither nonreducing cycles nor many-colour witnesses were reliable indicators of an obstruction. The hypothesis looks unpromising on the tested tiles, not disproved for arbitrary tiles.

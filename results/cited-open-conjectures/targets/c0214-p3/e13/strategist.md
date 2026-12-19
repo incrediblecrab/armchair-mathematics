@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Inflate the skew seed (5,4,2,1)/(3,1) in both coordinates. Split [N] into five consecutive blocks B_i of lengths (3,3,3,3,3), then vary any one length from 3 to 2 or 4. Replace each seed cell (i,j) by all (a,b) in B_i × B_j with a≤b. This gives 11 shapes of sides 14–16.",
+    "why": "An off-diagonal cell becomes a rectangle, but a diagonal cell becomes only half a square. Changing one block length therefore changes both the diagonal and its incident rectangles, rather than appending a ribbon or repeating a panel. Comparing all five positions tests whether the location of that change matters to the slope.",
+    "compute": "Apply the expansion separately to the outer and inner diagrams; both remain strict shifted diagrams. The uniform case has endpoints (15,14,13,12,11,10,6,5,4,3,2,1)/(9,8,7,3,2,1). For each interval, iterate the inclusion zeta transform from its lower endpoint to obtain Ω(0),…,Ω(d), where d is its cell count. There are at most 2^16 states. Form C_j=Δ^jΩ(0) and L=Σ_j (−1)^(j−1) C_j/j.",
+    "progress_signal": "Compare the exact slopes for block lengths 2, 3 and 4 at each position. A negative L gives explicit endpoints and a full chain-count certificate; verify it independently with row-major descent counts. Eleven nonnegative slopes exclude this entire pilot as a source of negative-slope witnesses."
+  },
+  {
+    "idea": "Test two changes in comparability between extrema while keeping every maximal chain the same length. In T={(i,j):1≤i≤j≤18}, take minima M={(1,17),(a,18−a),(9,9)} and maxima K={(8,18),(b,26−b),(13,13)}, with a∈{4,5,6} and b∈{9,10,12}. Set SD_λ=↓K and SD_μ=(↓K)∖(↑M), using coordinatewise order.",
+    "why": "At a=5 the middle minimum first reaches (13,13); at b=9 the middle maximum reaches (1,17), a relation absent at b=10. The nine legal, connected shapes separate the effects of gaining either relation or both. Unlike a single-maximum star, they have three extrema at each end, and every maximal chain has h=26−18+1=9 cells.",
+    "compute": "For d cells, put e=(d−h) mod 2. Graded order reciprocity and the roots 0,−1,…,1−h give Ω(t)=binom(t+h−1,h)(2t+h−1)^e G(t(t+h−1)), with deg G=floor((d−h)/2). Count weak fillings by ideal sweeps at t=1,…,deg G+1 and interpolate G exactly. The target slope is (h−1)^e G(0)/h.",
+    "progress_signal": "Tabulate G(0) across the two comparability changes: its sign is the sign of the slope, not a cancellation proxy. For any negative entry, save (a,b) and independently recover the slope from the full proper-chain vector. If all nine are positive, neither change nor their combination produces a witness here."
+  },
+  {
+    "idea": "Search nonpure shapes whose shortest-range strict fillings make a large negative contribution to the weak slope. Fix μ=(11,9,4,1) or (12,8,7,3); scan connected λ/μ with λ₁=16, unequal maximal-chain lengths, d>2h and s=d−h odd, where h is the longest chain length.",
+    "why": "For row-major descent counts A_k, d·Ω′(0)=Σ_k (−1)^k A_k/binom(d−1,k). The last nonzero index is s. Here its contribution is negative and the binomial denominators are decreasing near s. Reciprocity gives the last two contributions exactly without enumerating linear extensions, so candidates can be ranked by a quantity that actually occurs in the slope.",
+    "compute": "For each fixed μ, compute strict filling counts S(k) for all outer endpoints together, for k≤32: each label adds an antichain, possibly empty, to the current ideal. This needs at most 2^16 states per layer. Recover A_s=S(h) and A_(s−1)=S(h+1)−(d+1)S(h). Per seed, take the 16 largest values of A_s/binom(d−1,s)−A_(s−1)/binom(d−1,s−1), then compute their complete weak filling polynomials by forward ideal sweeps.",
+    "progress_signal": "Determine whether the remaining descent terms offset the negative tail in each shortlisted shape. Only an explicit λ/μ with an exact negative coefficient counts; for a negative slope, retain Ω(0),…,Ω(d) and its forward differences. A large tail alone does not overturn the existing evidence for positivity."
+  }
+]

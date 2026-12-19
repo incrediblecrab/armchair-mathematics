@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Start in rank 4 with matroids not realizable in characteristic zero, where classical Kawamata\u2013Viehweg vanishing does not settle the sign. In parallel, check which low-rank cases the paper already proves.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The rational comparison leaves a precise gap on V\u00e1mos: a positive line or triple height inside X. With binary line heights, the Euler sign depends only on the tall hyperplanes, so this gap admits an exact search rather than another sample.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Search V\u00e1mos by increasing a, not by guessing which lines have height two. At fixed a, a change of variables makes both the volume and Euler tests exact finite lookup tables, so the search can cover asymmetric divisors with several high lines.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The unfinished two-skew-line slice can be tested across all heights, not just at a=12. Its excess budget of two bounds every residual height, and the signed Euler test then factors into a two-variable integer inequality.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Height 12 is the first unresolved V\u00e1mos case. Lower-height searches found hundreds of thousands of assignments with the wrong Euler sign and positive volume that failed nefness. Enforcing the full point-interval constraints before testing the sign targets that bottleneck directly.",
+  "confirmed": false,
+  "sandbox_runs": 103
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Finish the V\u00e1mos height-12 search without assuming a large skew pair. The rejected (32,\u22121) vector shows why point-interval feasibility belongs inside the search: one fractional inequality ruled out a vector that passed both numerical tests.",
+  "confirmed": false,
+  "sandbox_runs": 122
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The height-12 search produced an explicit class with \u0000V=32 and P=\u22121. Rather than increase the height, change the matroid in a way that preserves both numbers but breaks the known obstruction to nefness.",
+  "confirmed": false,
+  "sandbox_runs": 130
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test excess budget three on V\u00e1mos. Budget two produced an exactly nef family with negative Euler sign but zero volume. The next budget can be searched for all marked heights at once, rather than only at a=13.",
+  "confirmed": false,
+  "sandbox_runs": 147
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Height 13 is the first open V\u00e1mos case. Search it without assuming a marked skew pair: the budget-three exclusion covers only one pair orbit, and its near misses show why positive volume and negative signed Euler characteristic must hold for the same integral assignment.",
+  "confirmed": false,
+  "sandbox_runs": 166
+ },
+ {
+  "epoch": 10,
+  "action": "team",
+  "reason": "Exactly three tallest-plane heights remain open on V\u00e1mos at a=13. They can be tested independently. The m=7 near miss shows which pruning step matters: its negative Euler sign and positive volume survive until a fractional point inequality rejects it.",
+  "confirmed": false,
+  "sandbox_runs": 174
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Break translation symmetry on AG(3,2) by one index-two subgroup. The invariant exclusion gives a baseline, and just four imbalance variables give the exact change in both Euler sign and volume. This tests whether symmetry breaking can make P negative before bigness is lost.",
+  "confirmed": false,
+  "sandbox_runs": 179
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test AG(3,2) with no translation symmetry. If the tallest plane has height h=a\u2212d, then d=0 forces V=0 and d=1 forces P=0. At d=2, only six line heights can grow, and the exact Euler test is concave in those six variables.",
+  "confirmed": false,
+  "sandbox_runs": 189
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "On AG(3,2), a negative score at a\u22654 requires failure of the 3/4 mass bound. LP duality turns that failure into a finite list of packing types and integral offsets, without assuming symmetry or bounding a. The single-plane packing recovers exactly the already-excluded gaps 0, 1, 2.",
+  "confirmed": false,
+  "sandbox_runs": 208
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was certified. On AG(3,2), the nef example with signed Euler characteristic \u221216 has volume zero; adding \u03b1 gives volume 181 but raises the signed Euler characteristic to zero. The V\u00e1mos candidate with volume 81 and signed Euler characteristic \u22121 fails nefness: a fractional packing on [8,E] requires mass 17 from a budget of 13. The evidence favors the conjecture without proving it; the V\u00e1mos cases at a=13 with tallest plane height 7, 8, or 9 remain open."
+ }
+]

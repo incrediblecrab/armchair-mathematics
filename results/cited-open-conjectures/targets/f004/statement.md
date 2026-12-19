@@ -1,0 +1,6 @@
+> Conjecture 5.5. Weak \(k\)-booleanness is a pattern avoidance condition.
+
+- **Weak \(k\)-booleanness (Definition 5.2):** “A permutation \(w \in S_n\) or positive braid word \(\beta \in Br_n^+\) is called weak \(k\)-boolean if there exists a reduced word for \(w\) (resp. \(\beta\)) which only uses each elementary transposition \(s_1,\ldots,s_{n-1}\) (resp. \(\sigma_1,\ldots,\sigma_{n-1}\)) at most \(k\) times. A weak 1-boolean permutation is called boolean.”
+- **Weak versus strong (Remark 5.3):** “They define \(w \in S_n\) to be strong \(k\)-boolean if every reduced word for \(w\) only uses each elementary transposition at most \(k\) times. Gao and Hänni call this condition ‘\(k\)-booleanness,’ but we append the adjective strong to clearly distinguish their condition from our (literally) weaker one.”
+- **Subpattern by deletion (Lemma 5.4):** “Let \(w\) be weak \(k\)-boolean, \(k \geq 2\), and let \(w'\) be a subpattern of \(w\) defined by deleting a single letter \(m\) from \(w\).”
+- **Forbidden subpatterns need not be finite in number (§5.2):** “Computational evidence communicated to us by Yibo Gao in the case \(k = 3\) indicates that weak 3-booleanness is likely also a pattern avoidance condition, albeit one with infinitely many forbidden subpatterns.”

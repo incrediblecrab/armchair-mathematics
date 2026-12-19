@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "The Petersen graph is a known obstruction. Test whether fragments of it can force incompatible colours when joined, while independently checking candidates that do not resemble Petersen.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "Diameter three keeps the Petersen graph\u2019s strongest constraint: the radius-3 class has at most one vertex. This gives an exact test stronger than comparing packing sizes, and the cubic search is finite: the breadth-first bound is 1+3+6+12=22 vertices.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Search over matchings that destroy known colourings, rather than testing another fixed wiring. Petersen supplies a positive control for this search.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The earlier three-edge joins used Petersen-derived pieces. Two different, individually colourable fragments could impose incompatible requirements across the same cut. A small boundary signature makes it possible to test many such pairs exactly.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A four-edge cut can preserve short odd cycles on both sides without introducing a bridge or a three-edge cut. The earlier necklace tests used fixed four-port fragments; they did not test arbitrary pairs. Snark dot products give a targeted family because they preserve a different Petersen obstruction, non-3-edge-colourability. Whether they preserve the packing obstruction is the question to test.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The four-edge search found that no tested join needed D on a port. Test a different source of conflict: overlapping regions that each require D, but cannot all be hit by one 3-packing. This targets where D must go, not just how many high vertices are available.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The three-edge join census tested two fragments at a time. It did not test whether one fragment can satisfy three different neighbours simultaneously. A Petersen quotient tests that distinction on ten vertices using the existing fragment signatures.",
+  "confirmed": false,
+  "sandbox_runs": 60
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The three-edge census tested pairs of small fragments, and the Petersen substitution test required nonadjacent ports. Recursively joining three fragments around a triangle tests both gaps: short paths can cross two joins, and the resulting port constraints can propagate through arbitrarily many levels.",
+  "confirmed": false,
+  "sandbox_runs": 79
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A bridge endpoint on a triangle cannot have the flexible Petersen-lobe profile A23: the triangle needs C or D within distance one of the endpoint. Several such branches attached to one block could force incompatible choices. A single bridge has a small exact signature, so this hypothesis can be tested at arbitrary depth.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The Petersen obstruction already occurs across a five-edge cut: two pentagons joined by the matching i \u21a6 2i mod 5. This gives a failing control that the three- and four-edge join searches lacked. Replacing either side by a more general piece also goes beyond graphs built entirely from matched pentagons.",
+  "confirmed": false,
+  "sandbox_runs": 90
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The five-port census found a join that is colourable only if D occurs on the cut. The next test is whether that requirement can propagate through a sequence of adjacent ports until neither cap can satisfy it. This reaches beyond order 13 without enumerating every larger five-port piece.",
+  "confirmed": false,
+  "sandbox_runs": 109
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The Petersen substitution census excluded adjacent ports. A path through two adjacent ports and across two joins has length three: it forbids D at both ends, a conflict absent with nonadjacent ports. The forced-D examples make this gap worth testing.",
+  "confirmed": false,
+  "sandbox_runs": 128
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Only one five-site Petersen orbit was exhausted. A colouring can rule out a whole product of fragment choices, so search for incompatible placements directly rather than enumerate layouts orbit by orbit.",
+  "confirmed": false,
+  "sandbox_runs": 147
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favours colourability, but 108 one-letter strip layouts already force D onto the cut. Arbitrary mixtures of letters remain untested. Unlike another length-bounded census, an exact finite-state search can either find a failing word or rule out every nonempty word for the tested caps.",
+  "confirmed": false,
+  "sandbox_runs": 166
+ }
+]

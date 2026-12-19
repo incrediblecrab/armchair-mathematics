@@ -1,0 +1,9 @@
+REPORT:
+
+**\(R_{\mathrm{ref}}(P_9^{\mathrm{alt}},C_3^{\mathrm{mon}})=20\).** No ordering of a nearly 8-regular triangle-free blue graph on 20 vertices gives a counterexample. This confirms Conjecture 4.7 at \((9,3)\), not in general.
+
+**20-vertex upper bound.** Every blue neighborhood is a red clique, so an avoiding coloring has maximum blue degree at most 8 and at most 80 blue edges. For the other bound, start with all red edges \((i,j)\), \(i<j\). In each pass, move one endpoint strictly inward to form a new red edge, alternating which endpoint moves. The new edge need only be red; its predecessor must be reachable. After seven passes, a reachable edge certifies a red alternating path on nine vertices. The two starting directions detect exactly the two reflections. For each fixed endpoint, a pass loses at most one previously reachable edge, so an avoiding coloring has at most \(19+18+\cdots+13=112\) red edges, hence at least \(190-112=78\) blue edges.
+
+With **no pentagon restriction**, the exact SAT instances for 78, 79, and 80 blue edges were all **UNSAT**. Independent reverse-unit-propagation replay verified the empty clause after **3,154**, **3,559**, and **1,524** additions, respectively. The balanced pentagon search also failed independently: only 476 of 34,650 three-class orders avoided both red orientations, and none of the 2,880 possible pairs of first- and last-occurrence orders (first label fixed to 0) was compatible with all five three-class projections.
+
+**19-vertex lower certificate.** Enumerate pairs \((i,j)\), \(0\le i<j\le18\), lexicographically starting at bit 0 (least significant). Color an edge blue iff its bit is set in `0x2114d1a05d2e346973972cb90d1bda347a203a800`; color all others red. This gives 70 blue edges. Direct enumeration found **0 forward and 0 reflected red paths** on all **92,378** nine-subsets, and **0 blue triangles** on all **969** triples.

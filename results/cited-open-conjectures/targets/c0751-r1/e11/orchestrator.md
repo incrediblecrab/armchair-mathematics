@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The slope identities imply a stronger constraint than equal widths: F and G=F∪E, where E=D/2 as a height set, have identical autocorrelations over F₂. This rules out |D|=5 and lets the seven-point apex be tested without bounding the heights or enumerating F.",
+  "hypothesis": {
+    "idea": "Exclude every seven-point apex in the r=0 branch by eliminating F. Write J=E\\F, use masks over F₂, and set R=F/J and B=DJ/J^[3] in the fraction field. Then R=(1+B*)/(B+B*): the unknown fiber is determined by the seven apex heights and the choice of four of them for J.",
+    "why": "Taking autocorrelations in K₅=0 and the slope −3,2 identities gives equal autocorrelations for F, L₂*, and H₋₁. Comparing the slope −1 identity with FD=G^[3] then gives FF*=GG*. Counting positive differences modulo two and using cardinality parity yields 4 | |J|. If J is empty, FD=F^[3] with D=E² as masks. After integer specialization, the roots of F of odd multiplicity would form a finite set closed under all cube preimages, so F is a square. Since E⊆F, both supports can be halved indefinitely, impossible at positive width. Both endpoints belong to F, so five apex points are impossible and seven force |J|=4.",
+    "compute": "For each four-element choice among the five interior apex heights, impose min J+max J=h from the extreme terms of FJ*+JF*=JJ*. This identity gives R+R*=1, while FD=G^[3] gives R^[3]+1=BR. Reflecting and eliminating R^[3] gives the stated formula; B=B* would force B=1, impossible since min J>0 and min D=0. Substitute the formula back into R^[3]+1=BR and clear denominators. Every exponent is now a linear form in just seven ordered heights: branch on equal exponents needed for parity cancellation and prune by exact rational linear feasibility, rather than imposing a diameter cutoff. For any survivor, recover F=JR and check its support and the original identities before attempting a full lift."
+  }
+}

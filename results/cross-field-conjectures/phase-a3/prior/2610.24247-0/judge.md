@@ -1,0 +1,32 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"arXiv:1912.07997","kind":"related","why":"It reports computations for Σ(2,3,7) and a conjecture about mock modularity, but does not state that A − F₀ equals the differential expression in B."},
+    {"id":"10.48550/arxiv.1912.07997","kind":"related","why":"This is the same paper on Σ(2,3,7), and its abstract does not identify the computed invariant with the expression in (7.54)–(7.56)."},
+    {"id":"arXiv:1907.04803","kind":"related","why":"Its Hecke–Rogers identities cover all three seventh-order mock theta functions, including F₀, but do not relate F₀ to A or B."},
+    {"id":"10.48550/arxiv.1907.04803","kind":"related","why":"This record gives identities for the F₀ summand, not for the full sphere series A."},
+    {"id":"arXiv:0807.4834","kind":"related","why":"It gives a period-integral correction that completes F₀ to a real-analytic modular form, but does not identify that correction with (7.56)."},
+    {"id":"10.48550/arxiv.0807.4834","kind":"related","why":"This thesis record describes modular completions of the seventh-order functions, not a formula for A − F₀."},
+    {"id":"10.3929/ethz-b-000477696","kind":"related","why":"It gives coefficient recurrences for Ramanujan’s seventh-order mock theta functions, but no corresponding recurrence or coefficient comparison for A − Σ."},
+    {"id":"arXiv:2609.40276","kind":"related","why":"It characterizes an order-seven mock theta vector by transformation and growth conditions, but does not show that the sphere series after subtraction of (7.56) satisfies those conditions."},
+    {"id":"arXiv:1502.00387","kind":"related","why":"It connects Bailey pairs to Ramanujan’s seventh-order mock theta functions without identifying a resulting sum with A − Σ."},
+    {"id":"10.48550/arxiv.1502.00387","kind":"related","why":"The double-sum identities in this record concern mock theta functions, with no stated identification involving the sphere series A or B."},
+    {"id":"10.48550/arxiv.2508.10087","kind":"related","why":"It finds that two prescriptions for Z-hat on orientation-reversed Brieskorn spheres are incompatible in general, but gives no counterexample to the proposed identity for A."},
+    {"id":"10.48550/arxiv.2306.11298","kind":"related","why":"It determines the leading exponent of Z-hat for Brieskorn spheres, not the full series A or its difference from F₀."},
+    {"id":"10.48550/arxiv.2304.00699","kind":"related","why":"It gives formulas for Z-hat q-series of Seifert manifolds, but the excerpt does not identify those formulas with (7.54)–(7.56)."},
+    {"id":"arXiv:1208.1330","kind":"related","why":"It connects mock theta double sums with quantum invariants of Seifert manifolds, but the stated sums concern third-order functions rather than F₀."},
+    {"id":"10.48550/arxiv.1208.1330","kind":"related","why":"This record links third-order mock theta functions to Seifert-manifold invariants without stating the seventh-order identity for Σ(2,3,7)."},
+    {"id":"arXiv:2407.08437","kind":"related","why":"It expresses derivatives of theta functions using Eisenstein series including E₂, but its formulas are for U₂ₜ and V₂ₜ rather than the correction involving B."},
+    {"id":"10.48550/arxiv.2407.08437","kind":"related","why":"This record gives Eisenstein-series formulas for different theta derivatives, with no identification of B or A − F₀."},
+    {"id":"10.5281/zenodo.13312368","kind":"related","why":"It proves irrationality at specified rational points for bilateral seventh-order mock theta functions, not an equality at those points involving A and F₀."},
+    {"id":"10.5281/zenodo.18117362","kind":"related","why":"It studies irrational values of bilateral mock theta functions of orders including seven, without evaluating either side of the conjectured identity."},
+    {"id":"10.5281/zenodo.18117361","kind":"related","why":"This record likewise concerns irrationality of bilateral functions rather than a specialization of the sphere identity."},
+    {"id":"arXiv:math/0408358","kind":"related","why":"It uses quantum invariants to determine the prime periods of Σ(2,3,7), a property of the same manifold but not a formula for A."},
+    {"id":"10.48550/arxiv.math/0408358","kind":"related","why":"The result for Σ(2,3,7) in this record is about periodicity, not the proposed q-series decomposition."},
+    {"id":"10.48550/arxiv.1704.07739","kind":"related","why":"It gives a handlebody diagram for a rational homology ball bounded by Σ(2,3,7), but no identity for the sphere’s q-series."},
+    {"id":"10.48550/arxiv.1912.04654","kind":"related","why":"It cites Σ(2,3,7) as an example of a sphere bounding a rational homology ball, not as an example of the mock theta identity."},
+    {"id":"10.48550/arxiv.2601.01848","kind":"related","why":"The identities it settles concern second-order mock theta functions named A and B, not the A and B indexed by Σ(2,3,7)."},
+    {"id":"10.48550/arxiv.1604.05294","kind":"related","why":"The Mock Theta Conjectures proved there are ten fifth-order identities, not the seventh-order sphere identity quoted here."}
+  ],
+  "note":"No supplied excerpt states, proves, or refutes A − F₀ = ((1 − 25E₂)/48)B − (7/2)qB′ for Σ(2,3,7), even at a specified value of q."
+}

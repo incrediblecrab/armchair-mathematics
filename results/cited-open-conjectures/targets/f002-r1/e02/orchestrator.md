@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample exists for n=4 or n=5. Capping each gap at n and setting the last part to zero preserves every coefficient up to a fixed translation of the Schur index: exponents cannot tie or cross a capped gap. Exact signed enumeration found no negative coefficient in any of the 27 reduced cases for n=4 or the 256 for n=5.","hypothesis":null}

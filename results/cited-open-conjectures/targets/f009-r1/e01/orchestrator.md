@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Search for a negative multiplicity rather than a pole. Every positive-dimensional face of P_g comes from a g-stable face of P and contains a fixed lattice point. A nonintegral vertex of P_g can only be the midpoint of a reversed edge. Thus the Ehrhart period bounds allow only a period-two constant term, and a reversed edge supplies the determinant factor 1+t that cancels its pole.",
+  "hypothesis": {
+    "idea": "Test three distinct mechanisms in parallel: a C3 trace exceeding the identity coefficient, incompatible involution traces for V4, and an order-four trace obstruction for C4.",
+    "why": "For C3, F=P_g is integral under the hypothesis. Writing 2k=codim F, a nontrivial character has negative multiplicity exactly when some coefficient of h*_F(t)(1+t+t²)^k exceeds the corresponding coefficient of h*_P(t). For V4, effectiveness on each involution separately does not imply joint effectiveness: if a,b,c are the nonidentity elements, a nontrivial character multiplicity is (φ_i(1)+φ_i(a)-φ_i(b)-φ_i(c))/4, up to relabeling. C4 likewise tests information invisible on its order-two subgroup.",
+    "compute": "For C3, test hulls of triangle orbits in distinct fixed-coordinate layers, prioritizing large h*_F. For V4, use hulls of sign-change orbits on invariant parity sublattices so the three fixed sections can differ. For C4, use quarter-turn orbits with both fixed and sign coordinates. In each search, enumerate face orbits and require an actual lattice point fixed by the full setwise stabilizer on every face of dimension >1. For survivors, count mP_g lattice points exactly for 0≤m≤d, multiply by (1-t)det(I-tρ(g)), and take irreducible inner products. Retain vertices, lattice basis, action matrices, face witnesses, and the exact failing multiplicity for any hit."
+  }
+}

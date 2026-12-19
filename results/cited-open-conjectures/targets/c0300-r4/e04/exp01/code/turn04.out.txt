@@ -1,0 +1,29 @@
+/tmp/htlp4__rl_ty_v/lp.cpp: In function ‘bool lp(int, const std::vector<unsigned int>&, Cert&, bool)’:
+/tmp/htlp4__rl_ty_v/lp.cpp:170:44: error: reference to ‘ratio’ is ambiguous
+  170 |     if(!H||!M)return false;c.M=M;c.H=H;c.q=ratio(T,H);
+      |                                            ^~~~~
+In file included from /usr/include/c++/15/bits/chrono.h:39,
+                 from /usr/include/c++/15/chrono:45,
+                 from /tmp/htlp4__rl_ty_v/lp.cpp:4:
+/usr/include/c++/15/ratio:271:12: note: candidates are: ‘template<long int _Num, long int _Den> struct std::ratio’
+  271 |     struct ratio
+      |            ^~~~~
+/tmp/htlp4__rl_ty_v/lp.cpp:104:3: note:                 ‘Q ratio(L, L)’
+  104 | Q ratio(L a,L b){L g=gcd(a,b);return {a/g,b/g};}
+      |   ^~~~~
+/tmp/htlp4__rl_ty_v/lp.cpp:171:17: error: reference to ‘ratio’ is ambiguous
+  171 |     return c.q==ratio(accumulate(c.w.begin(),c.w.end(),0LL),M);
+      |                 ^~~~~
+/usr/include/c++/15/ratio:271:12: note: candidates are: ‘template<long int _Num, long int _Den> struct std::ratio’
+  271 |     struct ratio
+      |            ^~~~~
+/tmp/htlp4__rl_ty_v/lp.cpp:104:3: note:                 ‘Q ratio(L, L)’
+  104 | Q ratio(L a,L b){L g=gcd(a,b);return {a/g,b/g};}
+      |   ^~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 266, in <module>
+    subprocess.run([shutil.which("g++") or "clang++", "-std=c++17", "-O3",
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++17', '-O3', '-shared', '-fPIC', '/tmp/htlp4__rl_ty_v/lp.cpp', '-o', '/tmp/htlp4__rl_ty_v/lp.so']' returned non-zero exit status 1.
+[exit 1]

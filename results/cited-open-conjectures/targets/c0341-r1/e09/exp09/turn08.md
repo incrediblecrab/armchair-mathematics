@@ -1,0 +1,11 @@
+REPORT:
+
+**The pentagonal gluing hypothesis is ruled out at \(k=2\).** Every eligible graph in the proposed family admits an actual \((5:2)\)-coloring, even after removing the three-type-change limit. Thus \(\chi_f(G)\le 5/2\) throughout this family. This does not settle the conjecture for other planar graphs.
+
+The radius-three search found **5,706** eligible labeled disks and **1,406,956** ordered seam-matching pairs. The unrestricted enumeration found **17,767,444,662** eligible labeled disks, giving **1,503,544,055,989,915,410** ordered pairs in fixed seam coordinates. Every such pair has odd girth exactly 7. A shorter odd cycle crossing the seam would project to one of 5 crossing quadrilaterals or 20 crossing pentagons. In every short odd path-length assignment on those cycles, a two-unit-edge excursion forces a length-2 path on its seam chord. Replacing the excursion by that path gives an odd closed walk of length at most 5 in one disk, contradicting its eligibility.
+
+The exact coloring check used the ten 2-subsets of \([5]\). For each seam coloring, it enumerated the retained pole’s color set and propagated the possible sets around the inner pentagon. Of the **39** seam signatures up to dihedral symmetry, `66666` was ineligible. For **24** signatures, at least one fixed seam coloring extended across every eligible disk. For each of the remaining **14**, an integer-weighted list of seam colorings was verified exhaustively: every disk extended colorings of **strictly more than half** the list’s weight. Hence any two disks shared an extendable coloring. For example, on `22222`, every disk extended at least five of the same nine colorings.
+
+The specifically requested `46666` seam was particularly permissive: **all seven** seam-coloring orbits extended across **every one of its 30,892,399** eligible disks in that orientation. One universal seam assignment, in cyclic order, is \((\{1,2\},\{1,3\},\{2,4\},\{1,3\},\{4,5\})\).
+
+A common seam coloring gives five unit-mass color classes on each disk, matching on **all 32 exact seam subsets**, including the empty subset. The private path interiors extend independently. Thus the joint rational LP is feasible in every case; counting the five global color classes gives \(2w(V)\le 5\alpha_w\) for every nonnegative weight vector.

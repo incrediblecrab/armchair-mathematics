@@ -1,0 +1,13 @@
+REPORT:
+**No counterexample.** Of 16 heavy-tree shapes in the prescribed path-and-leaves search, one admitted the required degrees, zero admitted a strongly 4-connected completion, and zero admitted a minimally strongly 4-connected completion. In the degree-feasible shape, exactly one doubled class on each side attaches to the opposite path center.
+
+Of 72 tree/light wiring classes, 8 passed the degree test, giving 32 completions with residual labels retained. **Every completion had vertex connectivity exactly 2.** All survived every single-vertex deletion. In all 32, deleting the marked \(Y\)-double \(\{8,9\}\) left the vertices reachable from \(0\) equal to \(\{0,1,2,3,4,5\}\), precisely the six doubled \(X\)-vertices. Thus the obstruction occurs before arc minimality needs testing.
+
+**The cut also rules out the remaining light wirings under the same twin-class assumptions.** Write \(F=A(X,Y)\), \(\ell=|F|\), and let \(X_2,Y_2\) be the unions of the doubled classes. The heavy forest has at most 15 arcs, so counting indegrees in \(X\) gives \(40\le 32-\ell+15\), hence \(\ell\le7\). Strong 4-connectivity requires a four-edge matching in \(F\): otherwise a vertex cover of size at most three separates \(X\) from \(Y\). Without a double-to-double bundle, those four matching edges would each need a different one of the four singletons and hence four distinct size-two bundles, costing eight arcs. Thus there is exactly one \(2\times2\) bundle, and \(\ell\in\{6,7\}\).
+
+Each vertex of \(X_2\) has at most one heavy predecessor: two shared predecessors with its twin would form a forest cycle. It therefore needs at least four predecessors in \(X\). This leaves at most \((32-\ell)-24=8-\ell\) internal \(X\)-arcs entering singletons.
+
+- If \(\ell=6\), the two remaining light arcs must match the singletons. Each \(X\)-singleton then needs three internal out-neighbors, so by parity it must send an arc to the other singleton. These consume the entire allowance of two. Thus \(X_2\) can leave only through the marked \(Y\)-double.
+- If \(\ell=7\), the allowance is one, too small for a bundle from \(X_2\) to an \(X\)-singleton. Dually, no \(Y\)-singleton sends an arc into \(Y_2\). Outside the marked bundle only three light arcs remain, too few for both a double-to-single and a single-to-double bundle. Hence either \(X_2\) can leave only through the marked \(Y\)-double, or \(Y_2\) can be entered only through the marked \(X\)-double.
+
+In either case two vertices suffice for a directed separator. This excludes the specified order-16 twin template, not the general higher-\(k\) analogue.

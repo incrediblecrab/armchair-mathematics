@@ -1,0 +1,10 @@
+REPORT:
+**The 13-vertex terminal gadget is ruled out.** Neither the fixed-degree piece nor the more flexible piece with positive terminal incidences can produce a minimally strongly 3-connected four-copy assembly with no \((3,3)\) vertex.
+
+The exact search used the heavy-arc forest of the proposed assembly. A private heavy component can have at most one attachment to a terminal port: two attachments would create a cycle in one copy or across two copies. In each real heavy arc’s local witness, the surviving terminals lie on one side of the cut because of the virtual triangle. The endpoint on the private side therefore owns the witness. No endpoint can own two: their opposite sides would contain all private vertices of the other copies, contradicting witness disjointness at a common endpoint. This roots each private heavy tree and makes the search finite up to relabeling.
+
+**All 7,365 rooted-forest cases were UNSAT**, with no timeouts. Degree counting excluded private vertices high in both directions and left only \((3,7),(4,6),(5,5)\) as the counts of outdegree-three and indegree-three private vertices, up to reversal. Degree and witness constraints alone excluded every case; no connectivity cuts had to be added. A second solver checked 299,071 RUP additions. An independent rooted-forest determinant count matched the enumeration: 57,435,458 private-labeled rooted configurations, not completed digraphs. Checked-stream SHA-256: `16120d630bc124bab5ad30f407be8240ed11848e6f4411f1e16b903bc6d2d7b3`.
+
+**Minimality, not connectivity, was the failure in the best sampled piece.** It passed all 92 local deletion tests. Its assembly passed all 947 deletion tests and had degree pairs \((3,4)^{20},(4,3)^{20},(4,4)^3\). But only 128 of its 152 real arcs were critical: the six local arcs \(5\to1,\ 6\to2,\ 7\to2,\ 8\to3,\ 8\to4,\ 9\to4\) remained dispensable in every copy. Six was the best sampled value, not a proved minimum.
+
+There is **no counterexample from this construction**. The exclusion is for the specified gadget, not for all 43-vertex digraphs; it leaves the general \(k\ge3\) question unresolved and does not challenge the \(k=2\) theorem.

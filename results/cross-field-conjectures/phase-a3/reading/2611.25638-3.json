@@ -1,0 +1,231 @@
+{
+ "sid": "2611.25638#3",
+ "paper": "2611.25638v2",
+ "title": "Invariants of subfactors associated to Petrescu's Hadamard matrices of order 7",
+ "field": "Mathematics (cross-listed)",
+ "primary": "math.OA",
+ "tier": 1,
+ "label": "Unnumbered expert conjecture, Introduction; equivalently, emptiness of E in Remark 6.3",
+ "extracted_statement": "For every complex z with |z|=1, Petrescu’s order-seven matrix H(z) has Temperley–Lieb standard invariant. An equivalent exact statement is as follows. Put w=exp(πi/3). Index rows and columns by 0,…,6 and let the rows of the exponent matrix E, written as digit strings, be 0000000, 0145331, 0413531, 0531413, 0354113, 0331145, 0113354. Start with H[r,s]=w^E[r,s]; multiply the block {1,2}×{1,2} by z and the block {3,4}×{3,4} by z⁻¹. For n≥1 and words a,b∈{0,…,6}ⁿ set L[a,b]=∏ⱼ H[aⱼ,bⱼ]/H[aⱼ₊₁,bⱼ], with aₙ₊₁=a₁. The claim is that dim ker(7^(n+1)I−LL*)=binom(2n,n)/(n+1) for every z and n, where * is conjugate transpose.",
+ "statement_quote": "Since Petrescu’s one-parameter family of non-equivalent Hadamard matrices of order 7 is the first continuous family of prime order, it is particularly interesting to study the associated subfactors. Experts have conjectured that their standard invariants should be Temperley-Lieb, and partial progress was obtained for instance in [N06, Introduction and Section 4] and [M21, Example 3.3].",
+ "page_hint": "§1, p. 2, before Theorem 1.1; exceptional set defined in Theorem 6.1",
+ "statement_pdf_page": 2,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Let T = {z ∈ C : |z| = 1} and w = eπi/3 . We use the family of [N10, Section 4.3] in the form\n                                                                                    \n                           1  1   1    1       1    1 1\n                          1 zw zw4   w 5     −1   −1 w  \n                                                        \n                          1 zw4 zw   −1      w 5  −1 w \n                                                        \n(6.1)              H(z) = 1 w5 −1 z −1 w z −1 w4 w −1 ,                                      z ∈ T.\n                                                        \n                          1 −1  w5 z −1 w4 z −1 w w −1\n                                                        \n                          1 −1 −1                 w4 w5 \n                                                        \n                                       w      w\n                           1 w    w   −1      −1   w5 w4",
+  "The rows and columns are indexed by X7 = {0, . . . , 6}.",
+  "Write Pn (z) = Nz′ ∩ Mz,n−1 and P0 (z) = C. The Jones projections give the inclusion\n                                             √\n                                        TLn ( 7) ⊆ Pn (z)\nfor all z. In particular dim Pn (z) ≥ Catn .",
+  "The collection of higher relative commutants, together with the data describing their inclusions, traces, and Jones projections, is called the standard invariant of the subfactor [P94, Section 1.3.7].",
+  "For n ≥ 1 one has 0 ≤ Tn = Cn Cn∗ ≤ I and\n(3.9)                            Pn ∼= Fn := ker(I − Tn ).",
+  "For n ≥ 1 denote by Wn the intersection in Pn of the kernels of all elementary caps joining adjacent boundary points."
+ ],
+ "definition_pdf_pages": [
+  16,
+  16,
+  16,
+  2,
+  8,
+  8
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "algebraic numbers",
+  "definitions": "quoted",
+  "witness_size": "One algebraic phase z, one depth n ≥ 2, and one nonzero flat vector killed by all caps, with 7^n coordinates (49 at depth 2; 343 at depth 3). No witnessing depth is known.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "Unnamed experts, as reported in §1; [N06] and [M21] are credited with partial progress.",
+  "status": "open",
+  "status_note": "Theorem 6.1 forces any exceptional phase to be algebraic, and Theorem 7.1 excludes many algebraic phases without proving that the exceptional set is empty.",
+  "famous": 1,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "The base point z = 1, all unit-circle phases in Q(w), and all roots of unity of order dividing 2·3^r are proved nonexceptional. A zero of one selected maximal minor is not a counterexample unless the rank actually drops.",
+  "where_to_look": "Start with z = i, which cannot reduce to ±1 in characteristic three, and test the profile graph and then the flatness and cap equations over Q(ζ₁₂).",
+  "promise": 6
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.25638",
+    "kind": "same or special case",
+    "why": "The source proves the Temperley–Lieb conclusion for the sixth-root matrix, every transcendental phase, and every algebraic phase with residue ±1 at some prime above 3, but does not claim it for every phase."
+   },
+   {
+    "id": "10.48550/arxiv.2110.06720",
+    "kind": "related",
+    "why": "It proves infinite depth for Petrescu’s entire order-7 family, but infinite depth does not identify the principal graph as A∞."
+   },
+   {
+    "id": "arXiv:2110.06720",
+    "kind": "related",
+    "why": "This record of the same angle-operator paper establishes infinite depth, not that every higher relative commutant is Temperley–Lieb."
+   },
+   {
+    "id": "10.48550/arxiv.0704.1128",
+    "kind": "related",
+    "why": "It computes the first few relative commutants for small Hadamard matrices and finds extra structure for Diţă-type matrices, without identifying a Petrescu phase as a counterexample."
+   },
+   {
+    "id": "10.5281/zenodo.24642715",
+    "kind": "related",
+    "why": "It extends Temperley–Lieb results to generic Karlsson matrices, matrices with an affine profile at some prime, and some circulant matrices, but does not say these classes cover the remaining Petrescu phases."
+   },
+   {
+    "id": "10.5281/zenodo.24642716",
+    "kind": "related",
+    "why": "This second record states the same extensions without verifying their hypotheses for every Petrescu matrix."
+   },
+   {
+    "id": "10.5281/zenodo.24185801",
+    "kind": "related",
+    "why": "It reports Catalan relative-commutant dimensions at computed levels for certain small matrices, not at every level for Petrescu’s family."
+   },
+   {
+    "id": "10.5281/zenodo.24185800",
+    "kind": "related",
+    "why": "This second record likewise reports computations only through finitely many levels, at best level 9."
+   },
+   {
+    "id": "10.48550/arxiv.2611.25616",
+    "kind": "related",
+    "why": "Its Temperley–Lieb theorem covers real Hadamard matrices of order greater than 4 congruent to 4 modulo 8, which excludes order 7."
+   },
+   {
+    "id": "arXiv:2611.25616",
+    "kind": "related",
+    "why": "Its general A∞ criterion requires bounded annular multiplicities along an infinite subsequence, a hypothesis the abstract does not verify for every Petrescu phase."
+   },
+   {
+    "id": "10.48550/arxiv.2611.40225",
+    "kind": "related",
+    "why": "Its algebraicity obstruction can rule out finite depth for Hadamard subfactors but does not distinguish Temperley–Lieb from other infinite-depth invariants."
+   },
+   {
+    "id": "10.48550/arxiv.2612.02129",
+    "kind": "related",
+    "why": "It proves finiteness of the possible weighted principal-graph truncations at each fixed index and level, not uniqueness of the truncation for Petrescu’s family."
+   },
+   {
+    "id": "2612.02129",
+    "kind": "related",
+    "why": "The citing-paper record gives the same finiteness result without ruling out an exceptional principal graph at index 7."
+   },
+   {
+    "id": "10.48550/arxiv.2612.06034",
+    "kind": "related",
+    "why": "It constructs Temperley–Lieb invariants by intersection, which does not imply that either individual invariant is Temperley–Lieb."
+   },
+   {
+    "id": "arXiv:2612.06034",
+    "kind": "related",
+    "why": "This record explicitly distinguishes a Temperley–Lieb intersection from its non-Temperley–Lieb constituents and gives no conclusion for an individual Petrescu phase."
+   },
+   {
+    "id": "10.48550/arxiv.2410.14819",
+    "kind": "related",
+    "why": "It gives a graph planar algebra obstruction for commuting-square subfactors and applies it to a Temperley–Lieb example of index (5+√13)/2, not index 7."
+   },
+   {
+    "id": "arXiv:2410.14819",
+    "kind": "related",
+    "why": "The embedding theorem constrains the standard invariant, but the stated application is not to Petrescu’s matrices."
+   },
+   {
+    "id": "10.48550/arxiv.2509.00227",
+    "kind": "related",
+    "why": "It constructs commuting-square subfactors with Temperley–Lieb–Jones invariant at indices up to 3+√5, below the Petrescu index of 7."
+   },
+   {
+    "id": "10.48550/arxiv.2609.16999",
+    "kind": "related",
+    "why": "It obtains hyperfinite subfactors with Temperley–Lieb–Jones invariant from quantum group actions without identifying them as Petrescu subfactors."
+   },
+   {
+    "id": "10.48550/arxiv.0811.1265",
+    "kind": "related",
+    "why": "It determines principal graphs for certain group-type Hadamard subfactors but does not identify any Petrescu member as belonging to that class."
+   },
+   {
+    "id": "10.5281/zenodo.24353345",
+    "kind": "related",
+    "why": "It computes spectral measures for Hadamard subfactors from deformed Fourier matrices rather than identifying the invariant of Petrescu’s family."
+   },
+   {
+    "id": "10.5281/zenodo.24353496",
+    "kind": "related",
+    "why": "This record concerns the same deformed Fourier subfactors, with no stated application to a Petrescu phase."
+   },
+   {
+    "id": "10.5281/zenodo.24353346",
+    "kind": "related",
+    "why": "The accompanying paper-and-code record computes moment growth for deformed Fourier matrices, not all higher relative commutants for the order-7 family."
+   },
+   {
+    "id": "10.48550/arxiv.2212.07197",
+    "kind": "related",
+    "why": "It studies the relative position of pairs of Hadamard subfactors, with detailed cases of orders 2 and 4, rather than the standard invariant at order 7."
+   },
+   {
+    "id": "10.48550/arxiv.2401.01664",
+    "kind": "related",
+    "why": "Its relative-commutant computation concerns intersections of Hadamard subfactors of order 3."
+   },
+   {
+    "id": "10.48550/arxiv.2510.14499",
+    "kind": "related",
+    "why": "It determines relative commutants for intersections of conjugate Fourier-type Hadamard subfactors, not the invariant of an individual Petrescu subfactor."
+   },
+   {
+    "id": "10.48550/arxiv.2506.14351",
+    "kind": "related",
+    "why": "It computes relative commutants for vertex-model subfactors built from pairs of Fourier-equivalent matrices, a different construction from the one in the conjecture."
+   },
+   {
+    "id": "10.48550/arxiv.2311.13820",
+    "kind": "related",
+    "why": "It finds values of Popa’s relative dimension for Hadamard subfactors without determining their full standard invariants."
+   },
+   {
+    "id": "10.48550/arxiv.1912.07228",
+    "kind": "related",
+    "why": "It explains how Hadamard biunitaries give rise to subfactor planar algebras but does not identify the planar algebras of Petrescu’s family."
+   },
+   {
+    "id": "10.48550/arxiv.math/0610529",
+    "kind": "related",
+    "why": "It associates quantum permutation groups to complex Hadamard matrices without stating a computation for Petrescu’s family."
+   },
+   {
+    "id": "arXiv:math/0610529",
+    "kind": "related",
+    "why": "The arXiv record describes the same quantum-group construction but gives no order-7 Temperley–Lieb conclusion."
+   },
+   {
+    "id": "10.48550/arxiv.0901.2331",
+    "kind": "related",
+    "why": "Its computations of quantum invariants for complex Hadamard matrices reach order 6 under regularity assumptions, short of order 7."
+   },
+   {
+    "id": "arXiv:0901.2331",
+    "kind": "related",
+    "why": "This record gives the same order-6 limit and so does not compute the invariant for a Petrescu matrix."
+   },
+   {
+    "id": "arXiv:2210.02047",
+    "kind": "related",
+    "why": "Its quantum-automorphism and quantum-isomorphism results do not assert the existence of a higher relative commutant larger than Temperley–Lieb for any Petrescu phase."
+   },
+   {
+    "id": "arXiv:1204.5166",
+    "kind": "related",
+    "why": "It uses Petrescu’s block construction to produce a sixth-root Hadamard matrix of order 19, not to determine a subfactor invariant at order 7."
+   }
+  ],
+  "note": "The conjecture concerns every phase: none of the supplied hits proves that the exceptional set E is empty or exhibits a phase in E."
+ },
+ "prior_hits_file": "prior/2611.25638-3/hits.json",
+ "pdf": "papers/pdf/2611.25638.pdf"
+}

@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample: all 3,031 tested degree-\((4,5)\) edge deletions admit a valid 4-coloring.** At every eligible edge, all four endpoint-survival patterns \(00,01,10,11\) occurred among valid colorings of the original triangulation. Thus the proposed joint conflict did not occur even once.
+
+At orders \(14,15,16,17,18\), the eligible-edge counts were respectively **571, 574, 590, 639, 657**, from 100 nonisomorphic triangulations per order. `plantri` was unavailable; the sample used octahedral edge expansions with exact isomorphism rejection and verified 4-connectivity. The SAT search imposed no properness constraints, and each witness was checked directly by counting distinct colors in open neighborhoods. This disfavors the critical-edge hypothesis on the sample, but does not settle the conjecture.
+
+The specified **split-spoke bipyramid family** can also be excluded for every rim length \(m\ge4\), not just the five tested. After deleting \(xr_1\), let \(q\) be the other pole. Color \(p,x,r_2\) by 0, \(q\) by 1, \(r_{m-1}\) by 3, and every other rim vertex by 2. Then \(x\) sees \(0,2,3\) on \(p,r_0,r_{m-1}\); both poles see \(0,2,3\); and \(r_0\) sees all four colors. Every other rim vertex sees both poles and at least one rim neighbor colored 2 or 3, since only \(r_2\) has a rim color outside that pair. This certifies the required neighborhood counts on the deletion itself.

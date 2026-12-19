@@ -1,0 +1,8 @@
+REPORT:
+**No counterexample occurs in the family \(n=2m,\ k=m-1\).** All 259 exact minors tested were strictly positive: every \(3\le m\le256\), plus \(m=512,1024,2048,4096,8192\). This excludes the entire family, not just the sampled points: for \(m\ge66\), \(h=k-1=m-2\ge64\) and \(h^2\ge30m=15n\), so the paper’s Lemma 3.8 applies. At \(m=2\), the center is an endpoint.
+
+I computed the three Charlier sums and subtracted the four squared hook dimensions from the lower neighbor, \(\mathrm{Cat}_m^2\) from the center, and zero from the upper neighbor. Direct Robinson–Schensted enumeration agreed for every \(3\le m\le12\). **The correction increased log-curvature at all 259 points**, by the exact integer test \(P_{n,k}^2u_{k-1}>u_k^2P_{n,k-1}\). At \(m=3\) it even reversed a negative *surrogate* minor: the triple changed from \((444,156,381)\) to \((1,131,381)\), taking the minor from \(-144828\) to \(16780\).
+
+The predicted limit also follows from the finite sum. For \(j=m-2,m-1,m\), divide by its initial unsigned term \(B_j=(2m)!^2/[j!^2(2m-j)!]\). The normalized unsigned term at fixed index \(s\) tends to \(2^s/s!\); successive term ratios are at most \(2(2m-j)/(js)\le10/s\). Dominated convergence in the alternating sum gives \(u_j/B_j\to e^{-2}\). Combining this with the hook dimensions gives \(q_{k-1}\sim e^2/(2m!)\) and \(q_k\sim e^2/[m^2(m+1)!]\). Thus the lower neighbor’s relative loss is asymptotically \(m^3/2\) times the center’s, and \(m!(C_P-C_U)\to e^2/2>0\). At \(m=8192\), rational bounds give \(3.696785076\le m!(C_P-C_U)\le3.696785077\).
+
+The first extra row therefore strengthens curvature rather than producing a counterexample. This supports Chen’s conjecture without settling it outside this family.

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search H=9 exhaustively. Unlike a parameter sweep, this can either produce a counterexample or close the entire slack: two compatible boundary profiles can be handled analytically, and the remaining cases have an explicit finite cutoff.",
+  "hypothesis": {
+    "idea": "Index a boundary profile by its omission count i and call its word short or long according as it has 2i or 2i+1 initial ones. The prefix test allows only two distinct boundary pairs: short i with long i, or short i with long i−1. The first forces a disjoint product. The second forces two threshold blocks sharing one coordinate.",
+    "why": "The overlap cannot beat both ways of making the blocks disjoint. Let m=p+2i and d=q+2(5−i) be their sizes, with caps a=i omissions and c=5−i ones. Counting by the shared bit, beating the product that keeps the left block requires S(m−1,a−1)/S(m,a)>c/(d−1); beating the one that keeps the right block requires S(d−1,c−1)/S(d,c)>a/(m−1). The two left-hand sides are at most a/m and c/d by averaging the size of a capped subset. Thus a counterexample contains at most one boundary profile, whose weight is at most P/2.",
+    "compute": "Verify the boundary classification and overlap inequalities first. Enumerating the 512 middle words gives interior multiplicities 512,260,92,20 for omission-plus-addition counts 0,1,2,3. Write W(z)=512+260z+92 binom(z,2)+20 binom(z,3). For M=max(p,q)≥700, W(2M)<27M³<binom(M+8,4)≤P/2, so no search is needed there. For 1≤p≤q<700, prune when W(p+q) plus the largest single boundary weight is at most P. On survivors, solve the exact weighted compatibility problem with zero or one boundary profile. Return an explicit profile list, its integer count, all pair and self checks, and the exact split maximum for any strict gain; otherwise retain checkable upper-bound certificates."
+  }
+}

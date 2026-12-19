@@ -5,5 +5,40 @@
   "reason": "Test three mechanisms separately: a gap in a single variable\u2019s slice, a log-concavity failure from multiplying compatible variables, and a failure from distinct terms acquiring the same Laurent exponent in odd rank.",
   "confirmed": false,
   "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The binomial minima have an explanation, so increasing powers on those slices is low yield. Test a new collision geometry, the untested second weight layer, and whether the earlier choice of seeds missed a small counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "Search for gaps without a degree cutoff, and distinguish that mechanism from a coefficient valley on gapless support. Keep the separator test as an independent route: it already exhibits negative summands, but not a negative total.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A support gap alone refutes unimodality. A Markov basis reduces the search for such a gap to finitely many exact slice computations per seed pair and direction, without bounding the powers.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 5,
+  "action": "extremes",
+  "reason": "The searches so far mostly increase powers at fixed rank. Test the opposite extreme: keep the degree small and increase odd rank. At degree d, each Laurent coefficient has at most d+1 lifts to F-polynomial exponents, since the exchange matrix has corank one and each lifted coordinate lies in [0,d]. This makes exact coefficient tests feasible without expanding the whole product.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The A7 parity dip disappeared because the conditional half-slices were proportional. Test asymmetric halves where that explanation does not apply. Ptolemy lets us recombine half-slices exactly without expanding each cluster monomial from scratch.",
+  "confirmed": true,
+  "sandbox_runs": 39
  }
 ]

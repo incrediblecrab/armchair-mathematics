@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample: the intersection has size 15, not at most nine, for all 30 dihedral alignments of the reported \(106/49\) lifts.** This uses the research log’s exact single-lift bound \(\chi_f=106/49\), not an independent recomputation of that bound.
+
+For each rim edge \(e\), exact enumeration found a unique independent set taking seven vertices outside \(e\)’s endpoints: the rim 7-set with gap \(e\). Add unit weight to those 13 vertices. If that 7-set could not extend to support score 49, it would score at most \(48+7=55\); every other rim mask would score at most \(49+6=55\). The total weight is 119, forcing \(\chi_f\ge119/55>106/49\) by exactly \(1/2695\). Thus every rooted face has optimal-gap mask `0x7fff`.
+
+The proposed glued weights therefore give **\(W=257,\ A=119,\ 6W-13A=-5\)**. Repricing cannot rescue this hypothesis: the exact LP optimum over two nonnegative support multipliers and arbitrary nonnegative rim weights is **\(106/49=13/6-1/294\)**. Either support alone attains it. For the matching dual certificate, give each of the 15 jointly optimal gap rows mass \(106/735\): this covers each support coefficient exactly and each rim vertex to \(106/105\ge1\). This rules out the tested weight family, not other weights on the glued graph or the conjecture itself.

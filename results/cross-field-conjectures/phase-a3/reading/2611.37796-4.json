@@ -1,0 +1,108 @@
+{
+ "sid": "2611.37796#4",
+ "paper": "2611.37796v1",
+ "title": "Three-Block Bounds for the Asymptotic Rank of Weighted Graph Tensors",
+ "field": "Computer science (theory)",
+ "primary": "cs.CC",
+ "tier": 1,
+ "label": "Unnumbered geometric question, §9.2",
+ "extracted_statement": "Is the Ptolemy–Zhou relaxation alone sufficient for two-deletion exactness? Equivalently, for every finite simple graph G=(V,E) with nonnegative weights w whose positive-edge support becomes bipartite after deleting at most two edges, must Σ_{ij∈E}w_ij d_ij≤L₃(G,w) for every table d satisfying the following conditions? The table is symmetric and nonnegative, has zero diagonal, satisfies d_ij≤d_ik+d_kj and d_ij d_kl≤d_ik d_jl+d_il d_jk for all vertices, and satisfies 4Σ_{i<j}p_i p_j d_ij≤1 for every p_i≥0 with Σ_i p_i=1. To compute L₃, map V to three colors in all possible ways and sort the three between-color weight sums as x≥y≥z. Maximize x+y if z=0 and x+y+max(0,(x+y)z−xy)^2/(4xyz) otherwise. Unlike Conjecture 39, this question does not require d to arise from tensors.",
+ "statement_quote": "A crucial question is whether Conjecture 39—or a wider extension—can be proved solely within the Ptolemy–\nZhou geometric relaxation BPZ .",
+ "page_hint": "§9.2, p. 40, opening sentence; the two-deletion part refers to Conjecture 39.",
+ "statement_pdf_page": 40,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Let ( G, w) be a finite simple graph with nonnegative real weights whose\npositive-weight support becomes bipartite after deleting at most two edges.",
+  "Let\nBPZ ( G, w) denote the geometric upper bound obtained by maximizing ∑i< j wij dij over all pseudometrics d\non V satisfying both Ptolemy’s inequality and Zhou’s quadratic mass inequality.",
+  "d( a, b)d(c, e) ≤ d( a, c)d(b, e) + d( a, e)d(b, c)              ( a, b, c, e ∈ V )",
+  "Let DV denote the set of all pseudometrics d on V satisfying (2.9) and (2.10); we call elements of DV Ptolemy–\nZhou pseudometrics. Equivalently, (2.10) states that 2pT dp ≤ 1 for every probability vector p on V.",
+  "By a three-block partition of G = (V, E) we mean any map c : V → {1, 2, 3}; empty blocks and monochromatic\nedges (adjacent vertices placed in the same block) are permitted.",
+  "Partitioning the vertices of ( G, w) into at most three blocks—fixing internal edge indices and combining\ncrossing indices between each pair of blocks—restricts TF ( G, w; t) to a rectangular matrix multiplication\ntensor. Maximizing U ( x, y, z) over all maps c : V → {1, 2, 3} produces the three-block lower bound L3 ( G, w),\nwhich contains all two-block cuts as degenerate cases and already captures the excess on the triangle.",
+  "For any three nonnegative reals x, y, z sorted in nonincreasing order x ≥ y ≥ z ≥ 0, define\n                                                    \u0002               \u00032\n                                           \n                                                      ( x + y)z − xy +\n                            U ( x, y, z) = x + y +                      , z > 0,                                     (2.6)\n                                                            4xyz\n                                             x + y,                       z = 0,\n                                           "
+ ],
+ "definition_pdf_pages": [
+  39,
+  2,
+  8,
+  9,
+  7,
+  2,
+  6
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "Six active vertices is the first possible size: 15 rational distances, at least three distinct positive distances, rational edge weights, and a bipartition missing at most two positive edges.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "The two-deletion case is open; a strict gap would admit rational data because adding a small constant off diagonal makes the distinct-index triangle and Ptolemy inequalities strict, and a slight rescaling gives uniform mass slack before rounding.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "The reported gap of 27/1846 uses a triangle and a K4 sharing one vertex: the triangle needs one deletion and the edge-disjoint K4 needs two more. Six-point tables near uniform stationary mass are also ruled out by the paper.",
+  "where_to_look": "Try nonuniform six-point tables on two-deletion supports: enumerate the 729 colorings and certify the mass bound by ruling out, on each nonempty support S, a probability vector p with d_SS p = λ1 and 2λ > 1, an exact linear feasibility test.",
+  "promise": 8
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.37796",
+    "kind": "same or special case",
+    "why": "This is the source paper, whose quoted §9.2 asks the exact question rather than claiming a proof from the relaxation."
+   },
+   {
+    "id": "10.48550/arxiv.2608.20606",
+    "kind": "related",
+    "why": "It proves sharp negative-type inequalities for five- and six-point Ptolemaic metrics, but the excerpt does not identify either result as an instance of Conjecture 39."
+   },
+   {
+    "id": "10.48550/arxiv.1606.04085",
+    "kind": "related",
+    "why": "It bounds the asymptotic rank of odd-cycle graph tensors using tensor surgery, not a derivation within the Ptolemy–Zhou relaxation."
+   },
+   {
+    "id": "10.82308/26859",
+    "kind": "related",
+    "why": "It proves exactness results for a Max-Cut relaxation defined by projected hypermetric inequalities, not for the Ptolemy–Zhou relaxation."
+   },
+   {
+    "id": "arXiv:0705.1042",
+    "kind": "related",
+    "why": "It characterizes CAT(0) spaces using Ptolemy's inequality and Busemann convexity, without addressing Conjecture 39."
+   },
+   {
+    "id": "10.48550/arxiv.0906.1916",
+    "kind": "related",
+    "why": "It derives curvature properties of metric simplicial complexes from Ptolemy's inequality under additional hypotheses, not the conclusion of Conjecture 39."
+   },
+   {
+    "id": "10.48550/arxiv.0911.4384",
+    "kind": "related",
+    "why": "It establishes Ptolemy's inequality for quadratic-form metrics and uses it for similarity search, without addressing the combined Ptolemy–Zhou constraints."
+   },
+   {
+    "id": "10.20382/jocg.v6i1a7",
+    "kind": "related",
+    "why": "This journal record likewise uses Ptolemy's inequality for metric indexing and makes no claim about Conjecture 39."
+   },
+   {
+    "id": "10.48550/arxiv.2601.21596",
+    "kind": "related",
+    "why": "It relates a Lorentzian analogue of Ptolemy's inequality to a spacetime curvature bound, not to the geometric relaxation in the question."
+   },
+   {
+    "id": "arXiv:2601.21596",
+    "kind": "related",
+    "why": "This second record reports the same Lorentzian curvature result and does not address Conjecture 39."
+   }
+  ],
+  "note": "No supplied excerpt derives Conjecture 39 or an extension from the Ptolemy–Zhou constraints alone, or exhibits a counterexample satisfying those constraints."
+ },
+ "prior_hits_file": "prior/2611.37796-4/hits.json",
+ "pdf": "papers/pdf/2611.37796.pdf"
+}

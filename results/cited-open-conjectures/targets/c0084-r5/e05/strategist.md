@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Neutralize the simple-reflection witness by left symmetry. In finite E6 with diagram 1–3–4–5–6 and 2 attached to 4, take J={1,3,4,6}. Test pairs with D_L(x)∪D_L(w)=S.",
+    "why": "A simple left ascent of a maximal representative always retains J, so adding descent requirements cannot eliminate it. The proposed condition instead forces it to have zero defect: every such ascent belongs to K=D_L(w), and left multiplication by W_K preserves [e,w] and its degrees. A positive witness must therefore lie outside W_K x W_J.",
+    "compute": "Enumerate the 1,080 right cosets (W_J has type A3×A1). Precompute Bruhat lower sets on their maxima and the actions of all 36 reflections. For a coset C below w, its full degree is the number of labels t with tC below w, including labels fixing C. Mark bases below a positive maximum by downward closure. At each marked zero base, test eligibility on the actual product tx, not the maximum of tC.",
+    "progress_signal": "Count decisive pairs surviving the left-descent screen and minimize their number of positive eligible products. A particularly informative hit would have every eligible upward endpoint in W_K x W_J but a positive maximum above x outside it. Report reduced words for x,w and that witness, plus the complete eligible degree list."
+  },
+  {
+    "idea": "Search a shallow interval below a deep affine A5 partial-flag top. Take J={1,2,4,5} and windows w(i)=σ(i)+6m a_i, where a=(1,0,−1,1,0,−1), m∈{2,4}, and σ independently swaps or fixes each pair (1,4),(2,5),(3,6).",
+    "why": "Both triples of window entries are decreasing, so every top is J-maximal. Each triple spans three translation levels, with a competing entry from the other triple at each level. An affine reflection can therefore spoil either block order. Two nodes are omitted, so the affine Grassmannian theorem does not settle this family.",
+    "compute": "For each of the 16 tops, generate just the vertices within six lengths of w by downward covers. Recover every reflection edge inside this set by deleting each letter of one reduced word per upper endpoint, retaining nonreduced deletion products too. For each vertex v in the set, q_w(v) is exactly its upward edge count minus ℓ(w)−ℓ(v): all upward neighbors are present, and there are exactly ℓ(v) downward reflections.",
+    "progress_signal": "Look for a zero base with a positive vertex above it where positive products preserve the first triple or the second but none preserve both. Record the windows of x,w and the positive vertex, and the degree of every upward product whose two triples are both decreasing."
+  },
+  {
+    "idea": "Construct rejected positive edges before searching for the top. Use the crystallographic chain a–b–c–d with bond orders 3,6,3, other pairs commuting, and J={a,d}. Target a nonprincipal slice of a conjugate of the middle G2 subgroup.",
+    "why": "If a G2 slice contains both intrinsic rank-k vertices and no rank-(k+1) vertex, its degree rises from k at rank k−2 to k+1 at both rank-(k−1) neighbors. At a zero-defect base, Proposition 3.3 prevents cancellation by other dihedral contributions. Thus if both neighbors lose a required descent, two genuine positive rejections are forced rather than inferred from a failed monotonicity test.",
+    "compute": "Use H=g⟨b,c⟩g⁻¹ with ℓ(g)≤3 and H-coset minima of length ≤5. Enumerate each 12-element coset. For k=2,…,5 intersect the upper sets of its two rank-k vertices among J-maximal tops of length ≤14, then subtract tops above any rank-(k+1) vertex. Keep J-maximal rank-(k−2) bases where both rank-(k−1) vertices fail eligibility. Compute full ambient degrees and all upward reflection products for the survivors.",
+    "progress_signal": "First count realized slices with both forced exits ineligible and d_w(x)=ℓ(w). For each, the only remaining obstruction is a positive eligible product outside or elsewhere in the slice. A zero count of such products, certified by the complete eligible degree list and either forced neighbor's exact degree, is a counterexample."
+  }
+]

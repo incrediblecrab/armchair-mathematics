@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At N=57, deleting the smallest prime-power factor forces a repeated projected split even when all 78 full splits are distinct. The reconstruction identity then bounds the deleted factor by 56. This gives a finite test of every nine-prime step at N=57, without a cutoff on q.",
+  "hypothesis": {
+    "idea": "Test whether any normalized step with exactly nine distinct primes gives 13 hits in 57 terms. Put c=1 for odd q and c=2 for raised even q. Let R be the smallest full prime-power factor of q/c². Deleting its sign coordinate leaves 13 labels in F₂⁷, so the established 13-label lemma forces two pairs to share a projected split. Full-split repetitions were already tested; otherwise the pairs assign R to opposite sides of the same split P,C, where RPC=q/c².",
+    "why": "Write the two pairs' factor coefficients as (Rk₁P,l₁C) and (k₂P,Rl₂C), with index gaps gᵢ=kᵢlᵢ≤56. Put A=k₂²−R²k₁² and D=R²l₂²−l₁². The reconstruction identity gives C|A and P|D. If R>56, both differences are nonzero and each has absolute value at most (56R)². Hence R⁸≤PC≤(56R)⁴, since PC contains eight full prime powers each at least R. This contradicts R>56.",
+    "compute": "Enumerate prime powers R≤56 and ordered positive (kᵢ,lᵢ) with kᵢlᵢ≤56. For nonzero A,D enumerate C dividing |A| and P dividing |D|. Check A P²−2R(g₂−g₁+2H)PC+D C²=0 for an integer lower-endpoint index difference g₁−56≤H≤56−g₂. If A or D vanishes, use that equation directly over the same finite H range; both vanish only for identical endpoint pairs. Retain pairwise coprime R,P,C with exactly nine primes in RPC and R the smallest full power. Reconstruct the endpoints for each parity, then count squares in each feasible 57-term window containing both pairs. Report an explicit progression and hit indices if any count exceeds 12; otherwise report a nine-prime exclusion at N=57 only."
+  }
+}

@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample was found.** Across all 3,654 seeds \(0<i<j<d\le29\), the 48 batches produced 21,632 distinct positive slopes \(\lambda=u/v\). Exact square tests on \(v^2+nuv\) for every \(n\in[-209,209]\) found no window of \(m\) hits with span \(W<b_m\), for any \(13\le m\le24\).
+
+The 11 benchmark translates attained \(W=b_m\) at every tested \(m\). For the other 21,621 slopes, the minimum \(W-b_m\), in order from \(m=13\) to \(24\), was \(12,15,18,14,22,26,30,25,35,40,45,39\). The closest was seed \((1,3,7)\), \(\lambda=120\): the first 13 square indices of \(1+120n\) are \(0,1,3,7,8,14,20,29,31,42,52,66,69\). Their span is \(69\), versus \(b_{13}=57\). At the comparison length \(N=57\), this progression has **11 squares versus 12** for \(1+24n\).
+
+The search used rational torsion and at most two subgroup generators selected from the known seed point and points with \(x=h/t^2\), \(1\le h\le512\), \(1\le t\le4\). Coefficients were bounded by 6 for one generator or 3 for two; there was no output-height cutoff. This seed strategy looks unpromising at those bounds. The result is consistent with the conjecture, but the generators were not certified Mordell–Weil bases, and the search does not exclude untested rational points.

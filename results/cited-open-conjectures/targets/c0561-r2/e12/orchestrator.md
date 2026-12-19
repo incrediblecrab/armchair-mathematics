@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The size-86 vector (34,68,73) permits at most two shattered four-sets that are anchored by a member or its complement. Its two missing pairs force a much denser slice than the previous averaged bounds detect. This gives a concrete test of the vector and a reduction that applies throughout sizes 86–108.",
+  "hypothesis": {
+    "idea": "Rule out nine-point credit failures by rooting on missing traces and counting distinct anchored shattered four-sets in the resulting dense slices.",
+    "why": "If two missing pairs overlap at x, fix one forbidden trace for each. If they prescribe opposite values at x, each x-slice has at most seven free coordinates, so |B|≤70. If they prescribe the same value, one slice has at most six free coordinates and size at most 20. At |B|≥86 the opposite eight-point slice therefore has at least 66 members, only four below its Sperner bound. Its rank-four members give directly checkable anchors in the original family.",
+    "compute": "First close disjoint missing pairs by exact poset width for each pair of forbidden traces. For overlapping pairs, enumerate eight-point antichains of size at least 66 up to permutation. For slice bit 0 count its rank-four members that it shatters; for bit 1 count their complements in the eight-point ground set that it shatters. Compare this lower bound with h4−t4 allowed by each vector, starting with the cap of two. For vectors with fewer than two missing pairs, root on a smallest missing k-set: at most 2^k−1 fibers are nonempty, so one has size at least ceil(|B|/(2^k−1)). Branch on that dense fiber first, pruning when the union of assigned fibers already exceeds the vector's anchor cap. Report any surviving auxiliary failure separately from a counterexample to the conjecture."
+  }
+}

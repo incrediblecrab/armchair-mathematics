@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "The exact product benchmark is available from the cube diameter theorem, so all three searches can target a strict integer improvement. The most promising structural test is to let the product split depend on set size: each layer can favor a different split, and compatibility between layers is exactly checkable.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The separate exchange tests leave one mechanism open: insertions from different products may be mutually compatible but force deletion of the same old sets. A single joint optimization can test that mechanism without guessing which products to combine.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "Search by small slack H=n\u2212p\u2212q rather than small n. At fixed H, shifting reduces the unrestricted problem to one finite compatibility graph whose weights vary with p and q. This can test arbitrarily large parameters without assuming the extremizer resembles a product.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The fixed-slack search has an exact pruning rule: at even slack, a single identifiable member of a shifted family can force the entire family inside one product. Removing all such profiles loses no counterexample and makes the search finite in p and q for each fixed slack.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Search H=9 exhaustively. Unlike a parameter sweep, this can either produce a counterexample or close the entire slack: two compatible boundary profiles can be handled analytically, and the remaining cases have an explicit finite cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At (n,p,q)=(36,2,6), the pairwise exchange tests leave one mechanism open: insertions from three or more tied products may share enough deletions to give a net gain. The proposed two-swap experiment can test six optimal products using the same six coordinate blocks.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Keep the optimal 8-point intersection block at (36,2,6), but allow the union constraint to depend arbitrarily on its trace. Unlike the six-product search, this tests partial orbits. Harper\u2019s theorem reduces the entire anchored problem to just 93 integer section sizes without losing any candidate.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The fixed-8-block exclusion at (36,2,6) tells us which constraint must change: different traces must be allowed to certify 2-intersection on different coordinates. Five shared bits give 32 traces, enough to vary both constraints while retaining the known optimum as an exact baseline.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test slack H=11 without assuming a product structure. A pinned boundary profile reduces the only difficult rank to an ordinary intersecting-family problem, giving an exact pruning bound before the clique search.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At (36,2,6), the rectangle search left one specific possibility open: within the same five-bit trace, a larger number of left omissions might permit more right inclusions. This can be tested exactly with only 5,184 cells before pruning.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Search slack H=12 without assuming a product structure. The H=10 and H=8 results can prune this search directly: fixing one or two outer coordinates in a shifted profile gives a smaller-slack bound on an entire section, not just on individual profiles.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "At (36,2,6), distinguishing one of the 26 right coordinates lets a family use part of a previously indivisible rank. The earlier whole-cell bound also gives a pruning rule: a strict improvement must lose compatibility whenever any one of the six trace coordinates is merged back into the right block.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Test unrestricted slack H=13. A single boundary pin reduces to an intersecting-family problem on one shell, giving an inexpensive exact upper bound. This leaves the weighted clique search for the no-pin cases and any single-pin cases where the bound is inconclusive.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "No strict counterexample has emerged. Slack H=14 is the next unrestricted test, and every family containing a pin is already bounded by a product. This leaves one finite search without a symmetry assumption beyond shifting.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ }
+]

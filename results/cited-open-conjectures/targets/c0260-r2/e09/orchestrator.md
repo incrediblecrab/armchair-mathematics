@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target cubic graphs without a perfect matching, which the 2-factor argument cannot reach. A vertex incident with three bridges guarantees this regime: each bridge separates an odd shore and would be forced into any perfect matching. The 455 hub tests considered individual lobes; an exact bridge calculation can test lobes of arbitrary nesting depth.",
+  "hypothesis": {
+    "idea": "Nested lobes may restrict their attachment-edge colors enough that three of them cannot meet at one vertex. Search for such a triple by closing a block inventory under bridge gluing.",
+    "why": "A rooted lobe with a pendant attachment edge has an exact signature (w,s): w records whether the edge can be ordinary; s is the minimum number of other strong edges at its lobe endpoint when the attachment edge is strong, or infinity if impossible. An ordinary bridge fits whenever both sides allow it: each endpoint uses at most two of the four strong colors. A strong bridge fits exactly when the two minima sum to at most three. Independent palette permutations make the endpoint sets disjoint, which resolves every distance-two conflict across the bridge.",
+    "compute": "Enumerate bridgeless simple blocks of degrees 2 and 3 through order 10, adding a pendant stub at each degree-2 vertex; include the singleton with three stubs. Starting with one-stub blocks, solve each local six-color instance exactly with attainable child signatures on all but its parent stub. Iterate until no new signature appears, retaining a smallest realizing lobe for each. Test every attainable triple at a singleton root and every block with no parent stub. If a root fails, rebuild the cubic graph and produce an unrestricted six-color UNSAT certificate. If closure passes, it excludes every finite bridge tree over that inventory, not just those up to the enumeration order."
+  }
+}

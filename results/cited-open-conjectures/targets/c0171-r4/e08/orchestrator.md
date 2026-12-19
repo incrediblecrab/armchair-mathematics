@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The statement is true. A minimal counterexample outside the even paths would have maximum degree Δ≥3 and satisfy n−2R>n−2rad≥Δ−2. The bridge reduction and deletion and tail estimates give the opposite bound, n−2R<Δ−2, for every Δ≥3. The only failures are even paths of order at least four, for which rad−R=3/2−√2>0; P₂ has equality.","hypothesis":null}

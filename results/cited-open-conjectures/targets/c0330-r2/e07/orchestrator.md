@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The remaining k=4, r=5 slice reduces to two small template families for every s≥4. Rooting at a maximum-degree vertex avoids assuming that a repaired endpoint must lie on the path.",
+  "hypothesis": {
+    "idea": "Prove the slice or find a counterexample by exhausting two templates: a unique two-vertex cover with at most two host edges on the seven-vertex core, or a nonunique cover with a forced perfect matching.",
+    "why": "Write F=Ḡ. The log leaves Δ(F)=6 and m=e(F)=31–33. Choose x of degree six, A=N_F[x], B=V−A. Put D=G[A], b=e(F[B]), and S_z=N_F(z)∩B for the six z∈A−{x}; let Z=Σ|S_z|. Repairing xz requires a common K_s in B, so S_z lies in a two-vertex cover of F[B]. Also |S_z|≤deg_D(z) by Δ(F)=6. Thus Z≤min(12,2e(D)) and m=21+b+Z−e(D), forcing b≥4. If F[B] has cover number one, every two-cover contains its star center, so Z≤6+(6−b) and m≤30. Hence its cover number is two. It has no isolates: an isolate lies in no minimum cover, receives no cross edge, and would be isolated in F. Consequently |B|≤14 and s≤12.",
+    "compute": "If the cover is unique, all cross edges meet it, so b+Z≤12 and m≥31 forces e(D)≤2. Enumerate B outside the cover by its three possible nonempty neighborhood types. If the cover is nonunique, some c has degree at least three in F[B]: otherwise b≥4, |B|≥6 and cover number two force F[B]=2P₃, whose cover is unique. Every two-cover contains c, so F[B]−c is a single edge uv. Now b≤7 and Z≤13−b; the budget forces b=7, Z=6, e(D)=3 and m=31. Thus D−x is a perfect matching and each of its six vertices has label {u} or {v}. Enumerate both families up to relabeling. Reject F if any five-vertex omission leaves a graph embeddable in P₄ plus isolates; for each edge xy of F require such an omission in F−xy disjoint from {x,y}. A survivor beats J=30; output its edge list and repair witnesses."
+  }
+}

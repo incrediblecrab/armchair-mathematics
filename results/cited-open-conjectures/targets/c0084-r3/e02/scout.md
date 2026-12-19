@@ -1,0 +1,19 @@
+**I don’t know an explicit counterexample or a pre-2003 result that settles the assertion.** The most useful independent check I know is for the \(E_8\) search: after reversing Bruhat order, both defect and literal maximal-neighbor eligibility can be computed from deletions in a single reduced word. That gives a way to audit the orbit computation without trusting its reflection counts.
+
+1. **\(E_8\): use order reversal and strong exchange.** These are standard in Humphreys, *Reflection Groups and Coxeter Groups* (1990). Write \(w=w_0v\), \(x=w_0z\), with \(v\le z\), and let \(z_{\hat i}\) be the product obtained by deleting position \(i\) from a fixed reduced word for \(z\), **without** requiring the result to be reduced. Then
+   \[
+   q_{w_0v}(w_0z)=\ell(v)-\#\{i:v\nleq z_{\hat i}\}.
+   \]
+   Indeed, every reflection taking \(z\) upward stays above \(v\); the reflections taking \(z\) downward give exactly the distinct deletion products. The literal maximal upward neighbors of \(x\) below \(w\) are therefore exactly \(w_0z_{\hat i}\) with \(v\le z_{\hat i}\) and \(D_R(z_{\hat i})\cap J=\varnothing\). This last test is on the deletion product itself, not its coset representative. For a numbering-independent check on the orbit model, use the dominant weight \(\omega_6+\omega_7\): its stabilizer is exactly \(W_J\). I would not identify that stabilizer from \((\theta,\theta-\alpha_7)\) without checking the paper’s node labels.
+
+2. **Affine \(G_2\): use the Iwahori–Matsumoto length formula (1965) as an independent maximality test.** With \(t_\lambda\) acting by translation by \(+\lambda\),
+   \[
+   \ell(t_\lambda v)=
+   \sum_{\alpha>0,\ v^{-1}\alpha>0}|\langle\alpha,\lambda\rangle|
+   +\sum_{\alpha>0,\ v^{-1}\alpha<0}|\langle\alpha,\lambda\rangle-1|.
+   \]
+   Maximizing over the twelve finite Weyl elements gives \(v_\lambda\) exactly, including on chamber walls. For a string point \(\mu=\lambda+j\alpha^\vee\), the actual reflection is \(r_{\alpha,\langle\alpha,\lambda\rangle+j}\), and its image has finite part \(s_\alpha v_\lambda\). Thus the length formula checks both literal maximality and upwardness without projecting the image. Keep \(j=0\) in each of the six degree counts: these are six distinct reflections fixing the lattice point, not six copies of one group neighbor. To exclude finite-double-coset maxima among right-maximal tops, use \(J\nsubseteq D_L(w)\).
+
+3. **Hyperbolic triangle: use the geometric representation and the dihedral suffix.** Humphreys (1990) gives the representation and parabolic factorization; Dyer, *On the “Bruhat graph” of a Coxeter system* (1991), is relevant for reflection edges beyond covers. An integral Cartan matrix in node order \(a,b,c\) is \(\left(\begin{smallmatrix}2&-3&0\\-1&2&-2\\0&-1&2\end{smallmatrix}\right)\), so right descents are exactly the \(i\) with \(g(\alpha_i)<0\). For the proposed two-descent obstruction, both endpoints must have a length-additive suffix \(w_0(\{a,b\})=(ab)^3\). This filters endpoint pairs *before* building intervals. Do not apply the suffix filter to witnesses: record \(D_R(tx)\cap\{a,b\}\) for every positive upward image. Seeing both singleton sets but never the pair is precisely the proposed signature, provided \(q_w(x)=0\).
+
+One useful certificate simplification applies to all three searches. By the Bruhat lifting property, \(I_w\) is stable under right multiplication by \(W_J\) when \(w\in M_J\). Since left reflections commute with right multiplication, **defect is constant on each right coset in \(I_w\)**. A discarded positive image \(y=tx>x\) is therefore a valid witness even if a maximal witness is required: its maximal lift is still above \(x\), below \(w\), and positive. That lift is **not** automatically a reflection neighbor. This is why a positive discarded image can supply the witness, but only the exhaustive literal-neighbor list can finish the counterexample.

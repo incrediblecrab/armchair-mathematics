@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A first differing arm length gives a specific pole at which to compare two spiders. Its residue reduces to a path specialization, so a finite exact computation could settle this family at every order rather than extend a bounded census.",
+  "hypothesis": {
+    "idea": "The stable principal specialization distinguishes all spiders (trees with one vertex of degree at least three) from one another.",
+    "why": "The pole at primitive order n−1 recovers the leaf count. For two order-n spiders with the same leaf count, let r be the smallest arm length with different multiplicity, counting length in edges. Put s=r+1 and k=n−s. At least two arms of length at least r remain in each spider; their common total exceeds the minimum by at least two, since excess zero or one permits only one multiset. This gives k>s, and no arm has k vertices outside the hub. Thus every connected k-vertex component contains the hub. Omitting s vertices trims terminal paths from the arms. All trim patterns cancel between the spiders except trimming s vertices from a single arm: shorter trims see identical arm capacities. At a primitive k-th root ζ, the difference of (1−q^k)S therefore equals (−1)^(k−1) times the difference in counts of arms of length at least s times S_{P_s}(ζ).",
+    "compute": "Test the remaining nonvanishing claim exactly. Set H_j=(1−ζ)^j S_{P_j}(ζ), H_0=1. Cutting a path into intervals gives H_j=Σ_{i=1}^j a_i H_{j−i}, with a_i=(−1)^(i−1)(1−ζ)^i/(1−ζ^i). For ζ=exp(2πi/k) and i<k, |a_i|≤|1−ζ|^(i−1). For k≥38, |1−ζ|<1/6; induct on j to show |H_j/H_{j−1}−1|≤Σ_{h≥1}(2|1−ζ|)^h<1/2. For 3≤k≤37 compute every H_j, j<k, in Q[q]/Φ_k(q). If none vanish, report the all-order exclusion for spiders. If one vanishes, test only realizable arm multisets at n=k+j; a zero residue is not a collision without identical full D_n S polynomials."
+  }
+}

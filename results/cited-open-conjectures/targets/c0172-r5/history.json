@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Start with an exact small-instance census and two targeted searches. Degree-2 and degree-3 vertices force pairwise color inequalities; higher-degree vertices can create obstructions that those inequalities alone miss.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The odd collar gives a specific obstruction to target: some cap colorings force an impossible two-coloring of the three b vertices. The missing step is to exclude every extendible coloring, not just reproduce one bad coloring.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The fixed collar extends for every cap. A better target is a disk with three coupled seams: each sector may accept both neighboring sectors separately without all three agreeing on one coloring.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Eight repeated-sector disks force the three middle vertices to use at most two colors. The hub already neighbors all three. Deleting edges could turn this restriction into a contradiction without adding neighbors that destroy the forcing.",
+  "confirmed": false,
+  "sandbox_runs": 62
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Partially marked cyclic strips have a concrete unresolved test: `(V33,H0,H0)` defeats the fixed-seam criterion but is colorable. An exact closure test can distinguish a genuine obstruction from a word that merely needs a different seam coloring.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The cyclic search exhausts strips with one common pole pair. It does not test what happens when the same conditional equality constrains different pairs around a quadrangulated disk.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The 3\u00d73 grid is the first untested rectangle whose interior vertices form a cycle. Its center tile must satisfy four shared corners with one assignment. The existing tile tables make that coupling testable without generating longer paths.",
+  "confirmed": false,
+  "sandbox_runs": 80
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "A fully marked fan turns a global obstruction into an exact test on one disk: can a boundary path use only three colors, with consecutive colors distinct, while every vertex off the path is satisfied? This tests arbitrary disk interiors without repeating the square-grid search.",
+  "confirmed": false,
+  "sandbox_runs": 90
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The fan census showed that each tested disk accepts at least one proper three-color trace on its seam. It did not show that a second disk accepts the same trace. A fully marked cap makes that compatibility question exact and gives a way to rule out whole classes of caps without enumerating them.",
+  "confirmed": false,
+  "sandbox_runs": 109
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The last round ruled out many caps because a fully marked cap satisfies every seam vertex by itself. With both disks partially marked, they can accept the same seam colors yet both supply the same two neighbor colors at a vertex that needs three. The existing rejected-trace test does not detect that failure.",
+  "confirmed": false,
+  "sandbox_runs": 123
+ },
+ {
+  "epoch": 11,
+  "action": "synth",
+  "reason": "The last near miss cannot be locked by an outer attachment alone. Vertices 1 and 2 are interior. Once the two marked faces are rainbow, choose \u03c6(1) outside {\u03c6(3),\u03c6(8)} to satisfy target 2. Target 1 already sees distinct \u03c6(0),\u03c6(3), so \u03c6(2) can supply a third color. Neither choice changes what an outer vertex sees that still needs a witness.",
+  "confirmed": false,
+  "sandbox_runs": 157
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The 25-vertex disk has a verified interior conflict, but only under a fixed trace. Its exposed boundary is a six-cycle. An exact search over attachments to that cycle can test whether the conflict can be forced without fixing any colors or changing the interior targets\u2019 neighborhoods.",
+  "confirmed": false,
+  "sandbox_runs": 166
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The two-wheel search covered only B hubs with 12 or 13 rim neighbors. Test the smallest admissible B neighborhoods first: deleting a spoke changes both the hub demand and the witnesses available at its rim endpoint. Neither effect is captured by fixing the known bad trace.",
+  "confirmed": false,
+  "sandbox_runs": 167
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture on the tested families; no unrestricted coloring count was zero. One gap is worth the final round: the three distinct decagon sectors that passed all 512 tested markings each contain diagonal 3\u20137. Removing that diagonal can make vertices on both sides constrain the same interior vertex, outside the common-separator argument.",
+  "confirmed": false,
+  "sandbox_runs": 168
+ }
+]

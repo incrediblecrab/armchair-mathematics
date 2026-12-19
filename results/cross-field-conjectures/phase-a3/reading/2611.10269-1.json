@@ -1,0 +1,221 @@
+{
+ "sid": "2611.10269#1",
+ "paper": "2611.10269v1",
+ "title": "Testing CCZ-equivalence to permutations via projections of Walsh zero spaces, with applications to APN functions",
+ "field": "Computer science (other)",
+ "primary": "cs.CR",
+ "tier": 1,
+ "label": "Conjecture 14",
+ "extracted_statement": "For every odd m≥5, put n=2m, q=2^m, K=GF(q²), and let L=GF(q) be its subfield. Let C={t³:t∈K, t≠0}. For a∈K nonzero define Fₐ(x)=x³+a⁻¹Tr(a³x⁹), where Tr(z)=Σ_{i=0}^{n−1}z^(2^i) is the absolute trace to GF(2). Define Wₐ(s,b)=Σ_{x∈K}(−1)^Tr(sx+bFₐ(x)) and Nₐ={b∈K nonzero: Wₐ(s,b)=0 for some s∈K}. All subspace dimensions are over GF(2). A spread line is cL={ct:t∈L} for c≠0. If 3 does not divide m, Nₐ∪{0} contains exactly one m-dimensional subspace; it is a spread line and equals aL if and only if a∈C. If 3 divides m, there are exactly three m-dimensional subspaces when a∈C, all spread lines, and none when a∉C. None of the three is the projection (s,b)↦b of an n-dimensional subspace U⊆K² with Wₐ(s,b)=0 at every nonzero (s,b)∈U. The stated consequence is that for every positive even n and every nonzero a∈GF(2^n), Fₐ is not CCZ-equivalent to a permutation: no invertible binary affine map of K² takes its graph onto the graph of a bijection K→K.",
+ "statement_quote": "Conjecture 14 Let m ≥ 5 be odd and n = 2m. If 3 ∤ m, then NFa ∪ {0} contains exactly\none subspace of dimension m, a line of the Desarguesian spread, equal to aFq if and only if\n\n\n                                             19\n\fa ∈ C. If 3 | m, it contains three such subspaces if a ∈ C and none otherwise, and none of\nthem is the projection of a Walsh zero space of Fa . In particular Fa is not CCZ-equivalent\nto a permutation for any even n.",
+ "page_hint": "§7.1, Conjecture 14, pp. 19–20",
+ "statement_pdf_page": 19,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "In this section n = 2m and q = 2m . We write C = {x3 : x ∈ F∗2n } for the subgroup of\ncubes, which has index three since n is even.",
+  "Fa (x) = x3 + a−1 Tr(a3 x9 ),    a ∈ F∗2n ,",
+  "For x, y ∈ Fn2 we write x · y for the usual scalar product,\nand Tr denotes the absolute trace of F2n .",
+  "For odd m we have gcd(3, q − 1) = 1, so\nF∗q ⊆ C , and C ∪ {0} is the union of the (q + 1)/3 lines cFq , c ∈ C , of the Desarguesian\nspread {cFq : c ∈ F∗2n } of F2n .",
+  "(−1)a·x+b·F (x) for a, b ∈ Fn2 . The\n                                                 P\nThe Walsh transform of F is WF (a, b) =             x∈Fn 2\nWalsh zeros of F form the set ZF = {(a, b) ̸= (0, 0) : WF (a, b) = 0}, which always\ncontains {(a, 0) : a ̸= 0}.",
+  "For b ̸= 0 the Walsh support of the component Fb is\nSb = {a : WF (a, b) ̸= 0}.",
+  "We write NF = {b ̸= 0 : Sb ̸= Fn2 } for the set of components that have a Walsh\nzero.",
+  "Here NFa is taken with respect to the trace form, i.e. in the field coordinates β\nof the components x 7→ Tr(βF (x)).",
+  "Following [19] we call an n-dimensional subspace of ZF ∪ {0} a\nWalsh zero space of F .",
+  "π (a, b) = b, denotes the projection onto the\nsecond coordinate",
+  "Two functions F, G are CCZ-equivalent if an affine permutation of F2n\n                                                                   2 maps the graph\n{(x, F (x))} of F onto the graph of G [9]."
+ ],
+ "definition_pdf_pages": [
+  16,
+  16,
+  6,
+  16,
+  7,
+  7,
+  7,
+  17,
+  7,
+  12,
+  7
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "finite field",
+  "definitions": "quoted",
+  "witness_size": "At the first untested m = 13: a parameter and 13 independent 26-bit field elements spanning a non-spread subspace, with non-bentness checks for its 8,191 nonzero elements.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "Table 2 supports the structural claims through m = 11, and Corollary 12 establishes the permutation exclusion through even n = 24, not in every even dimension.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "At m = 9 and a = 1, three candidate projections span the ambient space in pairs, but none lifts: each resulting binary system has an explicit inconsistency certificate. This supports rather than refutes the no-lift clause.",
+  "where_to_look": "At m = 13, use Lemma 10 to restrict a to 1 or a primitive element and certify membership of a proposed off-line subspace by nonzero radicals of its quadratic components; a structural counterexample need not yield a permutation.",
+  "promise": 6
+ },
+ "prior_judge": {
+  "verdict": "settled",
+  "flags": [
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/pull/182743",
+    "kind": "settles",
+    "why": "The PR reports a kernel-accepted proof of Bellini’s conjecture for every positive even n and nonzero a, explicitly citing cube-subspace rigidity and non-lifting for every odd m ≥ 5."
+   },
+   {
+    "id": "10.5281/zenodo.24592244",
+    "kind": "same or special case",
+    "why": "The archive names Conjecture 14 and claims both the complete non-bent-subspace classification and the Walsh obstruction, but does not specify whether “odd dimension” means m rather than the ambient dimension n = 2m."
+   },
+   {
+    "id": "10.48550/arxiv.2611.10269",
+    "kind": "same or special case",
+    "why": "This is the source of Conjecture 14, and its abstract attributes the permutation exclusion for 4 dividing n to Göloğlu and Pavlů."
+   },
+   {
+    "id": "10.48550/arxiv.1511.08101",
+    "kind": "same or special case",
+    "why": "Nonexistence of any four-bit APN permutation implies the n = 4 case of the permutation conclusion, not the odd-m subspace classification."
+   },
+   {
+    "id": "10.5281/zenodo.24772549",
+    "kind": "same or special case",
+    "why": "The claimed exclusion of permutation representatives for every eight-bit quadratic APN function implies the n = 8 permutation conclusion for F_a."
+   },
+   {
+    "id": "10.5281/zenodo.24730439",
+    "kind": "same or special case",
+    "why": "This record likewise claims the n = 8 permutation conclusion for the entire quadratic APN class, without addressing odd m ≥ 5."
+   },
+   {
+    "id": "10.5281/zenodo.24763912",
+    "kind": "same or special case",
+    "why": "Its claimed eight-bit exclusion via complementary Walsh zero spaces covers n = 8 of the permutation conclusion only."
+   },
+   {
+    "id": "10.5281/zenodo.24730440",
+    "kind": "same or special case",
+    "why": "Its claimed exclusion of all eight-bit quadratic APN permutation representatives covers one even dimension, not the proposed subspace counts."
+   },
+   {
+    "id": "10.48550/arxiv.2306.13718",
+    "kind": "related",
+    "why": "It explicitly discusses F₁(x) = x³ + Tr(x⁹), but the result concerns CCZ-equivalent functions that are not EA-equivalent, not whether any is a permutation."
+   },
+   {
+    "id": "arXiv:2306.13718",
+    "kind": "related",
+    "why": "The result cited for a = 1 gives an EA-inequivalent representative without identifying it as a permutation or excluding permutation representatives."
+   },
+   {
+    "id": "10.48550/arxiv.2201.10510",
+    "kind": "related",
+    "why": "It proves non-extendability for switched cubes, which is a different property from failure to lift a projected Walsh zero space."
+   },
+   {
+    "id": "arXiv:2201.10510",
+    "kind": "related",
+    "why": "Its obstruction concerns extending a switched cube to a quadratic APN function in the next dimension, not finding a permutation in its CCZ class."
+   },
+   {
+    "id": "10.48550/arxiv.2110.15582",
+    "kind": "related",
+    "why": "It constructs Walsh zero spaces and CCZ-equivalent permutations for Gold functions in odd ambient dimension, rather than for switched cubes in even dimension."
+   },
+   {
+    "id": "arXiv:2110.15582",
+    "kind": "related",
+    "why": "It uses the same complementary-Walsh-zero-space criterion, but for a different family and parity of n."
+   },
+   {
+    "id": "10.6084/m9.figshare.35224090.v1",
+    "kind": "related",
+    "why": "It gives exclusions under rank or radical-geometry hypotheses, but the excerpt does not show that F_a satisfies those hypotheses."
+   },
+   {
+    "id": "10.6084/m9.figshare.35224090",
+    "kind": "related",
+    "why": "Its eight-bit result assumes the Desarguesian radical geometry of the Gold cube, which is not the statement that a spread line lies in the non-bent masks of F_a."
+   },
+   {
+    "id": "10.48550/arxiv.2009.05937",
+    "kind": "related",
+    "why": "It excludes CCZ-equivalence to permutations for Kim-type and Gold APN functions in the stated even dimensions, not for the trace-switched family."
+   },
+   {
+    "id": "10.48550/arxiv.2206.00958",
+    "kind": "related",
+    "why": "It classifies quadratic APN functions satisfying a subfield property that the excerpt does not establish for F_a."
+   },
+   {
+    "id": "10.48550/arxiv.1101.1508",
+    "kind": "related",
+    "why": "It characterizes when a quadratic function is CCZ-equivalent to a Gold function, rather than when a switched cube is CCZ-equivalent to a permutation."
+   },
+   {
+    "id": "2611.18358",
+    "kind": "related",
+    "why": "The citing paper classifies ten-bit quadratic APN functions with specified self-equivalences but states no result about the subspaces or permutation representatives of F_a even for m = 5."
+   },
+   {
+    "id": "10.48550/arxiv.2003.12006",
+    "kind": "related",
+    "why": "Its small-dimensional searches impose linear self-equivalence conditions and do not identify the CCZ class of F_a."
+   },
+   {
+    "id": "arXiv:2003.12006",
+    "kind": "related",
+    "why": "The reported uniqueness in dimension six is within a self-equivalence search and does not determine whether F_a has a permutation representative."
+   },
+   {
+    "id": "10.5281/zenodo.24776337",
+    "kind": "related",
+    "why": "It determines the affine span of semi-bent masks, whereas the conjecture counts linear subspaces contained in the non-bent masks together with zero."
+   },
+   {
+    "id": "10.5281/zenodo.24776338",
+    "kind": "related",
+    "why": "Affine independence of semi-bent masks does not determine which m-dimensional subspaces consist entirely of non-bent masks outside zero."
+   },
+   {
+    "id": "10.5281/zenodo.24776529",
+    "kind": "related",
+    "why": "It excludes particular partitions by component radicals, not subspaces in the set of component masks of F_a."
+   },
+   {
+    "id": "arXiv:1801.06542",
+    "kind": "related",
+    "why": "It studies the total number of bent components and a CCZ-invariance property, not the arrangement of non-bent masks into subspaces."
+   },
+   {
+    "id": "10.48550/arxiv.2003.14068",
+    "kind": "related",
+    "why": "It uses subspaces of Kloosterman zeros to obstruct permutations associated with the inverse function, not Walsh zero spaces of F_a."
+   },
+   {
+    "id": "arXiv:2003.14068",
+    "kind": "related",
+    "why": "Its zero-subspace bound concerns the inverse function and gives no count for the switched cube."
+   },
+   {
+    "id": "10.48550/arxiv.2008.08398",
+    "kind": "related",
+    "why": "It classifies permutation representatives in the CCZ class of the inverse function, a different function from F_a."
+   },
+   {
+    "id": "arXiv:2008.08398",
+    "kind": "related",
+    "why": "The conjecture it confirms concerns the inverse function’s CCZ class rather than Bellini’s family."
+   },
+   {
+    "id": "https://github.com/mxym/math/blob/7671b200ab98a5958ecd2fa796da728338519a0e/research/theory-2026-11-20/binary-sidon-eleven/exact48/classification/apn-permutations/README.md",
+    "kind": "related",
+    "why": "The path identifies APN permutations as the topic, but no file content or theorem about F_a is shown."
+   }
+  ],
+  "note": "The verdict reflects the PR’s explicit proof claim; its excerpt does not reproduce the formal theorem, so the exact one/three/zero counts and the criterion for equality with aF_q cannot be checked independently here."
+ },
+ "prior_hits_file": "prior/2611.10269-1/hits.json",
+ "pdf": "papers/pdf/2611.10269.pdf"
+}

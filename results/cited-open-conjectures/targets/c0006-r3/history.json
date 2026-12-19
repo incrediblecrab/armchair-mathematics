@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "The cases \u2113=2,3 are exact. For \u2113=3, avoiding a blue AP\u2083 means each vertex has at most one earlier blue neighbour. The blue graph is therefore a forest, so on 2k\u22121 vertices it has an independent k-set, giving a red MC\u2096. A blue matching of consecutive pairs on 2k\u22122 vertices attains the lower bound. The first unresolved corner to test is (3,4).",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The two stored colourings are each one vertex short of a counterexample. An unrestricted search at either target can settle that parameter pair; the failed end repairs for \u2113=4 leave a distinct third search worth running.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "(5,6) has the smallest unrestricted target among the three near misses. Its 22-vertex witness gives a lower bound, so a decisive SAT result on 23 vertices yields either a counterexample or the exact value for this pair.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At (4,8), the 24-vertex witness leaves one decisive test: an avoiding colouring on 25 vertices refutes the conjecture, while checked unrestricted UNSAT proves equality for this pair. The blue-edge bounds leave at most eight units of degree slack.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test (7,5) at N=26. The 25-vertex witness is close, but no insertion can extend it unchanged: it has 69 blue edges, a new vertex needs at least 5 blue neighbours, and three peels cap the total at 25+24+23=72. At least two old blue edges must be recoloured.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Reopen (4,8) with a stronger constraint: the reported edge bound uses one peeling order, but all 64 choices of peeling from the outer or inner end of AP\u2088 must be nearly tight on the same colouring. At 129 blue edges, every choice must be exactly tight.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "At (4,9), a colouring on 28 vertices would refute the conjecture. The failed blow-ups fixed their old interfaces; searching four consecutive blue cliques with unrestricted interfaces tests a strictly different construction. There are only 35 ordered size profiles.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 8,
+  "action": "extremes",
+  "reason": "At k=3, red-cycle avoidance is independent of vertex order. Adding red edges until the red graph is maximal triangle-free can only destroy blue paths. This gives a lossless search over graphs and orders, unlike the restricted order search at (3,33).",
+  "confirmed": false,
+  "sandbox_runs": 71
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At k=3 and \u2113=2t+1, the universal lower construction yields a five-letter word just one letter short of the target for every t. This gives a seed for searching arbitrary orders, without the permutation-layer restriction.",
+  "confirmed": false,
+  "sandbox_runs": 83
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Two exceptional vertices are the first repair that can escape the C\u2085 word model. One exceptional vertex has red neighbours in at most two blue-adjacent core types, so a C\u2085 type can reproduce all its red edges. Two red-adjacent exceptions can instead split a shared neighbour type between them. The previous relocation tests did not allow this.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test odd q, where the five-letter construction cannot reach the conjectured threshold. Three new letter types give a triangle-free red graph that reaches the threshold with every blue clique still within the allowed size. The two-exception exclusion did not test this family.",
+  "confirmed": false,
+  "sandbox_runs": 103
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "For odd q, a C\u2085 word can reach B\u22121 but not B. Adding one vertex while allowing edges inside its red neighbourhood to change tests a larger family than either the two-exception repairs or the mod-8 search. For a fixed core order and insertion gap, it needs only one Boolean variable per core vertex.",
+  "confirmed": false,
+  "sandbox_runs": 107
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favours equality, but the main mod-8 search concentrated all clique slack in one constraint. Spreading it gives a substantially different test: at (k,\u2113)=(3,17), five copies of each residue give the target 40 vertices with every blue clique of size at most 15, one below the allowed 16.",
+  "confirmed": false,
+  "sandbox_runs": 116
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favours equality. The unrestricted case (6,6) is worth the final test: the known lower bound is 28, so an avoiding colouring on 28 vertices refutes the conjecture, while checked UNSAT proves equality for this pair.",
+  "confirmed": false,
+  "sandbox_runs": 125
+ }
+]

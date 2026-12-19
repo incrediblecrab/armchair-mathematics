@@ -1,0 +1,8 @@
+REPORT:
+No counterexample. At \(N=100\), the tested modulus has primitive maximum **3**, versus \(Q(100;24,1)=16\). At \(N=222\), all seven tested moduli have primitive maximum **2**, versus \(Q(222;24,1)=24\).
+
+At \(N=100\), \(q=8\prod_{3\le p\le53,\ p\text{ prime}}p=130356633908760178920\). Of 3,538,944 primitive endpoint pairs, exactly six enclosed a third square, and none enclosed two. Counting every placement gave **169,442,584** starts with exactly two hits and **248** with exactly three. One maximum is \(a=445587824436938956369\): the exact hit indices are \(0,5,7\), with respective roots \(21108951287,\ 33126590437,\ 36852194803\).
+
+At \(N=222\), for each \(k=10,\ldots,16\), take \(q=8\prod_{3\le p\le23,\ p\text{ prime}}p^{e_p}\), where \(e_p\) is least with \(p^{e_p}\ge2^k\). Each modulus gave **78,592** primitive endpoint pairs. None enclosed even one square, so each modulus has exactly **8,161,280** starts with two hits. A witness for every \(k\) is \(a=(q/4-1)^2\), with hits at indices \(0,1\).
+
+The exhaustion did not require a root-height or period cutoff. Any primitive window with at least two hits has first and last roots \(x<z\), both odd. Their index gap \(1\le d<N\) gives the factorization \(\frac{z-x}{2}\frac{z+x}{2}=dq/4\). For every \(d\), the search enumerated all positive factor pairs yielding \(\gcd(x,q)=1\), then tested every interior index by modular square filters and exact integer square roots. Thus period-crossing windows and negative starts are included. These moduli are ruled out for primitive counterexamples; the unrestricted conjecture remains open.

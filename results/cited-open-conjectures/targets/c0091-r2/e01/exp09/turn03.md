@@ -1,0 +1,8 @@
+REPORT:
+**Every odd octagon ring of length at least five in this construction admits a proper 2-homogeneous four-colouring**, for arbitrary cyclic port orders and arbitrary four-edge seam bijections. The hypothesis is dead as a source of counterexamples; Question 4.1 remains undecided in general.
+
+The exact computation used all 6,564 proper labelled four-colour words on \(C_8\). At a port of colour \(a\) with cyclic neighbours \(p,q\), an external colour \(x\) is allowed exactly when \(x\ne a\) and \(|\{p,q,x\}|=2\). Each seam edge was checked at both ends with the actual colour labels.
+
+The decisive test left **three consecutive octagons unrestricted** between alternating end octagons on palettes \(\{0,1\}\) and \(\{2,3\}\), with either orientation available independently at each end. Each side had 840 profiles: 105 ordered choices of the four ports facing the middle, up to octagon symmetry, times eight external parity patterns up to simultaneous flip. For each profile the computation found the set of feasible labelled middle words. Across all eight middle port partitions up to symmetry and all \(840^2\) left/right profile pairs per partition, **zero of 5,644,800 intersections were empty**. The smallest intersection contained 120 middle words.
+
+This closes the actual ring, not just an open chain. In an odd ring of length \(n\ge5\), the remaining \(n-3\) octagons form an even-length chain. Alternate the two disjoint palettes along it. Every seam within that chain works in either orientation, so its ends have opposite palettes and can be flipped independently as the three-octagon computation requires. For \(n=5\), the two ends are directly adjacent and the same argument checks the closing seam.

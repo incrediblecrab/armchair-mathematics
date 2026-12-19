@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A first-moment argument settles (c,r,k)=(5,3,2). Delete one uniformly random vertex per class. A retained vertex has induced semidegree at most 2 only if all four deletions outside its class are outneighbors or all are inneighbors. In either direction its four neighbor counts sum to 6, so their product is at most 4. The expected number of bad retained vertices is therefore at most 10·8/81 < 1. Some balanced subset has minimum semidegree at least 3 and is Hamiltonian by Proposition 2.5. A sharper local test could settle (5,4,2) without enumerating regular orientations.",
+  "hypothesis": {
+    "idea": "Every orientation of the complete five-partite graph with two vertices per class is Hamiltonian if every vertex has positive indegree and outdegree and at most one vertex has minimum semidegree below 3.",
+    "why": "Score a vertex 1 if its minimum semidegree is at most 2, plus 1 more if it is 0. The hypothesis says every non-Hamiltonian subset scores at least 2. For a uniform two-per-class subset of a regular (5,4) orientation, the predicted maximum expected total score is 295/162 < 2. Thus the local hypothesis would rule out every counterexample at these parameters.",
+    "compute": "Verify the expectation bound exactly: for each sorted profile (a₁,…,a₄) of outneighbor counts in the other classes, with 0≤aᵢ≤4 and sum 8, convolve the four Hypergeometric(4,aᵢ,2) laws and score the resulting outdegree X using min(X,8−X). Then test the local hypothesis by SAT on the 40 edge variables, forbidding every directed Hamilton cycle. The zero-exception case is already known; fix the exceptional vertex and, by arc reversal, give it outdegree 1 or 2. Up to symmetry there are only three cases: one outneighbor, two in one class, or two in distinct classes. Retain checkable UNSAT proofs or an explicit local obstruction. A local obstruction alone is not a counterexample to the conjecture."
+  }
+}

@@ -1,0 +1,7 @@
+REPORT:
+
+**The flip hypothesis is false for every \(t\).** After any sequence of the specified flips that preserves planarity and odd girth seven, an independent set of size \(2t+1\) survives. The best possible unit-weight margin \(2|V|-5\alpha\) is \(-1\), attained by the unflipped chain; a counterexample needs a positive margin.
+
+The obstruction is the edge count. Every resulting graph has \(2t\) heptagonal faces, hence \(7t\) edges and, by Euler’s formula, \(5t+2\) vertices. Apply the paper’s Lemma 1 with unit edge costs: planarity and odd girth seven give an edge set \(B\) meeting every odd cycle with \(|B|\le 7t/7=t\). In fact \(|B|=t\), since all \(2t\) facial cycles must be met and an edge meets at most two faces. Delete one endpoint of each edge in \(B\). The remaining graph is bipartite on at least \(4t+2\) vertices, so its larger side is an independent set of size at least \(2t+1\) in the original graph.
+
+The exact searches agree. Exhaustive joint-flip enumeration at \(t=3,4\) found respectively 372 and 5,624 valid choices, with minimum \(\alpha=7,9\). SAT excluded a hit from every seed at \(3\le t\le11\), and from all 18 further embeddings tested after successive double flips at \(3\le t\le8\). The argument above also covers the unfinished \(t=12\) search and arbitrary flip depth. **No counterexample to Conjecture 1 was found:** this rules out the proposed unit-weight certificate, not a certificate using nonuniform weights.

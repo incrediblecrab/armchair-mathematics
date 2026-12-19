@@ -1,0 +1,5 @@
+REPORT: No counterexample for \(k=-1\) and \(\rho=(3^m,2^{m+1},1)\) for any \(3\le m\le12\). Every one of the 1,450 dominated Schur targets had a nonzero polynomial with gapless support. Across \(0\le d\le\lfloor D/2\rfloor\), the scan found **319,049 positive coefficients, 30,350 zeros, and no negatives**. Reciprocity covers the remaining degrees.
+
+The computation used the packed recurrence with the conjugated skew-Schur determinants. Exactness was certified: every reconstructed polynomial recurrence residual vanished at the evaluation base, and every residual coefficient had absolute value smaller than that base. As a reproducible check, at \(m=3\), \(\rho=(3^3,2^4,1)\), the coefficient of \(s_{(1^{18})}\) in \(q^{69}J_\rho(X;q,q^{-1})/(q-1)^{18}\) has support \([0,65]\) and coefficient \(6{,}318{,}397{,}440\) at both degrees 32 and 33.
+
+Increasing the overlap from one column to ten produced no sign change. This rules out the proposed counterexample in the tested range, not for \(m>12\) or for Wilson’s conjecture in general.

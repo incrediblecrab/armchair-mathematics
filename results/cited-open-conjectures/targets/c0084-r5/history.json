@@ -1,0 +1,93 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "For fixed endpoints, only one parabolic needs testing: take J = D_R(x) \u2229 D_R(w), where D_R is the right descent set. This J is spherical, keeps both endpoints maximal, and gives the fewest eligible neighbors. Any counterexample for a smaller J therefore survives this choice.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The last positive eligible neighbor in the affine A3 near miss is s\u2082x, a simple left ascent. Such an ascent preserves every right descent of x: s sends x(\u03b1\u2c7c)<0 to a positive root only if x(\u03b1\u2c7c)=\u2212\u03b1\u209b, which would give sx<x. Thus any pair with a positive simple left neighbor can be discarded for every J.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The 5,364 hyperbolic pairs already satisfy the positive-witness premise, but their parabolic eligibility was never tested. That is the cheapest decisive check. Two independent searches can target cases where only one eligible neighbor survives.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The 5,364 decisive pairs in hyperbolic type (4,4,3) already satisfy the positive-witness premise. The unresolved question is exactly whether any one of them has zero positive eligible neighbors; this can be settled without increasing the length bound.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "The hyperbolic scan is complete. Three gaps are now cheaper to test than increasing its length bound: E\u2088/D\u2087 has only 2,160 possible tops, the affine G\u2082 scan fixed the base, and finite F\u2084 is small enough to test every endpoint pair.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "E\u2088/D\u2087 already has nine decisive pairs among just 18 tested tops. All 2,160 tops can be checked exactly on the same quotient, so there is no need to guess a colength cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 7,
+  "action": "synth",
+  "reason": "The 242 decisive E\u2088/D\u2087 pairs each have a unique survivor. They can test a structural explanation: can every rejected positive neighbor be replaced by a positive neighbor of smaller root height? Strict descent would force simultaneous retention of J, even if a repair loses a different descent.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The two-cut examples can have just one surviving neighbor. A third cut can exclude that neighbor, and the zero-defect condition gives an exact way to enumerate bases without scanning the full Weyl group.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "For a fixed top, it suffices to test its full right descent set K = D_R(w). Write x = pv with p minimal modulo W_K, and let X = p w_K be its coset maximum. Raising a positive witness to its coset maximum preserves defect and puts it above X. Conversely, if tX = p\u2032w_K is a positive eligible upward neighbor of X, then tx = p\u2032v has the same positive defect, is upward by length additivity, and has exactly the same right descents in K as x. Thus the same reflection works for every original J \u2286 K. This makes a one-quotient search exhaustive for the chosen top.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 10,
+  "action": "team",
+  "reason": "The last D\u2088 search left 72 decisive bases with exactly one eligible positive neighbor. Test whether extending the braid removes that neighbor without making the base positive. In parallel, test a concrete explanation for why a neighbor survives.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The known D\u2088 near miss has a unique positive eligible neighbor, s\u2086x. A simple left ascent cannot lose eligibility, so it must leave the interval or become neutral. The proposed s\u2084 extension still leaves node 6 isolated in the support; inserting s\u2085 connects it to the braid while preserving the same quotient as the s\u2084 extension.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The finite simply-laced cases admit a specific exchange that repairs a lost descent and strictly lowers the reflection-root height. The unresolved step is whether it preserves positive defect. That can be tested locally rather than by scanning larger tops.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors the assertion. The finite nonsimply-laced exchange has a specific replacement to test: in a B\u2082 plane, the only possible intrinsic length pairs for a lost descent are (1,2) and (2,3).",
+  "confirmed": true,
+  "sandbox_runs": 60
+ }
+]

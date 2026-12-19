@@ -1,0 +1,42 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Test three regimes in parallel: a late iterate at small n, the peak at larger n, and the far right tail. Each admits exact counts without enumerating permutations.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At n=324 the smallest tested margin occurred at k=45, the edge of the tested window. A complete row tests whether the margin keeps shrinking farther right and whether that produces a negative entry at a later depth.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "At n=324 the weakest depth-6 ratio occurs at k=192, close to the predicted k\u2248190. This gives a specific place to test whether the minimum stays above 1 as n grows, rather than merely tracking when it falls below the sufficient bound 3.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At n=341 the ratio below 3 still exceeds the persistence threshold. A more promising test is the gap between the soft edge and the linear right tail: sparse samples can miss a site whose margin is small relative to both neighbors.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The smallest ratios seen so far grow at the next iterate. A better warning sign is a ratio that actually shrinks: if every initial ratio exceeds 1, any first negative requires such a decrease somewhere below the persistence threshold.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 6,
+  "action": "stop",
+  "reason": "No counterexample was found. Every row for 1\u2264n\u2264512, as well as n=729 and n=1024, reached the persistent 8/3 ratio bound, ruling out failure at any later depth in those rows. The smallest measured gain was about 1.994: below 2, but still above 1, so even there the ratio improved. The evidence favors the conjecture without proving it for all n."
+ }
+]

@@ -1,0 +1,12 @@
+REPORT:
+**No counterexample at this target.** For \(G=\mathbb Z/33\), \(D=\{0,1,2,3,4,5,6,8,9,11\}\), and \(B=G\setminus D\), the unrestricted maximum is **1,024**, of density \(2^{-23}=2^{-|B|}\). The projected-support argument certifies the upper bound without a clique search.
+
+Write \(X=G\setminus S\). Two omissions are compatible exactly when their union lies in a host \(D+t\), so taking downward closure preserves compatibility. In each fiber modulo 11, every pair of points has a unique host: for the pairs \((0,11),(0,22),(11,22)\), the shifts are \(0,22,11\), respectively. These hosts are pairwise disjoint outside that fiber; translation gives all 33 pair checks. If an omission contains such a pair, compatibility forces the entire family into its unique host, giving the cap \(2^{10}\).
+
+Otherwise each omission uses at most one point per fiber. Two lifts of the same projected support can differ in at most one fiber, since a host doubles only one fiber. Three distinct lifts must therefore vary in the same fiber, giving all three singleton omissions there by downward closure. No larger support can touch that fiber: a lift using one of its points would need its outside points to lie in both unique hosts pairing that point with the other two.
+
+Let \(k\) count fibers with all three singleton lifts. There are at most 512 distinct supports: in 11-bit residue masks, the XOR subgroup \(\{0,455,1848,1791\}\) has no nonzero element contained in any projected host. Thus two distinct supports in one coset cannot be compatible. Counting at most two lifts per support, one extra per tripled singleton, and only one lift for the empty support gives **1,023 for \(k=0\)** and **1,024 for \(k=1\)**.
+
+For \(k\ge2\), fix two tripled fibers \(q,r\). Apart from their singletons, supports use the other nine positions. The full nine-set cannot coexist with \(q\). An eight-set missing \(p\) requires both \(\{p,q\}\) and \(\{p,r\}\) to be projected host complements. Those complements form the 11-cycle \(\{7+t,10+t\}\), so at most one such \(p\) works. This leaves at most \(2+2^9-1-8=505\) supports and at most \(2(505)+k-1\le1,020\) omissions. Exact enumeration over the choices of tripled fibers sharpened this last bound to **935**.
+
+Equality is attained by all \(S\supseteq B\): their omissions are exactly the \(2^{10}\) subsets of \(D\), and shift \(0\) witnesses every pair, including self-pairs. This settles the specified target, not the general conjecture.

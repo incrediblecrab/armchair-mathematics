@@ -1,0 +1,6 @@
+REPORT:
+**Every nonplanar seven-point cap in \(\mathbb F_7^3\) determines at least eight directions.** Exact cover of the 28 edges of \(K_8\) by its 105 perfect matchings gave 6,240 factorizations on the fixed labels \(\mathbb F_7\cup\{\infty\}\). Row reduction of the equal-slope equations over \(\mathbb F_7\) gave height-kernel dimension **2 in 6,239 cases, 3 in one case, and never 4**. A nonplanar lift \((t,f(t),g(t))\) requires \(1,t,f,g\) to be independent.
+
+The unique dimension-three case was the cyclic factorization: factor \(c\) pairs finite labels summing to \(c\) and pairs \(c/2\) with \(\infty\). Its kernel is \(\langle1,t,t^2\rangle\). The planar control \((t,t^2,0)\) determines exactly the seven directions \(\mathbb F_7(1,c,0)\), each from three chords.
+
+The search exhausts this hypothesis: one direction covers at most three of a cap’s 21 chords, so at most seven directions forces seven matchings of three chords each. Every vertex misses exactly one matching, giving the factorization after adjoining \(\infty\). A separating first coordinate always exists because seven direction-orthogonal planes cover at most \(1+7(49-1)=337<343\) dual vectors. Thus **the cap route at \(p=7\) is ruled out**, not merely its cyclic case; this computation does not address noncaps or other primes.

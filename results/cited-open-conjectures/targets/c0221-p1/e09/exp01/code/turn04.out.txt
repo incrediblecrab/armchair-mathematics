@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 91, in <module>
+    lift((0,)*z+(1,)*(n-z),2)
+  File "/home/runner/work/_temp/w/script.py", line 62, in lift
+    H[F,list(range(len(F)))]=sp.eye(len(F))
+    ~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/repmatrix.py", line 638, in __setitem__
+    rv = self._setitem(key, value)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 4067, in _setitem
+    i, j = key = self.key2ij(key)
+                 ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 4856, in key2ij
+    return [a2idx(i, n) if not isinstance(i, slice) else i
+            ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 5391, in a2idx
+    raise IndexError("Invalid index a[%r]" % (j,))
+IndexError: Invalid index a[[18, 19, 25, 30, 31, 33, 34, 35, 36, 37, 42, 43, 44, 45, 46, 47, 50, 51, 52, 54, 55, 56, 57, 58, 59, 64, 65, 66, 67, 68, 69, 70, 71, 72, 75, 76, 77, 79, 80, 81, 82, 83, 84, 85]]
+[exit 1]

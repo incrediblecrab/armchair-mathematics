@@ -17,3 +17,5 @@
   $$\frac{1}{|O|}\sum_{x\in O}f(x)=c.$$”
 
 Added by a person after the round-1 hand check (hand-checks.md), quoted from the original source, Chin, arXiv:2510.18031, page 43: "For a generic initial labeling λ ∈ ℝⁿ, we can color this mutation either red or blue". Red and blue mutations are defined only for generic labelings (no mutation in the period has equal maxima); the conjecture counts red mutations for generic labelings. A labeling with a tie is outside the statement. The citing paper's own proofs and checks are for generic labelings ("If the labeling is generic (every mutation is colored)", page 24).
+
+Added by a person after the round-2 hand check (hand-checks.md). Chin's "one period" is h_Γ + h_Δ (Conjecture 6.1 of arXiv:2510.18031; page 11 of the citing paper), which is defined only when the biagram is connected (Chin's Corollary 3.15 guarantees a common h_Δ only then). The statement is for a connected biagram (Γ, Δ); a disjoint union of two biagrams with different Coxeter numbers is outside it.

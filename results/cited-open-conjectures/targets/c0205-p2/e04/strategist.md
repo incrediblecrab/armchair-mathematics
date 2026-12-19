@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test a self-converse family that hits the largest-slack order-14 class at k=3 and has an order-16 analogue at k=4.",
+    "why": "The symmetry exchanges low outdegree with low indegree without forcing them onto the same vertex. It also turns a witness for y_i→x_j into one for y_j→x_i, so only five heavy arcs at k=3, or six at k=4, need independently chosen cuts.",
+    "compute": "For k=3,4 put m=k+4 and take vertices x_i,y_i for 1≤i≤m. On the indices fix the disjoint paths T=P4 ∪ Pk. For each edge ij of T add y_i→x_j and y_j→x_i. Choose k port indices P and add x_i→y_i exactly for i in P. Solve for a loopless internal digraph U on X; put its transpose on Y. Require outdegree_U(i)=k−1[i in P] and indegree_U(i)=k+1−deg_T(i). Enumerate port sets up to path symmetry. In SAT, require a sole-crossing cut with k−1 deleted vertices for one heavy arc per path edge; add connectivity cuts lazily whenever a deletion test fails.",
+    "progress_signal": "The degree equations give every x degree pair (out,in)=(k,k+1) and every y the reverse. A hit must pass all 106 deletion sets at k=3 or all 697 at k=4. Save the internal adjacency matrix, port set, and a separating set for every arc deletion. Completed UNSAT cases exclude only their marked path shapes."
+  },
+  {
+    "idea": "Look for a 16-vertex two-sheet cover of an eight-vertex quotient that is deliberately not strongly 3-connected.",
+    "why": "The quotient has only two forward exits, but they lift to four vertex-disjoint exits. An alternative path to a heavy arc's head in the quotient can end on the wrong sheet upstairs. Thus neither the order-eight exclusion nor the fixed-port ring test decides this family.",
+    "compute": "Use x_0,…,x_3 and y_0,…,y_3. Inside each side start bidirected complete; omit x_0→x_2, x_1→x_3, y_2→y_0 and y_2→y_1. Add x_0→y_0 and x_1→y_1. Enumerate the 0/1 matrices of Y→X arcs with row sums (1,1,3,1) and column sums (1,1,2,2). Give each quotient arc uv a bit b and lift it to (u,t)→(v,t XOR b) for t=0,1. Fix bits zero on a spanning tree by relabeling sheets; first exhaust assignments of weight at most four on the remaining 21 arcs, just 7,547 assignments per matrix.",
+    "progress_signal": "For each lift passing all 137 deletion sets of size at most two, count how many of the six Y→X arc orbits have a separating-set witness. Sheet exchange supplies the mate's witness; every other arc has a degree-three endpoint in the required direction. Six witnessed orbits gives a candidate to certify by its matrix, voltage bits, and full arc-deletion witnesses."
+  },
+  {
+    "idea": "Search for a small rooted gadget whose only (3,3) vertices are a terminal triangle, then eliminate those three exceptions by sharing the terminals among four copies.",
+    "why": "This reduces a search on 35–43 vertices to one on 11–13. After two vertex deletions, an intact copy can route between surviving terminals. Conversely, an excursion outside a copy cannot provide more reachability than the complete terminal triangle already allowed in its local criticality test.",
+    "compute": "Take three bidirectionally adjacent terminals P and a strongly connected interior W of size 8, 9 or 10. Give each terminal exactly one arc into W and one from W, with distinct entry heads and distinct exit tails. Fix the entry heads by relabeling. Search for internal arcs so the local graph is strongly 3-connected, no interior vertex is (3,3), and every internal arc has a deletion witness of size at most two even with the terminal triangle present. For a solution, take four disjoint copies of W attached to the same P and omit all terminal-terminal arcs.",
+    "progress_signal": "In the assembled graph each terminal is (4,4). Every attachment arc has an explicit witness: delete the other two terminals, leaving it the sole entry to or exit from its copy. Internal witnesses transfer because outside paths project to walks through the local terminal clique. A local solution is therefore worth expanding immediately; report a counterexample only with the expanded adjacency list, all connectivity checks, and per-arc witnesses."
+  }
+]

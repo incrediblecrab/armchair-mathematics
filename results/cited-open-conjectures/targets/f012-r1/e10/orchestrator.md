@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Reduce a C₁₂ counterexample to a smaller obstruction: a complete simplicial fan whose toric cohomology misses an invariant. A Hodge-index argument should exclude degrees 2 and e−2 for every complete fan of dimension e, without assuming the fan is projective. This would rule out both degree 2 and the antepenultimate degree for C₁₂ and isolate dimension 6, degree 3 as the first local test.",
+  "hypothesis": {
+    "idea": "Test whether the middle Chow group A³ of a complete six-dimensional rational simplicial fan can lack C₁₂-invariants. Search for the fan obstruction before attempting to realize it inside a lattice polytope.",
+    "why": "A C₁₂ hit forces negative trace at a generator g. Rounding up interior points in reciprocity gives tᴺH_g(t⁻¹)=Σ t^(a−h) det(1−tg|Wτ), over g-fixed box points of height h and g-stable interior cofaces τ of size a, with e=dim Wτ=N−a. A term contributing at degree N−m gives a globally stable pair. The closed-star surjection then lifts any invariant in A^(m−h) of the complete link of τ to the target coefficient. Thus a hit requires an actual missing invariant in a complete link, not merely a negative determinant coefficient.",
+    "compute": "First verify the degree-two exclusion: pull A¹ injectively to a smooth equivariant projective refinement Y and choose an invariant ample u. If (A²)^G=0, averaging xy shows that ∫xyu^(e−2)=0 for all pulled-back x,y. Hodge index bounds this totally isotropic space by dimension one; in rank one the invariant sum of ray divisors generates A¹ and its square is nonzero. Apply duality at e−2. Then screen six-fans using bᵢ=dim(Aⁱ)^C₁₂: verify the equivariant signature identity, which forces b₂=b₁−1 if b₃=0, since the invariant middle pairing would be empty. Compute b₁ and b₂ from ray and edge orbits before testing full face rings. Treat a surviving fan as a local obstruction only, not as a polytope counterexample."
+  }
+}

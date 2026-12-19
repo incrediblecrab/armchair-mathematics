@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test the rank-three restriction of H₄. The previous search tested subsets of H₄, not subsets of its restriction to a hyperplane. This is a missing branch of the induction search, and it has only 31 distinct hyperplanes.",
+  "hypothesis": {
+    "idea": "The restriction H₄ʰ contains a real nice subarrangement with a collision at every nonsingleton-block hyperplane and no base giving both the predicted polynomial and a lattice.",
+    "why": "In rank three the collision filter has an exact reduction behind it. If H belongs to a nonsingleton block and is collision-free, deleting H preserves niceness: a rank-two deletion flat could lose its only singleton only if two planes outside H's block had the same trace on H. The restriction map is also onto, since each pair from H's block needs an outside singleton on its intersection. The resulting rank-two partition has a singleton and is inductively factored. Thus, if the restriction contains any non-inductively-factored nice partition, successive deletions reach a non-Boolean core of the proposed kind. A core is a candidate, not itself a counterexample.",
+    "compute": "Fix one H₄ mirror h by transitivity. Project the other normals onto h over ℚ(√5) and deduplicate proportional normals. For each singleton s up to symmetry, label every other plane omitted, red or blue. A rank-two flat through s must not use both colors; every other flat with at least two selected planes must have exactly one red or exactly one blue. Require both colors and a collision on every plane in a nonsingleton block. Enumerate cores without a size cutoff. For each, verify niceness directly and enumerate exact chamber masks. For every base up to antipodes, record either the first coefficient differing from F₁FᵣFᵦ or two masks whose common upper bounds have intersection absent from the chamber masks. Only a core with a witness at every base certifies failure."
+  }
+}

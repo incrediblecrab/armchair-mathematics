@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "The empty log favors three complementary tests: exhaustive search at the smallest size, targeted search for a short cycle, and exploration of longer cycles at larger sizes.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The smallest open size is m=6, and the dominance-pruned search can test all 720 relative truthful orders without sampling utilities or breaking ties. An acyclic result would settle that size; a surviving cycle gives a concrete target for exact verification.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Eight items is the first unresolved size. Exhausting its 40,320 relative truthful orders can settle that size without sampling utilities or breaking best-response ties.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The searches through nine items discarded swaps dominated by another swap. Test whether a larger instance can disable those competing swaps while preserving the profitable ones. This targets a mechanism the exhaustive searches did not rule out.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "No candidate cycle survived through m=11. At m=12, three tests address different gaps: an exhaustive family beyond one ascent, a targeted attempt to close a known swap reversal, and a reduction that could explain acyclicity beyond the tested sizes.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Six is the shortest unresolved cycle length, and the four-corner identity narrows its form. One agent must swap the same cut twice; parity leaves four moves for the other. A 1+3 split of those moves is impossible: the one-step leg makes its endpoints adjacent, and the three-step leg gives a strict net gain in reverse. The four corners would then violate the identity, even though the shortcut need not be a best response.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "The searches leave two distinct possibilities: cycles may be impossible from any reports, or truthfulness may prevent entry into an otherwise feasible cycle. Test that distinction alongside the shortest unresolved cycle length and the smallest unresolved instance size.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "A profitable cycle must have nonzero circulation for at least one item. Testing that necessary condition needs only m\u00b7m! states per size, without enumerating truthful profiles or sampling utilities. It could also reveal an exact potential explaining the observed convergence.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "Nonzero circulation is not enough: the five-item witness fails because two moves by the same agent demand opposite utility comparisons. Test individual gain constraints while pursuing the smallest open size and shortest open cycle in parallel.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Target period eight at m=12. A smallest-residual argument narrows the search to at most seven moved items without deleting any unmoved item or assuming the cycle starts at truth.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "A ten-move loop must split 2+8 or 4+6. The first case admits a test that also detects longer loops; the second needs a separate search. In parallel, exactly two ascents give a tractable, untested family at the smallest open size.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Ten moves is the first unresolved period. Search directly for a loop at m=12: excluding one at arbitrary reports rules out every truthful prefix, while finding one gives a specific reachability target.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "At m=12, disconnected cuts are the only remaining possibility for a ten-move cycle. All 80 sampled cases failed on unchanged allocations or opposite gains, before best-response comparisons were needed. An exhaustive test can exploit those cheap filters.",
+  "confirmed": false,
+  "sandbox_runs": 68
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "No counterexample is known. Ten moves is the shortest period still open, and the five-cut bound makes it possible to test that period for every m at once rather than sampling more thirteen-item instances.",
+  "confirmed": false,
+  "sandbox_runs": 69
+ }
+]

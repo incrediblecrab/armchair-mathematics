@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At q=4, r=k=5, test the first unresolved packet count P=8 where the packet parities have full affine rank but sum to zero. This defeats the four-independent-pair switch: the four differences always sum to zero modulo 2. Yet the branch reduces to one parity configuration and only 1,024 packet lifts before adding extras.",
+  "hypothesis": {
+    "idea": "Test eight triples whose parities form two affine planes, together with eleven extras. Determine whether any such 35-term sequence avoids a 20-term zero sum.",
+    "why": "A candidate must also avoid every 4-term zero sum: after removing one, the remaining 31 terms lift to C₄⁵ × C₁₆, whose Davenport constant is 31, forcing a 16-term zero sum. Thus repeated packet parities are impossible, since two terms from each of two such triples sum to zero. The binary affine-dependence space of the eight parities has dimension two and contains the all-ones relation. Its other two nonzero relations are complementary and even; neither can have weight two, so both have weight four. Their supports are the two planes.",
+    "compute": "Normalize the planes to {0,e₁,e₂,e₁+e₂} and e₅+{0,e₃,e₄,e₃+e₄}. Translation and an invertible linear change fix the lifts of six affine-basis points, leaving only 2u and 2v to add to the last corner of each plane, with u,v in F₂⁵. For each lift compute D_j, the exact attainable sums of j packet terms. Extend by a sorted multiset of eleven extras, at most two per value. Prune whenever a subset of i extras sums into −D_{4−i} or −D_{20−i}, using only nonnegative indices; use the singleton and pair exclusions before branching. For any survivor, output all capacities and independently compute unrestricted indexed N₂₀. If none survives, report an exclusion only for this branch."
+  }
+}

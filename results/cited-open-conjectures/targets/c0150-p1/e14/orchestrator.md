@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No explicit counterexample emerged. The reported exhaustive searches distinguish all trees through 30 vertices, although the largest runs have not been independently replicated. The evidence favors Conjecture 2.11 but does not prove it; 31 is the first unresolved order.","hypothesis":null}

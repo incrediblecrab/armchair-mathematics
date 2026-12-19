@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Two parallel lines already give zero-sum-free examples one point below each claimed threshold: take both full lines at x=0,1 for even n, or delete one point from each for odd n. The question is whether a different arrangement can gain one point.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At n=9 the packet searches left arbitrary 17-point sets untested. Reduction modulo 3 gives an exhaustive symmetry split, and exact subset sums can prune the search before it reaches size 17.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Test n=10 without assuming a paired core or parallel rows. Unlike n=15, its CRT decomposition leaves only four fibers, and the zero-sum condition on their occupancies reduces to a single parity rule.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At n=15, the unrestricted CRT search has up to 25^8 relative translations. Many distinct fiber-count patterns constrain the same linear combination of translations, so their exclusions can be pooled before branching.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test 25 points at n=12. The earlier n=12 exclusions assume special row or pair structure. A CRT search can drop those assumptions, and the noninvertible coefficients modulo 4 provide an exact pruning rule.",
+  "confirmed": false,
+  "sandbox_runs": 65
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The log gives no unrestricted result for n=8. An index-two split handles this power of two without assuming a CRT decomposition, and the initial search has only 28,048,800 nine-point subsets before symmetry pruning.",
+  "confirmed": false,
+  "sandbox_runs": 66
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Test 29 points at n=14. A disjoint-pair criterion can exclude whole classes of sets using only line occupancies, before enumerating exact placements.",
+  "confirmed": false,
+  "sandbox_runs": 71
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. At n=14, the previous filter required six parallel pairs and six transverse pairs. Projecting first can certify a zero sum without the transverse pairs and can exclude whole classes of placements at once.",
+  "confirmed": false,
+  "sandbox_runs": 74
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. At n=14 the lifting argument is sound, but the claimed exhaustive coverage depends on missing tables. Replaying that step will either rule out n=14 or identify specific placements worth testing.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture at the tested exponents. At the untested exponent n=16, a finite family contains the known 32-point two-row core but allows its pairs to change direction without losing the obstruction to zero sums made of whole pairs.",
+  "confirmed": false,
+  "sandbox_runs": 78
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the n=16 exclusion assumes a decomposition into prescribed pairs. An order-two projection makes it feasible to test a different family exactly, with no pairing assumption and five unrestricted points.",
+  "confirmed": false,
+  "sandbox_runs": 79
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "At n=16, test a family not confined to two projected rows. Splitting the columns by parity reduces the initial search from 8^14 normalized cores to one list of 8^7 half-profiles and an exact compatibility test.",
+  "confirmed": false,
+  "sandbox_runs": 80
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "No counterexample has emerged. At n=16, 27 occupied projected cells is the first case not covered by the 28-cell exclusion. It can be tested exactly without assuming that the binary rank persists after deleting a fifth cell.",
+  "confirmed": false,
+  "sandbox_runs": 81
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No threshold-sized set with the required certificate D_n(0)=0 was found. The two-row constructions fall one point short in both parities, and the reported unrestricted searches favor the conjecture at the exponents tested. The n=16 exclusion does not cover all 33-point sets, so neither that case nor the general conjecture is settled by this evidence."
+ }
+]

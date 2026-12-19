@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Block the unique detector of a signed three-plane by inserting a fourth occupied magnitude between the two values it swaps.",
+    "why": "In the logged B5 example the sole positive maximal neighbor uses (2,4). Insert +3 into both first blocks and shift old magnitudes ≥3 up by one. The resulting B6/P4 pair is x=(-4,3,2,1,-5,-6), w=(-1,-2,-5,3,-4,-6). The inherited swap (2,5) puts 3 before 5 in the decreasing block, so its literal image is no longer maximal. Whether positivity survives or a replacement detector appears is the test; no defect-preservation assumption is needed.",
+    "compute": "Start with that pair, then take all single-detector P3 pairs in ranks 5–8. Try every insertion gap and both signs independently at the two endpoints; retain comparable pairs. Cache P4 ideals as signed-subset bitsets. Count d_w(u) using all n² signed reflections before filtering, and intersect [x,w] independently with the positive maximal representatives to find a witness.",
+    "progress_signal": "Count insertions where the inherited detector is blocked, q_w(x)=0, and a positive witness remains. Among those, zero replacement detectors gives a certificate: output x,w,z, their degrees, and every literal maximal upward image with its degree."
+  },
+  {
+    "idea": "Look in F4 for a nonstandard B2 reflection-subgroup coset whose eight vertices meet I_w in exactly seven.",
+    "why": "If x is at intrinsic length one in this slice, both intrinsic length-two vertices are upward reflection neighbors of x. Their slice degrees are 4 versus 3 at x. When q_w(x)=0, Proposition 3.3 prevents cancellation from other planes, so both neighbors are positive in the full group. This supplies two actual witnesses before choosing J; the question is whether any positive neighbor retains all shared right descents.",
+    "compute": "Precompute the 1,152 elements, 24 left reflections, and Bruhat ideals of F4. Enumerate B2 cosets using reflection pairs whose product has order four. For each seven-vertex slice and eligible zero bottom, set C=D_R(x)∩D_R(w). Test J=C: it is the largest admissible J for this pair, so if a positive neighbor survives C, no smaller J can eliminate it. Compute every degree from all 24 reflections.",
+    "progress_signal": "First count pairs where neither forced positive neighbor retains C. For those pairs, list all other positive upward images and test their descents. If none retains C, either forced neighbor is a certified z; report the complete surviving maximal-neighbor list and degrees."
+  },
+  {
+    "idea": "Search the nonspecial vertex quotient of affine C3 for positive edges that change which coordinate is integral but miss the maximal lift.",
+    "why": "Take J={s0,s1,s3}, the stabilizer of p=(1/2,1/2,0) in the alcove 1/2>v1>v2>v3>0. Its orbit has two half-integral coordinates and one integral coordinate. A reflection can move the integral coordinate to a different position. The hypothesis is that all positive upward quotient neighbors at some zero bottom occur this way, yet none of those reflections sends the bottom to the maximal representative of its target coset.",
+    "compute": "Enumerate maximal tops through lengths 18, 24, then 30. Project each subword ideal to orbit points, using doubled integer coordinates. Two distinct points are reflection neighbors exactly when their perpendicular bisector is an affine root mirror: 2v_i=k or v_i±v_j=k for integer k. By Lemma 6.1 the full degree is 5 plus the number of such neighbors in the projected ideal. For each upward edge p→p', test the actual bisector reflection r by r m(p)=m(p'), where m denotes the maximal lift. Track positive witnesses independently through covers.",
+    "progress_signal": "For zero bottoms with a witness, tally positive upward quotient neighbors by whether the integral coordinate moves and whether the literal lift is maximal. Zero literal positive neighbors is decisive even if the predicted coordinate pattern fails; output reduced words for x,w,z and the degrees of every literal maximal upward neighbor."
+  }
+]

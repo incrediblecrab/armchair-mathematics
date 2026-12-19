@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At k=5, m=11, δ=s+3, the 48-edge complement case can be excluded analytically, leaving only 47 edges. Compare an omitted set O for repair g with another omitted set O′. Write Y=O′∖O, j=|Y|, R=F−O−g, and t=49−e(F). For every Z⊆Y, (7−j)|Z|≤Σ_{z∈Z}d_R(z)+t+1: each z has at most j neighbors in O∖O′, its degree deficit and its edges to O∩O′ are charged to the slack of O′, and counting both endpoints of g costs an internal edge of O′. At t=1, at most three newcomers lie on the path: any four path vertices span at least two edges of R. If i newcomers are off the path, the inequality gives (7−j)i≤2. Starting with j≤6 and using j≤3+i forces i=0. For j=1,2,3 the largest possible path-degree sums are 3,6,8, respectively, all too small for the inequality. Thus every repair would omit the same O, impossible when repairing an edge incident to O.",
+  "hypothesis": {
+    "idea": "Exclude the last δ=s+3 case, e(F)=47, by requiring compatible omitted sets across repairs rather than generating hosts from a single repair.",
+    "why": "At slack t=2 the same inequality already forbids j=2 and j=3. A one-vertex swap requires the newcomer to be an endpoint of g of degree three in R; reversing the comparison imposes the same condition on the outgoing vertex for the second repair. Every edge incident to O therefore needs either this specific swap or at least four replacements.",
+    "compute": "For 4≤s≤26, anchor one repair (g,O,R) up to symmetry and enforce the overlap constraints first on repairs incident to O. Test surviving complements for exact target-freeness and every individual repair. A passing F gives an explicit counterexample with e(G)=C(s,2)+11s+8 against the conjectured C(s,2)+11s+9; retain its edge list and a clique and ordered path for each repair."
+  }
+}

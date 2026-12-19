@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample: none of the 7,364 admissible labeled completions is 6-extendable.** The exact search covered all 8,192 parameter choices before degree filtering, leaving 480 symmetry representatives, all with \(\delta(G)=14\). Counting all \(\binom{24}{12}=2,704,156\) possible residual sets gave **10 to 472** sets per graph with \(P(S)=0<P(S^c)\). The nine planted \(A\)–\(C\) edges passed their local deletion test: \(P(S)=P(S-\{a,c\})=45\), with \(P(S^c)\) ranging from 180 to 1,965. But the undeleted graphs already fail extendability.
+
+**One obstruction rules out even completions without the cyclic symmetry.** Fix any \(b\in B_6\) and take \(S=A\cup D_4\cup(B_6\setminus\{b\})\). Then \(G[S]=K_7\sqcup K_5\), so \(P(S)=0\). In \(S^c\), the vertex \(b\) has at least three neighbors in \(D\setminus D_4\): four of its six permitted \(B\)–\(D\) nonneighbors in \(G\) are already in \(D_4\). Match \(b\) to any one of those neighbors. The remaining vertices split into cliques of orders 4 and 6, giving \(3\cdot15=45\) perfect matchings per choice. Thus \(P(S^c)\ge135\), and the search attained 135. A 6-matching covering \(S^c\) therefore cannot extend.
+
+The planted family is ruled out; this does not settle the conjecture outside it.

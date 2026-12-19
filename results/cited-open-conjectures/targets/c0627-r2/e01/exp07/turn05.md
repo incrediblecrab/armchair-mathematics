@@ -1,0 +1,6 @@
+REPORT:
+The signed \(K_{3,4}\) family cannot give a counterexample. For every dyadic \(q\ge8\), every allocation of the 19 multiplicities below \(q\) totaling \(14q-7\) has \(N_{7q}(S)>0\). This rules out the hypothesis, not a counterexample on another support.
+
+The exact circulation test reduced 1,728 integral-length carry vectors to 282 sufficient carries in 18 symmetry classes. For all 282 to fail, each would need a violated cut. Rational combinations of cut and capacity bounds ruled out simultaneous violations: each combination bounded the total length by \(Aq-B\), with \(A\le14\) and \(8A-B<105\), hence \(Aq-B<14q-7\) throughout \(q\ge8\). The resulting 165,986-clause formula requiring all carries to fail was verified unsatisfiable in 895 checked proof steps.
+
+At both \(q=8\) and \(q=16\), the minimum and maximum numbers of feasible carries at capacity-polytope vertices were 36 and 232. For a minimum example at \(q=8\), take all seven basis multiplicities equal to 7 and edge rows \((0,0,7,7),(0,0,7,7),(7,7,7,7)\). Select basis counts \((7,7,2,7,0,7,2)\) and edge rows \((0,0,7,0),(0,0,0,7),(7,0,0,3)\). These are exactly 56 terms with integer sum \(-8(e_3+e_7)\), hence zero in \(C_8^7\).

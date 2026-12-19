@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The certificates give min(S₁,S₂) ≤ (S₁+S₂)/2 ≤ S_C(n,2) for every even n ≥ 4, and deleting one coordinate extends the bound to every odd successor. Copying the majority bit attains equality for both receivers. Thus no strict qubit counterexample exists; the paper’s question for d ≥ 3 is unaffected.","hypothesis":null}

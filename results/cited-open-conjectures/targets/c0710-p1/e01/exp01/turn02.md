@@ -1,0 +1,7 @@
+REPORT:
+
+**Exact ties occur at arbitrarily large lengths, but no primitive step-24 progression beats the benchmark.** For every \(6\le N\le375250\), exact integer-square tests gave \(Q(N;24,1)-Q(N;24,25)\in\{0,1\}\). There were 997 ties, from \((N,\mathrm{count})=(7,4)\) through \((375250,1000)\).
+
+The certificate holds for all \(N\): shifting the window one term right removes \(1^2\) and adds \(24N+1\). Thus the deficit is zero exactly when \(24N+1\) is a square, and one otherwise. Let \(s_j=3j-1-(j\bmod 2)\), the \(j\)-th positive integer coprime to 6, and \(H(j)=(s_j^2-1)/24\). At \(N=H(k+1)\), the benchmark roots are exactly \(s_1,\ldots,s_k\), while the shifted roots are exactly \(s_2,\ldots,s_{k+1}\). For example, at \(k=12,\ N=57\), the shift exchanges \(1^2\) for \(37^2=1369\); both counts are 12.
+
+Nor can a different translate produce a strict win. Every square coprime to 24 is \(1\bmod24\), so the first root of any nonempty primitive step-24 window is \(1+6j\) or \(5+6j\), with \(j\ge0\). For \(k\) consecutive roots starting at 1, the span in progression indices is \(H(k)\). Starting at 5 adds \(t-1\) for \(k=2t\), or \(2t\) for \(k=2t+1\), both nonnegative. Moving both endpoint roots \(u,v\) forward by 6 adds \((v-u)/2\) to the span. Hence any such window containing \(k\) squares needs at least \(H(k)+1\) terms, exactly what the benchmark needs. **This rules out the proposed route to a counterexample; it does not settle other steps.**

@@ -1,0 +1,11 @@
+REPORT:
+
+No counterexample. The exact orbit search attained \(p+2\) directions but never fewer. In fact, Lemma 7.3 of the supplied paper implies that **every nonplanar \(p\)-point set determines at least \(p+2\) directions**, one more than conjectured.
+
+**Exact computation.** For every prime \(5\le p\le61\), the sweep covered all admissible \(k\) and all \(\theta\) of projective order \(n\ge k\): 1,963,524 parameter classes modulo \(H\), reduced to 327,258 representatives by Frobenius and inversion. Each minimum was checked by normalizing the actual pairwise differences. For the proposed \((p,k,n)=(37,6,7)\) test, the complete distribution over the 36 classes was \(D=94\) in 12 cases, \(D=95\) in 6, and \(D=96\) in 18. One minimizer is \(\theta=15+7T+T^2\) in \(\mathbb F_{37}[T]/(T^3-T-2)\), with \(H=\{h:h^6=1\}\).
+
+**Sharp family.** For \(k=3\), use \(1,\theta,\theta^2\) as the coordinate basis. The three axes contribute three radial directions. Each pair of axes contributes exactly \(|H|\) additional directions, represented by \(e_i-h e_j\) for \(h\in H\); different pairs have different coordinate supports. Thus \(D=3+3|H|=p+2\) exactly. At \(p=7\) this is simply \(\{0,\pm e_1,\pm e_2,\pm e_3\}\), with nine directions.
+
+**Why the search cannot succeed at larger primes.** Translate any nonplanar \(p\)-point set \(A\) to contain zero. Let \(F=M_{A,r}\) be its first nonzero moment; Lemma 7.2 gives \(1\le r\le p-2\). Choose one vector \(v_L\) per determined direction and put \(G(X)=\prod_L(v_L\cdot X)\), of degree \(D\). Whenever \(G(u)\ne0\), the \(p\) values \(a\cdot u\) are distinct, so \(F(u)=\sum_{t\in\mathbb F_p}t^r=0\). Thus \(FG\) is a nonzero polynomial vanishing on \(\mathrm{PG}(2,p)\).
+
+By (7.17), \(FG=\det(X^{[p]},X,U)\) with \(U\) homogeneous of degree \(e=r+D-p-1\ge0\). For each \(L\), substitute \(X=Ys+Zt\), where \(s,t\) form an \(\mathbb F_p\)-basis of \(v_L^\perp\). The determinant becomes \((Y^pZ-YZ^p)\det(s,t,U(Ys+Zt))=0\) identically, since \(v_L\cdot X\) divides \(G\). Hence \(v_L\cdot X\mid v_L\cdot U\) for every determined direction. If \(D\le p+1\), then \(e\le r\), so Lemma 7.3 forces \(U=qX\). That makes the determinant zero, contradicting \(FG\ne0\). Therefore \(D\ge p+2\).

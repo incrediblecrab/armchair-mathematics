@@ -1,0 +1,1 @@
+{"id":"arXiv:2007.13021","confidence":"high","why":"Ashleigh Adams and Victor Reiner first posed the graded Tor comparison as Conjecture 6.1; Equation (14) is a later restatement in terms of dimensions."}

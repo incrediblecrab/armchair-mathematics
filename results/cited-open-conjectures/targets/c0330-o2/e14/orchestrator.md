@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No certified counterexample was found. For every s ≥ 4, the reported lower bounds match the conjectured value at k = 5 for 8 ≤ n−s ≤ 15, at k = 6 for 10 ≤ n−s ≤ 16, and at k = 7 for n−s = 14. These exact results favor the conjecture, but the general lower bound remains open.","hypothesis":null}

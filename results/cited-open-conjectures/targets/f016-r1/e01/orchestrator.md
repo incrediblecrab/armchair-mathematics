@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Split the first round between a possible proof for all abelian groups and two exact counterexample searches. The prism calculation identifies which character values can introduce negative multiplicities; outside the prism, a nonabelian group of exponent 3 gives a small denominator without reducing to a cyclic action.",
+  "hypothesis": {
+    "idea": "Test three hypotheses: abelian actions always give effectiveness; a dihedral prism can retain a negative multiplicity after convolution; or a non-prism orbit polytope for the order-27 Heisenberg group fails at N=3.",
+    "why": "For abelian G, the degree-one toric sections have an eigenbasis. The Nth powers of its members are invariant when exp(G) divides N and have no common zero. For the prism, putting q=t^(1/N) and writing l for the cycle lengths of g, the exact character is R_g(q)[1+(d-1)q^N+sum_{s=1}^{N-1} #Fix(g^s)q^s], where R_g(q)=prod_l(1-q^(Nl))/(1-q^l). The class function #Fix(g²) can have a negative irreducible multiplicity for the dihedral group of order 8, but that alone is not a certificate.",
+    "compute": "1. Use the basepoint-free invariant sections and Bertini on each torus orbit to obtain a nondegenerate section; check that its logarithmic derivatives form an equivariant regular sequence of degree N in the original Ehrhart ring, yielding exactly the requested numerator. 2. At N=4, test the dihedral group's square-vertex and regular permutation actions, then disjoint unions of these actions, taking character inner products only after multiplying by R_g. 3. Let UT_3(F_3) act on the nine cosets of <I+E12>. For each orbit representative of a three-element subset S, take P=conv{g·1_S}, with affine lattice aff(P) intersect Z^9. Compute the fixed-point Ehrhart series by conjugacy class at N=3 and independently verify any negative coefficient by direct fixed-point counts and determinant convolution."
+  }
+}

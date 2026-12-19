@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. The identity holds exactly for n=1 and for k=0, and all 709 direct coefficient comparisons agreed. Yao states the same identity and identifies §6 as its proof. That proof was not independently verified here, but the evidence favors the conjecture and singles out no boundary or degree likely to fail.","hypothesis":null}

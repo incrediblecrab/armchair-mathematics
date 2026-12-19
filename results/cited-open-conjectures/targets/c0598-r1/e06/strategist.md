@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search for a P₈-free graph with six independent centers whose closed neighborhoods partition the vertices. Five cops can guard five cells, but entering the sixth means vacating another.",
+    "why": "This gives an exact early rejection test: with 6−j cops fixed on centers, some component of the remaining j cells must resist j−1 mobile cops. Thus every two-cell union must resist one cop, every three-cell union must resist two, and so on. Unlike a domination test, this tests pursuit directly.",
+    "compute": "Give each center six private leaves labeled 1–6. Between distinct cells join leaves i,j iff B[i,j]=1 for a symmetric Boolean matrix B. Within each cell use either no leaf edges or the off-diagonal complement of B. Enumerate the 156 unlabeled simple graphs for the off-diagonal part and all 64 diagonals. Screen globally for induced P₈, then test j=2 through 6 in order. Cell permutations make one j-cell union representative; quotient game states by permuting cops and robber together under those cell symmetries.",
+    "progress_signal": "A P₈-free template passing j=4 gives an explicit four-cop subgraph worth retaining. A counterexample requires the matrix, the within-cell rule, connectedness, and a nonempty robber fixed-point row for every initial five-cop multiset at j=6, with passes allowed."
+  },
+  {
+    "idea": "Delete points from the symplectic generalized quadrangle W(3,7) to destroy induced P₈s while preserving a geometric certificate against five cops.",
+    "why": "Require each retained point r to lie on six lines each containing at least six retained points. After a safe start at r, no cop can move onto r. Five destinations therefore miss one of those six lines entirely. Each off-line cop sees at most one point on it, leaving a safe reply adjacent or equal to r. The same argument from any unoccupied r supplies a safe initial vertex for every placement.",
+    "compute": "Use the 400 projective points of F₇⁴, represented by x in F_(7⁴)* modulo F₇*. For primitive a, distinct points x,y are adjacent iff Tr_(7⁴/7)(a²⁵xy⁴⁹)=0; lines are the totally isotropic projective lines. Multiplication by a⁴⁸ partitions the points into 16 orbits of size 25. Enumerate the 65,535 nonempty orbit masks, discard those failing the six-line test, and search the remaining induced graphs for P₈. Cache each witnessed path's orbit mask to reject every superset.",
+    "progress_signal": "Return either a path witness covering each line-rich mask or an explicit mask and connected component with zero induced P₈s. In the latter case the six retained line lists at each vertex certify that the entire safe set is already a five-cop robber fixed point."
+  },
+  {
+    "idea": "Test whether a union of intersection relations on equal-sized sets can forbid P₈ while leaving every safe robber position viable against five cops.",
+    "why": "Changing which intersection sizes give edges adds chords without planting a dominating subgraph. Ground-set symmetry makes an exact evasion test possible at one robber vertex even when enumerating five-cop placements would be prohibitive.",
+    "compute": "Take all a-subsets of [n], with a=4 or 5 and n=2a, 2a+1, or 2a+2. Join distinct X,Y iff |X∩Y| belongs to T; there are 144 parameter triples including empty relations. Reject disconnected graphs. Search for P₈ by extending induced prefixes, grouping ground elements by their membership pattern in the prefix. For a P₈-free survivor, rule out a dominating five-set. Fix r and put A=N[V−N[r]]. Test by exact set cover whether five closed neighborhoods centered in A cover N[r]. These are precisely the eligible cop destinations from placements safe for r: each destination can independently choose a predecessor outside N[r], since repeated positions are legal.",
+    "progress_signal": "A triple (n,a,T), zero global P₈s, and infeasibility of both five-set covers certify a counterexample. A feasible local cover rules out only the proposed full-safe-set invariant, not evasion on a smaller fixed point."
+  }
+]

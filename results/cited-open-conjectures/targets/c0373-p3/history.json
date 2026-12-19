@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "deepen",
+  "reason": "An exact row search can both find a counterexample and certify that smaller rows will never fail, without choosing an arbitrary iteration cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 2
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "The certificate depths have a quantitative explanation that favors the conjecture. The bulk approximation A_k=(n!)\u00b2/((k!)\u00b2(n\u2212k)!) gives log(A_k\u00b2/(A_{k\u22121}A_{k+1}))\u22482/k+1/(n\u2212k), minimized at k/n=\u221a2/(1+\u221a2). If L approximately doubles this curvature, depth j should certify up to n\u2248(1+\u221a2)\u00b2\u00b72^j/log((3+\u221a5)/2)\u22486.06\u00b72^j. That predicts 97 and 194 at depths 4 and 5, just as observed. The distinct regime worth testing for a sign change is the LIS fluctuation window, not just the next certificate threshold.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The smallest ratio identifies the last site to be protected, but not necessarily the site most likely to fail. Measure where one application of L gives the least growth in the ratio gap. This tests the uncontrolled intermediate range without assuming the upper-tail minimizer is decisive.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The evidence through n=800 favors the conjecture. Rather than extend the cutoff, test the last 32 sites for every n\u2265801 at once: their counts and finite L-iterates are exact polynomials in n.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the large-n tests near k=0.586n do not cover the upper-tail scale k=c\u221an. There is a way to test this regime without computing full rows: bound each LIS count by an exact one-point probability with a combinatorial error bound.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The weakest observed gap growth occurs near the LIS fluctuation scale, not in the upper-tail windows tested last round. In that regime there is a way to test all iteration depths rather than extend a finite grid scan.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. One concrete failure mechanism the continuum bound does not exclude is amplification of an alternating error between adjacent integer sites. Test that mechanism on actual LIS counts beyond n=800.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 8,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors Conjecture 1.2. Exact certificates rule out counterexamples at every iteration depth for all n\u2264800. The larger-n window tests found growth below 2, but no negative iterate: slower growth is not a counterexample. No explicit counterexample was found, and the general conjecture remains open.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 9,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors Conjecture 1.2. Exact whole-row certificates rule out a negative iterate at every depth for every n\u2264800. The larger-n tests found slower ratio growth, but no negative entry. No explicit counterexample was found, and the general conjecture remains open.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 10,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors Conjecture 1.2. Exact whole-row certificates rule out a negative entry at every iteration depth for every n\u2264800. The larger-n windows tested also stayed positive: growth below 2 refutes a proposed growth bound, not log-concavity. No explicit counterexample was found, and the general conjecture remains open.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 11,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample was found. For every n\u2264800, exact checks show that all entries stay nonnegative until the whole row reaches a condition that guarantees nonnegativity at every later depth. The selected larger-n windows also stayed positive: ratio growth below 2 is not a negative iterate. The evidence favors Conjecture 1.2 but does not prove it for all n.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 12,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample was found. Exact whole-row certificates rule out a negative iterate at every depth for every n from 1 through 800. The larger-n tests covered only selected sites and depths; they found ratio growth below 2, but no negative entry. The evidence favors Conjecture 1.2 without proving it for all n.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 13,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample was found. Exact whole-row certificates rule out a negative iterate at every depth for every n from 1 through 800. For larger n, the tested sites and depths stayed positive; ratio growth below 2 does not imply a negative iterate. The evidence favors Conjecture 1.2 but does not prove it.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. For every n from 1 through 800, the exact whole-row certificates establish nonnegativity at every iteration depth. For larger n, some tested ratios grew by less than a factor of two in their gap above 1, but none fell below 1. The evidence favors Conjecture 1.2 without proving it for all n."
+ }
+]

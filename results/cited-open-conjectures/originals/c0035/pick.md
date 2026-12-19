@@ -1,0 +1,1 @@
+{"id":"arXiv:math/0501446","confidence":"high","why":"De Loera and McAllister [DM06] first posed the positivity conjecture for all classical types; the earlier conjecture of King, Tollu, and Toumazet covered only type A."}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At the conjectured ratio, a private path of length 2k+1 can connect any two endpoint color sets. Thus gluing copies of H_k cannot produce a violation if their long paths stay private and their remaining edges are bipartite. Search instead for shorter paths whose endpoint constraints are individually feasible but jointly inconsistent.",
+  "hypothesis": {
+    "idea": "A subdivision of the pentagonal bipyramid may force incompatible color distributions on its five rim vertices through the two hubs. Start with k=2, then k=3; allow asymmetric lengths on both rim edges and spokes.",
+    "why": "There is an exact test on just seven terminals. For a uniformly sampled color, let X_v indicate membership in the color set at v, so P(X_v=1)=k/(2k+1). A path of length L requires P(X_u≠X_v)≤L/(2k+1) for even L, or P(X_u=X_v)≤L/(2k+1) for odd L. These bounds are sufficient too: every two steps can replace one unit of a k-unit endpoint set in a palette of size 2k+1. A common rational distribution on the 128 terminal patterns therefore decides feasibility for all private paths simultaneously.",
+    "compute": "Search lengths 1 through 2k+2, requiring every core cycle of odd total length to have length at least 2k+3. Avoid sampling length vectors: for each edge-parity pattern up to symmetry, jointly optimize the integer lengths and a separating inequality for the 128-pattern LP. Normalize nonnegative path multipliers to sum to one; discrete length choices then allow exact linearization of length times multiplier. For any positive separation, expand the graph, list its lengths and shortest odd cycle, and recover integer vertex weights w. Report a counterexample only after independently computing the exact maximum independent-set weight and verifying k·w(V)>(2k+1)·α_w."
+  }
+}

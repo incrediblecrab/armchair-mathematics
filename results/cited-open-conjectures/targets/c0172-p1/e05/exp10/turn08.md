@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample. Every ring in the specified F family closes with equal poles and also with unequal poles, for every \(n\ge3\).** At \(n=3,5,7\), the exact counts were 1,114,112; 19,430,113,280; and 338,550,579,003,392 marked, ordered specifications, respectively. Neither pole branch was empty for any specification, even with every tip restricted to colors \(\{2,3\}\) at those three lengths.
+
+With \(p=0\), the only pairs of closing-tip masks for \(q=0\) and \(q=1\) were \((14,12),(14,13),(14,14),(15,15)\), where bit \(c\) denotes color \(c\) at the initial tip. The transfer tested each shared tip after combining its two incident neighborhood masks and accumulated both pole masks around the ring. The unrestricted transfer reached **the same set of 27 states at lengths 2 and 3**. Since appending a cell uses the same transition at every length, the all-length conclusion is exact. The odd-cycle obstruction fails because, with unequal poles, one fully filled F can either keep or switch the tip color. Both its tips pass locally, and the marked F can satisfy both poles.
+
+**The punctured-icosahedron variant also closed in both branches:** all 8,192 vertex-puncture and 36,864 edge-puncture specifications passed. Across the 11 seam-disjoint punctures tested, every one of the 256 labeled seam colorings extended while satisfying *every* icosahedral-cell vertex locally. After intersecting the open four-corner relation with the parity filter, the exact numbers of surviving ordered tip pairs were \((9,2)\) for either length-two orientation and for length three with \(p,q\) as path poles; the reversed length-three orientation gave \((3,4)\). Each pair lists equal poles first.
+
+This rules out the proposed obstruction, not counterexamples to Conjecture 1.4 in other families.

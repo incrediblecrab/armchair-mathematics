@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target the case where an induced P5 misses exactly two vertices a,b. Earlier exclusions force them to be nonadjacent. No outside vertex can see just one endpoint of the path and nothing else on it: that would extend it to a P6. Thus either some vertex sees exactly the two endpoints, completing an induced C6, or the middle three path vertices dominate everything except a,b. In the latter case, adding one neighbor of each gives a connected dominating set of size at most five, already excluded.",
+  "hypothesis": {
+    "idea": "Three cops suffice on a connected P6-free graph with an induced C6 that misses exactly two nonadjacent vertices.",
+    "why": "Any four consecutive cycle vertices dominate the cycle and everyone touching it: a vertex seeing only vertices of the omitted adjacent pair would extend a five-vertex arc to a P6. So if the cycle constructed above misses at most one vertex, or a,b have a common neighbor, connected domination is at most five. In the remaining case N(a) and N(b) are disjoint, and every neighbor x of either must meet every consecutive cycle triple. Otherwise a run of three unseen cycle vertices immediately following a seen vertex gives an induced P6 starting a–x or b–x.",
+    "compute": "Pin the cycle, a,b, and one neighbor of each. Enumerate the two neighbors’ cycle traces and mutual adjacency up to cycle symmetry and swapping a,b. Every further vertex must see the cycle and at most one of a,b. Branch on witnesses missed by candidate connected dominating sets of size five; then test three-cop openings with a robber-favoring abstraction that allows every unexcluded reply. An abstract evasion is only a construction lead: require an explicit finite realization, zero induced P6, and an unrestricted three-cop evasion fixed point covering every opening."
+  }
+}

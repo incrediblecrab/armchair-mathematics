@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (8,4), a maximum-blue-degree vertex gives an exhaustive search independent of the K_24 seed and its reported radius-26 exclusion. There are only 1,287 possible neighborhood type words before testing any red paths.",
+  "hypothesis": {
+    "idea": "Search for an avoiding K_24 by fixing the neighborhood of a maximum-blue-degree vertex v, rather than fixing most of the coloring.",
+    "why": "The peel bound gives at least 153 blue edges, so d=deg_blue(v)≥13. Read its blue neighbors in circular order starting just after v. No neighbor can have both an earlier and a later blue neighbor within this list: those three vertices and v would form a blue perimeter. Thus label the neighbors U or W so every internal blue edge goes from an earlier U to a later W. Both types are red cliques, so each has size at most seven and d≤14. At every split of the word, the W's in the prefix and U's in the suffix also form a red clique, so their total is at most seven. By the ballot count this leaves 429 words for each possible pair of type sizes: (7,7), (7,6), and (6,7).",
+    "compute": "Enumerate those words and all d+1 positions of the natural-order cut on the circular list consisting of v and its neighbors. Discard a branch if its forced red edges already contain either P_8 traversal. For each survivor, use SAT to interleave the remaining 23−d vertices, all red-adjacent to v, preserving the chosen linear order. Leave earlier-U/later-W edges free; fixing them blue could lose completions. Impose maximum blue degree d and both exact forbidden-pattern tests. For any model, output the edge list and independently count both red traversals on all 735,471 eight-sets and blue perimeters on all 10,626 four-sets. Treat a timeout as unresolved, not as an exclusion."
+  }
+}

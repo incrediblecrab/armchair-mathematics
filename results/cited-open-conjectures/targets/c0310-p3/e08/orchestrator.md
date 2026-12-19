@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. Exact monomial coefficients and the Schur reduction exclude every minor with 2 ≤ r ≤ 5 and max(I) + max(J) ≤ r + 15. Higher-rank searches also found no negative monomial coefficient. The evidence favors the statement, but does not prove it for all minors.","hypothesis":null}

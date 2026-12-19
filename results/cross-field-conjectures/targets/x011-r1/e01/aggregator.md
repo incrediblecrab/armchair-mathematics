@@ -1,0 +1,26 @@
+[
+  {
+    "idea": "Optimize the channel exactly with an 8×8 matrix pencil. Start at n=4, where the preparation and decoder templates lose no strict witness.",
+    "why": "This removes the entire channel search without assuming identical receivers. It also distinguishes a failed channel choice from a preparation–decoder template that no channel can rescue.",
+    "compute": "Use block sizes (m,1,1,1), n=m+3. Let k_g be block sign sums, r the input Bloch vector, d_g=E[k_g r], and O_ig the unit-axis observable for Bob i in block g. Form H_i=Σ_g(d_g·σ)ᵀ⊗O_ig, with O_ig acting only on output i. Set β_n=2n(S_C−1/2)=n·2^(1−n)·binom(n−1,floor((n−1)/2)). Test by principal-minor signs whether any t∈[0,1] makes β_n I−tH_1−(1−t)H_2 positive semidefinite. At m=1 all 16 preparations are free. For larger odd m, fix r=sign(k_0)e_z outside |k_0|≤3: dividing by p=Pr(k_0=1) gives β_n/p=m+2 and Pr(k_0=3)/p=(m−1)/(m+3), allowing exact elimination over m for a fixed central template.",
+    "progress_signal": "No feasible t is a strict hit. Convexity of the joint numerical range gives a vector w with both w†H_iw>β_n w†w. Set ŵ=Y^⊗3 conj(w) and J=(ww†+ŵŵ†)/(w†w). The Gram sum is positive, spin flip makes its reference marginal I, and S_i=1/2+w†H_iw/(2n w†w). A feasible t excludes only the tested template; at n=4 equality at 11/16 is not a hit."
+  },
+  {
+    "idea": "Optimize both receivers’ readouts separately using four Helstrom norms per receiver.",
+    "why": "This is the cheapest asymmetric test for a fixed channel and encoding: there are no decoder angles or tradeoff parameter to search. Real even-parity seeds w=a|000⟩+b|011⟩+c|101⟩+d|110⟩ in J(w) merge the asymmetric Pauli-cloner constructions into one small parameter family.",
+    "compute": "For marginal Bloch matrices T_i and d_g=E[k_g r], choose each decoder axis along T_i d_g, using e_z when it vanishes. The effects (I±u·σ)/2 are projectors and Eq. (61) gives S_i=1/2+Σ_g‖T_i d_g‖/(2n). For general four-block encodings r=normalize(Σ_g k_g a_g), use binomial weights and r=0 at zero. For the majority-margin template above, only |k_0|≤3 needs enumeration: the tail adds E[|k_0|; |k_0|>3]e_z to d_0 and zero to the other d_g.",
+    "progress_signal": "Both norm sums must exceed β_n. For a fixed algebraic margin template and channel, divide by the central binomial mass p=2^(−m)binom(m,floor(m/2)). The threshold β_n/p is m+2 for odd m and (m+3)(m+1)/(m+2) for even m. The two radical inequalities can then be isolated by parity for all integer m, rather than stopping at a numerical cutoff."
+  },
+  {
+    "idea": "Optimize all preparations for four independently tilted decoder pairs; use a flagless swap mixture as the cheap symmetric first pass.",
+    "why": "This tests whether even the best encoding can make a proposed channel and readouts work. It subsumes the conditional-flip isometries, coherent probes, and bulk-steered squares without imposing their encoding restrictions. Tilted readouts matter: the signed Pauli-frame exclusion concerns decoder directions, not Pauli-diagonal channels.",
+    "compute": "For four positive block sizes m_g, unit axes u_ig, and an algebraic channel J(w) or isometry V with J=|V⟩⟩⟨⟨V| and V†V=I, put g_i(k)=Σ_g k_g T_iᵀu_ig. The optimal smaller score is 1/2+min_{0≤t≤1} E‖t g_1+(1−t)g_2‖/(2n), by bilinear minimax over the input Bloch balls. The expectation has ∏_g(m_g+1) binomial terms. With identical readouts, averaging J with its output swap makes g_1=g_2, leaving one radical sum and no minimization. Otherwise use univariate algebraic minimization.",
+    "progress_signal": "Discard a parameter immediately if Σ_g m_g‖T_iᵀu_ig‖²≤β_n² for either receiver, by the second-moment bound. A strict hit requires the minimum itself to exceed β_n. Recover r along the minimizing weighted vector on each nonzero class; on zero classes choose ball vectors by the subgradient condition. Substitute those same preparations into both Eq. (61) scores."
+  },
+  {
+    "idea": "Use a finite Bloch codebook for an exact, low-arithmetic-cost scan of large blocks.",
+    "why": "The cube-majority proposals are one family; input-selected meridian squares are another codebook for the same calculation. Their advantage over unrestricted preparations is computational: they replace a growing sum of distinct radicals with absolute values or binomial interval sums.",
+    "compute": "Take equal marginal matrix T, common block axes u_g, and a finite algebraic set C of unit Bloch vectors. For v=TᵀΣ_g k_g u_g choose the first r∈C maximizing r·v. Both scores are 1/2+E[h_C(v)]/(2n), where h_C(v)=max_{r∈C}r·v. For cube vertices, h_C(v)=Σ_j|v_j|/√3; with commensurate vote weights, clear denominators and compute each coordinate distribution by integer Laurent-polynomial convolution. For three rotated squares there are at most twelve vertices: condition on the three smaller counts, find the exact crossings of the twelve affine functions of the remaining count, and sum binomial masses and first moments between crossings.",
+    "progress_signal": "An explicit codebook, channel, set of axes, and block tuple with E[h_C(v)]>β_n certifies both receivers at once. Failure excludes that codebook and parameter choice, not the unrestricted encoding. None of the supplied parameters establishes a strict crossing."
+  }
+]

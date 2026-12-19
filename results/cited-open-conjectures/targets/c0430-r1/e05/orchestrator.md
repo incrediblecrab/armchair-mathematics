@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The lower bound holds. Any counterexample could be padded to weight exactly 6t+2. The support lemma then leaves only two cases: the minority side of the bipartition has zero or one empty vertex. Invertibility of the biadjacency matrix over F₂ rules out both. This proves the lower bound 6t+3 without assuming it is attained.","hypothesis":null}

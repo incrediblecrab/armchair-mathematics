@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "Start at k = 5, where a counterexample needs only to defeat two cops. There is a useful exact filter: every vertex pair must have a common neighbor in the complement, since otherwise the pair dominates G and two cops win immediately.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The first unresolved target is a P\u2086-free graph requiring four cops. It must pass a stronger test than nondomination: for every vertex v, some component of G\u2212N[v] must defeat two cops. Otherwise one cop stays at v while two capture the robber in its component. In particular, every such residual component that defeats two cops must contain an induced P\u2085.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Search a family where every induced subgraph is provably P\u2086-free. This lets us delete vertices to frustrate three cops without reintroducing a forbidden path. The necessary condition that no triple dominates also gives strong constraints on which vertices can be deleted.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The rim search left arbitrary exterior edges untested. A game on rim-neighborhood types can test a capture strategy for every P\u2086-free graph with a dominating induced C\u2086, without bounding the graph order or assuming that vertices of the same type are twins.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Only 29 graphs remain in the existing A\u2085 search that could defeat three cops, and an induced P\u2086 starting at the identity would eliminate any one of them. The same path witnesses can prune a broader search without assuming conjugation symmetry.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Search induced subgraphs of the disjointness graph on triples. Deleting vertices can destroy induced P\u2086s, but a four-cop candidate must preserve a specific witness after every deletion: outside the closed neighborhoods of any two selected vertices there must be an induced C\u2084, C\u2085, or C\u2086. Otherwise two stationary cops guard those neighborhoods and a third wins in the robber\u2019s chordal component. This is stronger than testing for a dominating triple.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The nine-label search has a label-independent extension: an edge and its required residual cycle use at most 12 labels, however large the graph is. Testing whether these witnesses can coexist could exclude the entire unordered-triple family.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The ten-label search ruled out small completions, not larger ones containing the same seeds. For each of the 100 surviving edge\u2013cycle seeds, a finite game can test whether three cops on the seed win even when the robber uses arbitrarily many additional labels.",
+  "confirmed": false,
+  "sandbox_runs": 57
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The rim-only search failed for a specific reason: two exterior vertices dominated its apparent survivor. The trace method from epoch 8 can turn that failure into a search rule: when evasion requires an exterior vertex, add it as a legal cop position. This tests a structural case without restricting the graph to triple disjointness.",
+  "confirmed": false,
+  "sandbox_runs": 61
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The van \u2019t Hof\u2013Paulusma theorem gives an exhaustive next case: every connected P\u2086-free graph with at least two vertices has a dominating induced C\u2086 or a dominating complete bipartite subgraph. Epoch 9 closed the first case. The second has a forced seed of at most 14 vertices, regardless of graph order.",
+  "confirmed": false,
+  "sandbox_runs": 80
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The biclique search required a residual cycle for each guard pair. Evasion requires more: that cycle must lie in the component containing the actual robber reply. Opposite-shore guards can switch from any pair (a,b) to any pair (a\u2032,b\u2032) in one turn via a\u2192b\u2032 and b\u2192a\u2032, so these component requirements can be tested together.",
+  "confirmed": false,
+  "sandbox_runs": 99
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Vertex minimality strengthens the stationary-guard test: every component outside N[v] must defeat two mobile cops while v is guarded, not just the component of a winning robber start. This gives a necessary condition at each marked vertex of the remaining triangle\u2013biclique seeds.",
+  "confirmed": false,
+  "sandbox_runs": 117
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Both benchmarks have a dominating square, but the private-reply search excluded only a substitution subclass. There is a forced seed on at most nine vertices that tests this case without assuming anything about how the exterior graph was constructed.",
+  "confirmed": false,
+  "sandbox_runs": 136
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The three unresolved five-vertex territories all have a dominating K\u2084. The earlier dominating-paw exclusion forces a matching inside each such territory, giving a concrete way to test these cases without bounding the order of the graph.",
+  "confirmed": false,
+  "sandbox_runs": 143
+ }
+]

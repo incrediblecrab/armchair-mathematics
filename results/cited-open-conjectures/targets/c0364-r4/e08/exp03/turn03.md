@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample: the prescribed scale-three prefix never completes when the base Littlewood–Richardson coefficient is at most 3.** This rules out the hypothesis for all 1,296 choices of \((r_5,\ldots,r_8)\in\{1,\ldots,6\}^4\) and all 187,952 resulting clipped gap profiles, without needing the noncollinearity filter.
+
+The exact search removed the last four rows one at a time, enforcing column strictness and the lattice reading-word condition. It tested 452,790 tail/content combinations before varying the gaps. The content filter was exhaustive: starting from \((8,8,8)\), the last four rows add four horizontal strips to reach \(3\mu\), forcing \(\mu_3\ge3\), \(\mu_5\le2\), and \(\mu_8=0\).
+
+An independent forward enumeration for \(r_5,\ldots,r_8\in\{1,2\}\) found **7,706** shape/content pairs admitting the prefix. Their smallest base coefficient was **23**, attained at \(\lambda=(7,6,5,4,3,2,1,0)\), \(\mu=(3,3,3,3)\), \(\nu=(9,8,7,6,4,3,2,1)\). Exactly one tripled tableau there has the prescribed prefix. The obstruction is therefore not that the prefix cannot complete; it is that completion and base multiplicity three never coincide in the tested family. This is consistent with KTT, not a proof of it.

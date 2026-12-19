@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "A counterexample must have a nonintegral hive vertex. An integral hive polytope with exactly three lattice points is either a segment of lattice length two or a unimodular triangle in its affine lattice. Their dilation counts are exactly the two proposed formulas.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "A smallest-rank counterexample cannot lie on a proper Horn factorization facet: there the coefficient factors at every scale, and since 3 is prime, one factor is 1 and stays 1 by Fulton's theorem. This narrows the search without discarding a smallest-rank witness.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Reduce the search to finitely many boundary triples per face and rank. The key distinction is exact: a base-three fiber of dimension at least three fails by degree; one of dimension two fails if and only if it contains a relative-interior lattice point.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 4,
+  "action": "synth",
+  "reason": "Target the unexamined rank-six fibers of dimensions 6\u201310. A four-tableau boundary excludes every boundary above it by hive translation, even when it lies on a different face. This lets the lower-rank and lower-dimensional results prune the search without a partition-size cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 60
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The last unresolved rank-seven midpoint class only needs a test for dimension at least three. A one-sided direction off the base edge is not enough: in dimension two all three base hives still lie on that edge, so reciprocity forces the quadratic law.",
+  "confirmed": false,
+  "sandbox_runs": 67
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Scale 15 is a complete test for the unresolved noncollinear rank-seven case: a counterexample exists in this class if and only if one has at least 137 hives at scale 15. This removes the need to guess a fractional vertex denominator or bound the partition sizes.",
+  "confirmed": false,
+  "sandbox_runs": 79
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Rank eight can be searched without enumerating triangles or counting 254 hives at scale 21. A single integral hive can witness either failure mode, including the unresolved one-sided growth in the collinear case.",
+  "confirmed": false,
+  "sandbox_runs": 98
+ },
+ {
+  "epoch": 8,
+  "action": "synth",
+  "reason": "Conjugating all three partitions preserves the base coefficient but can change the stretching law: the rank-three triple ((4,2),(4,2),(6,4,2)) has doubled count 5, while its conjugate has 6. Conjugation turns the logged Pieri families into base-three candidates of unbounded rank, with only eight maximal supports to test for excess over the triangular law.",
+  "confirmed": false,
+  "sandbox_runs": 137
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The eight maximal conjugate supports can be tested without a multiplicity cutoff. For each support let b be its seed and g the sum of its generators. It suffices to test the diagonal b+t g: at every stretch M, conjugating back repeats each original row M times, so hive translation bounds every off-diagonal count by a diagonal count.",
+  "confirmed": false,
+  "sandbox_runs": 148
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Target the 15,996 unresolved rank-eight indicator records. For a fixed planted triangle, one rational hive outside it suffices; there is no need to enumerate 254 hives at scale 21. Each failed candidate can also exclude infinitely many possible boundaries.",
+  "confirmed": false,
+  "sandbox_runs": 154
+ },
+ {
+  "epoch": 11,
+  "action": "synth",
+  "reason": "Search for a marked hive rather than a planted triangle. This avoids reconstructing the 15,996 missing records and gives an exact rank-eight test that also covers one-sided growth from collinear base hives.",
+  "confirmed": false,
+  "sandbox_runs": 213
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The 21,114,312 matched sums have a common feature stronger than their base count: their entire horizontal stretching law is linear. That may settle all their conjugates at once, without searching individually for nonsplitting hives.",
+  "confirmed": false,
+  "sandbox_runs": 214
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but only one rank-eight dimension-three flag family has a reported cutoff-free exclusion. Dimension three is a sharp target: once verified, a base count of three guarantees an explicit failure at scale 2, 3, or 4.",
+  "confirmed": false,
+  "sandbox_runs": 219
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "The evidence favors the conjecture. The reported exclusions cover all ranks through seven and several unbounded rank-eight families. The rank-eight nonsplitting example has base coefficient four, not three. No coefficient-three triple has an exact certificate of failure, and the remaining rank-eight cases prevent a general conclusion."
+ }
+]

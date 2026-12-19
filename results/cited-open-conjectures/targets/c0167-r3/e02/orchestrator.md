@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "The proposed shortcut R<k is impossible for any graph containing an induced 2K_k. Interlacing gives λ₂≥k−1 and at least 2(k−1) eigenvalues ≤−1, so 2m≥λ₁²+k²−1. If R<k, then m<kλ₁ by the R≥m/λ₁ bound, forcing (λ₁−k)²<1. Thus fewer than 2k edges lie outside the two cliques, and every auxiliary vertex has degree D<2k. Put s=k−1. At a core vertex of degree d, the loss from the original clique-edge sum is at most 1−√(s/d), summed over core vertices, by 1−ab≤(1−a)+(1−b). Its d−s auxiliary edges repay that loss: each contributes at least 1/[√d(√d+√s)], since D<2k≤4s. Hence R≥k after all. A counterexample in this regime must exploit λ₂ strictly above the interlacing floor.",
+  "hypothesis": {
+    "idea": "Test two K_k cores with two mirrored pairs of auxiliary vertices. Give each pair unequal access to the two cores so that an eigenvector taking opposite signs on the cores can extend onto the auxiliaries and raise λ₂ above k−1.",
+    "why": "The relevant comparison is now the eigenvalue gain λ₂−(k−1) versus the unavoidable cost R−k. Reflection symmetry lets us compute the gain in a small matrix even for very large k, rather than subtracting nearly coincident numerical eigenvalues.",
+    "compute": "Split each core into cells of sizes k−a−b, a, b. Give each cell an arbitrary neighborhood among the four auxiliaries, reflect the incidences on the other core, and allow all reflection-invariant edges among auxiliaries. Keep connected graphs. Sweep small k first, then powers of two with a,b fixed or proportional to k. Compute R from edge counts between degree cells. For a strict candidate, certify a rational t with R−1<t by radical bounds and an eigenvalue >t in the antisymmetric quotient by exact inertia. The symmetric Perron eigenvalue is larger, so this certifies λ₂>R−1."
+  }
+}

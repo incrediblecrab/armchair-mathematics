@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "The A10 obstruction was compensated in the full slice, but earlier power tests followed shifts by a single term. Interior coefficients of several compatible binomial powers give a different test: they realize independently adjustable positive weights on the terms providing that compensation.",
+  "hypothesis": {
+    "idea": "In the logged A10 seed, start with R = p_{1,4} p_{4,7}² p_{7,10} p_{1,10} p_{1,7}. The four flips Y_i = (p_{1,3}, p_{4,6}, p_{7,9}, p_{10,12}) are mutually compatible and compatible with R. They satisfy Y_i = (1+x_{d_i})/x_{f_i}, with d = (03,36,69,(9,12)) and f = (02,35,68,(9,11)). Test M_m = R times the product of Y_i^m over each nonempty subset of these flips, initially in direction j=09.",
+    "why": "Fix all exponents of R except j and the selected d_i. Let c(q,r) be the coefficients with j-exponent q and selected exponents r, and put P_q(t) = Σ_r c(q,r)t^r. After accounting for the monomial denominator of the flips, the corresponding coefficient of M_m at selected exponents k is A_q = Σ_r c(q,r)∏_i binom(m,k_i−r_i). For positive rational t_i, choose k_i = floor(m t_i/(1+t_i)). Then A_q/∏_i binom(m,k_i) tends to P_q(t). Thus a strict negative tilted determinant guarantees a failure at finite integer m, without mistaking a weighted specialization for a certificate.",
+    "compute": "Start with the off-direction exponents of the logged obstructed midpoint, then scan every projected slice of R. Search P_q²−P_{q−1}P_{q+1} for a negative value on the positive orthant, checking negative exposed coefficients first and then rational interior tilts. On a hit, double m until the exact binomial sums give A_q²<A_{q−1}A_{q+1}; report the flip subset, m, full exponent vector including denominator shifts, and the three integer coefficients. The cluster containing all factors supplies the comparison seed."
+  }
+}

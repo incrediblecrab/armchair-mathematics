@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample. The exact certificates exclude **all 40** nonmaximal, connected, non-join, false-twin-free, non-3-colorable \(K_4\)-free ten-cell cores with 28 edges as positive-support cores of a global maximizer with \(p=s^+/n^2\ge 4/9\). The enumeration covered all 926 isomorphism classes before those structural filters, so it includes the six reported survivors without needing their individual IDs.
+
+For **ID `12608878368396`**, the full lift generated 44 rational block cuts. At round 18, a nonnegative integer combination of signed constraints required its left-hand side to be at most \(-29{,}528{,}117{,}162\); its exact minimum over the coordinate box was \(-1{,}213{,}009{,}737\). That is a contradiction with margin **\(28{,}315{,}107{,}425\)**. Across all 40 cores, the certificate computations in turns 3–4 also gave exact upper bounds on \(\sum_{ij}U_{ij}\), where \(U\) represents \(ww^\top\). The weakest was \(88{,}724/100{,}000<1\), contradicting the required normalization \((\sum_i w_i)^2=1\).
+
+**The block condition is valid but was not needed on this frontier:** every final certificate assigned zero multiplier to every new block cut. No candidate weights remained for an integer blow-up test. Because the certificates use neighborhood rewiring, they exclude these cores as **global maximizers**; they do not prove a pointwise bound for every weighting of each core or settle (3) in general.

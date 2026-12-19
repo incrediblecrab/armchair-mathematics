@@ -1,0 +1,8 @@
+REPORT:
+**The planted forest is ruled out.** In every completion satisfying the required expansion, at least one of the three heavy cells at the column-centered three-leaf star has a \(13\times13\) residual with matching number **13**, not at most 12. This obstruction holds before choosing a mixed diagonal.
+
+Let \(c\) be the star center. A deficient residual at \((r,c)\) would give 14 independent residual vertices. Adding \(r,c\) yields a rectangle \(A_r\times B_r\) whose sole entry is \((r,c)\), with \(|A_r|+|B_r|=16\). Hence \(|N(A_r)|\le |A_r|+5\). For each leaf, the exact enumeration of row sets passing the necessary degree and planted-neighbor bounds gave counts **\((0,0,1,1,1,1)\)** at sizes 1 through 6. Every surviving set contained **both** row leaves of the separate column-centered three-vertex path. Thus there were zero disjoint small-shore pairs for each of the three leaf pairs.
+
+Yet two shores at \(c\) must be disjoint. Their union avoids the other five neighbors of \(c\), so has size at most 15. If their intersection were nonempty, expansion would apply to both union and intersection. Their neighborhood sizes would then sum to at least \(|A_i|+|A_j|+10\), but to at most \(|A_i|+|A_j|+9\): \(c\) belongs to both individual neighborhoods and not to the neighborhood of the intersection.
+
+All three shores avoid the four low neighbors of \(c\), so disjoint shores have total size at most 16. Each needs at least three rows. If two had size at least 7, the total would be at least \(7+7+3=17\). Thus two must be small, contradicting the zero disjoint-pair count. **No candidate reaches the deletion checks.** This excludes the specified \((5,20)\) construction, not the general \(k\ge3\) analogue.

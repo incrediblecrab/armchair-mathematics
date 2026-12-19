@@ -1,0 +1,12 @@
+REPORT:
+**No counterexample exists in the proposed family.** Every legal tetrahedral gluing with \(D'\) fixed and the other three pieces of order at most 11 admits eight independent sets covering each vertex exactly three times. Uniformly sampling one of them gives \(\chi_f(G)\le 8/3\). The bound is sharp within this family.
+
+The exact search covered 20,265 unordered port multisets on 2,384 hosts after pruning nonport leaves. Pruning loses no trace law: in an eight-set certificate, a restored leaf can take any three of the five colors absent from its neighbor. For the labeled slots, 25 inclusion-minimal trace polytopes sufficed: 18 with distinct ports, two for each of the three ways to repeat a pair, and one with all ports equal. Continuous dominance was checked separately rather than assumed from eight-sample laws: 150 marked pieces required an additional trace law with denominator 16.
+
+Of \(25^3=15{,}625\) labeled assignments, 249 created a triangle. The remaining 15,376 gave **7,762 inequivalent legal assignments** under the reflection fixing \(D'\) and its port 4. Every assignment passed the **joint** trace test at both endpoints of \(D'\)'s attainable overlap interval, \(\Pr(4,6\in I)\in[0,1/8]\). All 15,524 endpoint certificates were checked with integer counts on the six joining edges. Thus the other three pieces never narrow even this overlap interval.
+
+**Rebuildable equality example.** Use \(D'\) on vertices \(0,\ldots,6\) with paths \(0-4-1,\ 0-5-1,\ 0-2-3-1\) and edge \(5-6\). Take singleton blocks \(7\) and \(17\). The fourth block is the cycle \(8-9-\cdots-15-8\), with chords \(8-12,\ 11-15\) and pendant edge \(9-16\). The six joins are \(4-7,\ 6-16,\ 6-17,\ 7-16,\ 7-17,\ 10-17\). The graph is planar and triangle-free, has maximum degree 3, and has \(n=18,\ \alpha=8\).
+
+In vertex order \(0,\ldots,17\), an eight-set certificate is the bit-mask vector  
+`(56,88,67,164,7,7,56,56,133,88,35,140,50,69,168,82,7,196)`.  
+Each mask has three set bits, and adjacent masks have bitwise intersection zero. For the matching lower bound, give weight 1 to vertices \(8,\ldots,15\) and 0 elsewhere. The only independent four-sets of the bare octagon are its two alternating sets, and a chord destroys each. Thus \(\alpha_w=3\) and \(w(V)=8\), forcing \(\chi_f\ge8/3\). This gives **equality**, \(8\alpha_w=3w(V)=24\), not the strict inequality needed for a counterexample. The construction is exhausted; the general fractional conjecture is not.

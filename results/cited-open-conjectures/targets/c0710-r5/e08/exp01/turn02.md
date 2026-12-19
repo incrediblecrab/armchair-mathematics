@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample at \(N=57\). Every normalized \(q=PC>10^6\) with \(\gcd(P,C)=1\), \(C\le16P\), and at most eight square roots of \(1\bmod P\) has **at most eight hits** in any 57-term window. The benchmark has 12, at indices \(0,1,2,5,7,12,15,22,26,35,40,51\).
+
+The exact search covered 6,233 ordered gap pairs \((k,l-k)\) with \(k(l-k)\le896\) and 9,240 signed offset pairs \((i,j)\) per gap pair. Reducing \((kj-li)/(kl(l-k))\) to \(P/C\) and applying the factor conditions left 7,049,672 tuples. Of these, 1,843,566 gave integral \(y\), and 1,281,826 had \(\gcd(y,q)=1\). Across all 15,613,184 containing-window incidences, **15,583,322 had three hits, 29,802 had four, and 60 had five**. None had six. One five-hit example is \(a=-3{,}088{,}151\), \(q=416\cdot3045=1{,}266{,}720\); its exact `(index, root)` pairs are `(14,3827), (34,6323), (48,7597), (53,8003), (56,8237)`.
+
+Five is the maximum **among windows containing an enumerated triple**. The family-wide bound is eight: nine hits would put three roots in one of at most four residue classes up to sign modulo \(P\), forcing just such a triple. This excludes every odd \(q>10^6\) with at most six distinct prime divisors at \(N=57\): taking the three largest full prime-power factors for \(P\) (or all if fewer) gives \(C\le P\) and at most eight roots of unity. This family cannot yield the proposed counterexample; the general conjecture remains unresolved.

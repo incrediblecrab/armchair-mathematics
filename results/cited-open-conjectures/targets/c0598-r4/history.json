@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "Let L be the maximum number of vertices in an induced path of G. The hardest admissible case for G is exactly k = max(5, L + 1): larger k only weakens the bound. Thus the first targets are a P5-free graph needing three cops and a P6-free graph needing four. Check which small k are already proved before spending search budget there.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The proposed symplectic deletion search can be ruled out. If selected points b,c are adjacent and a is adjacent to neither, then span(b,c) is nondegenerate and a,b,c are independent. Their common orthogonal space is exactly span(a), so the three points dominate. If no such triple exists, nonadjacency between distinct points forms disjoint cliques in the complement, so the connected graph is complete multipartite and needs at most two cops.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The van \u2019t Hof\u2013Paulusma characterization gives a connected P\u2086-free graph either a dominating induced C\u2086 or a dominating complete bipartite subgraph. The reported three-cop strategy handles the first alternative, so the biclique case covers every remaining k=6 candidate. The biclique need not be induced: edges within either side must remain unrestricted.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The single-hole exclusion does not require abandoning holes as search anchors. In any remaining k=6 counterexample, take opposite vertices a,b of a dominating biclique. Some component of G\u2212(N[a]\u222aN[b]) must contain an induced C\u2084, C\u2085 or C\u2086: otherwise every component is chordal and one mobile cop wins while two guard a,b. This gives a necessary bounded core even when the remainder is much larger than the hole.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At k=6, a robber who beats three cops must survive a specific position on an induced C6: cops on 1,2,3 and robber on 5 in cyclic order 0,\u2026,5. This gives a stronger starting point than an arbitrary hole and does not require the cycle to dominate.",
+  "confirmed": false,
+  "sandbox_runs": 61
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "After the pincer to (0,2,4), the robber must choose one reply x before learning which two cops will stay put. Thus the same x must defeat all three choices of stationary guards. This links the forced-cycle search to the two-guard hole obstruction without assuming the cops stay on the cycle.",
+  "confirmed": false,
+  "sandbox_runs": 67
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "A dominating biclique permits a move that fixed-guard tests miss: from any opposite pair to any other opposite pair in one turn, by sending each cop across the biclique. This keeps the robber in one component outside the biclique while the third cop pursues without restriction.",
+  "confirmed": false,
+  "sandbox_runs": 86
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "A four-cop counterexample at k=6 must defeat a strategy that parks just one cop, at a maximum-degree vertex v. The robber is then confined to one component H of G\u2212N[v]. If two mobile cops can clear each possible H using even one well-chosen neighbor of v as a shortcut, three cops win. This gives a necessary obstruction on at most |V(G)|\u2212\u0394(G)\u22121 vertices, without choosing a dominating biclique.",
+  "confirmed": false,
+  "sandbox_runs": 93
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A counterexample at k=6 needs more than a failing single gateway. For every root v, some robber component H outside N[v] must admit two nonadjacent gateways x,y with incomparable masks M_z=N(z)\u2229H, and two mobile cops must still lose when allowed to use both gateways while a third guards v.",
+  "confirmed": false,
+  "sandbox_runs": 112
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At k=6, the six-exclusive case without a shared neighbor cleared within two rounds. Test whether a shared neighbor actually saves the robber once the cop at v can move. This forces any proposed escape inside H to be compatible with escapes through additional gateways from the same robber position.",
+  "confirmed": false,
+  "sandbox_runs": 121
+ },
+ {
+  "epoch": 11,
+  "action": "synth",
+  "reason": "A single rooted test can cover both seven-exclusive splits and larger ones. The key is that every move from (v,x,y) to (v,a,b) must admit a reply from the same robber position in the same graph. Testing one pair at a time loses that constraint.",
+  "confirmed": false,
+  "sandbox_runs": 170
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The nonadjacent-gateway case has a useful relay: from (v,x,y), move y\u2192v, v\u2192x, x\u2192p for a touching x-exclusive p. If xy is absent, p is complete to the robber\u2019s component D: otherwise an edge ab in D with pa present and pb absent gives the induced P6 y,v,x,p,a,b. Thus any safe reply must be a touching y-exclusive q nonadjacent to p. This rules out completely joined touching sides; otherwise p,x,v,y,q,r is the previously studied C6.",
+  "confirmed": false,
+  "sandbox_runs": 189
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The relay that keeps v occupied already excludes complete adjacency between the opposite touching sides, at any split size. The stronger test is that the robber must also survive the relay that vacates v, from the same position in the same graph. This can be tested without assuming that rotation preserves the split.",
+  "confirmed": false,
+  "sandbox_runs": 204
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The reported consecutive-cop C6 lemma may settle k=6 entirely. The key is to choose a nonadjacent gateway if one exists; if none exists, transfer the guard and strictly shrink the robber\u2019s component. No bound on gateway split sizes is needed.",
+  "confirmed": false,
+  "sandbox_runs": 210
+ }
+]

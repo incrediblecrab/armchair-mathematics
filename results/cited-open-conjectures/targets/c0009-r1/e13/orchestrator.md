@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target the 18 surviving outer-width profiles for k=11, then the 21 for k=12. Cutting at a narrow interior clique gives an exact search of the consecutive-clique family: it rules out blue cycles by construction and makes red-path detection local.",
+  "hypothesis": {
+    "idea": "A surviving profile admits an avoiding coloring on K_N, where N=kb−6 for both k=11 and k=12. Choose a narrowest interior clique Q. Give each vertex a subset of Q, with singleton labels on Q itself. Across consecutive cliques, color an edge blue iff the label nearer Q is contained in the label farther from Q. Color first-to-last edges blue iff their labels are disjoint; color all other nonconsecutive edges blue.",
+    "why": "Every increasing blue path on b vertices visits every clique. Its vertex in Q belongs to both endpoint labels, so its closing edge is red. The encoding loses no witness in this family: from any avoiding coloring, label each vertex by the vertices of Q reachable through blue edges stepping one clique at a time toward Q. The stated rules retain every original blue edge, so they cannot introduce a red path. Moreover, successive edge intervals of either red alternating orientation nest. A path starting across the two ends can use at most one additional clique: as soon as it leaves the ends, its edge interval lies in one adjacent pair.",
+    "compute": "Start with b=5 and a=12 (N=49), then a=13 (N=54); continue with b=6,7 on surviving profiles. Enumerate widths with total deficit 6 and solve for label bits. Check red paths only on adjacent clique pairs and on the two triples consisting of both ends plus one end’s neighbor. For any hit, export the widths and ordered masks, reconstruct the full coloring, and independently report both red orientation counts and the integer blue-cycle count. Treat UNSAT only as an exclusion of the tested profiles and parameters."
+  }
+}

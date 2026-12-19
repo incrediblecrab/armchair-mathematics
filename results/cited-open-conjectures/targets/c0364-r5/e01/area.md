@@ -1,0 +1,1 @@
+Algebraic combinatorics: stretched Littlewood–Richardson coefficients

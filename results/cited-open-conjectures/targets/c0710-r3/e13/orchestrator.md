@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At N=100, the 13-coordinate obstruction reduces to three finite searches with fixed anchors. Ruling out all three would extend the exact maximum of 16 to one more prime-factor regime without a height bound or another arithmetic scan.",
+  "hypothesis": {
+    "idea": "Every set of 17 binary rows of length 13 has two distinct unordered pairs whose disagreement supports are disjoint or nested.",
+    "why": "Fix a pair with disagreement support B. On B, projection modulo bitwise complement must distinguish all rows except the two endpoints: another collision gives a support disjoint from B or containing B. Off B, ordinary projection must likewise distinguish all rows except the endpoints. Thus both projections have 16 distinct images, and 5≤|B|≤9. At distance 5 the first projection exhausts its 16 classes; at distance 9 the second does. If neither distance occurs, all distances are 6, 7 or 8. For the sign Gram matrix, tr(G²)=17·13²+2·136+16n₈≥17²·13 by rank, so there are at least 39 distance-eight pairs and some row has at least five distance-eight neighbors.",
+    "compute": "Run three symmetry-reduced SAT cases: a distance-five anchor pair, a distance-nine anchor pair, and distances 6–8 only. In the first two, translate one endpoint to zero and label the other 15 rows by their forced nonzero projection classes. In the third, translate the center of the five-neighbor star to zero; its neighbors’ zero sets are five-subsets of 13 meeting pairwise in one or two positions. Require every two distinct pair supports S,T to have S∩T, S\\T and T\\S all nonempty. Independently check UNSAT certificates before applying the existing reconstruction. If SAT, output and verify the 17 rows: they refute this combinatorial hypothesis, not the conjecture about squares."
+  }
+}

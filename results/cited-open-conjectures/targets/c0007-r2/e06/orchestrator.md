@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (5,6), excluding a 25-vertex avoider would prove R=25 rather than the conjectured 26. Splitting AP₆ at its middle edge gives an exact four-threshold encoding for the remaining degree-18 search, without enumerating six-subsets.",
+  "hypothesis": {
+    "idea": "For each column j let L_j be its smallest earlier blue neighbour; for each row i let S_i be its smallest later blue neighbour. Set F_i=max{f: if is blue and L_f<i} and C_j=max{c: cj is blue and S_c<j}, using n+1 for empty minima and 0 for empty maxima. A blue edge be is the middle edge of a blue AP₆ exactly when e<F_b and b<C_e.",
+    "why": "The two strict inequalities independently supply blue edges af,bf and ce,cd with a<b<c<d<e<f. Conversely every AP₆ supplies those witnesses. For fixed thresholds, colour ij blue exactly when i≥L_j, j≥S_i, (i=L_j or j≤F_i), (j=S_i or i≤C_j), and (j≥F_i or i≥C_j). This graph is AP₆-free: any proposed path forces f≤F_b and c≤C_e, contradicting the last guard on be. With thresholds taken from an actual avoider, the rule retains every blue edge. Thus a minimum-red avoider is represented exactly, since adding blue edges cannot create a red K₅.",
+    "compute": "Encode the five guards as threshold comparisons and verify the encoding first on the logged 24-vertex witness by checking that its threshold completion retains every blue edge and avoids both targets. On 25 vertices impose no red K₅ and maximum red degree 18. Split by 213 red edges first (five known pivot profiles), then 212 and 210; the blocked-edge exclusion handles 211 for a minimum-red witness. Check any model directly on all 53,130 five-subsets and 177,100 six-subsets. If all branches are UNSAT, retain replayable proofs and verify the earlier degree-17 and 12-side dependencies before claiming the counterexample."
+  }
+}

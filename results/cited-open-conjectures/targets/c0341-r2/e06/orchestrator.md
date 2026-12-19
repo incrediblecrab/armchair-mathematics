@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At k=2, a triangular separator has a finite exact coloring signature. This lets one search nested contacts across several faces, starting with the remaining seven-vertex triangulations and then reusing the same states at greater depth.",
+  "hypothesis": {
+    "idea": "A subdivision of a plane triangulation built by inserting vertices into triangular faces of a tetrahedron or octahedron may force incompatible fractional colorings across a three-vertex separator while retaining odd girth at least seven.",
+    "why": "The bipyramid search tested one core; the chain tests found that individual boundary colorings extended. Here three child disks constrain the same new vertex simultaneously. That joint constraint can fail even when each pair of disks is compatible.",
+    "compute": "Start at k=2. Give each skeleton edge length 1, 2, 3, or delete it: any path of length at least 4 extends between arbitrary endpoint colors in KG(5,2), and deletion cannot introduce a short odd cycle. For each triangular disk, store the realizable triples of terminal colors modulo palette permutation, plus shortest even and odd walk lengths between terminals, including diagonals, capped at 7. Assign boundary edges only once. Join three child disks by matching actual colors on shared vertices; reject any odd closed walk shorter than 7 before forgetting the center. Keep a witness per state. Close the tetrahedral and octahedral roots, testing seven-vertex cores first, then iterate toward state closure. For any empty root signature, reconstruct the graph and solve its fractional dual exactly: report a counterexample only with verified odd girth and integer weights satisfying 2W>5M, with M computed by exact maximum-weight independent set. An empty signature alone is not a violation."
+  }
+}

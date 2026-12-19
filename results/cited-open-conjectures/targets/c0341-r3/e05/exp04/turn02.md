@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample exists in this family.** Of the \(4^{12}=16{,}777{,}216\) octahedral edge labelings, exactly \(972{,}622\) have odd girth at least 9, forming \(21{,}977\) octahedral symmetry classes. Every one admits an actual \((7:3)\)-coloring, so no rational relaxation was needed.
+
+Each path pair forms a 9-cycle. Every other simple cycle chooses one path on each edge of a simple core cycle. Checking both parity choices on every edge left \(1{,}008{,}634\) labelings after the core triangles and \(972{,}622\) after the core 4-cycles. Core cycles of lengths 5 and 6 excluded none further. Thus every eligible graph has odd girth exactly 9.
+
+For the coloring check, enumerating six terminal triples from \([7]\), up to palette symmetry, produced \(122{,}466\) distinct edge-distance vectors \(d_{uv}=3-|S_u\cap S_v|\). Exact Boolean reachability in the disjointness graph of triples verified that both paths on an edge extend precisely when \(p_{uv}-1\le d_{uv}\le p_{uv}\). **Every eligible labeling was covered** by such a vector. The path interiors are private, so these extensions combine into a coloring of the whole graph. This rules out the proposed construction, not counterexamples to Conjecture 1 in general.

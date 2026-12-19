@@ -1,0 +1,328 @@
+{
+ "sid": "2610.30277#1",
+ "paper": "2610.30277v1",
+ "title": "Breaking the high-degree barrier in Lehmer's problem with a human-AI discovery loop",
+ "field": "Computer science (AI and learning)",
+ "primary": "cs.AI",
+ "tier": 1,
+ "label": "Lehmer’s conjecture, “strong form” (§1, Eq. 2)",
+ "extracted_statement": "For every nonzero integer polynomial P with M(P)>1, M(P)≥M(L), where L(x)=x^10+x^9−x^7−x^6−x^5−x^4−x^3+x+1 and M(L)=1.1762808182599175… . For a polynomial with leading coefficient a and complex roots zⱼ counted with multiplicity, M(P)=|a|∏ⱼ max(1,|zⱼ|).",
+ "statement_quote": "The strong form (“M (L) is the minimum”)\nwould be refuted by a single, finite, machine-checkable polynomial",
+ "page_hint": "§1, p. 4, (2) and the paragraph immediately before “Why the High Degree is the Difficulty”",
+ "statement_pdf_page": 4,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Multiply together the absolute values of the roots that lie\noutside the circle (and the leading coefficient ad ).",
+  "L(x) = x10 + x9 − x7 − x6 − x5 − x4 − x3 + x + 1,"
+ ],
+ "definition_pdf_pages": [
+  3,
+  4
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "algebraic numbers",
+  "definitions": "quoted",
+  "witness_size": "One integer polynomial; it suffices to search monic irreducible reciprocal polynomials of even degree at least 56.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "The paper attributes all-degree optimality to Lehmer [25] (1933); his degree-10 example and his original gap question are distinct from this stronger assertion.",
+  "status": "open",
+  "status_note": "The paper reports exclusion through degree 54, not a proof of the all-degree lower bound.",
+  "famous": 3,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "The degree-18 example has measure about 1.188368, above rather than below M(L). A measure equal to 1 is expressly allowed.",
+  "where_to_look": "Search above degree 54 and certify both strict inequalities using complete root-isolation certificates and rational bounds separating 1, M(P), and M(L).",
+  "promise": 6
+ },
+ "prior_judge": {
+  "verdict": "possibly settled",
+  "flags": [
+   {
+    "id": "10.5281/zenodo.18874126",
+    "kind": "settles",
+    "why": "The claimed degree-162 Salem polynomial with Mahler measure 1.03878370673 would refute the strong form, but the excerpt gives neither its coefficients nor a rigorous error bound for the 200-bit computation."
+   },
+   {
+    "id": "10.5281/zenodo.17772490",
+    "kind": "settles",
+    "why": "The claimed measure 1.14283629 would refute the strong form if it is the classical Mahler measure of the complex Salem number's integer minimal polynomial, which is not shown."
+   },
+   {
+    "id": "10.5281/zenodo.17772491",
+    "kind": "settles",
+    "why": "This repeats the 1.14283629 claim without giving a polynomial from which to check the product over all conjugates outside the unit circle."
+   },
+   {
+    "id": "10.48550/arxiv.2509.21402",
+    "kind": "settles",
+    "why": "It claims to disprove Lehmer's conjecture, which would also refute the strong form if it disproves the ordinary gap conjecture, but closedness of the Pisot–Salem union in (1,∞) alone does not imply any value below M(L)."
+   },
+   {
+    "id": "arXiv:2509.21402",
+    "kind": "settles",
+    "why": "This is the same claimed disproof, and the excerpt neither exhibits a sub-Lehmer Salem number nor shows that Salem numbers approach 1."
+   },
+   {
+    "id": "10.48550/arxiv.1310.1910",
+    "kind": "same or special case",
+    "why": "It explicitly asks whether any Mahler measure lies strictly between 1 and Lehmer's value, while its theorem gives a bound for some convex subcategory rather than for every polynomial."
+   },
+   {
+    "id": "arXiv:1310.1910",
+    "kind": "same or special case",
+    "why": "It states the exact minimum question, but the lower bound proved concerns the Coxeter polynomial of a subcategory."
+   },
+   {
+    "id": "10.48550/arxiv.0907.0371",
+    "kind": "same or special case",
+    "why": "It proves the sharp Lehmer lower bound for noncyclotomic integer symmetric matrices, not for arbitrary integer polynomials."
+   },
+   {
+    "id": "10.48550/arxiv.1709.03771",
+    "kind": "same or special case",
+    "why": "Despite the title's proof claim, the abstract explicitly leaves open whether Lehmer's number is the smallest Salem number, a special case of the strong form."
+   },
+   {
+    "id": "arXiv:1709.03771",
+    "kind": "same or special case",
+    "why": "It states the Salem-number minimum question as open and claims only a lower bound of 1.08545 for that class."
+   },
+   {
+    "id": "10.5281/zenodo.24700553",
+    "kind": "same or special case",
+    "why": "The stated bound M > √2 > M(L) rules out counterexamples in the specified Salem–Boyd subfamily, not in the full class."
+   },
+   {
+    "id": "10.5281/zenodo.24700552",
+    "kind": "same or special case",
+    "why": "This record gives the same bound above √2 under restrictions on the seed polynomial and exponent."
+   },
+   {
+    "id": "10.48550/arxiv.1702.05827",
+    "kind": "same or special case",
+    "why": "Its lower bound of c√p for Fekete polynomials exceeds M(L) for all sufficiently large primes, ruling out that part of the family."
+   },
+   {
+    "id": "10.48550/arxiv.1911.10590",
+    "kind": "related",
+    "why": "The claimed universal bound establishes a gap above 1 rather than the sharp bound M(L), and its separate Salem lower bound of 1.08545 conflicts with the reported 1.03878370673 example."
+   },
+   {
+    "id": "arXiv:1911.10590",
+    "kind": "related",
+    "why": "The abstract claims a positive gap but does not identify Lehmer's number as the minimum."
+   },
+   {
+    "id": "10.48550/arxiv.2409.11159",
+    "kind": "related",
+    "why": "It searches for Salem numbers below 49/37, a threshold above M(L), without reporting one below M(L)."
+   },
+   {
+    "id": "arXiv:2409.11159",
+    "kind": "related",
+    "why": "The lists of small Salem numbers include fixed-degree searches, not an all-degree minimum or a stated counterexample."
+   },
+   {
+    "id": "10.48550/arxiv.math/0503480",
+    "kind": "related",
+    "why": "It classifies graphs of small Mahler measure and lists graph-derived Salem numbers, but states no sub-Lehmer value or global minimum."
+   },
+   {
+    "id": "arXiv:math/0503480",
+    "kind": "related",
+    "why": "Its small-measure classification is restricted to graphs and gives no comparison of the least nontrivial value with M(L) in the excerpt."
+   },
+   {
+    "id": "arXiv:1008.0731",
+    "kind": "related",
+    "why": "It gives an interlacing construction for all Salem numbers but no minimum or example below Lehmer's number."
+   },
+   {
+    "id": "arXiv:math/0308213",
+    "kind": "related",
+    "why": "It constructs Salem polynomials of prescribed trace, with a bound on degree rather than on Mahler measure."
+   },
+   {
+    "id": "arXiv:2404.03288",
+    "kind": "related",
+    "why": "It tabulates Salem numbers of selected degrees and trace −3 without reporting a sub-Lehmer value."
+   },
+   {
+    "id": "10.48550/arxiv.2603.19554",
+    "kind": "related",
+    "why": "It characterizes Pisot and Salem numbers by their Parry powers but gives no bound on the smallest Salem number."
+   },
+   {
+    "id": "arXiv:2603.19554",
+    "kind": "related",
+    "why": "Its degree-independent characterization concerns Parry powers, not the minimum Mahler measure."
+   },
+   {
+    "id": "10.48550/arxiv.2601.11486",
+    "kind": "related",
+    "why": "It studies Newman divisibility for known small-measure polynomials and powers of Lehmer's polynomial, not whether a smaller measure exists."
+   },
+   {
+    "id": "arXiv:2601.11486",
+    "kind": "related",
+    "why": "Its numerical bound concerns the existence of Newman multiples rather than the least Mahler measure above 1."
+   },
+   {
+    "id": "10.48550/arxiv.2607.15520",
+    "kind": "related",
+    "why": "It searches a database of small-measure polynomials for those lacking Newman multiples, without giving a sub-Lehmer value or proving the database exhaustive."
+   },
+   {
+    "id": "10.48550/arxiv.math/0105234",
+    "kind": "related",
+    "why": "It reports Alexander polynomials of small Mahler measure but gives no value strictly between 1 and M(L) in the excerpt."
+   },
+   {
+    "id": "arXiv:math/0105234",
+    "kind": "related",
+    "why": "The small Alexander-polynomial examples are not stated to break Lehmer's record."
+   },
+   {
+    "id": "10.5281/zenodo.17532063",
+    "kind": "related",
+    "why": "Its diagnostic identifies Lehmer's polynomial as noncyclotomic, which does not establish that its measure is minimal."
+   },
+   {
+    "id": "10.48550/arxiv.1709.07906",
+    "kind": "related",
+    "why": "It proves a lower bound for almost reciprocal polynomials, but the excerpt does not say that the bound reaches M(L)."
+   },
+   {
+    "id": "arXiv:1709.07906",
+    "kind": "related",
+    "why": "The stated result is restricted to almost reciprocal polynomials and gives no numerical comparison with M(L)."
+   },
+   {
+    "id": "10.48550/arxiv.2609.37886",
+    "kind": "related",
+    "why": "It compares nonreciprocal trinomials with 1.381356, and being below that threshold does not imply being below M(L)."
+   },
+   {
+    "id": "10.48550/arxiv.1810.12413",
+    "kind": "related",
+    "why": "Its lower bounds depend on the coefficients and number of monomials, with no sharp universal Lehmer bound stated."
+   },
+   {
+    "id": "10.48550/arxiv.1406.2233",
+    "kind": "related",
+    "why": "It bounds the Mahler measures of Rudin–Shapiro polynomials in terms of their maximum modulus rather than identifying a least measure."
+   },
+   {
+    "id": "10.48550/arxiv.2104.02582",
+    "kind": "related",
+    "why": "It computes minima for primitive elements of individual cubic fields, not the minimum across all degrees."
+   },
+   {
+    "id": "10.48550/arxiv.1410.4482",
+    "kind": "related",
+    "why": "Its bounds concern the minimum in a specified real quadratic field rather than the global Lehmer minimum."
+   },
+   {
+    "id": "10.48550/arxiv.1812.04918",
+    "kind": "related",
+    "why": "It reformulates Lehmer's question using reciprocal and skew-reciprocal polynomials without claiming the sharp bound or a counterexample."
+   },
+   {
+    "id": "10.48550/arxiv.math/0701397",
+    "kind": "related",
+    "why": "It surveys ordinary Mahler measures of algebraic numbers and integer polynomials, but the excerpt gives no resolution of the minimum question."
+   },
+   {
+    "id": "10.71781/15472",
+    "kind": "related",
+    "why": "The thesis discusses the classical Lehmer question and higher-measure variants, but its stated theorem is a Boyd–Lawton generalization."
+   },
+   {
+    "id": "10.48550/arxiv.1106.1834",
+    "kind": "related",
+    "why": "It connects the polynomial Lehmer conjecture with hyperbolic systoles and volumes without claiming a sharp minimum."
+   },
+   {
+    "id": "arXiv:1106.1834",
+    "kind": "related",
+    "why": "The report discusses geometric implications of Lehmer's conjecture rather than proving or refuting it."
+   },
+   {
+    "id": "10.48550/arxiv.2207.06990",
+    "kind": "related",
+    "why": "It solves a Lehmer-type problem for integer-valued polynomials, which need not have integer coefficients, and states no implication for M(L)."
+   },
+   {
+    "id": "arXiv:2207.06990",
+    "kind": "related",
+    "why": "The claimed solution is for integer-valued polynomials and is not stated as a sharp bound for integer-coefficient polynomials."
+   },
+   {
+    "id": "10.48550/arxiv.2105.14837",
+    "kind": "related",
+    "why": "It explicitly solves an analytic analogue rather than the arithmetic conjecture."
+   },
+   {
+    "id": "arXiv:2105.14837",
+    "kind": "related",
+    "why": "The solved question is identified as an analogue, with no implication for the polynomial minimum stated."
+   },
+   {
+    "id": "10.48550/arxiv.2403.02851",
+    "kind": "related",
+    "why": "It considers a Lehmer problem for quaternionic Mahler measure rather than the ordinary measure in the strong form."
+   },
+   {
+    "id": "arXiv:2403.02851",
+    "kind": "related",
+    "why": "Its existence results and formulas concern quaternionic measure and do not determine the classical minimum."
+   },
+   {
+    "id": "10.48550/arxiv.1006.5503",
+    "kind": "related",
+    "why": "It discusses norm formulations of Lehmer conjectures, but the infimum shown to be attained belongs to a norm construction rather than to the sharp minimum problem."
+   },
+   {
+    "id": "arXiv:1006.5503",
+    "kind": "related",
+    "why": "Its extremal norms are related to Mahler measure, but no norm result in the excerpt identifies M(L) as the least ordinary measure above 1."
+   },
+   {
+    "id": "10.48550/arxiv.math/0303279",
+    "kind": "related",
+    "why": "It compares Lehmer constants for compact abelian groups without identifying the classical constant with Lehmer's value."
+   },
+   {
+    "id": "arXiv:math/0303279",
+    "kind": "related",
+    "why": "Equality of constants for nontrivial connected compact groups does not specify their common value."
+   },
+   {
+    "id": "10.48550/arxiv.1805.05450",
+    "kind": "related",
+    "why": "Its exact minima are for logarithmic Lind–Mahler measures on specified finite groups, not for ordinary polynomial Mahler measure."
+   },
+   {
+    "id": "arXiv:1805.05450",
+    "kind": "related",
+    "why": "It computes finite-group Lind–Lehmer constants, so its small positive values are not counterexamples to the stated minimum."
+   },
+   {
+    "id": "10.48550/arxiv.2203.07710",
+    "kind": "related",
+    "why": "Its proposed gap concerns the limiting proportion of roots off the unit circle, not the product of the moduli of the expanding roots."
+   },
+   {
+    "id": "10.48550/arxiv.2110.06496",
+    "kind": "related",
+    "why": "It assumes a dynamical analogue of Lehmer's question in a result about zero dynamical measure rather than proving the classical sharp bound."
+   }
+  ],
+  "note": "One integer polynomial P with a certified inequality 1 < M(P) < M(L) would refute the strong form without ruling out a smaller universal gap, but none of the supplied excerpts provides such a check or proves the sharp bound."
+ },
+ "prior_hits_file": "prior/2610.30277-1/hits.json",
+ "pdf": "papers/pdf/2610.30277.pdf"
+}

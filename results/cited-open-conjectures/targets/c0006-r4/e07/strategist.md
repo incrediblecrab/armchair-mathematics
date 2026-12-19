@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Downward at (k,ℓ)=(3,12): test whether a forced blue 11-clique makes avoidance impossible on C−1=27 vertices, without assuming a five-type blow-up.",
+    "why": "The endpoint bound gives at least 136 red edges, so some vertex has red degree at least 11, since 2·136>27·10. Its red neighbourhood Q is a blue clique by triangle avoidance, and has exactly 11 vertices by AP₁₂ avoidance. Inserting any outsider x into the ordered Q therefore forces a red edge from x to one of its one or two neighbours on the AP₁₂ traversal of Q∪{x}. Those alternatives depend only on the gap containing x.",
+    "compute": "Encode the vertex order as a merge of the 11 ordered clique vertices and 16 ordered outsiders. Mark one outsider as the centre, red exactly to Q. Precompute the insertion clauses for all 12 gaps; strengthen them with every AP₁₂ clause using two outsiders and ten clique vertices. Retain unrestricted triangle and AP₁₂ checks on the full colouring. Batch branches by the centre's gap, covering all 12 without identifying reflected orders.",
+    "progress_signal": "Checked UNSAT proofs covering all gaps give R(3,12)≤27<28. An avoiding mask on 27 instead settles R(3,12)=28 using the logged upper bound; it is not a counterexample."
+  },
+  {
+    "idea": "Upward at (8,5), C=30: search maximal blue AP₅-free graphs using one cut per row of the ordered adjacency matrix.",
+    "why": "AP₅ has edges ae, be, bd, cd for a<b<c<d<e. In row b, a blue column e where b is not the smallest blue left neighbour must therefore lie at or before every blue column d where b is not the largest blue left neighbour. A single cut t_b separates these two sets, with equality allowed. This characterizes AP₅ avoidance rather than imposing a template assumption.",
+    "compute": "Choose the smallest and largest blue left neighbours L_j,U_j of each column, allowing an empty column. Colour ij, i<j, blue whenever L_j≤i≤U_j and either j<t_i with i=U_j, j=t_i, or j>t_i with i=L_j. Filling all permitted edges preserves AP₅ avoidance and can only destroy red cycles. Require blue degree at least 5: in circular order after any vertex, its red neighbourhood has no red increasing 7-vertex path, so its path-ending ranks partition it into at most six blue cliques of size at most four. Add a clause for each detected red MC₈ requiring one of its eight edges blue.",
+    "progress_signal": "A model gives a 30-vertex mask; independently count red cycles on increasing 8-tuples and blue paths on increasing 5-tuples. Two zero counts prove R(8,5)≥31. Checked UNSAT rules out an upward failure at this parameter because the cut representation is exhaustive."
+  },
+  {
+    "idea": "Upward at (5,8), C=32: place 32 ordered points on a circle of circumference 5 and colour a pair blue exactly when its shorter arc has length at most 1.",
+    "why": "A red MC₅ is impossible: each of its five clockwise gaps would exceed 1, but they sum to 5. Unlike a blue-clique expansion of a fixed mask, adjacent unit sectors can have partially blue edge sets. Their edges are determined by the interleaving of the fractional coordinates, including across the ordered cut.",
+    "compute": "Write each coordinate as q+r/33 with sector q∈{0,…,4} and rank r∈{1,…,32}, increasing within a sector and allowing ties across sectors. This captures every fractional-order type of distinct points. Each sector is a blue clique of size at most 7, so its deficit from 7 is nonnegative; the five deficits sum to 3, giving only 35 ordered profiles. For each profile solve for the ranks: from one sector to the next cyclically, an edge is blue exactly when the second rank is at most the first. Prune any eight points in a unit arc, then impose the full left-first AP₈ test in the fixed linear order.",
+    "progress_signal": "A surviving profile and rank list specify the colouring exactly. Zero blue AP₈ on all increasing 8-tuples, together with the gap-sum certificate, proves R(5,8)≥33. Exhausting all 35 profiles excludes only this metric construction."
+  }
+]

@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "The case k=1 follows from Gr\u00f6tzsch\u2019s theorem. Start at k=2, but also test families across k. Failure of a (5:2)-coloring alone is not a counterexample: the fractional bound needs a strict lower certificate.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At the conjectured ratio, a private path of length 2k+1 can connect any two endpoint color sets. Thus gluing copies of H_k cannot produce a violation if their long paths stay private and their remaining edges are bipartite. Search instead for shorter paths whose endpoint constraints are individually feasible but jointly inconsistent.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The cap searches showed that gluing can raise the fractional chromatic number. A subdivided triangle is a promising shared boundary: it is not necessarily a clique, yet compatibility can be tested exactly with just four free variables.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Test a four-corner seam for all k at once. The square prism with diagonals on opposite caps separates the two constraints of H_k onto distinct squares. Its eight terminals are few enough to test fractional coloring exactly, without mistaking failure of a (2k+1:k)-coloring for a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At k=3, two octahedral caps can impose incompatible seam patterns, but every incompatible pair tested creates a short odd cycle. The next question is whether two caps on different faces of a central octahedron can each extend separately but demand mutually incompatible colorings of the center.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The two-face result does not say whether one center coloring can satisfy three or more caps simultaneously. At k=3, the 35 boundary orbits let us test that obstruction recursively rather than guessing which faces or caps to combine.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Test subdivisions of the icosahedron in which all 20 facial triangles become shortest odd cycles. This couples constraints across a 5-connected core rather than across the triangular seams already tested. The planar dual makes it possible to enforce global odd girth exactly before solving any coloring LP.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The icosahedron search fixed every face length and used only one path per edge. A complementary pair of paths constrains terminal overlap from both sides while preserving planarity. This tests the same highly connected core without fixing facial lengths or parities.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 9,
+  "action": "synth",
+  "reason": "Glue along an entire shortest odd cycle rather than matching three corners. This removes the obstruction that invalidated earlier cap pairs: a path through either cap cannot be shorter than the boundary arc of the same parity, since the opposite arc would close an odd walk shorter than the odd girth. Thus every rotated gluing preserves odd girth, even when branch vertices on one side meet subdivision vertices on the other.",
+  "confirmed": false,
+  "sandbox_runs": 76
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At k=2 the near-tight chain has 5t+2 vertices and independence number 2t+1. Lowering that number by just one at fixed order gives a strict counterexample with unit weights. Rewiring faces tests this directly without requiring another cap to fit an unchanged seam.",
+  "confirmed": false,
+  "sandbox_runs": 79
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test complementary-path subdivisions of the octahedron for every k at once. The octahedron has only 64 terminal membership patterns, and normalizing lengths turns both odd girth and fractional colorability into linear constraints. This tests arbitrary dual weights without guessing them.",
+  "confirmed": false,
+  "sandbox_runs": 85
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The asymmetric 38-vertex nonagonal host is still open. One length-3 repair gives a counterexample if the seed has independence number 16; a seed with independence number 15 can afford up to eight repairs. Test both regimes without assuming symmetry or guessing which edges to stretch.",
+  "confirmed": false,
+  "sandbox_runs": 104
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The six-face square disk is the first unresolved case in the k=3 odd-face bound. Universal extension would raise the minimum from 24 to 26 odd faces; a failed extension would identify a specific boundary constraint to test for a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 107
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "No counterexample is known from these searches. At k=3, a minimal violator with 26 odd faces must contain six hexagonal disks with four nonagons each. If every such disk is reducible, the face bound improves directly from 26 to 32.",
+  "confirmed": false,
+  "sandbox_runs": 109
+ }
+]

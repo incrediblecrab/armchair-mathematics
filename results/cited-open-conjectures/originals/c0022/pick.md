@@ -1,0 +1,1 @@
+{"id":"arXiv:2109.09708","confidence":"high","why":"This is the preprint of [3], where Cioabă, Gupta, Ihringer, and Kurihara first posed the d−1 or d endpoint claim as Conjecture 1.6; Vallentin’s earlier conjecture specified d alone."}

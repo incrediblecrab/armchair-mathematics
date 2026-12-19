@@ -1,0 +1,9 @@
+REPORT:
+
+**The proposed family is ruled out at \(k=2\).** Every assembled seed repaired by hitting all its pentagons admits a \((5:2)\)-coloring, including when all three glued rims have final length at least nine. Thus every such graph has \(\chi_f\le 5/2\) by definition. This excludes the family, not a counterexample elsewhere.
+
+After identifying reflected disk maps with the same image of vertex 4, there were 125 labeled placements. Each seed was planar and triangle-free, with 38 vertices and exactly 33 pentagons. Hitting all 33 gives odd girth at least seven: subdivision adds two to each affected cycle length and preserves parity. Counting with placement multiplicity gave **38,563,189,011 inclusion-minimal repairs**, of which **2,552,457,539** hit each glued rim at least twice.
+
+The exact coloring check used the fact that a direct edge requires disjoint color pairs, whereas a three-edge path accepts **any two unequal pairs**. Of the 3,735 repair patterns on the twelve rim edges that hit every rim, 2,915 admitted one dodecahedron coloring that extended for every disk orientation and internal repair. For the other 820 patterns, all 8,212 irredundant triples of disk-extension constraints across symmetry representatives admitted a common core coloring. The check kept every off-rim dodecahedron edge direct; repairing any of them only relaxes its constraint.
+
+This bounds **every** proposed endpoint LP without claiming to have solved each separately. The five color classes give \(2(W+2C)\le 5(M+C)\), hence \(2W-C\le 5M\). As a direct LP check, one 12-edge minimal repair with three hits on each rim had exact maximum \((2W-C)/M=14/3\) over all 4,096 endpoint choices, attained at \((W,M,C)=(8,3,2)\). The disk-supported weight search also ran against the hypothesis: its exact maximum was \(19/4\) with one hit on that rim and dropped to \(14/3\) for **each** of two, three, four, or five hits.

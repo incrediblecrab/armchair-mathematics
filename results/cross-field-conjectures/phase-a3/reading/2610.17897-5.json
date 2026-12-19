@@ -1,0 +1,379 @@
+{
+ "sid": "2610.17897#5",
+ "paper": "2610.17897v2",
+ "title": "The Maximum Nonlinearity of 8-variable Balanced Boolean Functions is 116",
+ "field": "Computer science (theory)",
+ "primary": "cs.IT",
+ "tier": 1,
+ "label": "Open problem 4",
+ "extracted_statement": "For every integer n≥4 and every function f:{0,1}^(2n)→{0,1} taking the value 1 on exactly 2^(2n−1) inputs, is its nonlinearity at most 2^(2n−1)−2^(n−1)−4? Equivalently, must there be a 2n-bit vector a and a bit c such that f differs from x↦(a·x+c) mod 2 on at most that many inputs, where a·x is the sum of coordinatewise products?",
+ "statement_quote": "Open problem 4. Let f ∈ B2n be balanced. Do we have nl(f ) ≤ 22n−1 −\n2n−1 − 4 for any n ≥ 4?",
+ "page_hint": "§4, Open problem 4, p. 15",
+ "statement_pdf_page": 15,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Let F2 denote the binary finite field, and let Fn2 be the n-dimensional vector\nspace over F2 . A Boolean function of n variables is a map from Fn2 to F2 .\nWe denote by Bn the set of all n-variable Boolean functions.",
+  "The algebraic degree of f , denoted by deg(f ), equals max{|S| : aS ̸= 0}.\nThe function f is affine, if deg(f ) ≤ 1. We use An to denote the set of all\nn-variable affine functions. That is, An = {g ∈ Bn : deg(g) ≤ 1}.",
+  "supp(f ) = {x ∈ Fn2 : f (x) = 1}.",
+  "The cardinality |supp(f )| is called the Hamming weight of f , and will be\ndenoted by wt(f ). The function f is balanced if wt(f ) = 2n−1 .",
+  "Let f, g ∈ Bn . The Hamming distance between f and g is d(f, g) =\nwt(f ⊕ g). The nonlinearity of f , denoted by nl(f ), is the minimum distance\nbetween f and the set of affine functions. That is, nl(f ) = ming∈An d(f, g)."
+ ],
+ "definition_pdf_pages": [
+  3,
+  3,
+  3,
+  3,
+  3
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Z",
+  "definitions": "quoted",
+  "witness_size": "First possible case: n = 5, a 1,024-bit truth table with 512 ones and nonlinearity 494, strictly above the proposed bound of 492.",
+  "lean": "small decide",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "Theorem 1 proves the bound at n = 4, but the paper leaves the universal bound open.",
+  "famous": 1,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "The eight-variable maximum of 116 meets the proposed bound exactly; likewise, a ten-variable table attaining 492 is not a counterexample.",
+  "where_to_look": "Start at ten variables and check for weight 512 and Walsh peak 36 using a ten-stage integer Walsh–Hadamard transform.",
+  "promise": 9
+ },
+ "prior_judge": {
+  "verdict": "settled",
+  "flags": [
+   {
+    "id": "10.5281/zenodo.24546077",
+    "kind": "settles",
+    "why": "The record explicitly claims a paper and complete Lean proof that every balanced function on 2m variables has nonlinearity at most 2^(2m−1) − 2^(m−1) − 4 for every m ≥ 4, exactly Open Problem 4."
+   },
+   {
+    "id": "10.5281/zenodo.24546078",
+    "kind": "settles",
+    "why": "This record describes the same proof with the same bound, balancedness hypothesis, and full range m ≥ 4."
+   },
+   {
+    "id": "10.48550/arxiv.2610.17897",
+    "kind": "same or special case",
+    "why": "The source paper poses the general question and proves the eight-variable case, where the proposed bound is 128 − 8 − 4 = 116."
+   },
+   {
+    "id": "10.5281/zenodo.22812652",
+    "kind": "same or special case",
+    "why": "The record claims a formal proof that the eight-variable balanced maximum is 116, establishing the n = 4 instance."
+   },
+   {
+    "id": "10.5281/zenodo.20653707",
+    "kind": "related",
+    "why": "At 16 variables the table lists 32638 as best known, which would refute the bound of 32636 if attained, but the dataset's own OIWR example is listed at 32628."
+   },
+   {
+    "id": "10.5281/zenodo.20653706",
+    "kind": "related",
+    "why": "The same comparison table reports a potentially contradictory 32638 at 16 variables without identifying a function attaining it in the excerpt."
+   },
+   {
+    "id": "10.5281/zenodo.24447814",
+    "kind": "related",
+    "why": "It claims an exact balanced maximum of 240 in nine variables, an odd dimension outside the statement."
+   },
+   {
+    "id": "10.5281/zenodo.24772079",
+    "kind": "related",
+    "why": "It excludes nonlinearity above 240 for balanced functions in nine variables, not in an even dimension."
+   },
+   {
+    "id": "10.5281/zenodo.24447815",
+    "kind": "related",
+    "why": "The proof package concerns the nine-variable balanced maximum rather than any of the proposed even-dimensional bounds."
+   },
+   {
+    "id": "10.5281/zenodo.24448725",
+    "kind": "related",
+    "why": "This record also identifies 240 as the balanced maximum in nine variables only."
+   },
+   {
+    "id": "10.5281/zenodo.24456946",
+    "kind": "related",
+    "why": "Its spectral exclusions and certificates address the nine-variable maximum, not the even-variable inequality."
+   },
+   {
+    "id": "arXiv:0808.0684",
+    "kind": "related",
+    "why": "It reports nine-variable functions of nonlinearity 242, which cannot counterexample a statement about even numbers of variables."
+   },
+   {
+    "id": "10.5281/zenodo.24772680",
+    "kind": "related",
+    "why": "It sharpens a nonlinearity upper bound for balanced functions in infinitely many odd dimensions."
+   },
+   {
+    "id": "10.5281/zenodo.24656329",
+    "kind": "related",
+    "why": "Its Walsh-spectrum argument improves the balanced Parseval bound in odd dimensions rather than even ones."
+   },
+   {
+    "id": "10.5281/zenodo.24656330",
+    "kind": "related",
+    "why": "The infinite families for which it excludes the balanced Parseval ceiling have an odd number of variables."
+   },
+   {
+    "id": "10.5281/zenodo.24658042",
+    "kind": "related",
+    "why": "It characterizes which odd dimensions meet its spectral exclusion criteria, so none is an instance of the stated bound."
+   },
+   {
+    "id": "10.5281/zenodo.24656965",
+    "kind": "related",
+    "why": "Its digit criterion and nonlinearity bounds concern odd dimensions only."
+   },
+   {
+    "id": "10.48550/arxiv.2202.08743",
+    "kind": "related",
+    "why": "It constructs highly nonlinear balanced functions at tested sizes, giving attainable values rather than an upper bound on all functions."
+   },
+   {
+    "id": "arXiv:2202.08743",
+    "kind": "related",
+    "why": "The evolutionary constructions produce examples but do not claim to bound the maximum."
+   },
+   {
+    "id": "10.48550/arxiv.1406.4567",
+    "kind": "related",
+    "why": "It evaluates the nonlinearity of two balanced constructions rather than bounding every balanced function."
+   },
+   {
+    "id": "arXiv:1406.4567",
+    "kind": "related",
+    "why": "The five-valued Walsh spectra establish properties of the constructed functions, not the requested universal inequality."
+   },
+   {
+    "id": "10.48550/arxiv.math/0010220",
+    "kind": "related",
+    "why": "It discusses nonlinearity bounds for functions with particular avalanche characteristics but does not state the proposed bound."
+   },
+   {
+    "id": "arXiv:math/0010220",
+    "kind": "related",
+    "why": "The abstract gives class-specific bounds and a balanced construction, with no claim of the even-dimensional inequality."
+   },
+   {
+    "id": "10.5281/zenodo.17550196",
+    "kind": "related",
+    "why": "It searches for highly nonlinear eight-variable functions without proving an eight-variable maximum."
+   },
+   {
+    "id": "10.5281/zenodo.17550197",
+    "kind": "related",
+    "why": "The genetic algorithm generates eight-variable examples rather than excluding functions above 116."
+   },
+   {
+    "id": "10.48550/arxiv.2604.17342",
+    "kind": "related",
+    "why": "Its experiments seek high nonlinearity under monotonicity and do not give an upper bound for balanced functions."
+   },
+   {
+    "id": "arXiv:2604.17342",
+    "kind": "related",
+    "why": "The search includes balanced monotone functions but does not claim the inequality even for that subclass."
+   },
+   {
+    "id": "arXiv:2401.04567",
+    "kind": "related",
+    "why": "Its particle-swarm search produces balanced examples in seven to twelve variables without certifying a maximum."
+   },
+   {
+    "id": "arXiv:1304.2946",
+    "kind": "related",
+    "why": "It constructs highly nonlinear balanced functions on 2m variables but does not give the proposed upper bound or a violating value."
+   },
+   {
+    "id": "arXiv:0905.0794",
+    "kind": "related",
+    "why": "It gives lower bounds on the nonlinearity attained by resilient constructions in even dimensions, not the claimed upper bound."
+   },
+   {
+    "id": "arXiv:1003.3492",
+    "kind": "related",
+    "why": "It reports attainable nonlinearities for resilient constructions, but the excerpt identifies no parameter choice violating the proposed bound."
+   },
+   {
+    "id": "10.48550/arxiv.2506.19521",
+    "kind": "related",
+    "why": "It constructs balanced functions with specified Walsh spectra and nonlinearities rather than bounding the maximum over all balanced functions."
+   },
+   {
+    "id": "arXiv:2506.19521",
+    "kind": "related",
+    "why": "Its few-valued spectra describe particular balanced families, with no claimed counterexample or universal bound."
+   },
+   {
+    "id": "10.48550/arxiv.2510.01720",
+    "kind": "related",
+    "why": "It gives constructions trading off nonlinearity, resiliency, and algebraic immunity rather than a bound on the balanced maximum."
+   },
+   {
+    "id": "arXiv:2510.01720",
+    "kind": "related",
+    "why": "Its nearly optimal linear biases concern the functions constructed, not an exclusion of higher nonlinearity for every balanced function."
+   },
+   {
+    "id": "10.15168/11572_246824",
+    "kind": "related",
+    "why": "It studies how balancedness and nonlinearity relate across dimensions but states no inequality matching Open Problem 4."
+   },
+   {
+    "id": "10.48550/arxiv.1709.02959",
+    "kind": "related",
+    "why": "Its lower bounds concern nonlinearity on fixed Hamming-weight layers rather than ordinary nonlinearity on the whole domain."
+   },
+   {
+    "id": "arXiv:1709.02959",
+    "kind": "related",
+    "why": "Weightwise nonlinearity is a different quantity, and the bounds reported for it are lower bounds."
+   },
+   {
+    "id": "arXiv:2202.08221",
+    "kind": "related",
+    "why": "It searches for weightwise balanced functions with good nonlinearity profiles rather than bounding ordinary nonlinearity."
+   },
+   {
+    "id": "10.5281/zenodo.24217283",
+    "kind": "related",
+    "why": "Its six-variable affine-class data track balancedness and nonlinearity, but six variables lie below the statement's range."
+   },
+   {
+    "id": "10.5281/zenodo.24217284",
+    "kind": "related",
+    "why": "This classification includes six-variable balanced functions and their nonlinearities, not a result for eight or more variables."
+   },
+   {
+    "id": "10.5281/zenodo.24129534",
+    "kind": "related",
+    "why": "It documents balanced functions with exactly two Walsh zeros rather than bounding the largest absolute Walsh coefficient for all balanced functions."
+   },
+   {
+    "id": "10.5281/zenodo.24156861",
+    "kind": "related",
+    "why": "Its searches and certificates concern the number of Walsh zeros, not the nonlinearity inequality."
+   },
+   {
+    "id": "10.5281/zenodo.24129533",
+    "kind": "related",
+    "why": "The package checks spectra for a specified class of balanced functions without claiming the required bound."
+   },
+   {
+    "id": "10.48550/arxiv.1102.2122",
+    "kind": "related",
+    "why": "It studies covering radii of first-order generalized Reed–Muller codes but does not state a radius bound restricted to balanced binary words."
+   },
+   {
+    "id": "arXiv:2206.10881",
+    "kind": "related",
+    "why": "It determines maximum third-order nonlinearity in seven variables, not first-order nonlinearity for balanced functions in even dimension."
+   },
+   {
+    "id": "arXiv:1305.0860",
+    "kind": "related",
+    "why": "It computes nonlinearity for individual sparse Boolean functions rather than bounding it for a whole dimension."
+   },
+   {
+    "id": "arXiv:1308.3112",
+    "kind": "related",
+    "why": "Its convergence results describe the nonlinearity of random Boolean functions, not a bound holding for every balanced function."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/issues/162026",
+    "kind": "related",
+    "why": "The issue concerns whether nonlinearity equals Hamming weight for rotation-symmetric functions, a different conjecture that the reviewed formalization does not state."
+   },
+   {
+    "id": "arXiv:1212.1611",
+    "kind": "related",
+    "why": "It equates nonlinearity with weight for a quartic rotation-symmetric family rather than proving the balanced upper bound."
+   },
+   {
+    "id": "arXiv:1001.2942",
+    "kind": "related",
+    "why": "It determines nonlinearity for a class of degree-three rotation-symmetric functions but does not state the proposed inequality."
+   },
+   {
+    "id": "arXiv:0705.1751",
+    "kind": "related",
+    "why": "Its nonlinearity results concern trace-polynomial functions in odd dimension."
+   },
+   {
+    "id": "10.48550/arxiv.2212.05887",
+    "kind": "related",
+    "why": "It studies vectorial nonlinearity and differential uniformity rather than the balanced scalar maximum."
+   },
+   {
+    "id": "arXiv:2212.05887",
+    "kind": "related",
+    "why": "Its Sidon-set argument concerns vector-valued functions and does not state the scalar balanced bound."
+   },
+   {
+    "id": "arXiv:1301.6972",
+    "kind": "related",
+    "why": "It searches for vectorial Boolean functions with high nonlinearity rather than bounding scalar balanced functions."
+   },
+   {
+    "id": "arXiv:1407.6169",
+    "kind": "related",
+    "why": "It bounds the circuit complexity needed for vector-valued functions to attain high nonlinearity, not the nonlinearity in this problem."
+   },
+   {
+    "id": "arXiv:2309.11229",
+    "kind": "related",
+    "why": "Its trace-monomial results are lower bounds for second- and higher-order nonlinearities rather than upper bounds for first-order nonlinearity."
+   },
+   {
+    "id": "arXiv:1811.11280",
+    "kind": "related",
+    "why": "It improves lower estimates for second-order nonlinearity of cubic functions, a different quantity and direction of bound."
+   },
+   {
+    "id": "10.5281/zenodo.24547828",
+    "kind": "related",
+    "why": "It studies Hamming approximation by sums of bent functions, whereas the requested bound concerns distance from balanced functions to affine functions."
+   },
+   {
+    "id": "10.6084/m9.figshare.34963642.v1",
+    "kind": "related",
+    "why": "It gives a sufficient Walsh-spectrum criterion for bentness under a degree restriction rather than a nonlinearity bound for balanced functions."
+   },
+   {
+    "id": "10.6084/m9.figshare.34963642.v2",
+    "kind": "related",
+    "why": "The revised modular criterion still concerns bentness of degree-at-most-four functions, not the proposed balanced maximum."
+   },
+   {
+    "id": "arXiv:1905.00150",
+    "kind": "related",
+    "why": "Its theorem about balanced functions concerns a q-transform for non-affine q rather than ordinary distance to affine functions."
+   },
+   {
+    "id": "arXiv:2611.06744",
+    "kind": "related",
+    "why": "Its counterexamples concern sums and derivatives of bent functions, not balanced functions exceeding the proposed nonlinearity bound."
+   },
+   {
+    "id": "arXiv:2309.04244",
+    "kind": "related",
+    "why": "It refutes a conjecture about representing balanced functions as derivatives of bent functions, not Open Problem 4."
+   },
+   {
+    "id": "arXiv:2403.19676",
+    "kind": "related",
+    "why": "Its bent functions are balanced on affine subspaces, which differs from the global balancedness required here."
+   }
+  ],
+  "note": "The two affirmative proof records describe the same work, and the supplied excerpts do not reconcile its 16-variable upper bound of 32636 with the OIWR table's best-known figure of 32638."
+ },
+ "prior_hits_file": "prior/2610.17897-5/hits.json",
+ "pdf": "papers/pdf/2610.17897.pdf"
+}

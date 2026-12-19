@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample occurred among the **352 distinct mixed lifts**. Across **5,325,500** pairs \(x\le w\), exactly **185,832** had \(q_w(x)=0\) with positive defect somewhere above \(x\). Of these, **171,580** had a positive cover. The remaining **14,252** had no positive cover, but every one had a positive reflection neighbor at rise three.
+
+The affine \(C_2\) scan through top length 30 recovered all **36** rise-three near-miss bases. Their ten distinct tops were \((babc)^k bab\) and \((bcba)^k bcb\), for \(2\le k\le6\). Recursion over every right descent, branching \(c\) to \(c\) or \(d\) and deduplicating group elements, gave all length-preserving lifts using both letters. For each lifted top, the computation generated its full lower interval by subwords and counted every downward reflection edge by single-letter deletion, **including deletions with nonreduced results**. A separate propagation down covers identified all bases below positivity without assuming neighbor detection.
+
+Among the **9,284** length-preserving incidences lifting an original near-miss base, **5,760** became positive, **760** had no positivity above, **2,668** saw a positive cover, and **96** still required rise three. Thus splitting \(c\) can change the detector, but it never removed the last detector while preserving positivity above. The proposed family is exhausted through the stated bound; the evidence favors the assertion there, not a proof in general.

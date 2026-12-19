@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. Liu–Santana–Short proved that every cubic graph is (1,2⁷)-packing edge-colorable. For (1²,2⁴), even the K₅-based family that defeated the earlier coloring template has an exact certificate for every rim order: C(2,4)=75=|E(G)|. The evidence favors the subcubic conjecture but does not prove it.","hypothesis":null}

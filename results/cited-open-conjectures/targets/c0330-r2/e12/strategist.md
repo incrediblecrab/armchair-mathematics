@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test a tight omission profile at (s,k,n)=(4,5,16) where one omitted vertex can already be a center and a second can become one after an addition.",
+    "why": "The benchmark is 6+48+10=64. Partition the host into Y of order 9 and R of order 7. Set G[Y]=(K4 ∨ P5)−f. On R={0,…,6}, take the complement to be C7 with chords 14, 25, 36. Give vertex 0 four host neighbors in Y, one other vertex four, and each remaining vertex three. This gives exactly 29+11+23=63 edges. The host degrees on R are 8,7,6,6,6,6,6; unlike the low-degree obstruction in the log, an unchanged vertex of R can supply a center.",
+    "compute": "Solve for the 7-by-9 binary cross-incidence matrix with those row sums. Start with vertex 1 as the second four-neighbor row and f joining a center to a path endpoint; then vary both choices up to symmetry. Require a common K4 for every nonedge. Encode repairs with four distinct centers and an ordered five-vertex path, and forbid original copies by adding a blocking clause for each copy found. When vertex 0 centers a repair not incident to it, the nine witness vertices must be exactly its closed neighborhood.",
+    "progress_signal": "First test whether one target-free matrix repairs all ten missing pairs inside R simultaneously. A counterexample requires that same matrix to repair all 57 missing pairs; retain its seven row masks and a witness for each pair."
+  },
+  {
+    "idea": "At (4,7,18), search one edge below a 5-tree completion grown from the target itself, rather than trading edges on a path-saturated tree.",
+    "why": "K4 ∨ P7 has 40 edges. Attaching seven vertices to five-cliques gives 75 edges, exactly the benchmark 6+56+13. Deleting one original target edge therefore gives the right count, 74. Attachments to different five-cliques can change which vertices serve as centers without prescribing a universal K4.",
+    "compute": "Label the seed path p1,…,p7. Grow two separate chains of lengths 3 and 4 from the six-clique K4 ∪ {p3,p4}. Each first attachment chooses five of those six vertices; each subsequent attachment chooses its predecessor and four of that predecessor's five attachment neighbors. Mark one of the 40 seed edges f for deletion, choosing attachment cliques in the completion before deletion. This gives at most 40·6²·5⁵=4,500,000 histories before symmetry. Prune if the partial host minus f contains the target, or if a nonedge of the partial completion lacks a common K4 after deleting f: no later clique attachment can become a common neighbor of its two endpoints.",
+    "progress_signal": "Measure whether any target-free, universal-free completion repairs every missing pair incident to either chain tip. For a survivor, check all 79 missing pairs and save the attachment sequence, deleted edge, and repair witnesses."
+  },
+  {
+    "idea": "Test hosts with three cyclic layers and no designated center clique at (5,6,18).",
+    "why": "Three layers can have different degrees, so one layer can supply center-eligible vertices while cheaper layers supply path vertices. Simultaneous rotations and reflections permit this asymmetry without requiring identical neighborhoods as in the false-twin search. Here M=13 and the benchmark is 10+65+12=87.",
+    "compute": "Use vertices (i,j) with i in {0,1,2} and j modulo 6. Within each layer independently choose cyclic distances from {1,2,3}; between each pair of layers choose distances from {0,1,2,3}. Enumerate all 2²¹ masks. Keep universal-free hosts with at most 86 edges and a common K5 for each missing-pair orbit. For each survivor, enumerate five-cliques and search their common neighborhoods for an ordinary P6, first in G and then after adding one representative of each missing-pair orbit.",
+    "progress_signal": "A winning mask has no original witness and a center set plus ordered P6 for every missing-pair orbit; rotations and reflections expand these to a full certificate. If none wins, the completed mask count excludes the entire symmetry family, not just sampled hosts."
+  }
+]

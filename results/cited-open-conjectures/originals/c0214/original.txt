@@ -1,0 +1,1600 @@
+                                                        SKEW SHAPES, EHRHART POSITIVITY AND BEYOND
+
+
+                                                                LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+                                                    Abstract. A classical result by Kreweras (1965) allows one to compute the number of plane
+                                                    partitions of a given skew shape and bounded parts as certain determinants. We prove that
+                                                    these determinants expand as polynomials with nonnegative coefficients. This result can be
+                                                    reformulated in terms of order polynomials of cell posets of skew shapes, and explains im-
+                                                    portant positivity phenomena about the Ehrhart polynomials of shard polytopes, matroids,
+                                                    and order polytopes. Among other applications, we generalize a positivity statement from
+                                                    Schubert calculus by Fomin and Kirillov (1997) from straight shapes to skew shapes. We
+                                                    show that all shard polytopes are Ehrhart positive and, stronger, that all fence posets, includ-
+                                                    ing the zig-zag poset, and all circular fence posets have order polynomials with nonnegative
+                                                    coefficients. We discuss a general method for proving positivity which reduces to showing
+                                                    positivity of the linear terms of the order polynomials. We propose positivity conjectures on
+                                                    other relevant classes of posets.
+
+
+
+
+arXiv:2503.16403v3 [math.CO] 28 Jul 2026
+                                                                                        1. Introduction
+                                           1.1. Overview. Let P be a finite partially ordered set. In this article we shall be concerned with
+                                           one of the most prominent polynomial invariants of P , called the order polynomial. Through-
+                                           out, this polynomial will be denoted by Ω(P ; t) ∈ Q[t]. The order polynomial encodes useful
+                                           information about the structure of P , including the number of linear extensions, the number of
+                                           antichains, among many other statistics and features of relevance in mathematics.
+                                              One geometric way of viewing the order polynomial of a poset P is through the lens of
+                                           the Ehrhart theory of polytopes. The Ehrhart polynomial of a d-dimensional lattice polytope
+                                           P ⊆ Rn is the unique polynomial ehr(P, t) ∈ Q[t] such that
+                                                                                     ehr(P, t) = #(tP ∩ Zn )
+                                           for each positive integer t. The polynomiality of the map t 7→ ehr(P, t) is a foundational result
+                                           by Ehrhart [Ehr62].
+                                              The relationship between order polynomials and Ehrhart polynomials can be made explicit
+                                           as follows: starting from a poset P on n elements, one can construct the so-called order polytope
+                                           O(P ) ⊆ Rn (for the precise definition see equation (2.2) below). Then, the following relation
+                                           holds:
+                                                                              ehr(O(P ), t) = Ω(P ; t + 1).                            (1.1)
+                                              For general lattice polytopes P, it can be proved that the degree of the Ehrhart polynomial
+                                           is d = dim P and that it has constant term equal to 1. Moreover, writing
+                                                                         ehr(P, t) = ad td + ad−1 td−1 + · · · + a1 t + 1,
+                                           then one has that ad = vol(P), and ad−1 = 12 vol(∂P), where vol(P) stands for the relative
+                                           volume of the polytope P with respect to intersection of the lattice Zn with the affine span of
+
+                                               2020 Mathematics Subject Classification. 05A17, 05B35, 52B20, 52B40.
+                                               Key words and phrases. Order polynomials, Ehrhart polynomials, Skew plane partitions, Fence posets, Shard
+                                           polytopes.
+                                               LF was a member at the Institute for Advanced Study, supported by the Minerva Research Foundation, and is
+                                           a members of the INDAM research group GNSAGA – Gruppo Nazionale per le Strutture Algebriche, Geometriche
+                                           e le loro Applicazioni. AHM is a member (Spring 2025) of the Institute of Advanced Study, supported by an
+                                           anonymous donor and is partially supported by an NSF grant DMS-2154019 and an NSERC Discovery grant
+                                           RGPIN-2024-06246. GP is partially supported by an NSF grant CCF-2302174 and a Simons Fellowship.
+                                                                                                   1
+2                    LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+P and, similarly, vol(∂P) stands for the sum of the relative volumes of the facets of P. In light
+of this, the two highest degree coefficients and the constant one are nonnegative for all lattice
+polytopes P. A technical result due to McMullen [McM77] provides a family of complicated
+formulas for the ‘middle coefficients’, i.e., those of degree 2, . . . , d − 2, in terms of volumes
+of faces of P. Notwithstanding these formulas, unfortunately the middle coefficients can be
+negative—and more so, all of them can be negative at the same time [HHTY19]. If the polytope
+P satisfies the property that all of the coefficients of ehr(P, t) are nonnegative, then we say that
+P is Ehrhart positive. For a detailed reading about Ehrhart positivity, we refer to surveys by
+Liu [Liu19] and Ferroni–Higashitani [FH24].
+   One of the most challenging endeavors in Ehrhart theory is that of finding classes of polytopes
+that are Ehrhart positive. As is suggested by equation (1.1), one may ask similar questions
+about the sign patterns of order polynomials of posets, noting that if Ω(P ; t) has nonnegative
+coefficients, then O(P ) is Ehrhart positive, but not conversely.
+   The Ehrhart positivity of order polytopes has attracted increasing attention during the past
+decade. As was noted by Stanley in [Sta12, Exercise 3.164], there exist posets whose order
+polynomials have negative coefficients. More strongly, there are order polytopes that fail to be
+Ehrhart positive. In fact, the results by Liu and Tsuchiya [LT19] and Liu, Xin, Zhang [LXZ26]
+imply that if |P | < 14 then O(P ) is Ehrhart positive, but for every n ≥ 14 there exists a poset
+P on n elements such that O(P ) is not Ehrhart positive. The positivity of the coefficients of
+Ω(P ; t) is even more rare, in the sense that one can find posets on 5 elements (for example, an
+antichain of size 4 covered by one element) attaining a negative coefficient.
+
+1.2. Cell posets of skew shapes. The central result of this article establishes the nonnega-
+tivity of the order polynomials of the cell posets of arbitrary skew shapes. In other words, we
+prove the following statement.
+
+Theorem 1.1 (Main Theorem 4.2) Let λ/µ be a skew shape of size n. The coefficients of the
+order polynomial Ω(Pλ/µ ; t) are nonnegative.
+
+    We now explain the notation in the preceding theorem. Consider any skew shape λ/µ rep-
+resented as a skew Young diagram. The poset Pλ/µ is the poset whose elements are the boxes
+X(λ/µ) = {(i, j) : i ∈ [ℓ], j ∈ [µi + 1, λi ]} and covering relations given by (i, j) ⪰ (i + 1, j),
+(i, j) ⪰ (i, j + 1), see Figure 1.
+
+                                                                                     5   4   2   0
+                                                                                 5   5   4
+                                                                             4   4   2
+                                                                             4   2   1
+           λ/µ                                                                       T
+
+        Figure 1. The skew shape λ/µ = 6533/21, its cell poset Pλ/µ , and a plane
+        partition with entries in {0, . . . , 5}.
+
+
+1.3. Skew plane partitions and Kreweras determinants. The order polynomial of a skew
+shape λ/µ enumerates plane partitions of shape λ/µ with bounded parts. A famous determi-
+nantal formula due to Kreweras [Kre65] for skew shapes and to MacMahon for straight shapes
+[Mac04] implies that
+                                                            ℓ
+                                              t − 1 + λi − µj
+                         Ω(Pλ/µ , t) = det
+                                              λi − µj − i + j i,j=1
+where ℓ denotes the length of λ/µ.
+                       SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                 3
+
+
+   The content of Theorem 1.1 can be recast so to say that Kreweras determinants expand,
+in the standard basis {ti }i≥0 , as polynomials with nonnegative coefficients. In the case of
+straight shapes, the nonnegativity of this expansion was proved by Fomin and Kirillov [FK97,
+Theorem 2.1] in the context of Schubert calculus.
+   Moreover, one may reformulate Theorem 1.1 as a positivity phenomenon for the multichain
+enumerator on intervals of a Young’s lattice. That is, our result asserts that the so-called zeta
+polynomial of an arbitrary interval in Young’s lattice has nonnegative coefficients (cf. [Sta12,
+Exercise 3.149]).
+1.4. Fence posets and zig-zag posets. When the skew shape λ/µ is a ribbon, i.e., when its
+Young diagram does not contain a 2 × 2 square, the cell poset Pλ/µ is commonly referred to as
+a fence poset; see Figure 2 for an example.
+
+
+
+
+                             Figure 2. Example of a fence poset.
+
+   Fence posets have received considerable attention in the last few years, due to their relevance
+in the study of quiver representations, cluster algebras, and valuations in matroid theory. A
+relevant problem that garnered much interest was the unimodality conjecture due to Morier-
+Genoud and Ovsienko [MGO20] for the rank polynomials of the lattices of ideals of fence posets.
+That conjecture has been settled by Kantarcı Oğuz and Ravichandran [KOR23]. For order
+polynomials, we obtain the following corollary of Theorem 1.1.
+
+Corollary 1.2 (Corollary 5.1) Let P be a fence poset. Then Ω(P ; t) has nonnegative coefficients.
+
+   The above result was one of the main motivations to prove Theorem 1.1. The first author
+raised this question1 in a workshop at the American Institute of Mathematics in May of 2022
+and, since then, various independent attempts of proving this statement have been made by
+several groups of researchers. Two special cases deserve an explicit mention. First, the case of
+fences with only two ‘arms’, i.e., when µ = ∅ and λ is a hook: despite appearances, this simple
+case is already a fairly difficult problem. The nonnegativity of the order polynomial in that
+special case is one of the main results by Ferroni in [Fer22b].Second, the case of fence posets
+whose Hasse diagram is a zig-zag (see Figure 4 below): the order polynomials of these posets
+have attracted considerable attention, e.g., in [Kir01, CZ16, CS23, PZ25, LSML26], even though
+the nonnegativity of the coefficients remained open, while now follows as a special case.
+1.5. Shard polytopes and Matroids. Corollary 1.2 has implications at the level of a new
+fascinating class of polytopes called shard polytopes, introduced in recent work by Padrol, Pilaud,
+and Ritter [PPR23].
+
+Corollary 1.3 (Corollary 5.11) Shard polytopes of type A are Ehrhart positive.
+
+   An influential conjecture due to De Loera, Haws, and Köppe [DLHK09], disproved by the first
+author in [Fer22a], postulated that matroid polytopes were Ehrhart positive. Shard polytopes
+of type A are a special class of matroids, whose polytopes in fact are integrally equivalent to the
+order polytope of a fence poset. More so, as we shall explain, shard polytopes are exactly the
+base polytopes of snake matroids. In particular, we have the following consequence.
+  1See Problem 1.2 here http://aimpl.org/ehrhartineq/1/
+4                     LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+Corollary 1.4 Let M be a matroid. If M is a direct sum of loops, coloops, and snake matroids,
+then its base polytope is Ehrhart positive.
+
+1.6. Classes of posets with positive order polynomials. In order to prove Theorem 1.1 we
+demonstrate a general strategy to establish the nonnegativity of coefficients of order polynomials.
+This strategy can be summarized via the following statement.
+
+Meta Theorem (Theorem 3.4) Let F be a family of posets closed under taking lower and
+upper ideals, such that for every P ∈ F we have c1 (P ) := [t1 ] Ω(P ; t) ≥ 0. Then |P |! · Ω(P ; t)
+has nonnegative integer coefficients for every P ∈ F .
+
+   Many classes of posets appearing in combinatorics display the stability property required by
+the preceding statement, i.e., they are closed under taking upper and lower ideals. Hence, the
+nonnegativity of the coefficients of the order polynomial can be reduced to a single coefficient:
+the linear one.
+   It is tempting to apply a similar strategy on some classes like planar posets, trees/forests, or
+even binary trees; but via small examples they can be ruled out very quickly; see Section 8.7.
+Nonetheless, based on evidence collected by computer experiments and proofs for specific exam-
+ples, we conjecture that this general procedure may lead to the positivity of the order polynomial
+of other classes of posets.
+   The classes appearing in the conjecture below are easily seen to be closed under the operations
+of taking upper and lower order ideals, so it would suffice to establish the nonnegativity of the
+linear term.
+
+Conjecture 1.5 The following classes of posets have order polynomials with nonnegative coef-
+ficients.
+      (i) Posets of width two (see Conjecture 7.1).
+     (ii) Cell posets of cylindric skew shapes (see Conjecture 7.9).
+    (iii) Cell posets of shifted skew shapes (see Conjecture 7.10).
+
+   A poset has width two if the size of a maximal antichain is equal to 2. A detailed definition
+and description for the cell posets of cylindric and shifted skew shapes is provided in Section 7.
+   For width two posets, we have verified by an exhaustive computation that this is true whenever
+the length of the maximal chains in P is at most 5.
+   In order to provide additional support to the conjecture on cylindric skew shapes we also prove
+that it holds for any circular fence poset, i.e., a fence poset in which we add a comparability
+relation between the ‘first’ and the ‘last’ element, has a nonnegative order polynomial. Like the
+classical fences mentioned earlier, circular fences also play a relevant role in the study of cluster
+algebras.
+
+Theorem 1.6 (Theorem 7.7) Let P be a circular fence poset. Then Ω(P ; t) has nonnegative
+coefficients.
+
+   The analog of Kreweras formula that we employ in this setting is another determinantal
+formula for cylindric skew shapes by Gessel and Krattenthaler [GK97] (see Theorem 7.4).
+
+Acknowledgments. The authors thank the American Institute of Mathematics, where they
+first met, and the Institute for Advanced Study, where this project was carried out, for the
+support provided. The authors also acknowledge many fruitful conversations about fence posets
+and Ehrhart theory with the participants of the AIM Workshop on Ehrhart polynomials held in
+May 2022. We thank Dave Anderson and Tianyi Yu for insightful conversations about Schubert
+                        SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                      5
+
+
+polynomials and connections to plane partitions. We also thank Per Alexandersson, Swee Hong
+Chan, Sam Hopkins, and Hugh Thomas for helpful comments and suggestions. We are grateful
+to Haimu Wang for calculations that led to Conjecture 7.1, and Leonardo Saud-Maia-Leite for
+useful discussions about the circular zig-zag poset. We also thank the anonymous referees for
+their helpful comments and suggestions.
+
+
+                                           2. Background
+   We will assume that the reader is acquainted with the fundamental notions about partially or-
+dered sets. However, below we recapitulate some of the essential concepts in this topic, especially
+those relevant for the content of this paper. We refer to [Sta12] for the undefined terminology
+and further reading.
+
+2.1. Order polynomials and order polytopes. Let P = (X, ⪯) be a partially ordered set
+and let |X| = n. Let O(P ; S) be the set of order preserving maps f : X → S. The order
+polynomial of P is the unique polynomial Ω(P ; t) ∈ Q[t] such that
+
+         Ω(P ; t) := #{f : X → {1, . . . , t} : f (x) ≤ f (y) if x ⪯ y} = #O(P ; {1, . . . , t}),
+
+for each positive integer t. The fact that this counting function is indeed a polynomial is a
+classical result [Sta12, Section 3.12]; one way to see this directly is through the formula
+                                             n                 
+                                            X        X          t
+                                 Ω(P ; t) =                        ,                        (2.1)
+                                                                k
+                                              k=1 ∅=I0 ⊊···⊊Ik =P
+
+where the sum ranges over all chains of ideals of P . If P = ∅ then we set Ω(P ; t) = 1. Note
+that when P is not the empty poset, we have that Ω(P ; 0) = 0.
+   The order polytope of P , introduced by Stanley in [Sta86b], is defined by
+
+                      O(P ) := {f ∈ [0, 1]P : f (u) ≤ f (v) for all u ⪯ v in P }.                   (2.2)
+
+This is a subpolytope of the unit cube [0, 1]P whose vertices are in bijection with the order ideals
+of the poset. In particular, it is a lattice polytope so we may consider its Ehrhart polynomial
+ehr(O(P ), t), as defined in the introduction. The identity in equation (1.1) implies that both the
+order polynomial and the Ehrhart polynomial have the same leading coefficient, which in turn
+is equal to the relative volume of the polytope O(P ). In turn, a result of Stanley in [Sta86b]
+implies that this equals (up to the normalization by |P |!) the number of linear extensions of P .
+A similar interpretation for the second highest coefficient of Ω(P ; t) can be provided, see [Sta12,
+Exercise 3.163].
+
+Example 2.1 Consider the poset Pn arising from an antichain of size n covering a single mini-
+mum element. For example, Figure 3 depicts this poset for n = 4. The order polytope O(P ) is
+a pyramid over an n-dimensional cube. The order polynomial can be computed for a positive
+integer t as follows:
+                                                t
+                                                X
+                                    Ω(Pn ; t) =    jn,
+                                                        j=1
+
+see, e.g., [FH24, Example 2.8]. The polynomial Ω(Pn ; t) is known in the literature as the n-th
+Faulhaber’s polynomial. When n = 4, this is
+
+                                  Ω(P4 ; t) = 51 t5 + 12 t4 + 31 t3 − 30
+                                                                      1
+                                                                         t
+
+which has a negative linear term. The smallest n such that ehr(O(Pn ), t) = Ω(Pn ; t + 1) has
+negative coefficients is n = 20, see [LT19].
+6                     LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+
+
+                    Figure 3. One minimum element, covered by 4 elements.
+
+2.2. Plane partitions and Kreweras determinants. A plane partition T is a filling of the
+shape λ/µ with nonnegative integers that is weakly decreasing along rows and weakly decreasing
+along columns. See Figure 1. It is immediate to verify that every plane partition corresponds
+an order preserving map T : X → Z≥0 . We set PPλ/µ (t) := #O(Pλ/µ ; {0, . . . , t}), so
+                                     Ω(Pλ/µ ; t) = PPλ/µ (t − 1).                                 (2.3)
+Note that this is also the zeta polynomial of the interval [µ, λ] in Young’s lattice, see [Sta12,
+Ex. 3.149].
+   In [Kre65], Kreweras, gave the following determinantal identity for PPλ/µ (t). The case of
+straight shapes is due to MacMahon [Mac04].
+
+Proposition 2.2 (Kreweras [Kre65]) Let PPλ/µ (t) be the number of plane partitions of shape
+λ/µ with entries less than or equal to t. We have that
+                                                            ℓ
+                                                 λi − µj + t
+                            PPλ/µ (t) = det                                            (2.4)
+                                               λi − µj − i + j i,j=1
+
+                                      3. Order polynomials
+   The goal in this section is to establish a general framework to prove the nonnegativity of
+order polynomials. As we will see, for certain classes of posets, this task may be reduced to just
+proving the positivity of one coefficient.
+   The first ingredient is the following elementary “coproduct formula” for order polynomials.
+This is well known to the experts and can be found, e.g., in [KRY09, Ex. 1.2.4(d)] or [SWZ03,
+Theorem 2.6]. We include a short self-contained proof for completeness.
+
+Proposition 3.1 For variables x, y we have the following polynomial identity
+                                         X
+                          Ω(P ; x + y) =     Ω(I; x)Ω(P \ I; y),
+                                               I⊂P
+
+where the sum goes over all ideals I of P (including ∅ and P ).
+
+Proof. As both sides are polynomials in x and y it is enough to prove the identity when x, y ∈
+                                                                       S
+Z≥0 . It is done via the following bijection ϕ : O(P ; [x + y]) → I O(I; [x]) × O(P \ I; [y]): for
+f ∈ O(P ; [x + y]) let I = {a ∈ X : f (a) ≤ x}, it is easy to see that I is an order ideal. Then set
+f |I ∈ O(I; [x]) with fI (a) = f (a), and f |P \I (a) = f (a) − x ∈ [y], so f |P \I ∈ O(P \ I). Then set
+ϕ(f ) = (f |I , f |P \I ) with I determined above.                                                    □
+
+Remark 3.2 The zeta polynomial of a poset P is a polynomial Z(P ; t) ∈ Q[t] that enumerates
+multichains of elements in P of size t. Defining the polynomial Z([u, v]; t) as the zeta polynomial
+of the interval [u, v] ⊆ P , it is easy to see that
+                                                 X
+                          Z([u, w]; x + y) =        Z([u, v]; x)Z([v, w]; y).
+                                              u⪯v⪯w
+
+Now, it is a standard fact in poset theory that the order polynomial of a poset P equals the zeta
+polynomial of its lattice of order ideals J(P ) (e.g., see [Sta12, Section 3.12]). One can use this
+to derive another proof of the last proposition.
+                        SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                     7
+
+                                                                Pn
+Proposition 3.3 For any non-empty poset P , let Ω(P ; t) = k=1 ck (P )tk expand with coeffi-
+cients ck (P ). Then for every k ≥ 2 we have that
+                                                                       
+                                                  k−1
+                                     1  X X
+                         ck (P ) = k                  ci (I)ck−i (P \ I) ,
+                                  2 −2            i=1
+                                               I⊊P,I̸=∅
+
+where the sum goes over all nonempty ideals I ̸= P .
+
+Proof. Apply Proposition 3.1 with x = y = t, we have that
+                                          X
+                              Ω(P ; 2t) =    Ω(I; t)Ω(P \ I; t).
+                                                 I⊂P
+
+Subtracting the terms with I = ∅ and I = P we have
+                                              X
+                      Ω(P ; 2t) − 2Ω(P ; t) =      Ω(I; t)Ω(P \ I; t).
+                                                     I⊊P ;I̸=∅
+
+Finally, expand both sides as polynomials in t and compare coefficients at tk , noting that
+                                       n
+                                       X                                   n
+                                                                           X
+             Ω(P ; 2t) − 2Ω(P ; t) =         ck (P )2k tk − 2ck (P )tk =         (2k − 2)ck (P )tk .   □
+                                       k=1                                 k=2
+
+   Now let F be a family of posets closed under taking lower and upper ideals, i.e., if P ∈ F
+and I ⊂ P is an order ideal then I, P \ I ∈ F. Assume ∅ ∈ F and necessarily {1} ∈ F (poset
+of 1 element).
+
+Theorem 3.4 Let F be a family of posets closed under taking lower and upper ideals, such that
+for every P ∈ F we have c1 (P ) := [t1 ] Ω(P ; t) ≥ 0. Then ck (P ) ≥ 0 for every k ≥ 1. If n = |P |,
+then n!Ω(P ; t) has nonnegative integer coefficients.
+
+Proof. The proof follows by strong induction on n, the size of the posets in the family. We have
+Ω(∅; t) = 1 and Ω({1}; t) = t, both in Z≥0 [t]. Suppose now that the coefficients of the order
+polynomial of every P ∈ F with |P | ≤ n − 1 are nonnegative. Let P ∈ F be a poset with n
+elements. By assumption we have that c0 (P ) = 0 and c1 (P ) ≥ 0. For k ≥ 2 we invoke the
+formula from Proposition 3.3, noting that ci (I) ≥ 0 and ck−i (P \ I) ≥ 0 since I, P \ I ∈ F and
+have at most n − 1 elements each. Thus ck (P ) ≥ 0 and this finishes the induction.
+   Finally, observe that n! · Ω(P ; t) ∈ Z[t] for every poset P . This can be easily seen from
+formula (2.1) since n! · kt = n(n − 1) · · · (k + 1)t(t − 1) · · · (t − k + 1) ∈ Z[t].
+                           
+                                                                                               □
+
+
+                          4. Positivity of skew plane partitions
+    Let F be the family of all posets Pλ/µ for all skew shapes λ/µ. This family is closed under
+taking lower or upper ideals, since if I ⊂ Pλ/µ is an order ideal then I = Pλ/ν for some ν and
+P \ I = Pν/µ . More specifically, if (i, νi ) ∈ I is the last element in I from row i of [λ/µ] then
+(i, j) ∈ I for all j ≤ νi , and νi+1 ≤ νi , or else (i + 1, νi+1 ) ⪰ (i, νi+1 ) ̸∈ I.
+    We can then apply Theorem 3.4 if we show that c1 (Pλ/µ ) ≥ 0 for every skew shape.
+
+Proposition 4.1 Let λ/µ be a skew shape of size n and length ℓ with order polynomial Ω(Pλ/µ ; t) =
+Pn              k
+   k=1 ck (P ) t . Then if λ/µ is not connected, i.e., λi = µi or λi ≤ µi−1 for some i we have
+c1 (Pλ/µ ) = 0. If λ/µ is connected then
+
+                                                 (λ1 − µℓ − 1)!(ℓ − 1)!
+                                c1 (Pλ/µ ) =                            .
+                                                   (λ1 − µℓ − 1 + ℓ)!
+8                         LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+Proof. If ℓ(λ) = 1 then
+                                                          
+                                        t + λ 1 − µ1 − 1           t(t + 1) · · · (t + λ1 − µ1 − 1)
+                 Ω(Pλ/µ ; t) =                                 =
+                                            λ1 − µ1                           (λ1 − µ1 )!
+                       1
+and so c1 (Pλ/µ ) = λ1 −µ 1
+                            .
+   If λ/µ is not connected then it consists of two or more skew shapes θ1 , θ2 , . . . and Pλ/µ = Pθ1 +
+                                                                                            Q
+Pθ2 +· · · , where P +Q denotes the direct sum of posets P and Q. Then Ω(Pλ/µ ; t) = i Ω(Pθi ; t)
+is divisible by t2 since each of the terms is divisible by t and so c1 = 0.
+   For ℓ := ℓ(λ) > 1 we use Kreweras’s formula from Proposition 2.2:
+                                                                 ℓ(λ)
+                                                   λi − µ j + t − 1
+                              Ω(Pλ/µ ; t) = det                           .
+                                                   λi − µj − i + j i,j=1
+
+Denote the entries in this matrix by Ai,j (t). In that formula, if λi − µj − i + j < 0 then the term
+is considered 0. For every j ≥ i we then have
+                                             
+                              λi − µ j + t − 1     (t − 1 + λi − µj ) · · · (t + i − j)
+                 Ai,j (t) =                     =                                       .
+                              λi − µj − i + j             (λi − µj − i + j)!
+Since λi > µi ≥ µj then there is a term t in the above product and the binomial is divisible by
+t, so Ai,j (t) = tBi,j (t) for i ≤ j.
+    We now expand
+                                            ℓ
+                                                    X         Y
+                              det [Ai,j (t)]i,j=1 =   sign(w)   Ai,w(i) (t).
+                                                        w∈Sℓ               i
+
+The products are all divisible by t since w(i) ≥ i for some i always. In order to get a linear
+term t then exactly one of Ai,w(i) (t) should be divisible by t, i.e., there is exactly one i for which
+i ≤ w(i). We must then have that w(i) = ℓ since ℓ ≥ w(i) for all i, and then w(j) < j for all
+j ̸= i. Since w(1) ̸< 1 we must then have i = 1, so w(1) = ℓ. Since the remaining entries in the
+permutation matrix of w should be below i = j, we must have w(i) = i − 1 for all i = 2, . . . , ℓ.
+Then the only term in the determinant expansion which gives a linear term is
+                           ℓ                                       ℓ                 
+                           Y                        t − 1 + λ1 − µℓ Y t − 1 + λi − µi−1
+                A1,ℓ (t)         Ai,i−1 (t) =
+                           i=2
+                                                    λ1 − µℓ − 1 + ℓ i=2  λi − µi−1 − 1
+
+                                        i −µi−1 −1)
+           t−1+λi −µi−1
+                         = (t+1)···(t+λ
+                        
+We have     λi −µi−1 −1         (λi −µi−1 −1)!      = 1 + O(t) and
+                                     
+                     t − 1 + λ1 − µℓ        (t + λ1 − µℓ − 1) · · · (t − ℓ + 1)
+                                         =
+                    λ1 − µ ℓ − 1 + ℓ                (λ1 − µℓ − 1 + ℓ)!
+                                                    (λ1 − µℓ − 1)!(−1)ℓ−1 (ℓ − 1)!
+                                              =t                                   + O(t2 )
+                                                         (λ1 − µℓ − 1 + ℓ)!
+
+Since sign(w) = (−1)ℓ−1 we obtain the formula.                                                         □
+
+    We can now derive Theorem 1.1 by combining Proposition 4.1 and the Theorem 3.4.
+
+Theorem 4.2 Let λ/µ be a skew shape of size n. Then the coefficients of its order polynomial
+Ω(Pλ/µ ; t) are all nonnegative and |λ/µ|! · Ω(Pλ/µ ; t) ∈ Z≥0 [t].
+
+Remark 4.3 Order polynomials have a generalization using the theory of (P, ω)-partitions
+where ω is a labelling of P [Sta12, Section 3.15]. Let Ω(P, ω; t) be the (P, ω)-order polynomial,
+which counts the number of (P, ω) partitions σ : P → {1, . . . , t} when t ∈ Z≥1 . Proposition 3.1
+holds when ω is a natural labelling. However, it is not true that in general Ω(Pλ/µ , ω; t) has non-
+negative coefficients. For instance, if ω is a Schur labelling [Sta24, Section 7.19], then Ω(Pλ/µ , ω; t)
+                        SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                  9
+
+
+counts the number of semistandard Young tableaux of shape λ/µ with entries 0, . . . , t − 1. From
+the hook-content formula [Sta24, Cor. 7.21.4] or from a direct calculation one can check that
+
+                                                       t2
+                                                 
+                                                 t          1
+                                Ω(P11 , ω; t) =     =     − .
+                                                 2     2    2
+
+In particular, there is no extension of the last theorem to general labellings.
+
+                5. Fence posets, shard polytopes, and snake matroids
+5.1. Fence posets. When the skew shape λ/µ has a Young diagram that does not contain a
+2 × 2 square, we say it is a ribbon or a border strip. The posets that arise as cell posets of border
+strips are called fence posets. They appear naturally in the study of quiver representations,
+cluster algebras and, as we will explain below, matroid theory. See [MSS21] for a more detailed
+discussion on some of these connections.
+   Fence posets have attracted considerable attention from combinatorialists in the recent years.
+One of the main open problems regarding fences was a conjecture by Morier-Genoud and
+Ovsienko [MGO20] asserting the unimodality of the rank polynomials of all fence posets. This
+conjecture was confirmed by Kantarcı Oğuz and Ravichandran in [KOR23].
+   Specializing Theorem 1.1 to the case in which λ/µ is a ribbon shape leads to the following
+result.
+
+Corollary 5.1 Fence posets have order polynomials with nonnegative coefficients.
+
+   Among all fence posets, the most pervasive is the zig-zag poset, which corresponds to a fence
+poset with covering relations of the form x1 ≻ x2 ≺ x3 ≻ x4 ≺ · · · ≻ x2n or x1 ≻ x2 ≺ x3 ≻
+x4 ≺ · · · ≺ x2n+1 . In this paper we will denote by Zn the zig-zag poset on n elements. For a
+depiction of the Hasse diagram of Z9 , see Figure 4.
+
+
+
+
+                     Figure 4. The Hasse diagram of the zig-zag poset Z9 .
+
+
+   The order polynomial and the order polytope of Zn have been studied in several articles,
+including [Sta86b, Kir01, CZ16, CS23, PZ25]. Despite its relevance, not many results regarding
+Ω(Zn ; t) have been obtained. Moreover, it has been a long-standing folklore open problem to
+prove that O(Zn ; t) is Ehrhart positive. Evidently, now we can obtain a proof as an easy special
+case of Theorem 4.2 since Zn = Pζn , where ζn is a zig-zag ribbon of size n:
+                         (
+                           (k + 1, k, . . . , 2)/(k − 1, k − 2, . . . , 1) if n = 2k
+                   ζn =                                                                     (5.1)
+                           (k + 1, k, . . . , 1)/(k − 1, k − 2, . . . , 1) if n = 2k + 1.
+
+Corollary 5.2 For every n ≥ 2, the zig-zag poset Zn has an order polynomial with nonnegative
+coefficients. In particular, O(Zn ) is Ehrhart positive.
+
+   Even though we have confirmed the nonnegativity of the order polynomials of zig-zag posets,
+we do not have a combinatorial interpretation for the coefficients of n! · Ω(Zn ; t). By Proposi-
+tion 2.2 we have that
+                                                        k
+                                             t+1−i+j
+                           Ω(Zn ; t) = det                         ,                        (5.2)
+                                              2j − 2i + 2    i,j=1
+10                        LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+where k = ⌊n/2⌋. Using this determinant formula or by a direct computation one can see that
+                             
+                             
+                              t                                       n = 1,
+                             
+                                2
+                             
+                             
+                             
+                             
+                              t +t                                    n = 2,
+                                 3   2
+                             2t + 3t + t                              n = 3,
+                             
+                             
+                             
+                                  4     3     2
+             n! · Ω(Zn ; t) = 5t + 10t + 7t + 2t                                       (5.3)
+                                                                       n = 4,
+                             
+                                   5     4     3   2
+                             
+                             
+                             
+                              16t + 40t + 40t + 20t + 4t              n = 5,
+                                    6       5     4     3       2
+                             
+                             
+                             
+                             
+                              61t + 183t + 235t + 165t + 64t + 12t n = 6,
+                             
+                               etc.
+                             
+
+Since the order polynomial of every poset evaluated at t = 1 gives the value 1, it is no surprise
+that the coefficients on the right-hand-side sum to a factorial. It is well known that the leading
+terms are the so-called Euler numbers En [OEI, A000111], the second leading term is En · n/2
+                                                                       n−1
+and, by Proposition 4.1, the term of degree 1 is always ⌊ n−1 2 ⌋! · ⌈ 2 ⌉! [OEI, A0110551]. All
+of these quantities enumerate certain permutations on n elements. We leave the following open
+problem:
+
+Problem 5.3 Find a statistic on permutations of size n whose generating function gives the
+polynomials n! · Ω(Zn ; t).
+
+5.2. Matroids. In this section we will address Ehrhart polynomials of matroids. Recall that a
+matroid M is a pair (E, B) where E is a finite set and B ⊆ 2E is a nonempty collection of sets
+called bases that satisfies the following exchange axiom:
+
+        for all B1 , B2 ∈ B, i ∈ B1 ∖ B2 there exists j ∈ B2 ∖ B1 such that (B1 ∖ i) ∪ j ∈ B.
+
+Henceforth we will adopt the terminology and notation of [Oxl11], and we refer to it for any
+undefined terminology regarding matroids.
+   Let M be a matroid on E = [n]. The matroid base polytope of M is the polytope P(M) ⊆ Rn
+defined by
+                                      P(M) := convex hull(eB : B ∈ B),
+                P
+where eB := i∈B ei stands for the indicator vector of the basis of M.
+   Ehrhart polynomials of matroid base polytopes have been intensively studied during the last
+two decades. The main motivation was the Ehrhart positivity conjecture posed by De Lo-
+era, Haws, and Köppe in [DLHK09, Conjecture 2], and a stronger version by Castillo and Liu
+in [CL18] for all generalized permutohedra. Even though these conjectures were disproved in
+[Fer22a], in many interesting special cases Ehrhart positivity indeed holds true. Some instances
+appearing in the literature are uniform matroids [Fer21], matroids of rank 2 [FJS22], panhan-
+dle matroids [McG25, DMVM26], Catalan matroids [CLY26], generalized permutohedra that are
+Minkowski sums of standard simplices [Pos09], generalized permutohedra of dimension at most 6
+[CL18], and various special matroids of small size. More so, the linear term of the Ehrhart poly-
+nomials2 of matroids and generalized permutohedra has been proved nonnegative by Jochemko
+and Ravichandran [JR22] and, using different tools, by Castillo and Liu [CL21]. Further related
+articles include [KMSRA18a, BKV23, FL24, HMM+ 23, Mor24].
+   The main focus in this section is to explain which matroids can be proved to be Ehrhart
+positive by applying Theorem 1.1. To this end we recapitulate the essentials on the class of
+snake matroids, assuming that the reader is familiar with the concept of lattice path matroid
+(see [BdMN03]).
+
+     2We note that the linear term of the Ehrhart polynomial of an order polytope equals P ic (P ), where c (P )
+                                                                                           i   i           i
+denotes the degree i coefficient in Ω(P ; t).
+                           SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                         11
+
+
+Definition 5.4 A matroid M is said to be a snake matroid if M satisfies the following three
+properties:
+
+     (i) M has at least two elements and is connected.
+    (ii) M is isomorphic to a lattice path matroid.
+   (iii) M does not have a U2,4 minor, i.e., M is binary.
+
+   We refer to [KMSRA18a], [BKV23], [Mor24], and [FS24, Appendix A] for a detailed discussion
+on snakes. When presented as lattice path matroids, snakes have diagrams that look like border
+strips. The following result is essentially a reformulation of a handy result by Benedetti, Knauer,
+and Valencia-Porras3 appearing in [BKV23, Theorem 3.3].
+
+Theorem 5.5 Let P be a finite poset. The following conditions are equivalent.
+
+     (i) O(P ) is integrally equivalent to a matroid polytope.
+    (ii) O(P ) is integrally equivalent to a matroid polytope coming from a direct sum of loops,
+         coloops, and snakes.
+   (iii) P is a disjoint union of fences and single element posets.
+
+   Notice that if two polytopes are integrally equivalent, then their Ehrhart polynomials must
+coincide. In particular, the preceding theorem says that the only Ehrhart polynomials that
+Theorem 1.1 captures within the realm of matroids are precisely those of the direct sums of
+snakes, loops and coloops. In particular, we obtain the following result.
+
+Corollary 5.6 Let M be a matroid that is a direct sum of snakes, loops, and coloops. Then,
+P(M) is Ehrhart positive.
+
+   In [FS24, Appendix A] Ferroni and Schröter proved that direct sums of snake matroids, loops
+and coloops, span the valuative group of matroids introduced by Eur, Huh, and Larson [EHL23].
+In other words, the Ehrhart polynomial of every matroid can be written as an integer combination
+of Ehrhart polynomials of matroids that are direct sums of snakes, loops and coloops. As
+a consequence of Corollary 5.6, we observe the following property of Ehrhart polynomials of
+matroid base polytopes: they are nonnegative on a spanning set of the valuative group, yet they
+fail to be nonnegative in general due to the counterexamples found in [Fer22a]. To the best of
+the authors’ knowledge, this is the first valuative invariant of matroids arising ‘in nature’4 for
+which this phenomenon shows.
+   We close this section with one intriguing open problem. All snake matroids are series-parallel
+matroids. However, the converse is false, as can be seen by taking the graphic matroid induced
+by a 3-cycle in which every edge is doubled in parallel—that matroid is series-parallel, but not
+isomorphic to a lattice path matroid. We do not know how to extend the Ehrhart positivity of
+snakes to all series-parallel matroids.
+
+Problem 5.7 Show that all series-parallel matroids are Ehrhart positive.
+
+  We note that this is a special case of a conjecture by Ferroni, Jochemko, and Schröter [FJS22,
+Conjecture 6.2] on the Ehrhart positivity of positroids.
+
+
+
+    3In their work, the authors use the term “affinely equivalent”, but all the maps appearing in their proof are
+
+piecewise linear transformations that preserve the lattice.
+    4A different, much more ad-hoc, example is described in [FF25, Theorem 6.1], where in fact positivity holds
+
+for all realizable matroids.
+12                    LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+Remark 5.8 From our main result, it follows that Corollary 5.6 admits the following upgrade:
+the Ehrhart polynomial of a matroid that is a direct sum of snakes and loops/coloops is nonneg-
+ative when seen as a polynomial in t − 1. This property is not true for positroids. For example,
+the hypersimplex ∆2,9 is a positroid but its Ehrhart polynomial at t − 1 has a negative cubic
+coefficient.
+
+Remark 5.9 After the completion of this paper, Chavez, Dorpalen-Barry, Ferroni, Liu, Rincón,
+and Vindas-Meléndez [CDBF+ 26] found a surprising application of the calculations carried out
+in Section 4. These authors were able to prove that the β-invariant of any matroid without loops
+and coloops can be read off of the Ehrhart polynomial of the base polytope. It is utterly opaque
+to see the property proved in [CDBF+ 26] from just the definition of the Ehrhart polynomial and
+the β-invariant. Currently, the only known proof relies on Proposition 4.1 in an essential way.
+
+5.3. Shard polytopes. The family of shard polytopes (of type A) were introduced in [PPR23]
+by Padrol–Pilaud–Ritter in the context of lattice quotients of the weak order of the symmetric
+group.
+   Shard polytopes can be defined as follows. An arc is a tuple α = (a, b, A, B) for integers a
+and b with 1 ≤ a < b ≤ n + 1, and A, B a partition of the set [a, b − 1] := {a, a + 1, . . . , b − 1}.
+Given an arc α, a α-fall (α-rise resp.) as a position j ∈ [a, b − 1] such that j ∈ {a} ∪ A and
+j + 1 ∈ B ∪ {b} (j ∈ {a} ∪ B and j + 1 ∈ A ∪ {b} resp.). Given an arc α, the shard polytope
+SP(α) has the following H-description,
+                                                                                       
+                      
+                                                 xi = 0 for i ∈ [n] \ [a, b],          
+                                                                                        
+                                                                ′                 ′
+                                                                                       
+                                                 xa′ ≥ 0 for a ∈ A, xb′ ≤ 0 for b ∈ B, 
+          SP(α) = (x1 , . . . , xn ) ∈ H          P                                       ,
+                                                         x ≤ 1 for an α-fall f ,
+                                                  Pi≤f i
+                      
+                                                                                       
+                                                                                        
+                                                                                       
+                                                     i≤r xi ≥ 0 for an α-rise r
+                                                                                       
+
+where H is the hyperplane {(x1 , . . . , xn ) ∈ Rn | i xi = 0}.
+                                                      P
+
+   The following theorem is known among the specialists. However, to the best of our knowledge,
+this is the first time it is stated in this form.
+
+Proposition 5.10 Shard polytopes of type A are exactly the base polytopes of snake matroids.
+
+Proof. A characterization of snake matroids as graphic matroids was found by Knauer, Ramı́rez-
+Alfonsı́n and Martı́nez-Sandoval in [KMSRA18b, Theorem 2.2]. These are a special class of
+series-parallel graphs that they call ‘multi-fans’. In the original paper by Padrol, Pilaud, and
+Ritter [PPR23, Proposition 72], characterizes shard polytopes using the exact same class of
+series-parallel graphs.                                                                        □
+
+   The authors in [ABD+ 25] also show that shard polytopes of type A are (integrally equivalent
+to) order polytopes of fences via another family of polytopes called Harder–Narasimhan polytopes
+[BKT14] coming from finite dimensional quiver representations.
+
+Corollary 5.11 Shard polytopes of type A are Ehrhart positive.
+
+                                   6. Schubert shenanigans
+   In this section, whose title is inspired by [Sta17], we go over how a connection to Schubert
+polynomials and plane partitions of Fomin and Kirillov [FK97] and an identity of Macdonald
+also give the positivity of PPλ (t − 1).
+
+6.1. Permutations and Schubert polynomials. We denote permutations w of {1, 2, . . . , n}
+in one-line notation w = w1 w2 · · · wn . Given a positive integer m, we denote by 1m × w the
+                             SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                                13
+
+
+permutation 12 · · · m(m+w1 )(m+w2 ) · · · (m+wn ). The symmetric group of permutations of size
+n is generated by the simple transpositions s1 , . . . , sn−1 where si = (i, i + 1) is the transposition
+that exchanges i and i + 1. A reduced decomposition of a permutation w is a factorization of w
+into a product of generators w = si1 si2 · · · siℓ with ℓ = ℓ(w) is minimal. This quantity is called
+the length of w. The reduced words of a permutation w of size n are tuples (i1 , i2 , . . . , iℓ ) in
+[n − 1]ℓ such that si1 si2 · · · siℓ is a reduced decomposition of w. We denote by RW(w) the set of
+reduced words of the permutation w. Recall the relations of the simple transpositions: s2i = ι,
+the commutation si sj = sj si if |i − j| > 1, and the braid relation si si+1 si = si+1 si si+1 . A well
+known fact [Man01, Prop. 2.1.6] is that all the reduced words can be obtained from one another
+by a sequence of commutations and braid moves.
+   To a permutation w of size n we associate its (Rothe) diagram D(w) = {(i, wj ) | i < j, wi >
+wj }. The size of this set is the length ℓ(w) of the permutation. From this diagram, one can
+obtain a lexicographically minimal reduced word r′ as follows: for each row i = 1, . . . , n label the
+cells on row i of the diagram from left to right i, i + 1, . . .. Read off the word from the labelled
+diagram from top to bottom, reading from right to left.
+
+Example 6.1 The Rothe diagram of the permutation w = 4231 is
+                                  D(w) = {(1, 1), (1, 2), (1, 3), (2, 1), (3, 1)}.
+The lexicographically minimal reduced word of w is r′ = (3, 2, 1, 2, 3). The Rothe diagram of
+the permutation w = 461532 is
+               D(w) = {(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (2, 5), (4, 2), (4, 3), (5, 2)}.
+The lexicographically minimal reduced word of w is r′ = (3, 2, 1, 5, 4, 3, 2, 5, 4, 6). See Figure 5
+(left) and (center).
+
+   We define two families of permutations that are of interest. They can also be described in
+terms of pattern avoidance. A permutation w is dominant (or 132-avoiding) if the diagram D(w)
+is a left justified (flushed left) Young diagram of a partition λ ⊆ δn := (n − 1, n − 2, . . . , 1); i.e.,
+D(w) = {(1, 1), . . . , (1, λ1 ), . . . , (r, 1), . . . , (r, λr )} for a partition λ = (λ1 , λ2 , . . . , λr ) ⊆ δn . The
+size n and λ ⊆ δn uniquely determine the dominant permutation that we denote by wλ (n). If n
+is not specified, we say that wλ is a dominant permutation of shape λ. See Figure 5 (left). A
+permutation is vexillary (or 2143-avoiding) if D(w) is, up to permuting rows and columns, the
+Young diagram of a partition µ(w). Given a vexillary permutation w, let λ(w) be the smallest
+partition containing the diagram D(w) (this partition can also be defined in terms of the essential
+set of D(w)). Since µ(w) ⊂ λ(w), we associate to a vexillary permutation w the skew shape
+λ(w)/µ(w). See Figure 5 (center). Note that for a dominant wµ permutation and a positive
+integer m, the permutation v = 1m × wµ is vexillary with associated skew shape λ(v)/µ(v) where
+λ(v) = ((m + µ1 )m , m + µ1 , m + µ2 , . . . , m + µr ) and µ(v) = µ. See Figure 5 (right).
+
+Remark 6.2 The number of reduced words of a vexillary permutation w equals the number of
+standard Young tableaux of shape µ(w) [Sta84] which encode the linear extensions of the cell poset
+Pµ(w) . There is a variant of the well-known Robinson–Schensted–Knuth (RSK) correspondence
+called the Edelman–Greene correspondence [EG87] between the reduced words of w and these
+standard tableaux.
+
+   Schubert polynomials were defined by Lascoux and Schützenberger [LS82] to study the inter-
+sections of Schubert varieties. We denote by Sw (x) = Sw (x1 , . . . , xn−1 ) the (single) Schubert
+polynomial of w. See [Man01, Mac91, BGP25] for the definition of this polynomial.
+6.2. A connection with work of Fomin–Kirillov. The following result of Fomin and Kirillov
+[FK97] gives an identity for PPλ (t) as a weighted sum over reduced words of the dominant
+14                        LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+permutation. The result is obtained in part by using Macdonald’s identity [Mac91, Eq. (6.11)]
+for the evaluation Sw (1, . . . , 1) of a Schubert polynomial of w in terms of reduced words.
+
+Theorem 6.3 (Fomin–Kirillov [FK97, Thm. 2.1]) Let λ be a partition of n then
+                                                  1 X
+                                     PPλ (t) =         (t + r1 ) · · · (t + rn ),                              (FKM)
+                                                  n! r
+
+where the sum is over reduced words r1 · · · rn of a dominant permutation associated to λ. In
+particular both n! · PPλ (t) and n! · PPλ (t − 1) are in Z≥0 [t].
+
+     We will refer to (FKM) as the Fomin–Kirillov–Macdonald identity.
+
+Example 6.4 For the hook λ = (3, 1, 1), the smallest associated dominant permutation is 4231
+with reduced words (3, 2, 1, 2, 3), (3, 1, 2, 3, 1), (1, 3, 2, 3, 1), (3, 1, 2, 1, 3), (1, 3, 2, 1, 3), (1, 2, 3, 2, 1).
+
+
+
+
+            Figure 5. The diagram of a dominant permutation w311 (4) = 4231 (left),
+            and the diagram and associated skew shape of the vexillary permutations w =
+            461532 (center) and of 12 × w311 (4) = 126453 (right).
+
+     Then
+                               1
+                                   2(t + 1)2 (t + 2)2 (t + 3) + 4(t + 1)2 (t + 2)(t + 3)2
+                                                                                          
+                     PPλ (t) =
+                               5!
+                                1
+                             =     (6t5 + 60t4 + 230t3 + 420t2 + 364t + 120).
+                               120
+  We use the Fomin–Kirillov–Macdonald identity to obtain a more explicit formula for the hook
+shape λ = (a+1, 1b ). The positivity of PPλ (t−1) in this case was deduced by Ferroni in [Fer22b,
+Thm. 1.6].
+
+Corollary 6.5 For λ = (a + 1, 1b ) with a ≤ b, we have that
+                                  a+1
+                                  X  a  b 
+                          1                                             Y                  Y
+        PPλ (t) =                                 (t + i)                      (t + j)           (t + j),         (6.1)
+                     (a + b + 1)! i=1 i − 1 i − 1
+                                                                    j∈[a+1]\i            j∈[b+1]\i
+                                                        a+1                       
+                     (t + a + 1)a+1 (t + b + 1)b+1      X1     a                 b
+                 =                                                                  .                             (6.2)
+                             (a + b + 1)!          i=1
+                                                       t + i i − 1              i−1
+
+Proof. By applying the Fomin–Kirillov–Macdonald’s identity (FKM) to the hook λ = (a + 1, 1b )
+we obtain that
+                                     1      X
+                      PPλ (t) =                (t + r1 ) · · · (t + ra+b+1 ),         (6.3)
+                                (a + b + 1)! r
+where the sum is over the reduced words of a dominant permutation wλ , say wλ (b + 2). From the
+Edelman–Greene correspondence (see Remark 6.2), the number of reduced words of wλ equals
+the number of linear extensions of cell poset Pλ which is a+b
+                                                             
+                                                           b . Next, we determine the reduced
+                          SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                        15
+
+
+words of this permutation. From the diagram of the permutation we can read the canonical
+reduced word:
+                           r′ := (a + 1, a, . . . , 2, 1, 2, 3, . . . , b + 1).
+The other reduced words are obtained from r′ by repeated application of braid moves and
+commutations. The braid moves will happen only at positions a, a + 1, a + 2 and will be of the
+form (i + 1, i, i + 1) → (i, i + 1, i) for i = 1, . . . , a. If the letter in the (a + 1)th position is i, for
+i = 1, . . . , a + 1, then the letters on the left of the (a + 1)th position are [a + 1] \ {i} and by using
+commutations, the subword is a shuffle of a+1, a, . . . , i+1 and 1, 2, . . . , i−1. Similarly, the letters
+on the right of the (a+1)th position are [b+ 1]\{i} and by using commutations, the subword is a
+                                                                         a
+                                                                             b 
+shuffle of b+1, b, . . . , i+1 and 1, 2, . . . , i−1. Thus, there are i−1    ·     reduced words where the
+                                                            Pa+1 a  b  i−1 a+b
+letter on the (a + 1)th position is i (and indeed, i=1 i−1 i−1 = b , the total number of
+reduced words). The underlying multiset of these reduced words is [a + 1] \ {i} ∪ {i} ∪ [b + 1] \ {i}.
+Thus, their contribution to the sum on the RHS of (6.3) is
+                                          
+                               a        b               Y                Y
+                                                (t + i)        (t + j)         (t + j).
+                              i−1 i−1
+                                                    j∈[a+1]\i           j∈[b+1]\i
+
+By summing this contribution for all the reduced words with letter i in the (a + 1)th position
+for i = 1, . . . , a + 1 we obtain (6.1). The relation (6.2) is obtained from it by factoring out the
+falling factorials (t + a + 1)a+1 · (t + b + 1)b+1 .                                               □
+
+  We can use Fomin–Kirillov–Macdonald’s identity (FKM) to obtain a concrete expansion for
+                  P
+PPλ (m). Let ek := i1 <i2 <···<ik xi1 xi2 · · · xik denote the ith elementary symmetric function.
+                                                                                        Pn         i
+Corollary 6.6 For a partition λ of size n, we have that PPλ (t − 1) =                      i=1 ci t where
+                               1    X
+                         ci =              en−i (r1 − 1, . . . , rn − 1),
+                              n!
+                                        r∈RW(wλ )
+
+where the sum is over all the reduced words r of wλ .
+
+Proof. The result follows from the Fomin–Kirillov–Macdonald identity (FKM) and the identity
+(see [Sta24, Section 7.6]),
+                                                         n
+                                                         X
+                     (t + r1 − 1) · · · (t + rn − 1) =         ti en−i (r1 − 1, . . . , rn − 1).            □
+                                                         i=0
+
+
+Remark 6.7 Combining the formula for c1 (Pλ ) in Proposition 4.1 and Corollary 6.6, we obtain
+the following curious identity: for a partition λ = (λ1 , . . . , λℓ ) of n we have that
+                           1     X      Y              (λ1 − 1)!(ℓ − 1)!
+                                            (rj − 1) =                        ,          (6.4)
+                          n!                              (λ1 − 1 + ℓ)!
+                                r∈RW1 (wλ ) j̸=k
+
+where RW1 (wλ ) are the reduced words of wλ with exactly one index k such that ik = 1.
+
+   Next, we inquire about the possibility of having a Fomin–Kirillov–Macdonald type formula
+for the order polynomial of skew plane partitions.
+
+Definition 6.8 We say that a polynomial f ∈ Z≥0 [t] has a Fomin–Kirillov–Macdonald-type
+                                                                               Qdeg(f )
+formula for a set S, denoted as F ∈ M [S] if f can be written as a sum of terms i=1 (t + ai )
+where ai ∈ S.
+
+  As follows from the above discussion, the order polynomial for straight shapes λ is in M [S]
+where S = {0, . . . , λ1 − 1}. We will now explore the possibility of such formula for skew shapes.
+16                    LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+  Let ζn be the zig-zag skew shape with n boxes from equation (5.1) so that Zn = Pζn . Let
+Sn = {0, . . . , n} We have that the order polynomials normalized by |λ/µ|! in (5.3) can be
+expressed as follows:
+
+              
+              
+              
+               t(t + 1)                                                                           n = 2,
+              
+                t2 (t + 1) + t(t + 1)2                                                             n = 3,
+              
+              
+              
+              
+              
+              t(t + 1)2 (t + 2) + 2t3 (t + 1) + 2t2 (t + 1)2
+              
+                                                                                                   n = 4,
+n!Ω(Zn ; t) =
+              
+              
+               4t(t + 1)4 + 4t2 (t + 1)3 + 4t4 (t + 1) + 4t3 (t + 1)2                             n = 5,
+              
+                12t(t + 1)5 + t2 (t + 1)2 (t + 2)2 + 33t3 (t + 1)3 + 12t5 (t + 1) + 3t4 (t + 1)2   n = 6,
+              
+              
+              
+              
+              
+              
+              etc.
+
+   In other words, for n ∈ {2, 3} this polynomial lies in M [S1 ], and for n ∈ {4, 5, 6} it lies in
+M [S2 ]. However, it is easy to see (also experimentally) that 4! · Ω(Z4 ; t) ̸∈ M [S1 ]. Notice that
+these expressions are not unique for larger values of n.
+
+Conjecture 6.9 The order polynomials |λ/µ|! · Ω(λ/µ; t) for λ1 ≥ ℓ(λ) are in M [Sλ1 ] for all
+such λ, µ, i.e., there is a multiset of compositions of |λ/µ| denoted R(λ/µ), such that
+
+                                                         X     λ1
+                                                               Y
+                              |λ/µ|! · Ω(Pλ/µ ; t) =                (t + i)ai
+                                                       a∈R(λ/µ) i=0
+
+
+  Ultimately, we leave open how to extend this Schubert approach to show the positivity of
+PPλ (t − 1). This highlights the novelty of the approach in the previous section to derive such a
+positivity result.
+
+
+          7. Other classes of posets with nonnegative order polynomials?
+   Here we consider several classes of partially ordered sets, which (experimentally) seem to
+exhibit order polynomials with nonngeative coefficients. These classes of posets are also naturally
+closed under taking upper and lower order ideals, so Theorem 3.4 would apply to them and so
+all we would need to prove is that c1 (P ) ≥ 0.
+
+7.1. Width two posets. A poset has width two if the longest antichain has two elements. Such
+posets are an interesting testing ground for conectures regarding linear extensions of posets like
+the 31 – 23 conjecture [Lin84] and the cross-product conjecture [CPP22]. A width two poset can
+be viewed as two chains α1 ≻ α2 ≻ · · · ≻ αm , βn ≻ βn−1 ≻ · · · ≻ β1 , and relations αi ≻ βj or
+βj ≻ αi . Such width two posets P are in correspondence with Young diagrams of a skew shape
+λ/µ inside the m × n rectangle [CPP22, §8], where it is phrased in the language of NE lattice
+paths. Namely, the cells (i, j) of the Young diagram consist of incomparable pairs (αi , βj ). By
+abuse of notation, we denote the width two poset corresponding to a skew shape λ/µ ⊂ [m] × [n]
+by Rλ/µ . See Figure 6 (left). In [CPP22, Lemma 8.1], Chan–Pak–Panova found a correspondence
+between linear extensions of the width two poset Rλ/µ and NE lattice paths within the shape,
+which naturally corresponds to plane partitions of shape λ/µ with entries 0, 1. The latter are of
+course counted by PPλ/µ (1). We refer to a recent paper by Alexandersson and Jal [AJ24] for a
+connection with rook placements on Ferrers boards and lattice path matroids.
+   Based on calculations using SageMath [SD] for width two posets with chains of sizes m, n ≤ 5,
+it appears that the order polynomial of a width two poset has nonnegative coefficients.
+
+Conjecture 7.1 The order polynomial of a width two poset Rλ/µ encoded by skew shape
+λ/µ ⊂ [m] × [n] has nonnegative coefficients, i.e., (m + n)! · Ω(Rλ/µ ; t) ∈ Z≥0 [t].
+                                    SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                      17
+
+
+                         β1 8                                                β1
+                                                                     α4
+  9 α4                   β2 7
+                                                 1   2   3   4   5                           1   2    3    4    5
+                                                                             β2
+                                         1               1   1   1   α3                  1
+  6 α3                   β3 5            2           1   1   0               β3          2
+                                                                     α2
+                                         3       1   0   0                               3
+  3 α2                   β4 4                                                β4
+                                         4       1   0   0           α1
+                                                                                         4
+  2 α1                   β5 1                                                β5
+                                                         λ/µ                                          ζ8
+
+             Figure 6. A width two poset and its associated skew shape λ/µ = 5433/21
+             (left). The poset has a linear extension in red and its associated plane partition
+             with entries 0, 1 (blue) using the correspondence from [CPP22, §8]. The com-
+             plement zigzag Z 9 and its associated skew shape ζ8 = 5432/321 (right).
+
+  The class of width two posets is closed under taking lower and upper ideals and so Theorem 3.4
+can be applied. Thus it is enough to prove that c1 (Rλ/µ ) is always nonnegative.
+
+Remark 7.2 In addition to computational evidence, by Theorem 1.1, the above conjecture holds
+for width two posets that are isomorphic to Pλ/µ , i.e., for skew shapes λ/µ = (a+b+c, a+b)/(a),
+and hooks λ/µ = (a + 1, 1b ).
+
+Remark 7.3 An interesting width two poset is the complement zigzag Z n from [MPP18, Ex-
+ample 10] which has elements x1 , . . . , xn and covering relations xi ⪯ xi+2 for i = 1, . . . , n − 2
+and xi ⪯ xi+3 for i = 1, . . . , n − 3. See Figure 6 (right). One can see that Z n ∼ = Rζn−1 and
+that the leading term of n! · Ω(Z n ; t) is the nth Fibonacci number Fn . We have verified that the
+order polynomial of Z n has nonnegative coefficients for n ≤ 200.
+
+7.2. Cylindric partitions. A cylindric plane partition of skew diagram λ/µ/d is a plane par-
+tition T that remains a plane partition if the last row, shifted by d units to the right, is placed
+on top of π. See Figure 7. These plane partitions were introduced by Gessel and Kratthenthaler
+in [GK97] and are related to affine Schubert calculus [Pos05], periodic Schur processes [Bor07],
+Rogers–Ramanujan identities of integer partitions [CDU22], and chromatic symmetric functions
+[Sie25] among others. The sequence of nonnegative integers λ = (λ1 , . . . , λℓ ), µ = (µ1 , . . . , µℓ )
+need to satisfy the following condition
+                             λ1 ≥ λ2 − 1 ≥ λ3 − 2 ≥ · · · ≥ λℓ − (ℓ − 1) ≥ λ1 − d − ℓ,                         (7.1)
+                             µ1 ≥ µ2 − 1 ≥ µ3 − 2 ≥ · · · ≥ µℓ − (ℓ − 1) ≥ µ1 − d − ℓ.
+
+
+                         7      6    3       3
+                     6   5      4    0
+             9   9   6   5      2
+             8   6   6
+         7   6   3   3
+                          T                                                                  Pλ/µ/d
+
+             Figure 7. An illustration of a cylindric plane partition of shape λ/µ/d =
+             7644/311/4 and the Hasse diagram of the associated poset Pλ/µ/d .
+
+   For t in Z≥0 , let CPPλ/µ/d (t) be the number of cylindric plane partitions of shape λ/µ/d
+with entries 0, . . . , t. Let Pλ/µ/d be the underlying cell poset of a cylindric partition of shape
+λ/µ/d. That is, Pλ/µ/d is the poset whose elements are the boxes X(λ/µ) = {(i, j) : i ∈ [ℓ], j ∈
+18                      LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+[µi + 1, λi ]} and covering relations given by (i, j) ⪰ (i + 1, j), (i, j) ⪰ (i, j + 1), as well as
+(1, µ1 + d + k) ⪰ (ℓ, µℓ + k) for k = 1, . . . , min(λ1 − d, µℓ ).
+   Note that Ω(Pλ/µ/d ; t) = CPPλ/µ/d (t − 1). In [GK97], Gessel and Krattenthaler found the
+following formula for CPPλ/µ/d (t) as a sum of Kreweras type determinants.
+
+Theorem 7.4 (Gessel–Krattenthaler [GK97, Thm. 2]) For a cylindric skew shape λ/µ/d for
+sequences of nonnegative integers λ and µ satisfying (7.1) we have that
+                                                                      ℓ
+                                 X              t − 1 + λi − µj − dki
+               Ω(Pλ/µ/d ; t) =        det                                      , (7.2)
+                                             λi − µj − i + j − (ℓ + d)ki i,j=1
+                                  (k1 ,...,kℓ )
+
+where the sum is over tuples of integers (k1 , . . . , kℓ ) such that k1 + · · · + kℓ = 0.
+
+Remark 7.5 The number of terms in the RHS of (7.2) is finite because, in order to have
+a nonvanishing determinant, in every row of the matrix we need to have at least one nonzero
+entry. Thus for i = 1, . . . , ℓ we have that ki ≤ (λi −µj −i+j)/(ℓ+d) for some j and subsequently
+that ki ≥ −(ℓ − 1)(λi − µj − i + j)/(ℓ + d) for some j.
+
+   When the skew shape λ/µ is a ribbon or border strip and d = λ1 −1, the shape λ/µ/d is called
+a closed ribbon, and the poset Pλ/µ/d is called circular fence poset, see Figure 8 for an example.
+These posets played an instrumental role in the proof by Kantarcı Oğuz and Ravichandran
+[KOR23] mentioned in Section 5.1.
+
+
+
+
+           Figure 8. The Hasse diagram of a circular fence poset. The Hasse diagram of
+           the circular zig-zag poset Z
+                                      b8 and the associated cylindric skew shape
+           5432/321/4.
+
+   In the next result, we do a careful analysis of Theorem 7.4 to show that order polynomials
+of circular fence posets indeed have nonnegative coefficients. We start with a more compact
+expression for circular fences.
+
+Proposition 7.6 For a circular fence poset Pλ/µ/λ1 −1 , we have that
+
+     Ω(Pλ/µ/λ1 −1 ; t) = Ω(Pλ/µ ; t)+
+                                 n                                                             ℓ
+                                 X                  t − 1 + λi − µj − (λ1 − 1)(δi,1 − δi,m )
+                             +         det                                                                 ,   (7.3)
+                                 m=2
+                                                  λi − µj − i + j − (ℓ + λ1 − 1)(δi,1 − δi,m )     i,j=1
+
+where δa,b is the Kronecker delta.
+
+Proof. Since λ/µ/(λ1 − 1) is a closed ribbon then µℓ = 0. A term in the RHS of (7.2) has a
+nonvanishing determinant if and only if for every i = 1, . . . , ℓ, we have that λi − µj − i + j −
+(ℓ + λ1 − 1)ki ≥ 0 for some j. Thus, either ki = 0 for all i in which case we obtain the Kreweras
+determinant formula (2.4) for a ribbon shape, or else ki > 0 for some i. In this case, we must
+have a j such that
+                                   λi − µj − i + j ≥ (ℓ + λ1 − 1)ki .
+                          SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                     19
+
+
+However, the conditions ℓ−1 ≥ j −i and λ1 ≥ λi −µj force that ki = 1 and that ℓ−1 = j −i. This
+implies that i = 1 and j = ℓ. This in turn forces km = −1 for some m = 2, . . . , ℓ. This gives the
+remaining summands on the RHS of (7.3) yielding the desired identity for Ω(Pλ/µ/λ1 −1 ; t). □
+
+Theorem 7.7 Circular fence posets have order polynomials with nonnegative coefficients.
+
+Proof. Let Pλ/µ/λ1 −1 be a circular fence poset. We analyze the resulting determinant’s linear
+term in Proposition 7.6 using the same approach as in Section 4. Let A(m) be the matrices
+appearing in the equation (7.3), so
+                                                                            
+                                   t − 1 + λi − µj − (λ1 − 1)(δi,1 − δi,m )
+                    A(m)i,j =
+                                 λi − µj − i + j − (ℓ + λ1 − 1)(δi,1 − δi,m )
+for m ≥ 2.
+                                1 −1)!(ℓ−1)!
+   We have that c1 (Pλ/µ ) = (λ(λ 1 −1+ℓ)!
+                                             by Proposition 4.1. We will also show that
+                                                      (λ1 − 1)!(ℓ − 1)!
+                                   [t1 ] det A(m) =                     .
+                                                        (λ1 − 1 + ℓ)!
+    We recall some useful facts from the proof of Proposition 7.6. First, we have that µℓ = 0
+and that ℓ − 1 ≥ j − i and λ1 ≥ λi − µj . Thus, the only nonzero entry in the first row of the
+matrix A(m) is A(m)1,ℓ = 0t = 1. Since λ/µ is a ribbon then we must have µi = λi+1 − 1 for
+                                    
+
+i = 1, . . . , ℓ(λ) − 1, so λi − µj − i + j = λi − i − (λj+1 − j − 1) ≥ 0 if and only if j + 1 ≥ i as λi − i
+is a strictly decreasing sequence. By the same consideration, we have that for i ̸= 1, m, the term
+ t−1+λi −µj
+                
+  λi −µj −i+j
+                  for i > j has a constant term and for i ≤ j is divisible by t. Therefore, the submatrix
+A(m)|2:ℓ,1:ℓ−1 (rows i = 2, . . . , ℓ and columns j = 1, . . . , ℓ − 1) has entries equal to 0 below the
+                                                                                      i −µj −1
+diagonal on the rows where i ̸= m. The diagonal terms for i ̸= m are t+λ
+                                                                                              
+                                                                                   λi −µj −1
+                                                                                                = 1 + O(t).
+On row i = m the term on the diagonal is
+                                                                
+                       t + λm − µm−1 + λ1 − 2           t + λ1 − 1              (λ1 − 1)!(ℓ − 1)!
+A(m)m,m−1 =                                        =                 = (−1)ℓ−1                    t+O(t2 ),
+                       λm − µm−1 + ℓ + λ1 − 2           λ1 − 1 + ℓ                (λ1 − 1 + ℓ)!
+where we used the fact that λi − µi−1 = 1 for i = 2, . . . , ℓ since λ/µ is a ribbon. The off-diagonal
+terms below the diagonal are
+                                                                      
+                                      t − 1 + λm − µj + λ1 − 1
+                     A(m)m,j =                                           = O(t)
+                                    λm − µj − m + j + ℓ + λ1 − 1
+since λm −µj +λ1 −2 < λm −µj +j −m+ℓ+λ1 −1. Computing the determinant of A(m)|2:ℓ,1:ℓ−1
+by expanding the minors along the row i = m, the only term which is not divisble by t2 would
+come from the product of its diagonal entries, which is A(m)m,m−1 Thus,
+
+                              det A(m) = (−1)ℓ−1 A(m)m,m−1 + O(t2 ),
+which has the desired linear term. Then
+                                                         (λ1 − 1)!(ℓ − 1)!
+                                  c1 (Pλ/µ/λ1 −1 ) = ℓ                     ,
+                                                           (λ1 − 1 + ℓ)!
+and applying Theorem 3.4 on the family of circular fence posets and fence posets we obtain the
+claim.                                                                                      □
+
+Example 7.8 For an even positive integer n, let Z     bn be the circular zig-zag with n elements, as
+depicted in Figure 8. For small values of n, the order polynomial takes the following values:
+                                
+                                
+                                 t2 + t                                        n = 2,
+                                
+                                4t4 + 8t3 + 8t2 + 4t
+                                
+                                                                                n = 4,
+              n! · Ω(Zbn ; t) =      6      5        4        3       2
+                                                                                               (7.4)
+                                
+                                
+                                 48t + 144t + 210t + 180t + 102t + 36t n = 6,
+                                
+                                  etc.
+                                
+20                        LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+The coefficients on the right-hand-side sum to (2n)! and the leading term counts the number
+of linear extensions of Zb2n which is given by n · E2n−1 [OEI, A024255]. Now we can deduce
+that the order polynomial of the circular zig-zag has nonnegative coefficients as a special case of
+Theorem 7.7 since Zbn is a circular fence poset. Various recurrences for Ω(Z   bn ; t) and a different
+proof of the positivity of the linear term of Ω(Zn ; t) not requiring the determinantal formula by
+                                                b
+Gessel–Krattenthaler appears in [LSML26].
+
+   Based on calculations using Theorem 7.4, it appears that the order polynomial of a cylindric
+skew shape has nonnegative coefficients.
+
+Conjecture 7.9 The order polynomial of any cylindric skew shapes has nonnegative coefficients,
+i.e. |λ/µ|! · Ω(Pλ/µ/d ; t) ∈ Z≥0 [t].
+
+7.3. Shifted plane partitions. Another well-known generalization of plane partitions of skew
+shape is plane partitions of shifted skew shape. A partition λ with distinct parts λ1 > λ2 >
+· · · > λℓ is called strict. Given a strict partition λ, its shifted Young diagram is a Young diagram
+of λ where we indent each row one position to the right of the row above it. Given two strict
+partitions λ and µ such that the shifted Young diagram of µ is contained in the shifted Young
+diagram of λ, a shifted skew shape λ/µ is the set difference of shifted Young diagrams. A
+shifted plane partition of shifted skew shape λ/µ is a filling of the shifted Young diagram of
+λ/µ with nonnegative integers that is weakly decreasing along rows and columns. See Figure 9.
+Shifted plane partitions are related to symmetry classes of plane partitions [Sta86a] and Schur
+P -functions and Schur Q-functions [Ste89, HH92, Ham96].
+     For t in Z≥0 , let ShPPλ/µ (t) be the number of shifted plane partitions of shifed skew shape
+λ/µ with entries 0, . . . , t. Let Qλ/µ be the underlying cell poset of a shifted skew shape λ/µ.
+Note that Ω(Qλ/µ ; t) = ShPPλ/µ (t − 1).
+
+
+                  6   5    4   0
+              9   6   5    2
+              6   6
+                  3                                                                      Qλ/µ
+                      T
+
+         Figure 9. An illustration of a shifted plane partition of shape λ/µ = 7521/31
+         and the Hasse diagram of the associated poset Qλ/µ .
+
+
+   Based on calculations using SageMath [SD] for all shifted skew shapes of size ≤ 15, it appears
+that the order polynomial of a shifted skew shape has nonnegative coefficients5.
+
+Conjecture 7.10 The order polynomial of shifted skew shapes λ/µ has nonnegative coefficients,
+i.e., |λ/µ|! · Ω(Qλ/µ ; t) ∈ Z≥0 [t].
+
+   For shifted straight shapes, Hopkins and Lai [HL21, Thm. 2.2] used the theory of Stembridge
+from [Ste90], building on work of Okada in [Oka89], to give a Pfaffian formula for ShPPλ (t).
+This formula can be viewed as an analogue of MacMahon’s determinant formula for PPλ (t)
+(Theorem 2.2). A Pfaffian formula for plane partitions of shifted skew shapes would make it
+easier to analyze the linear term of Ω(Qλ/µ ; t).
+
+
+   5In forthcoming work [MMY], Marberg, the second named, and Yu settled the case of shifted straight shapes
+
+using Schubert polynomials.
+                           SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                       21
+
+
+                                            8. Final remarks
+8.1. P -Eulerian polynomials of skew shapes. The numerator of the generating function of
+ehr(O(P ); t), commonly known as the h∗ -polynomial of O(P ), has nonnegative integer coefficients.
+This polynomial, denoted h∗ (Pλ/µ ; z) is also referred to as the Pλ/µ -Eulerian polynomial.
+   We do not know if there is a nice interpretation for the coefficients of h∗ (Pλ/µ ; z). However,
+based on computer experiments we raise the following question.
+
+Question 8.1 Is h∗ (Pλ/µ ; z) real-rooted for every skew shape λ/µ?
+
+   We note that, in the hierarchy of conjectures mentioned in [FH24], we expect that h∗ (Pλ/µ ; z)
+has log-concave coefficients. The reason is that O(P ) possesses quadratic triangulations and
+hence has the integer decomposition property: no examples of IDP polytopes with not log-
+concave h∗ -vectors are known. On the other hand, the log-concavity for h∗ (Pλ/µ ; z) would be a
+special case of the log-concavity version of the Neggers–Stanley conjecture due to Brenti [Bre89],
+see also [Yu20] and [AJ24]. When µ = 0 and λ is a hook, the real-rootedness follows from [Fer22b,
+Corollary 4.1].
+8.2. Geometric proof of positivity for skew shapes. In this paper we have established
+the positivity of the order polynomial of cell posets of skew shapes by a purely enumerative
+argument. However, the following remains as an open problem.
+
+Problem 8.2 Find a geometric proof of the nonnegativity of the coefficients of Ω(Pλ/µ ; t).
+
+   In particular, we raise the challenge of finding a half-open decomposition that explains the
+nonnegativity of the coefficients of Ω(Pλ/µ ; t), perhaps also settling Conjecture 6.9, noting that
+half open products of simplices have Ehrhart polynomials that look like each summand in that
+conjecture.
+8.3. Real rootedness and interpretation of the coefficients of Ω(Pλ/µ ; t). Problem B5
+from the 2024 William Lowell Putnam Mathematical competition [MAA24], inspired by the
+result in [Fer22b], was to show that order polynomial of the poset corresponding to the straight
+shape of a hook λ = (a + 1, 1b ) is a polynomial in t with nonnegative coefficients. The solutions
+[GHP24] by the Putnam committee, who one of the members was the third named author,
+consist, in essence, of finding ad-hoc recursions which allow one to write explicit formulas for the
+polynomial showing positivity. The second anonymous solution of this problem in [BKN24] also
+shows that Ω(P(a+1,1b ) ; t) is real-rooted. However, this does not hold for other (skew) shapes.
+For example, for λ = 332, we have that
+                            1 8     1 7    91 6     7 5    827 4   67 3         2
+             Ω(P332 ; t) = 960 t + 80 t + 1440 t + 40 t + 2880 t + 240 t + 107      1
+                                                                           720 t + 30 t,
+
+which is not real rooted.
+   In January 2025, Sam Hopkins asked in MathOverflow [Hop25] if there are generalizations to
+this result and interpretations for the coefficients. The present paper shows that positivity holds
+for all skew shapes. Explicit formulas for the coefficients in the straight shape case arise from
+Macdonald’s identity for Schubert polynomials as explained in Section 6. In general, however,
+we lack explicit formulas and combinatorial interpretations for the coefficients 6
+8.4. On positivity of plane partitions of stretched skew shape. Combining (1.1) and
+(2.3), we know that the number PPλ/µ (t) for t ∈ N counts the number of lattice points of the
+dilated order polytope t · O(Pλ/µ ). There is another polytope whose lattice points are counted
+by PPλ/µ (t), the generalized Pitman–Stanley polytope defined in [SP02, Section 5] and further
+   6In [Kah26], Yakob Kahane found a combinatorial interpretation for the case of (circular) fence posets and a
+
+conjectured interpretation for general skew shapes.
+22                       LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+studied in [DHMR24, DHMR] by Dugan, Hegarty, Morales and Raymond. This polytope is
+defined as follows. If we fix n, t ∈ N and given a = (a1 , . . . , an ), b = (b1 , . . . , bn ) ∈ Zn≥0 , let
+
+                       PStn (a, b) = {x ∈ Rn×t     ≥0 | a ⊵ x·1 ⊵ x·1 ⊵ · · · ⊵ x·t ⊵ b},
+                                                                                            Pj        Pj
+where ⊵ denotes dominance order, i.e. (c1 , . . . , cn ) ⊵ (d1 , . . . , dn ) if             i=1 ci ≥  i=1 di for
+j = 1, . . . , n, and x·j denotes the jth column of the matrix x. When t = 1, the polytope
+PStn (a, b) is the classical Pitman–Stanley polytope from [SP02]. The lattice points of PStn (a, b)
+are in natural correspondence with plane partitions of shape λ(a)/µ(b) = (a1 +· · ·+an , · · · , a1 +
+a2 , a1 )/(b1 +· · ·+bn , · · · , b1 +b2 , b1 ) with entries in 0, 1, . . . , t (see also [DHMR24, Theorem 3.7]).
+In this setting, dilating the polytope by k ∈ N, corresponds to stretching the parts of λ and µ by
+k which we denote by kλ and kµ, respectively. Pitman and Stanley showed in [SP02, Corollary
+10] that for t = 1 and b = 0, the polytope PS1n (a, 0) is Ehrhart positive. In in [DHMR], this
+positivity is conjectured to hold for PStn (a, b) as well.7
+
+Conjecture 8.3 ([DHMR]) For fixed t ∈ N, the polynomial PPkλ/kµ (t) has nonnegative coeffi-
+cients in k.
+
+Remark 8.4 The polytope PStn (a, b) can be seen as a plane partition analogue of the (skew)
+Gelfand–Tsetlin polytope [GC50] whose lattice points correspond to bounded semistandard Young
+tableaux of skew shape. In this case, the Ehrhart positivity for the straight shape case follows
+from the hook-content formula [Sta24, Cor. 7.21.4]. The Ehrhart positivity for the skew case is
+a conjecture of Alexandersson and Alhajjar [AA19, Conjecture 7]8.
+
+8.5. Kahn–Saks monotonicity. In [Sta12, Exercise 3.163(b)], see also [CPP23], Kahn–Saks
+conjectured that for every poset P on n elements, the map
+                                                Ω(P ; t)
+                                                  t 7−→
+                                                  tn
+is weakly decreasing when t ranges over the positive integers. The nonnegativity of the co-
+efficients of the order polynomial for cell posets Pλ/µ of skew shapes immediately gives that
+Ω(Pλ/µ ; t)/tn is a decreasing function of t and hence Kahn–Saks monotonicity holds for these
+classes of posets.
+
+8.6. Linear terms and roots. For a poset P we have that
+                                                 dΩ(P ; t)
+                                     c1 (P ) =                 = Ω′ (P ; 0).
+                                                   dt      t=0
+
+We also have that Ω(P ; 0) = 0 and Ω(P ; 1) = 1. If c1 (P ) < 0 then Ω′ (P ; 0) < 0, which says
+that Ω(P ; t) is decreasing at 0. Then, we must have that Ω(P ; ε) < 0 for small positive values
+ε ∈ (0, 1). The mentioned condition Ω(P ; 1) > 0 says that Ω(P ; t) must have an odd number of
+roots ∈ (0, 1) counting multiplicities. What are the possible number of roots of Ω(P ; t) = 0 in
+the interval t ∈ (0, 1)?
+
+8.7. Non-examples. As was mentioned in Example 2.1, one of the most basic counterexamples
+to Ehrhart positivity is the antichain on n elements with a minimal (or maximal) element
+attached. For n = 4, the resulting poset has an order polynomial with a negative coefficient.
+This implies that even simple operations like ‘adding a minimum’ do not preserve the positivity
+of the order polynomial. Also, notice that this also says that the planarity of the Hasse diagram,
+or being a series-parallel poset, are not enough to guarantee positivity.
+
+     7After this paper was finished, this conjecture was settled by Jochemko and Menon [JM26, Thm. 3.2]
+     8After this paper was finished, this conjecture was settled by Jochemko and Menon [JM26, Thm. 3.5]
+                         SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                        23
+
+
+    A natural family of posets that encompasses all cell posets of skew Young diagrams consists of
+all posets in which every element covers and is covered by at most 2 elements. Unfortunately, that
+class also does not have a positive order polynomial, due to the example depicted in Figure 10.
+
+
+
+
+             Figure 10. Every element covers and is covered by at most 2 elements.
+
+   A direct computation shows that
+                                1 7
+                     Ω(P, t) = 63 t + 19 t6 + 180
+                                               53 5
+                                                  t + 13  4   7 3    1 2    1
+                                                      36 t + 36 t + 36 t − 210 t,
+
+which has a negative linear term. Moreover, this is the smallest example of this kind in which
+there is a negative coefficient in the order polynomial. This explains that even though c1 (P ) < 0,
+the other coefficients are indeed nonnegative.
+
+                                              References
+[AA19]       Per Alexandersson and Elie Alhajjar, Ehrhart positivity and Demazure characters, Algebraic and
+             geometric combinatorics on lattice polytopes, World Sci. Publ., Hackensack, NJ, 2019, pp. 56–71.
+             MR 3971685
+[ABD+ 25]    Antoine Abram, José Bastidas, Benjamin Dequêne, Alejandro H. Morales, GaYee Park, and Hugh
+             Thomas, Flow cones of graphs with cycles and locally gentle algebras, 2025, in preparation.
+[AJ24]       Per Alexandersson and Aryaman Jal, Rook matroids and log-concavity of P -Eulerian polynomials,
+             arXiv e-prints (2024), arXiv:2410.00127.
+[BdMN03]     Joseph Bonin, Anna de Mier, and Marc Noy, Lattice path matroids: enumerative aspects and Tutte
+             polynomials, J. Combin. Theory Ser. A 104 (2003), no. 1, 63–94. MR 2018421
+[BGP25]      Sara C. Billey, Yibo Gao, and Brendan Pawlowski, Introduction to the Cohomology of the Flag
+             Variety, arXiv e-prints (2025), arXiv:2506.21064.
+[BKN24]      Manjul Bhargava, Kiran Kedlaya, and Lenny Ng, Solutions to the 85th William Lowell Putnam
+             mathematical competition, 2024.
+[BKT14]      Pierre Baumann, Joel Kamnitzer, and Peter Tingley, Affine Mirković-Vilonen polytopes, Publ.
+             Math. Inst. Hautes Études Sci. 120 (2014), 113–205. MR 3270589
+[BKV23]      Carolina Benedetti, Kolja Knauer, and Jerónimo Valencia-Porras, On lattice path matroid poly-
+             topes: alcoved triangulations and snake decompositions, arXiv e-prints (2023), arXiv:2303.10458.
+[Bor07]      Alexei Borodin, Periodic Schur process and cylindric partitions, Duke Math. J. 140 (2007), no. 3,
+             391–468. MR 2362241
+[Bre89]      Francesco Brenti, Unimodal, log-concave and Pólya frequency sequences in combinatorics, Mem.
+             Amer. Math. Soc. 81 (1989), no. 413, viii+106. MR 963833
+[CDBF+ 26]   Anastasia Chavez, Galen Dorpalen-Barry, Luis Ferroni, Fu Liu, Felipe Rincón, and Andrés R.
+             Vindas-Meléndez, The Ehrhart polynomial of a matroid specializes to the β-invariant, Adv. Geom.
+             26 (2026), no. 1, 127–133.
+[CDU22]      Sylvie Corteel, Jehanne Dousse, and Ali Kemal Uncu, Cylindric partitions and some new A2
+             Rogers-Ramanujan identities, Proc. Amer. Math. Soc. 150 (2022), no. 2, 481–497. MR 4356162
+[CL18]       Federico Castillo and Fu Liu, Berline-Vergne valuation and generalized permutohedra, Discrete
+             Comput. Geom. 60 (2018), no. 4, 885–908. MR 3869454
+[CL21]              , On the Todd class of the permutohedral variety, Algebr. Comb. 4 (2021), no. 3, 387–407.
+             MR 4275820
+[CLY26]      Yiming Chen, Yao Li, and Ming Yao, Valuative invariants of Catalan matroids, Proc. Amer. Math.
+             Soc. 154 (2026), no. 4, 1735–1753. MR 5042218
+[CPP22]      Swee Hong Chan, Igor Pak, and Greta Panova, The cross-product conjecture for width two posets,
+             Trans. Amer. Math. Soc. 375 (2022), no. 8, 5923–5961. MR 4469242
+[CPP23]             , Effective poset inequalities, SIAM J. Discrete Math. 37 (2023), no. 3, 1842–1880.
+             MR 4631443
+[CS23]       Jane Ivy Coons and Seth Sullivant, The h∗ -polynomial of the order polytope of the zig-zag poset,
+             Electron. J. Combin. 30 (2023), no. 2, Paper No. 2.44, 20. MR 4602720
+24                    LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+[CZ16]      Herman Z. Q. Chen and Philip B. Zhang, The unimodality of the Ehrhart δ-polynomial of the
+            chain polytope of the zig-zag poset, arXiv e-prints (2016), arXiv:1603.08283.
+[DHMR]      William T. Dugan, Maura Hegarty, Alejandro H. Morales, and Annie Raymond, Generalized
+            pitman–stanley polytopes: volume and ehrhart polynomials, In preparation.
+[DHMR24]    William T. Dugan, Maura Hegarty, Alejandro H. Morales, and Annie Raymond, Generalized
+            Pitman–Stanley polytope: Vertices and faces, Discrete & Computational Geometry (2024).
+[DLHK09]    Jesús A. De Loera, David C. Haws, and Matthias Köppe, Ehrhart polynomials of matroid polytopes
+            and polymatroids, Discrete Comput. Geom. 42 (2009), no. 4, 670–702. MR 2556462
+[DMVM26]    Danai Deligeorgaki, Daniel McGinnis, and Andrés R. Vindas-Meléndez, Ehrhart bounds for pan-
+            handle and paving matroids through enumeration of chain forests, SIAM J. Discrete Math. 40
+            (2026), no. 2, 576–601. MR 5063487
+[EG87]      Paul Edelman and Curtis Greene, Balanced tableaux, Adv. in Math. 63 (1987), no. 1, 42–99.
+            MR 871081
+[EHL23]     Christopher Eur, June Huh, and Matt Larson, Stellahedral geometry of matroids, Forum Math. Pi
+            11 (2023), Paper No. e24, 48. MR 4653766
+[Ehr62]     Eugène Ehrhart, Sur les polyèdres rationnels homothétiques à n dimensions, C. R. Acad. Sci. Paris
+            254 (1962), 616–618. MR 130860
+[Fer21]     Luis Ferroni, Hypersimplices are Ehrhart positive, J. Combin. Theory Ser. A 178 (2021), Paper
+            No. 105365, 13. MR 4179055
+[Fer22a]    Luis Ferroni, Matroids are not Ehrhart positive, Adv. Math. 402 (2022), Paper No. 108337, 27.
+            MR 4396506
+[Fer22b]    Luis Ferroni, On the Ehrhart polynomial of minimal matroids, Discrete Comput. Geom. 68 (2022),
+            no. 1, 255–273. MR 4430288
+[FF25]      Luis Ferroni and Alex Fink, The polytope of all matroids, Selecta Math. (N.S.) 31 (2025), no. 5,
+            Paper No. 109, 29. MR 4986800
+[FH24]      Luis Ferroni and Akihiro Higashitani, Examples and counterexamples in Ehrhart theory, EMS
+            Surv. Math. Sci. (2024), to appear.
+[FJS22]     Luis Ferroni, Katharina Jochemko, and Benjamin Schröter, Ehrhart polynomials of rank two ma-
+            troids, Adv. in Appl. Math. 141 (2022), Paper No. 102410, 26. MR 4461609
+[FK97]      Sergey Fomin and Anatol N. Kirillov, Reduced words and plane partitions, J. Algebraic Combin.
+            6 (1997), no. 4, 311–319. MR 1471891
+[FL24]      Neil J. Y. Fan and Yao Li, On the Ehrhart polynomial of Schubert matroids, Discrete Comput.
+            Geom. 71 (2024), no. 2, 587–626. MR 4700317
+[FS24]      Luis Ferroni and Benjamin Schröter, Valuative invariants for large classes of matroids, J. Lond.
+            Math. Soc. (2) 110 (2024), no. 3, Paper No. e12984, 86. MR 4795885
+[GC50]      I. M. Gel’fand and M. L. Cetlin, Finite-dimensional representations of the group of unimodular
+            matrices, Doklady Akad. Nauk SSSR (N.S.) 71 (1950), 825–828. MR 35774
+[GHP24]     George Gilbert, Brian Hunt, and Greta Panova, Putnam 2024 official solutions, 2024, https:
+            //maa.org/wp-content/uploads/2025/02/2024-Putnam-Session-B-Solutions-1.pdf.
+[GK97]      Ira M. Gessel and C. Krattenthaler, Cylindric partitions, Trans. Am. Math. Soc. 349 (1997), no. 2,
+            429–479.
+[Ham96]     A. M. Hamel, Pfaffians and determinants for Schur Q-functions, J. Combin. Theory Ser. A 75
+            (1996), no. 2, 328–340. MR 1401007
+[HH92]      P. N. Hoffman and J. F. Humphreys, Projective representations of the symmetric groups, Oxford
+            Mathematical Monographs, The Clarendon Press, Oxford University Press, New York, 1992, Q-
+            functions and shifted tableaux, Oxford Science Publications. MR 1205350
+[HHTY19]    Takayuki Hibi, Akihiro Higashitani, Akiyoshi Tsuchiya, and Koutarou Yoshida, Ehrhart polyno-
+            mials with negative coefficients, Graphs Combin. 35 (2019), no. 1, 363–371. MR 3898396
+[HL21]      Sam Hopkins and Tri Lai, Plane partitions of shifted double staircase shape, J. Comb. Theory, Ser.
+            A 183 (2021), 29, Id/No 105486.
+[HMM+ 23]   Derek Hanely, Jeremy L. Martin, Daniel McGinnis, Dane Miyata, George D. Nasr, Andrés R.
+            Vindas-Meléndez, and Mei Yin, Ehrhart theory of paving and panhandle matroids, Adv. Geom.
+            23 (2023), no. 4, 501–526. MR 4655534
+[Hop25]     Sam Hopkins, Mathoverflow question, Jan. 2025, https://mathoverflow.net/questions/486614/
+            combinatorial-interpretation-for-coefficients-in-putnam-2024-b5,.
+[JM26]      Katharina Jochemko and Krishna Menon, Ehrhart positivity for marked order polytopes, arXiv
+            e-prints (2026), arXiv:2604.08394.
+[JR22]      Katharina Jochemko and Mohan Ravichandran, Generalized permutahedra: Minkowski linear func-
+            tionals and Ehrhart positivity, Mathematika 68 (2022), no. 1, 217–236. MR 4405976
+                          SKEW SHAPES, EHRHART POSITIVITY AND BEYOND                                      25
+
+
+[Kah26]    Yakob Kahane, Combinatorial interpretation of the coefficients of the order polynomial of fence
+           posets, arXiv e-prints (2026), arXiv:2607.11225.
+[Kir01]    Anatol N. Kirillov, Ubiquity of Kostka polynomials, Physics and combinatorics 1999 (Nagoya),
+           World Sci. Publ., River Edge, NJ, 2001, pp. 85–200. MR 1865038
+[KMSRA18a] Kolja Knauer, Leonardo Martı́nez-Sandoval, and Jorge Luis Ramı́rez Alfonsı́n, On lattice path
+           matroid polytopes: integer points and Ehrhart polynomial, Discrete Comput. Geom. 60 (2018),
+           no. 3, 698–719. MR 3849147
+[KMSRA18b]          , A Tutte polynomial inequality for lattice path matroids, Adv. in Appl. Math. 94 (2018),
+           23–38. MR 3739495
+[KOR23]    Ezgi Kantarcı Oğuz and Mohan Ravichandran, Rank polynomials of fence posets are unimodal,
+           Discrete Math. 346 (2023), no. 2, Paper No. 113218, 20. MR 4499341
+[Kre65]    G. Kreweras, Sur une classe de problèmes de dénombrement liés au treillis des partitions des
+           entiers, Cahiers du B.U.R.O. 6 (1965), 5–105.
+[KRY09]    Joseph P. S. Kung, Gian-Carlo Rota, and Catherine H. Yan, Combinatorics: the Rota way, Cam-
+           bridge Mathematical Library, Cambridge University Press, Cambridge, 2009. MR 2483561
+[Lin84]    Nathan Linial, The information-theoretic bound is good for merging, SIAM J. Comput. 13 (1984),
+           no. 4, 795–801. MR 764179
+[Liu19]    Fu Liu, On positivity of Ehrhart polynomials, Recent trends in algebraic combinatorics, Assoc.
+           Women Math. Ser., vol. 16, Springer, Cham, 2019, pp. 189–237. MR 3969575
+[LS82]     Alain Lascoux and Marcel-Paul Schützenberger, Polynômes de Schubert, C. R. Acad. Sci. Paris
+           Sér. I Math. 294 (1982), no. 13, 447–450. MR 660739
+[LSML26]   Teemu Lundström and Leonardo Saud Maia Leite, Order polytopes of crown posets, European J.
+           Combin. 133 (2026), Paper No. 104304, 24. MR 4998743
+[LT19]     Fu Liu and Akiyoshi Tsuchiya, Stanley’s non-Ehrhart-positive order polytopes, Adv. in Appl. Math.
+           108 (2019), 1–10. MR 3933317
+[LXZ26]    Feihu Liu, Guoce Xin, and Zihao Zhang, Order polytopes of dimension ≤ 13 are Ehrhart positive,
+           Discrete Math. 349 (2026), no. 3, Paper No. 114833, 5. MR 4969445
+[MAA24]    Mathematical Association of America MAA, Putnam 2024 Session B problems, 2024, https:
+           //maa.org/wp-content/uploads/2025/02/2024Putnam_B-1.pdf.
+[Mac91]    Ian G. Macdonald, Notes on Schubert polynomials, UQAM, Montréal, Montréal, Canada, 1991,
+           Lecture Notes, 116 pages.
+[Mac04]    Percy A. MacMahon, Combinatory analysis. Vol. I, II (bound in one volume), Dover Phoenix
+           Editions, Dover Publications, Inc., Mineola, NY, 2004, Reprint of An introduction to combinatory
+           analysis (1920) and Combinatory analysis. Vol. I, II (1915, 1916). MR 2417935
+[Man01]    Laurent Manivel, Symmetric functions, Schubert polynomials and degeneracy loci, SMF/AMS
+           Texts and Monographs, vol. 6, American Mathematical Society, Providence, RI; Société
+           Mathématique de France, Paris, 2001, Translated from the 1998 French original by John R. Swal-
+           low, Cours Spécialisés, 3. [Specialized Courses]. MR 1852463
+[McG25]    Daniel McGinnis, Ehrhart positivity for a certain class of panhandle matroids, J. Comb. 16 (2025),
+           no. 1, 43–64. MR 4841071
+[McM77]    Peter McMullen, Valuations and Euler-type relations on certain classes of convex polytopes, Proc.
+           London Math. Soc. (3) 35 (1977), no. 1, 113–135. MR 448239
+[MGO20]    Sophie Morier-Genoud and Valentin Ovsienko, q-deformed rationals and q-continued fractions,
+           Forum Math. Sigma 8 (2020), Paper No. e13, 55. MR 4073883
+[MMY]      Eric Marberg, Alejandro H. Morales, and Tianyi Yu, Bumpless pipedreams for involutions and
+           shifted plane partitions, In preparation.
+[Mor24]    Dania Morales, Lattice path matroids: Base polytopes & Ehrhart theory, PhD Thesis, University
+           of Kansas (2024).
+[MPP18]    Alejandro H. Morales, Igor Pak, and Greta Panova, Why is pi less than twice phi?, Amer. Math.
+           Monthly 125 (2018), no. 8, 715–723. MR 3859643
+[MSS21]    Thomas McConville, Bruce E. Sagan, and Clifford Smyth, On a rank-unimodality conjecture
+           of Morier-Genoud and Ovsienko, Discrete Math. 344 (2021), no. 8, Paper No. 112483, 13.
+           MR 4266256
+[OEI]      OEIS Foundation Inc. and Sloane, N.J.A., The On-Line Encyclopedia of Integer Sequences, Avail-
+           able at http://oeis.org.
+[Oka89]    Soichi Okada, On the generating functions for certain classes of plane partitions, J. Combin.
+           Theory Ser. A 51 (1989), no. 1, 1–23. MR 993645
+[Oxl11]    James Oxley, Matroid theory, second ed., Oxford Graduate Texts in Mathematics, vol. 21, Oxford
+           University Press, Oxford, 2011. MR 2849819
+26                       LUIS FERRONI, ALEJANDRO H. MORALES, GRETA PANOVA
+
+
+[Pos05]        Alexander Postnikov, Affine approach to quantum Schubert calculus, Duke Math. J. 128 (2005),
+               no. 3, 473–509. MR 2145741
+[Pos09]                , Permutohedra, associahedra, and beyond, Int. Math. Res. Not. IMRN (2009), no. 6, 1026–
+               1106. MR 2487491
+[PPR23]        Arnau Padrol, Vincent Pilaud, and Julian Ritter, Shard polytopes, Int. Math. Res. Not. IMRN
+               (2023), no. 9, 7686–7796. MR 4584712
+[PZ25]         T. Kyle Petersen and Yan Zhuang, Zig-zag Eulerian polynomials, European J. Combin. 124 (2025),
+               Paper No. 104073, 30. MR 4799286
+[SD]           The Sage Developers, SageMath, the Sage Mathematics Software System (Version 10.5).
+[Sie25]        Isaiah Siegl, Cylindric P -tableaux for (3 + 1)-free posets, Comb. Theory 5 (2025), no. 3, Paper No.
+               18, 22. MR 4962132
+[SP02]         Richard P. Stanley and Jim Pitman, A polytope related to empirical distributions, plane trees,
+               parking functions, and the associahedron, Discrete Comput. Geom. 27 (2002), no. 4, 603–634.
+               MR 1902680
+[Sta84]        Richard P. Stanley, On the number of reduced decompositions of elements of Coxeter groups,
+               European J. Combin. 5 (1984), no. 4, 359–372. MR 782057
+[Sta86a]               , A baker’s dozen of conjectures concerning plane partitions, Combinatoire énumérative
+               (Montreal, Que., 1985/Quebec, Que., 1985), Lecture Notes in Math., vol. 1234, Springer, Berlin,
+               1986, pp. 285–293. MR 927770
+[Sta86b]               , Two poset polytopes, Discrete Comput. Geom. 1 (1986), no. 1, 9–23. MR 824105
+[Sta12]                , Enumerative combinatorics. Volume 1, second ed., Cambridge Studies in Advanced Math-
+               ematics, vol. 49, Cambridge University Press, Cambridge, 2012. MR 2868112
+[Sta17]        Richard P. Stanley, Some Schubert shenanigans, arXiv e-prints (2017), arXiv:1704.00851.
+[Sta24]        Richard P. Stanley, Enumerative combinatorics. Vol. 2, second ed., Cambridge Studies in Advanced
+               Mathematics, vol. 208, Cambridge University Press, Cambridge, [2024] ©2024, With an appendix
+               by Sergey Fomin. MR 4621625
+[Ste89]        John R. Stembridge, Shifted tableaux and the projective representations of symmetric groups, Adv.
+               Math. 74 (1989), no. 1, 87–134. MR 991411
+[Ste90]                , Nonintersecting paths, Pfaffians, and plane partitions, Adv. Math. 83 (1990), no. 1, 96–
+               131. MR 1069389
+[SWZ03]        John Shareshian, David Wright, and Wenhua Zhao, A New Approach to Order Polynomials of
+               Labeled Posets and Their Generalizations, arXiv Mathematics e-prints (2003), math/0311426.
+[Yu20]         Xifan Yu, A survey of the Neggers–Stanley conjecture, 2020, https://math.uchicago.edu/~may/
+               REU2020/REUPapers/Yu,Xifan.pdf.
+
+     (L. Ferroni) Università di Pisa, Pisa, Italy
+     Email address: luis.ferroni@unipi.it
+
+     (A. H. Morales) Université du Québec à Montréal, Montréal, Canada
+     Email address: morales borrero.alejandro@uqam.ca
+
+     (G. Panova) University of Southern California, Los Angeles (CA), United States
+     Email address: gpanova@usc.edu
+

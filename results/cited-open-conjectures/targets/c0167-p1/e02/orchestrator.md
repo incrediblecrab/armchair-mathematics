@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A chromatic bound narrows the search to two nearly equal cliques with sparse connections. Unlike the six excluded families, this reduction does not assume symmetry or prescribe how the cliques are joined.",
+  "hypothesis": {
+    "idea": "Any counterexample contains disjoint cliques K_p and K_q with t<p,q<t+2, where t=λ₂. After deleting them, the remaining nonisolated graph is at most two disjoint edges, one P₃, or one triangle. Search the cross edges and attachments in this reduced class.",
+    "why": "Write s⁻ for negative square energy. The log gives s⁻(G)<2t+1. Pinching makes s⁻ superadditive over disjoint induced blocks. Each sign support H of a t-eigenvector has ρ(H)≥t, and Ando–Lin, Stanley and Wilf give s⁻(H)≥2e(H)/χ(H)≥ρ(H)(ρ(H)+1)/χ(H)≥ρ(H). Thus each support has s⁻(H)<t+1 and k=χ(H)>ρ(H)≥t, with k≤ρ(H)+1<t+2. A k-critical subgraph of order h≥k+3 would contribute at least h(k−1)/k≥k+1 for k≥3. The only nonclique critical case on at most k+2 vertices is K_{k−3} joined to C₅; pinching off the C₅, whose s⁻ is 3+√5, excludes it too. Hence each support contains K_k. The two cliques leave residual s⁻<2t+1−(p+q−2)<3, giving the stated residual list because every connected four-vertex graph has s⁻≥3.",
+    "compute": "Verify the reduction, then prune the cross-edge matrices before evaluating R. With g=λ₁−t, the clique contribution and the log's screen give (g−1)²<3. The two-clique Rayleigh quotient then bounds the cross-edge count by (g+1)√(pq). Also reject any cross matrix containing a 4×4 permutation submatrix: those eight vertices induce two K₄s joined by a matching, contributing s⁻=12, more than the available excess over the clique bound. Test surviving asymmetric patterns, grouping identical neighborhoods. Certify a hit with a rational z, an exact upper bound R<z+1, and exact inertia showing at least two positive eigenvalues of A−zI."
+  }
+}

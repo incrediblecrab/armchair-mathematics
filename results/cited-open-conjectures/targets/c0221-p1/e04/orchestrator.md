@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test alternating marked rows with independently varying column residues. This gives a new three-row family whose classical matrix is independent of the residues, so one exact classical rank can be compared against many deformations. Every modular trial lifts to an explicit legal choice of m and residues.",
+  "hypothesis": {
+    "idea": "For n=4 or 5, use one main row and s=2 marked rows of degree one, alternating in the marked rows. Then try s=3. Unequal residues may make the equations that delete one mark independent of relations they satisfy at q=0.",
+    "why": "Fix column totals r_j+m b_j with 1≤r_j<m and Σb_j=B. A divided-power basis is indexed by (b,I), where I is the s-subset of columns in the marked-row determinant; the main-row exponent in column j is r_j+m b_j−1_{j∈I}. No determinant term has two marks in one column, so operators deleting two or more marks vanish. By alternation, testing one specified marked row suffices for all single-mark deletions. This is a fixed symmetry block, so a strict rank increase cannot be offset elsewhere.",
+    "compute": "For k=1,…,B and |a|=B−k, stack two row types. A pure row (a,I) takes source (a+k e_j,I) with weight w_j=1+q(r_j+m a_j). A single-mark row (a,J), |J|=s−1, takes source (a+k e_j,J∪{j}) for j∉J with weight (−1)^{#{i∈J:i<j}}w_j, up to a common row sign. Scan 1≤B≤binom(n,2): beyond this, the pure classical equations alone have zero kernel by the ordinary S_n coinvariant degree bound. Compute the exact classical rank R with all weights one. Screen modulo a prime p with weights t_j+a_j for independently chosen t_j. If rank exceeds R, take m=p+1, q=1, and r_j the representative of t_j−1 modulo p in {1,…,p}. Report the multidegree (Σr_j+mB−s,1,…,1), exact classical rank certificate, and a nonzero (R+1)-minor modulo p. That minor proves a rank jump for formal q; modular ties alone prove nothing."
+  }
+}

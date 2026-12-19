@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The d=6 conclusion still depends on an unreplayed certificate. Verify it independently while testing whether its argument scales and searching directly for a counterexample without assuming the proposed lift is true.",
+  "hypothesis": {
+    "idea": "Test three claims in parallel: the nine-point pair inequality is reproducible; it implies the eleven-point pair inequality by a local lift; a family with one exchangeable block and several individually distinguished coordinates can exceed the bound.",
+    "why": "The lift adds only three outside bits to the nine-point core, giving 256 shattering patterns per inside set. The direct search has a different advantage: it can vary d without enumerating all subsets of the ground set, and a positive result gives an explicit family rather than just a failed auxiliary inequality.",
+    "compute": "1. Reconstruct the rational charges for D(L)+D(U)≥42m. Export the tables and independently check every local inequality and the final rounding step using integers. 2. Split a compatible eleven-point pair as nine core coordinates, two ordinary bits and the L/U bit. Test whether the nine-point edge inequalities can pay m/7 without spending any fiber's D budget twice. Distinguish shattering forced by an exact-fiber pattern from additional shattering in the union. 3. At n=2d+3, starting with d=7, distinguish t=5,6,7 coordinates. For each special mask P choose either no members or one complete bulk rank r_P. Enforce r_P>r_Q for occupied P⊊Q and maximize Σ_P C(n−t,r_P). Check VC exactly: on special set I and s=d+1−|I| feasible bulk coordinates, trace (J,a) occurs iff some occupied P has P∩I=J and a≤r_P≤n−t−s+a, where a is the bulk trace size. Require a missing trace for every feasible I. Return any winning rank table with its exact size and missing-trace certificate; do not treat failure of the lift as a counterexample."
+  }
+}

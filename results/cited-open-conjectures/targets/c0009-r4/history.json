@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "A single avoiding coloring at the conjectured threshold disproves the formula. Start with unrestricted small cases, but also test structured colorings at larger parameters so the search is not limited to small Ramsey numbers.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The (10,5,40) near-witness gives ten avoiding 39-vertex cores: deleting any vertex of the common red clique destroys both forbidden embeddings. For each core, every possible one-vertex repair can be tested exactly by 2-SAT, without retaining the block or rank-threshold restrictions.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At (a,b,N)=(7,4,21), every avoiding coloring must have at least nine blue degree-12 vertices. One such vertex gives a small, exhaustive search that does not assume consecutive red cliques.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At (a,b,N)=(10,5,40), use two anchors rather than one. At least 11 vertices have blue degree at least 25. They cannot form a red clique, so two of them, u and v, are blue-adjacent. They have at least 10 common blue neighbors, which themselves cannot form a red clique. Thus every avoiding coloring contains a blue K4 with two high-degree vertices.",
+  "confirmed": false,
+  "sandbox_runs": 57
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At (10,5,40), the two anchors\u2019 neighborhood levels constrain each other. For codegree 12 through 15, their blue neighborhoods also cover all but at most five vertices. This makes the remaining branches worth testing jointly rather than extending one neighborhood at a time.",
+  "confirmed": false,
+  "sandbox_runs": 68
+ },
+ {
+  "epoch": 6,
+  "action": "synth",
+  "reason": "The 38-vertex core exclusions concern one order and one parameter pair. Reweighting the near-witness can test larger path orders while preserving blue-cycle avoidance exactly, so the search need only solve the red half of the problem.",
+  "confirmed": false,
+  "sandbox_runs": 109
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "At (10,3,22), the unresolved branch forces a blue edge joining vertices of degrees 9 and 8. The total deficit from degree 8 outside the independent degree-nine set S is 176+|S|\u22122e\u22643. Thus at least six of any degree-nine vertex\u2019s nine neighbors have degree eight. This extends the completed (9,9)-edge enumeration with only one additional outsider.",
+  "confirmed": false,
+  "sandbox_runs": 112
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The (10,5,40) seed misses avoidance on just one vertex set. The 38-vertex core exclusions rule out repairs confined to two vertices, but not a few edge changes spread across many vertices. The blue-edge lower bound makes that search concrete.",
+  "confirmed": false,
+  "sandbox_runs": 131
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At (10,5,40), every avoiding coloring contains two disjoint red 9-cliques. This gives a seed-independent search, and in the maximum-blue-degree \u226526 branch only 4,862 relative orders of the two cliques need testing before accounting for the linear cut.",
+  "confirmed": false,
+  "sandbox_runs": 150
+ },
+ {
+  "epoch": 10,
+  "action": "team",
+  "reason": "",
+  "confirmed": false,
+  "sandbox_runs": 154
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "At (10,5,40), a degree-27 anchor forces a restriction on all 12 nonneighbors: each must have blue neighbors in all three neighborhood levels, and those neighbors must all lie on the same side of it. This directly constrains the unresolved gapped placements.",
+  "confirmed": false,
+  "sandbox_runs": 173
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Reopen the maximum-degree-25 branch at (10,5,40) without assuming consecutive cliques. The degree budget forces a blue K4 of degree sum at least 98, and at least 14 of the 36 outsiders must see exactly three of its vertices. This gives a seed-independent search over four ordered gaps.",
+  "confirmed": false,
+  "sandbox_runs": 192
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "At (10,5,40), the maximum-blue-degree-25 branch has a stronger restriction than the anchor-gap bounds: the first five and last five vertices together contain at most four internal blue edges. This gives a small search indexed by the actual linear endpoints, without choosing a blue K4.",
+  "confirmed": false,
+  "sandbox_runs": 204
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The 17-addition exclusion applies to the original linear cut of the 40-vertex seed. Rotating the seed preserves every blue perimeter but changes which red paths must be broken. Rotation alone cannot work because the red 10-clique survives; choosing the cut and repairing the clique jointly remains untested.",
+  "confirmed": false,
+  "sandbox_runs": 216
+ }
+]

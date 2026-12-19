@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "It suffices to test the last N before each new square in the benchmark progression. Any strict win persists to the end of that plateau.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "A bounded-modulus search can cover every N, not just N = 57. Each modulus then yields either an exact counterexample or a complete exclusion.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "A 13-hit window at N = 57 must contain five hits spanning at most 18 index steps: split its 12 gaps into three groups of four, whose spans sum to at most 56. Within those five hits, the first or last three span at most 9 steps. Reversing if necessary gives just 36 seed patterns to search, without bounding the modulus.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At N=57, splitting 13 hits at the seventh forces seven hits in a span of at most 28. Each such cluster contains seven six-hit subsets; certifying the rational points for just one can settle the cluster without a slope cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A strict win forces two equal short gaps between consecutive hits. This gives an all-N search above q = 10,000 without enumerating every square residue or imposing a root-height cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "A 13-hit window at N = 57 must pass 715 four-hit tests simultaneously. These tests use genus-one curves and apply across the full window, not just within a short seven-hit cluster.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 7,
+  "action": "synth",
+  "reason": "The 13-index example defeats the quadruple tests alone. It has not been shown to survive the certified six- and seven-index exclusions simultaneously. Testing their union could settle N=57 without another modulus cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "At N=57, grouping roots modulo a divisor up to sign extends the prime-power reconstruction to products of three odd prime powers. One finite test then covers every odd q with at most six distinct prime factors, without bounding q.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At N=57, 13 roots give 78 pairs, but seven prime factors give only 64 unordered sign partitions. A collision reconstructs the modulus from bounded index gaps, without assuming that any prime factor is large.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The period bound and the pair-split reconstruction together give a finite all-length test for steps with at most eight distinct primes. The key saving is that the two colliding pairs can be chosen with short index gaps even when the full window is long.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "At N=57, deleting the smallest prime-power factor forces a repeated projected split even when all 78 full splits are distinct. The reconstruction identity then bounds the deleted factor by 56. This gives a finite test of every nine-prime step at N=57, without a cutoff on q.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Target ten-prime steps at N=57. Deleting two sign coordinates forces a projected collision. When both deleted powers switch sides together, the earlier size bound stalls, but the discriminant gives a difference of squares with a known right-hand side.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Test nine-prime steps at every length, not just at N=57. There is a finite route: 13\u201323 hits have span at most 186, and from 24 hits onward a counting bound forces two short pairs to share a full split.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ },
+ {
+  "epoch": 14,
+  "action": "stop-claim-verified",
+  "reason": "No in-range counterexample was found. The progression 49+120i beats the benchmark at N=5, but at N=6 both have four squares. At N=57, the reported exclusions force any winner to have at least eleven distinct prime factors in its normalized step. The evidence favors the conjecture but does not prove it.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ }
+]

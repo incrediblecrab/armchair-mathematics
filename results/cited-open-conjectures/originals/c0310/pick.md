@@ -1,0 +1,1 @@
+{"id":"arXiv:2105.05583","confidence":"high","why":"The attribution identifies Sokal’s Conjecture 6.1(c) as the original conjecture on coefficientwise Hankel-total positivity of the shifted sequence P_{n+1,1}(a,b) jointly in a and b."}

@@ -1,0 +1,13 @@
+REPORT:
+
+**No avoiding colouring exists on 25 vertices.** The exact result is \(R_{\mathrm{ord}}(\mathrm{MC}_4,\mathrm{AP}_8)=25=\lceil(4-\tfrac12)(8-1)\rceil\). This rules out the proposed counterexample at \((4,8)\); it does not settle the general conjecture.
+
+**Lower certificate.** On 24 vertices, index edges \((i,j)\), \(i<j\), lexicographically from bit 0, with 1 meaning red. The mask is `0x334cb8b85c1f03f03f81fe07fc0ffc0ffe023fffffe011fff19ff808fff87bfc00`. Direct enumeration found **0 red cycles among 10,626 quadruples** and **0 blue alternating paths among 735,471 octuples**, testing the traversal \(a,h,b,g,c,f,d,e\) for each increasing octuple.
+
+**Upper certificate.** No edge was fixed from the 24-vertex witness. The unrestricted search was reduced to 11 exhaustive cases:
+
+- Classify each blue edge by the greatest number \(r\) of edges in a left-first alternating traversal ending there. Avoidance gives \(1\le r\le6\). At odd \(r\), two edges in the same class cannot share a right endpoint: the traversal ending at the farther edge extends along the nearer one. At even \(r\), the same holds for left endpoints. There are at most \(25-r\) eligible endpoints, hence at most \(24+23+22+21+20+19=129\) blue edges.
+- Common red neighbours of a chord can lie on only one of its two open circular arcs; neighbours on opposite arcs give a red monotone 4-cycle. Orienting red edges by that side makes every red triangle cyclic. Each in- or out-neighbourhood is therefore a blue clique of size at most 7. Red degrees are at most 14, and their total deficit from 14 is at most 8. Thus at least 17 vertices have degree 14. They contain a red triangle: otherwise each has at least 7 red neighbours among the other vertices, requiring at least \(17\cdot7>8\cdot13\) cross edges.
+- For such a triangle, let \(s_i\) count the common red neighbours of the other two anchors, including anchor \(i\). This core lies in two directional blue cliques of size 7, each contributing \(7-s_i\) additional vertices. These three cores and their respective additional sets partition all vertices except the \(o\) seeing no anchor in red. Thus \(25=o+\sum_i(14-s_i)\). With \(1\le s_1\le s_2\le s_3\le7\), there are exactly 11 profiles. The SAT instances left the linear order free.
+
+All **11** instances were UNSAT. A separate checker reopened the serialized CNFs and verified **468,647 reverse-unit-propagation additions**, reaching the empty clause in every case. The final run retained the CNFs and proofs in `mc4-ap8-certificate-x7yh8cq3`; manifest SHA-256: `71c61c4993d59d5af2cd52dbfb44adf2ccf8d28dce11664628bd296dd67c3ec6`.

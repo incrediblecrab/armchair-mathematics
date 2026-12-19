@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample: every facial twist of two copies of \(H\) admits an \((11:5)\)-coloring.** In fact, so does every finite tree built by these facial gluings. The seam-incompatibility hypothesis is ruled out for this family, not for planar graphs in general.
+
+The decisive computation was a boundary-extension test. Every homomorphism \(C_{13}\to C_{11}\), up to rotation and reflection of the target, takes twelve \(+1\) steps and one \(-1\) step: the signed sum must be \(\pm11\). For each of the 12 faces of \(H\) and each of the 13 positions for the exceptional step, the search found an extension to \(H\) and checked all 78 edges. Thus **all 156 boundary types extend**. All \(12^2\cdot26=3{,}744\) ordered face-pair/twist choices matched for every exceptional-step position. Assigning label \(h\) the five colors \(h+\{0,2,4,6,8\}\pmod{11}\) gives the claimed coloring. For a tree, each new copy can extend the \(C_{11}\)-labels already fixed on its attachment face without changing any earlier label.
+
+The proposed *single invariant distribution* nevertheless does **not** exist. Let \(q=\Pr(100)\) at a specified position of a face under that law. Across the 521 independent masks of \(C_{13}\), the exact minimum of \(\#100/|M|\) over nonempty masks is \(1/6\). Rotation invariance and vertex marginal \(5/11\) therefore imply \(q\ge5/66\). But each opposite pair of the central square occurs two steps apart on a face, so its probability of containing a selected vertex is \(5/11+q\). These events for the two opposite pairs are disjoint, forcing \(q\le1/22\). A universal law fails even though every prescribed \(C_{11}\) seam coloring extends.
+
+Conditioning on all 521 seam masks gave exact independence numbers **56, 57, 58, 59** for **2,112, 1,408, 128, 96** ordered gluings, respectively. The strongest unit-weight lower bound was \(123/56=11/5-1/280\); the explicit colorings rule out a strict weighted certificate as well.

@@ -1,0 +1,1002 @@
+                                            ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF
+                                                             QUANDLE RINGS
+
+                                                     MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+
+
+
+arXiv:2207.09257v1 [math.GT] 19 Jul 2022
+                                                  Abstract. We show that quandle rings and their idempotents lead to proper en-
+                                                  hancements of the well-known quandle coloring invariant of links in the 3-space. We
+                                                  give explicit examples to show that the new invariants are also stronger than the Hom
+                                                  quandle invariant when the coloring quandles are medial. We provide computer as-
+                                                  sisted computations of idempotents for all quandles of order less than six, and also
+                                                  determine quandles for which the set of all idempotents is itself a quandle. The data
+                                                  supports our conjecture about triviality of idempotents of integral quandle rings of
+                                                  finite latin quandles. We also determine Peirce spectra for complex quandle algebras
+                                                  of some small order quandles.
+
+
+                                                                                 1. Introduction
+                                              Quandle rings are analogues of group rings and were introduced in [1] as an attempt
+                                           to bring ring theoretic techniques to quandle theory. Quandle rings of non-trivial quan-
+                                           dles are non-associative, and it has been proved [6] that these rings are not even power-
+                                           associative, which is the other extreme of the spectrum of associativity. Moreover, it
+                                           has been shown that quandle rings of non-trivial quandles over rings of characteristic
+                                           other than two and three cannot be alternative or Jordan algebras [2]. The isomor-
+                                           phism problem for quandle rings has been explored, and examples of non-isomorphic
+                                           finite quandles with isomorphic quandle rings have been given in [6]. Moreover, it
+                                           has been proved that if two finite quandles admit doubly transitive actions by their
+                                           inner automorphisms and have isomorphic quandle rings, then the quandles have the
+                                           same number of orbits of each size. A cohomological study of quandle rings has also
+                                           been initiated in a recent work [7], where a complete characterization of derivations for
+                                           quandle algebras of dihedral quandles over fields of characteristic zero has been given.
+                                           Zero-divisors in quandle rings have been investigated in [2] using the idea of orderability
+                                           of quandles. It has been proved that quandle rings of left or right orderable quandles
+                                           which are semi-latin have no zero-divisors. As a special case, it follows that quandle
+                                           rings of free quandles have no zero-divisors. It is well-known that units play a funda-
+                                           mental role in the structure theory of group rings. In contrast, idempotents are the
+                                           most natural objects in quandle rings since each quandle element is, by definition, an
+                                           idempotent of the quandle ring. Exploiting the idea of a quandle covering as developed
+                                           in [4, 5], the complete set of idempotents of the quandle ring of an involutory covering,
+                                           when the quandle ring of the base has only trivial idempotents, has been determined in
+                                           [8]. Interestingly, the set of all idempotents in this case is itself a quandle with respect
+                                              2020 Mathematics Subject Classification. Primary 17D99; Secondary 57M27, 16S34, 20N02.
+                                              Key words and phrases. Enhancement, idempotent, link coloring, Peirce spectrum, quandle cover-
+                                           ing, quandle ring.
+                                                                                           1
+2           MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+to the ring multiplication. We shall see that this phenomenon occurs more often in mod
+2 quandle rings. In addition, integral quandle rings of free quandles have been shown
+to admit only trivial idempotents [8], which gives an infinite family of quandles with
+this property.
+   The purpose of this computational paper is two fold. The first being new applications
+of quandle rings to knot theory, and the second being a deeper exploration of idem-
+potents in quandle rings. Section 2 gives a quick review of quandle rings. In Section
+3, we make some basic observations about idempotents of quandle rings which will be
+used in later sections. In sections 4 and 5, we prove that quandle rings and their sets
+of idempotents lead to two proper enhancements of the well-known quandle coloring
+invariant of links. Explicit examples are given to show that the new invariants are even
+stronger than the Hom quandle invariant when the coloring quandles are medial (The-
+orem 4.2 and Theorem 5.1). In Section 6, we present computer assisted calculations
+of all idempotents for integral as well as mod 2 quandle rings of all quandles of order
+less than six, and also determine quandles for which the set of all idempotents is itself
+a quandle. The data also supports our conjecture [8, Conjecture 3.10] about triviality
+of idempotents of integral quandle rings of finite latin quandles, and also suggests that
+any non-zero idempotent of an integral quandle ring has augmentation value 1 (Conjec-
+ture 6.2). Finally, in Section 7, we discuss Peirce spectra for complex quandle algebras
+of quandles of order three. We prove that the Peirce spectrum of a complex quandle
+algebra can be as large as possible when the underlying quandle is non-latin, and that
+the Peirce spectrum for the dihedral quandle of order three is {0, 1, −1} (Theorem 7.4).
+Our computer assisted computations suggest that the Peirce spectra is the same for
+each dihedral quandle of odd order (Conjecture 7.6).
+
+
+                           2. Review of quandle rings
+  A quandle is a non-empty set X with a binary operation ∗ such that each map
+Sy : X → X, given by Sy (x) = x ∗ y for x ∈ X, is an automorphism of X fixing y.
+Note that right multiplications being homomorphisms of X is equivalent to the right
+distributivity axiom
+                             (x ∗ y) ∗ z = (x ∗ z) ∗ (y ∗ z)
+for all x, y, z ∈ X. It is well-known that quandle axioms are simply algebraic for-
+mulations of the three Reidemeister moves of planar diagrams of knots and links in
+the 3-space [10, 13], which therefore makes them suitable for defining invariants of
+knots and links. A quandle X is trivial if x ∗ y = x for all x, y ∈ X. The group
+Inn(X) = hSx | x ∈ Xi generated by all right multiplications is called the inner auto-
+morphism group of X.
+   Conjugacy classes in groups are a rich source of quandles. Each group G can be
+turned into a quandle Conj(G) with the binary operation x ∗ y = yxy −1 , and called the
+conjugation quandle. Similarly, every group G can be turned into a quandle Core(G)
+by setting x ∗ y = yx−1 y, and referred as the core quandle. In particular, the cyclic
+group of order n > 2 gives the dihedral quandle Rn of order n.
+   A quandle X is called latin if each left multiplication Lx : X → X, given by Lx (y) =
+x ∗ y for y ∈ X, is a bijection of X. For example, dihedral quandles of odd orders and
+      ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF QUANDLE RINGS                    3
+
+commutative quandles are latin. A quandle X is called medial if
+                           (x ∗ y) ∗ (z ∗ w) = (x ∗ z) ∗ (y ∗ w)
+for all x, y, z, w ∈ X. The identity stems from the fact that these are precisely the
+quandles for which the map X × X → X given by (x, y) 7→ x ∗ y is a quandle homo-
+morphism, where X × X is equipped with the usual product structure. A quandle is
+involutory if each right multiplication is of order two. For example, the core quandle of
+any group is medial as well as involutory.
+   Let (X, ∗) be a quandle and k an integral domain with unity 1. Let ex be a unique
+symbol corresponding
+           P            to each x ∈ X. Let k[X] be the set of all formal expressions of
+the form x∈X αx ex , where αx ∈ k such that all but finitely many αx = 0. The set
+k[X] has a free k-module structure with basis {ex | x ∈ X} and admits a product given
+by                       X          X            X
+                              αx ex        βy e y =      αx βy ex∗y ,
+                          x∈X            y∈X        x,y∈X
+
+where x, y ∈ X and αx , βy ∈ k. This turns k[X] into a ring (rather a k-algebra when
+k is a field) called the quandle ring of X with coefficients in k. Even if the coefficient
+ring k is associative, the quandle ring k[X] is non-associative when X is a non-trivial
+quandle. The quandle X can be identified as a subset of k[X] via the natural map
+x 7→ 1ex = ex . Throughout the text, we assume that the coefficient ring k is an integral
+domain with unity, unless mentioned otherwise.
+
+                         3. Idempotents of quandle rings
+   Let X be a quandle and k an integral domain with unity. A non-zero element
+u ∈ k[X] is called an idempotent if u2 = u. We denote the set of all idempotents
+of k[X] by I(k[X]). Clearly, elements of the basis {ex | x ∈ X} are idempotents of
+k[X] and referred as trivial idempotents. A non-trivial idempotent is an element of
+k[X] that is not of the form ex for any x ∈ X. Since the construction of a quandle
+ring is functorial, a quandle homomorphism X → Y induces a ring homomorphism
+k[X] → k[Y ], which therefore maps I(k[X]) into I(k[Y ]). Let ε : k[X] → k given by
+                                  X        X
+                                ε     αx ex =     αx
+                                     x∈X           x∈X
+
+be the augmentation map. Since ε is a ring homomorphism, it follows that each idem-
+potent of k[X] has augmentation value 0 or 1.
+  We begin with the following basic observation.
+Proposition 3.1. If X is a commutative quandle, then
+                             nX                                o
+                 I(Z2 [X]) =     ex | F is a finite subset of X .
+                                   x∈F
+
+In particular, if X is finite, then |I(Z2 [X])| = 2|X| − 1.
+Proof. Since X is commutative, it follows that Z2 [X] is a commutative
+                                                                    P ring. If F is
+a finite subset of X, then a direct check shows that the element u = x∈F ex satisfy
+u = u2 . The second assertion follows immediately.                               
+4              MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+   The notion of a quandle covering [4, 5] can be used to identify idempotents for a large
+family of quandle rings. Recall that a surjective quandle homomorphism p : X → Y
+is called a quandle covering if Sx = Sx0 whenever p(x) = p(x0 ) for any x, x0 ∈ X.
+For example, a surjective group homomorphism p : G → H yields a quandle covering
+Conj(G) → Conj(H) if and only if ker(p) is a central subgroup of G. Similarly, a
+surjective group homomorphism p : G → H yields a quandle covering Core(G) →
+Core(H) if and only if ker(p) is a central subgroup of G of exponent two.
+   The following result [8, Corollary 4.8] has been proved using the fact that the modulo
+n reduction R2n → Rn is a quandle covering.
+Proposition 3.2. Let n ≥ 3 be an odd integer. If k[Rn ] has only trivial idempotents,
+then
+               n                  n−1
+                                    X                                                       o
+I(k[R2n ]) =       βej +(1−β)en+j +    αi ei −en+i +e2j−i −en+2j−i 0 ≤ j ≤ n−1 and αi , β ∈ k .
+                                        i=0
+
+    We shall need the following lemmas in sections 4 and 5.
+Lemma 3.3. The quandle ring Z[R3 ] has only trivial idempotents.
+Proof. Note that idempotents of Z[R3 ] are computed in [2], and we present a direct
+proof here for the sake of completeness. Let u = αe0 + βe1 + γe2 ∈ Z[R3 ] be a non-zero
+idempotent. Comparing coefficients of the basis elements in the equality u = u2 gives
+                     α = α2 + 2βγ,        β = β 2 + 2γα and γ = γ 2 + 2αβ.
+Clearly, all the coefficients cannot be equal. Suppose that precisely two coefficients are
+equal. If α = β, then we obtain γ = γ 2 + 2α2 . This implies that α = 0 and γ = 1,
+which gives u = e2 . Similarly, β = γ gives u = e0 , and α = γ gives u = e1 . Now,
+suppose that all the coefficients are distinct. Subtracting the second equation from the
+first gives α − β = α2 − β 2 + 2γ(β − α). Since α 6= β, we obtain 1 = (α + β + γ) − 3γ.
+Since ε(u) = 0 or 1, we obtain γ = 0. Similarly, by subtracting the other pairs of
+equations, we deduce that α = 0 and β = 0, a contradiction. Hence Z[R3 ] has only
+trivial idempotents.                                                                    
+Lemma 3.4. Let X be the medial quandle with multiplication table
+                                              
+                                  1 1 1 2 2
+                                2 2 2 3 3 
+                                              
+                           X=   3  3  3  1 1 .
+                                               
+                                5 5 5 4 4 
+                                  4 4 4 5 5
+Then the set of idempotents of Z2 [X] is
+           
+I(Z2 [X]) = e1 , e2 , e3 , e4 , e5 , e1 +e2 +e3 , e1 +e4 +e5 , e2 +e4 +e5 , e3 +e4 +e5 , e1 +e2 +e3 +e4 +e5 .
+Further, I(Z2 [X]) is a medial quandle with respect to the ring multiplication.
+Proof. A direct check shows that an element of the form ei + ej is not an idempotent.
+Let us consider idempotents built up with three basis elements. We can check that
+e1 + e2 + e4 , e1 + e2 + e5 , e2 + e3 + e4 , e2 + e3 + e5 , e1 + e3 + e4 and e1 + e3 + e5 are
+not idempotents, whereas e1 + e2 + e3 , e1 + e4 + e5 , e2 + e4 + e5 and e3 + e4 + e5 are
+      ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF QUANDLE RINGS                     5
+
+all idempotents. We can also see that no element built up with four basis elements is
+an idempotent, and that e1 + e2 + e3 + e4 + e5 is clearly an idempotent. Hence, the set
+I(Z2 [X]) is as desired. That I(Z2 [X]) is a quandle follows from the fact that, for this
+quandle, the right multiplication by each idempotent is simply the automorphism of
+Z2 [X] induced by an inner automorphism of X. Lastly, mediality of I(Z2 [X]) follows
+directly from mediality of X.                                                          
+   It is interesting to note that the set of all idempotents has the structure of a quandle
+in many cases. If X is a trivial quandle, then [2, Proposition 4.1] gives
+                      nX                                              X           o
+(1)       I(k[X]) =           αx ex | F is a finite subset of X and         αx = 1 .
+                        x∈F                                           x∈F
+
+A direct check shows that I(k[X]) is a trivial quandle with respect to the ring multi-
+plication (see also [8, Corollary 4.12]). More generally, the following is a consequence
+of [8, Theorem 4.5].
+Proposition 3.5. Let p : X → Y be a quandle covering such that X is involutory and
+k[Y ] has only trivial idempotents. Then the set of all idempotents of k[X] is a quandle
+with respect to the ring multiplication.
+  The following useful observations are immediate.
+Proposition 3.6. The following holds in k[X]:
+  (1) If X is a medial quandle, then right and left multiplications by idempotents are
+      distributive.
+  (2) If X is a medial quandle, then I(k[X]) is closed with respect to the ring multi-
+      plication.
+  (3) If I(k[X]) is a quandle, then each idempotent has augmentation value 1.
+Proof. Since X is medial, it follows that (uv)(wz) = (uw)(vz) for all u, v, w, z ∈ k[X].
+If w is an idempotent, then (uv)w = (uv)(ww) = (uw)(vw) and w(uv) = (ww)(uv) =
+(wu)(wv), which proves (1). If u and v are idempotents, then (uv)2 = (uv)(uv) =
+(uu)(vv) = uv, which is assertion (2). Since the right multiplication by an augmentation
+0 idempotent cannot be surjective, assertion (3) follows.                              
+
+
+      4. An enhancement of the coloring invariant by quandle rings
+   Let K be a link in R3 , Q(K) its link quandle and X a quandle. Then the number
+of quandle homomorphisms | Hom(Q(K), X)| is an invariant of K called the quandle
+coloring invariant. This invariant generalises the well-known Fox coloring invariant of
+links. A link invariant which determines the quandle coloring invariant is called an
+enhancement of the quandle coloring invariant. Furthermore, an enhancement is called
+proper if there are examples in which the enhancement distinguishes links which have
+the same quandle coloring invariant.
+   If the target quandle is medial, then the set of all homomorphisms itself has a quandle
+structure [3, Theorem 4.1].
+6           MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+Theorem 4.1. Let X and Y be quandles such that Y is medial. Then Hom(X, Y ) is a
+medial quandle under the point-wise product.
+   Considering homomorphisms from link quandles to medial quandles, the preceding
+result is an enhancement of the quandle coloring invariant. If X is not connected, then
+the quandle structure on Hom(X, Y ) is not determined by |Y |. Consequently, for links
+K with two or more components, the quandle Hom(Q(K), Y ) is a stronger invariant
+than the coloring invariant | Hom(Q(K), Y )|. See [3] for related examples.
+   Let X and Y be quandles and Homalg k[X], k[Y ] denotes the set of k-algebra ho-
+momorphisms from k[X] to k[Y ].
+                                                                                
+Theorem 4.2. If K is a link and X a quandle, then | Homalg k[Q(K)], k[X] | is a
+proper enhancement of the quandle coloring
+                                           invariant | Hom(Q(K), X)|. Further, if X
+is medial, then | Homalg k[Q(K)], k[X] | is a proper enhancement of Hom(Q(K), X).
+Proof. Since every homomorphism of quandles induces a k-linear homomorphism of          
+their quandle rings, there is an injection
+                                          of Hom(Q(K),   X) into Hom alg k[Q(K)], k[X]  ,
+and hence | Homalg k[Q(K)], k[X] | is an enhancement of | Hom(Q(K), X)|. The fol-
+lowing example shows that this invariant is, in fact, a proper enhancement of the quandle
+Hom(Q(K), X) when X is medial.
+Example 4.3. Consider braid diagrams of links K1 = L4a1{0} and K2 = L5a1{1} as
+in Figure 1 (see [16] for the notational convention). Using the labellings as in Figure 1,
+
+
+
+
+        Figure 1. Braid diagrams of links K1 = L4a1{0} and K2 = L5a1{1}.
+
+we obtain presentations of knot quandles Q(K1 ) and Q(K2 ) as
+(2) Q(K1 ) =       a, b, c, d, k | d ∗ b = c, k ∗ d = b, b ∗ a = k, a ∗ d = c, a ∗ b = d ,
+(3) Q(K2 ) =       x, y, z, r, w | w ∗ x = y, x ∗ z = r, y ∗ w = z, w ∗ r = z, x ∗ y = r .
+An analogue of Tietze’s theorem relating two finite presentations of a quandle is known
+due to Fenn and Rourke [9, Theorem 4.2]. Applying Tietze transformations to (2) and
+(3) gives
+    (4) Q(K1 ) = a, b | a ∗ (a ∗ b) = (a ∗ b) ∗ b, (b ∗ a) ∗ (a ∗ b) = b ,
+      ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF QUANDLE RINGS                        7
+
+    (5) Q(K2 ) = x, w | w ∗ (x ∗ (w ∗ x)) = (w ∗ x) ∗ w, x ∗ ((w ∗ x) ∗ w) = x ∗ (w ∗ x) .
+We color K1 and K2 by the dihedral quandle R6 = {0, 1, 2, 3, 4, 5}. If f : Q(K1 ) → R6 ,
+then relations in (4) show that 2f (a) = 2f (b), and hence we have | Hom(Q(K1 ), R6 )| =
+12. Similarly, if f : Q(K2 ) → R6 , then relations in (4) imply that 2f (x) = 2f (v), and
+hence | Hom(Q(K2 ), R6 )| = 12. In fact, we have
+                          Hom(Q(K1 ), R6 ) ∼= Hom(Q(K2 ), R6 )
+as medial quandles.                                                       
+   We claim that | Homalg Z[Q(K1 )], Z[R6 ] | 6= | Homalg Z[Q(K2 )], Z[R6 ] |. It follows
+from Lemma 3.3 that Z[R3 ] has only trivial idempotents. Hence, by Proposition 3.2,
+we have
+                            2
+         n               X                                                     o
+I Z[R6 ] = βej +(1−β)ej+3 +   αi ei −ei+3 +e2j−i −e2j−i+3 0 ≤ j ≤ 2 and αi , β ∈ Z .
+                                    i=0
+                                  
+ If f ∈ Homalg Z[Q(K1 )], Z[R6 ] , then relations in (4) give
+                                                                
+(6)                       f (ea ) f (ea )f (eb ) = f (ea )f (eb ) f (eb ),
+                                               
+(7)               f (eb )f (ea ) f (ea )f (eb ) = f (eb ).
+If f (ea ) = 0, then (7) implies that f (eb ) = 0. On the other hand, if f (eb ) = 0, then
+f (ea ) can take any value from I(Z[R6 ]) ∪ {0}.
+   We now consider   the case when f (ea ), f (eb ) liePin       I(Z[R6 ]). Let us write uj =
+                                                               2                             
+ βej + (1 − β)ej+3 + vj for j = 0, 1, 2, where vj = i=0 αi ei − ei+3 + e2j−i − e2j−i+3 .
+If f (ea ) = uj and f (eb ) = uk for j 6= k, then we see that
+                                             
+                       f (ea ) f (ea )f (eb ) = uj (uj uk ) = uj u2k−j = uk ,
+whereas                               
+                        f (ea )f (eb ) f (eb ) = (uj uk )uk = u2k−j uk = uj .
+Hence, f does not satisfy the relation (6). Suppose that f (ea ) = uj and f (eb ) = u0j for
+some j = 0, 1, 2, where uj = βej + (1 − β)ej+3 + vj , u0j = β 0 ej + (1 − β 0 )ej+3 + vj0 ,
+                                                                                    
+
+vj = 2i=0 αi ei − ei+3 + e2j−i − e2j−i+3 and vj0 = 2i=0 αi0 ei − ei+3 + e2j−i − e2j−i+3 .
+    P                                                      P                            
+Then, we see that
+                 f (ea ) f (ea )f (eb ) = uj (uj u0j ) = uj = f (ea )f (eb ) f (eb )
+                                                                           
+
+and
+                  f (eb )f (ea ) f (ea )f (eb ) = (u0j uj )(uj u0j ) = uj = f (eb ).
+                                              
+
+Hence, f satisfies both relations (6) and (7). 
+  Next, we take g ∈ Homalg Z[Q(K2 )], Z[R6 ] . Then relations in (5) give
+                                                                      
+(8)                g(ew ) g(ex ) g(ew )g(ex )       = g(ew )g(ex ) g(ew ),
+                                                                           
+(9)                g(ex ) g(ew )g(ex ) g(ew ) = g(ex ) g(ew )g(ex ) .
+If g(ex ) = 0, then g(ew ) can take any value from I(Z[R6 ]) ∪ {0}. Similarly, if g(ew ) = 0,
+then g(ex ) can take any value from I(Z[R6 ]) ∪ {0}.
+   Now consider the case when g(ex ), g(ew ) lie in I(Z[R6 ]). If g(ex ) = uj and g(ew ) = uk
+for j 6= k, then we see that
+                                   
+         g(ew ) g(ex ) g(ew )g(ex ) = uk (uj (uk uj )) = uk (uj u2j−k ) = uk u3j−2k = uk
+8             MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+and                                
+                       g(ew )g(ex ) g(ew ) = (uk uj )uk = u2j−k uk = uj .
+Hence, g does not satisfy the relation (8). Suppose that g(ex ) = uj and g(ew ) = u0j for
+some j = 0, 1, 2, where uj = βej + (1 − β)ej+3 + vj , u0j = β 0 ej + (1 − β 0 )ej+3 + vj0 ,
+                                                                                          
+
+vj = 2i=0 αi ei − ei+3 + e2j−i − e2j−i+3 and vj0 = 2i=0 αi0 ei − ei+3 + e2j−i − e2j−i+3 .
+     P                                                   P                                    
+Then, we see that
+    g(ew ) g(ex ) g(ew )g(ex ) = u0j (uj (u0j uj )) = u0j = (u0j uj )u0j = g(ew )g(ex ) g(ew )
+                                                                                     
+
+and
+    g(ex ) g(ew )g(ex ) g(ew ) = uj ((u0j uj )u0j ) = uj = uj (u0j uj ) = g(ex ) g(ew )g(ex ) .
+                                                                                           
+                                                                                                 
+Hence, g satisfies both relations
+                                 (8) and     (9).  This gives  | Hom    alg Z[Q(K  1 )], Z[R6 ]  | 6=
+| Homalg Z[Q(K2 )], Z[R6 ] |, which proves our claim.
+    This completes the proof of the theorem.                                                       
+
+
+       5. An enhancement of the coloring invariant by idempotents
+  In this section, we consider colorings of links by idempotents of quandle rings, and
+prove that it gives a proper enhancement of the quandle coloring as well as the Hom
+quandle invariant.
+Theorem 5.1. If K is a link and X a quandle such that I(k[X])
+                                                                     is a quandle with
+respect to the ring multiplication, then | Hom Q(K),
+                                                    I(k[X]) | is a proper enhancement
+of the quandle coloring invariant | Hom Q(K), X |. Furthermore, if X is medial,
+                                                                                then
+the quandle Hom Q(K), I(k[X]) is a proper enhancement of Hom Q(K), X .
+Proof. Since X can be viewed as the subquandle of trivial idempotents in I(k[X]),
+it follows that | Hom Q(K), I(k[X]) | is an enhancement of | Hom(Q(K), X)|. Fur-
+ther, if X is medial, then I(k[X]) is also medial. It follows from Theorem 4.1 that
+Hom Q(K), I(k[X]) is a medial quandle containing Hom(Q(K), X) as a medial sub-
+quandle, and hence is an enhancement. The following example shows that these invari-
+ants are proper enhancements.
+Example 5.2. Consider braid diagrams of links K1 = L2a1{0} and K2 = L4a1{1}
+as in Figure 2. Using the labellings as in Figure 2, we obtain presentations of knot
+quandles Q(K1 ) and Q(K2 ) as
+(10)        Q(K1 ) =        a, b | a ∗ b = a, b ∗ a = b ,
+(11)        Q(K2 ) =        x, y, z, w | x ∗ w = y, w ∗ y = z, y ∗ z = x, z ∗ x = w .
+We reduce the presentation (11) to
+(12)       Q(K2 ) =        x, w | (x ∗ w) ∗ (w ∗ (x ∗ w)) = x, (w ∗ (x ∗ w)) ∗ x = w .
+   We color K1 and K2 by the medial quandle X of Lemma 3.4. Notice that X contains
+{1, 2, 3} and {4, 5} as trivial subquandles. If f : Q(K1 ) → X is a map, then any choice
+of f (a), f (b) ∈ {1, 2, 3} or f (a), f (b) ∈ {4, 5} satisfies the relations in (10), and hence f
+is a quandle homomorphism. On the other hand, if f (a) ∈ {1, 2, 3} and f (b) ∈ {4, 5}
+      ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF QUANDLE RINGS                   9
+
+
+
+
+        Figure 2. Braid diagrams of links K1 = L2a1{0} and K2 = L4a1{1}.
+
+or f (a) ∈ {4, 5} and f (b) ∈ {1, 2, 3}, then relations in (10) are not satisfied, and f
+cannot be a quandle homomorphism. Similarly, if f : Q(K2 ) → X, then relations in
+(12) imply that either f (x), f (w) ∈ {1, 2, 3} or f (x), f (w) ∈ {4, 5}. Thus, we obtain
+| Hom(Q(K1 ), X)| = 13 = | Hom(Q(K2 ), X)|. In fact, we have Hom(Q(K1 ), X) ∼          =
+Hom(Q(K2 ), X) as medial quandles.
+   Next, we color Q(K1 ) andQ(K2 ) by the quandle I(Z2 [X]) of idempotents, and claim
+that Hom Q(K1 ), I(Z2 [X]) ∼   6= Hom Q(K2 ), I(Z2 [X]) . For convenience, we write
+                            
+                   I Z2 [X] = {u1 , u2 , u3 , u4 , u5 , u6 , u7 , u8 , u9 , u10 },
+where ui = ei for 1 ≤ i ≤ 5, u6 = e1 + e2 + e3 , u7 = e1 + e4 + e5 , u8 = e2 + e4 + e5 ,
+u9 = e3 + e4 + e5 and u10 = e1 + e2 + e3 + e4 + e5 . Then the multiplication table of the
+idempotent quandle is
+                         u1 u1 u1 u2 u2 u1 u1 u1 u1 u1
+                                                                          
+                        u2 u2 u2 u3 u3 u2 u2 u2 u2 u2 
+                        u3 u3 u3 u1 u1 u3 u3 u3 u3 u3 
+                                                                          
+                        u5 u5 u5 u4 u4 u5 u5 u5 u5 u5 
+                                                                          
+                        u4 u4 u4 u5 u5 u4 u4 u4 u4 u4 
+                                                                          
+           I(Z2 [X]) =                                                    .
+                        u6 u6 u6 u6 u6 u6 u6 u6 u6 u6 
+                        7 u7 u7 u8 u8 u7 u7 u7 u7 u7 
+                       u                                                  
+                       u
+                        8 u8 u8 u9 u9 u8 u8 u8 u8 u8 
+                                                                           
+                       u     u9 u9 u7 u7 u9 u9 u9 u9 u9 
+                          9
+                         u10 u10 u10 u10 u10 u10 u10 u10 u10 u10
+  Given a map f : Q(K1 ) → I(Z2 [X]), we have the following cases:
+    (i) f (a), f (b) ∈ {u1 , u2 , u3 , u4 , u5 }.
+   (ii) f (a), f (b) ∈ {u6 , u7 , u8 , u9 , u10 }.
+  (iii) f (a) ∈ {u1 , u2 , u3 , u4 , u5 } and f (b) ∈ {u6 , u7 , u8 , u9 , u10 }.
+10             MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+    (iv) f (a) ∈ {u6 , u7 , u8 , u9 , u10 } and f (b) ∈ {u1 , u2 , u3 , u4 , u5 }.
+Case (i) is equivalent to coloring by X, and hence the number of homomorphisms in this
+case is 13. Further, since {u6 , u7 , u8 , u9 , u10 } is a trivial quandle, the number of homo-
+morphisms in Case (ii) is 25. Cases (iii) and (iv) work only when f (a) ∈ {u1 , u2 , u3 } and
+f (b) ∈ {u6 , u7 , u8 , u9 , u10 } or f (a) ∈ {u6 , u7 , u8 , u9 , u10 } and f (b) ∈ {u1 , u2 , u3 }, which
+gives 30 additional homomorphisms. Thus, we have | Hom Q(K1 ), I(Z2 [X]) | = 68.
+   Similarly, given a map f : Q(K2 ) → I(Z2 [X]), we have four cases:
+      (i) f (x), f (w) ∈ {u1 , u2 , u3 , u4 , u5 }.
+     (ii) f (x), f (w) ∈ {u6 , u7 , u8 , u9 , u10 }.
+   (iii) f (x) ∈ {u1 , u2 , u3 , u4 , u5 } and f (w) ∈ {u6 , u7 , u8 , u9 , u10 }.
+    (iv) f (x) ∈ {u6 , u7 , u8 , u9 , u10 } and f (w) ∈ {u1 , u2 , u3 , u4 , u5 }.
+As for Q(K1 ), we see that the number of homomorphisms contributed by cases (i)
+and (ii) are 13 and 25, respectively. Case (iii) works when f (x) ∈ {u1 , u2 , u3 } and
+f (w) ∈ {u6 , u7 , u8 , u9 , u10 } or when f (x) ∈ {u4 , u5 } and f (w) ∈ {u6 , u10 }, which gives a
+total of 19 homomorphisms. If f (x) ∈ {u4 , u5 } and f (w) ∈ {u7 , u8 , u9 }, then f fails to
+be a homomorphism. Furthermore, roles of f (x) and f (w) can be interchanged                          giving
+19 additional homomorphisms. Thus, we have | Hom Q(K2 ), I(Z2 [X]) | = 76, which
+proves our claim.
+     This shows that the enhancement is proper.                                                                   
+Remark 5.3. In Theorem 5.1 we can replace I(k[X]) by a maximal quandle in I(k[X])
+containing all the trivial idempotents together with at least one non-trivial idempotent.
+
+                6. Computations of idempotents of quandle rings
+   Idempotents of integral quandle rings of all quandles of order 3 have been computed in
+[2]. Further, idempotents of integral quandle rings of certain quandles that are coverings
+or (twisted) disjoint unions can be obtained from [8, Sections 4 and 6]. In this section,
+we give the complete list of idempotents of integral as well as mod 2 quandle rings of
+all quandles of order less than six. We also determine the quandles for which the set
+of all idempotents is itself a quandle. The results have been verified using the Maple
+software [12].
+                        Table 1. Idempotents for quandles of order 3.
+                                                                                                           
+          Quandle X            I Z[X]               Is I Z[X]              I Z2 [X]               Is I Z2 [X]
+                                                    a quandle?                                     a quandle?
+               
+            111
+                                                                          e1 , e2 , e3 ,
+           222      αe1 + βe2 + (1 − α − β)e3 .
+                                                       Yes.              e1 + e2 + e3 .               Yes.
+            333
+               
+            112
+           221       α(e1 + e2 ) + (1 − 2α)e3 ,
+                                                                          e1 , e2 , e3 ,
+                           αe1 + (1 − α)e2 .           No.                                            Yes.
+            333                                                          e1 + e2 + e3 .
+
+               
+            132                                                           e1 , e2 , e3 ,
+           321                                                  e1 + e2 , e2 + e3 , e3 + e1 ,
+                              e1 , e 2 , e 3 .         Yes.                                           No.
+            213                                                         e1 + e2 + e3 .
+    ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF QUANDLE RINGS                                               11
+
+                   Table 2. Idempotents for quandles of order 4.
+                                                                                                           
+Quandle X                  I Z[X]                   Is I Z[X]              I Z2 [X]               Is I Z2 [X]
+                                                    a quandle?                                     a quandle?
+      
+  1111
+ 2222                                                                 e1 , e 2 , e 3 , e 4 ,
+      
+ 3333     αe1 + βe2 + γe3 + (1 − α − β − γ)e4 .                 e1 + e2 + e3 , e1 + e2 + e4 ,
+                                                       Yes.                                           Yes.
+                                                                  e1 + e3 + e4 , e2 + e3 + e4 .
+  4444
+      
+  1111
+                                                                        e1 , e 2 , e 3 , e 4 ,
+ 2223      αe1 + β(e2 + e3 ) + (1 − α − 2β)e4 ,
+                                                                       e1 + e2 + e3 ,
+ 3332          (1 − α − β)e1 + αe2 + βe3 .           No.                                            Yes.
+                                                                         e2 + e3 + e4 .
+  4444
+      
+  1112
+ 2223        α(e1 + e2 + e3 ) + (1 − 3α)e4 ,
+                                                                      e1 , e 2 , e 3 , e 4 ,
+ 3331         αe1 + βe2 + (1 − α − β)e3 .            No.                                            Yes.
+                                                                         e1 + e2 + e3 .
+  4444
+
+
+             (1 − 3α)e1 + α(e2 + e3 + e4 ),
+  1111
+                     (1 − α)e1 + αe4 ,
+ 2243                                                                 e1 , e 2 , e 3 , e 4 ,
+                   (1 − α)e1 + αe3 ,
+ 3432                                                No.             e2 + e3 , e2 + e4 ,            No.
+                     (1 − α)e1 + αe2 .
+  4324                                                              e3 + e4 , e2 + e3 + e4 .
+
+
+      
+  1122
+                                                                        e1 , e 2 , e 3 , e 4 ,
+ 2211      α(e1 + e2 ) + βe3 + (1 − 2α − β)e4 ,
+                                                                e1 + e2 + e3 , e1 + e2 + e4 ,
+ 3333        αe1 + (1 − α)e2 + β(e3 − e4 ).          No.                                            Yes.
+                                                                  e1 + e3 + e4 , e2 + e3 + e4 .
+  4444
+      
+  1122
+ 2211                                                                 e1 , e 2 , e 3 , e 4 ,
+      
+ 4433      αe1 + (1 − α)e2 , αe3 + (1 − α)e4 .                  e1 + e2 + e3 , e1 + e2 + e4 ,
+                                                       Yes.                                           Yes.
+                                                                  e1 + e3 + e4 , e2 + e3 + e4 .
+  3344
+      
+  1423
+ 3241 
+      
+ 4132                e1 , e2 , e3 , e4 .                              e1 , e 2 , e 3 , e 4 .
+                                                       Yes.                                           Yes.
+  2314
+12               MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+                          Table 3. Idempotents for quandles of order 5.
+                                                                                                                                
+     Quandle X                       I Z[X]                        Is I Z[X]                 I Z2 [X]                  Is I Z2 [X]
+                                                                   a quandle?                                           a quandle?
+
+                                                                                       e1 , e2 , e3 , e4 , e5 ,
+        
+   11111                                                                           e1 + e2 + e3 , e1 + e2 + e4 ,
+  22222 
+                          αe1 + βe2 + γe3 + δe4 +                                e1 + e2 + e5 , e1 + e3 + e4 ,
+  33333                    (1 − α − β − γ − δ)e5 .                               e1 + e3 + e5 , e1 + e4 + e5 ,
+                                                                    Yes.                                                 Yes.
+  44444                                                                          e2 + e3 + e4 , e2 + e3 + e5 ,
+      55555                                                                        e2 + e4 + e5 , e3 + e4 + e5 ,
+                                                                                     e1 + e2 + e3 + e4 + e5 .
+
+
+        
+   11111                                                                               e1 , e2 , e3 , e4 , e5 ,
+  22222                                                                          e1 + e2 + e3 , e1 + e2 + e4 ,
+                (1 − α − 2β − γ)e1 + αe2 + β(e3 + e4 ) + γe5 ,
+  33334                                                                          e1 + e2 + e5 , e1 + e3 + e4 ,
+                    (1 − α − β − γ)e1 + αe2 + βe3 + γe4 .           No.                                                  Yes.
+  44443                                                                          e2 + e3 + e4 , e3 + e4 + e5 ,
+      55555                                                                          e1 + e2 + e3 + e4 + e5 .
+
+        
+   11111
+  22223                                                                              e1 , e2 , e3 , e4 , e5 ,
+        
+  33334           (1 − 3α − β)e1 + α(e2 + e3 + e4 ) + βe5 ,                      e1 + e2 + e3 , e1 + e2 + e4 ,
+        
+  44442            (1 − α − β − γ)e1 + αe2 + βe3 + γe4 .            No.          e1 + e3 + e4 , e2 + e3 + e4 ,           Yes.
+                                                                                     e1 + e2 + e3 + e4 + e5 .
+      55555
+
+        
+   11112                                                                               e1 , e2 , e3 , e4 , e5 ,
+  22221                                                                          e1 + e2 + e3 , e1 + e2 + e4 ,
+        
+  33334          α(e1 + e2 ) + β(e3 + e4 ) + (1 − 2α − 2β)e5 ,                   e1 + e2 + e5 , e1 + e3 + e4 ,
+                                                                    No.                                                  Yes.
+  44443            (1 − α − β − γ)e1 + αe2 + βe3 + γe4 .                         e2 + e3 + e4 , e3 + e4 + e5 ,
+      55555                                                                          e1 + e2 + e3 + e4 + e5 .
+
+        
+   11112
+  22223                                                                              e1 , e2 , e3 , e4 , e5 ,
+        
+  33334               α(e1 + e2 + e3 + e4 ) + (1 − 4α)e5 ,                       e1 + e2 + e3 , e1 + e2 + e4 ,
+        
+  44441             (1 − α − β − γ)e1 + αe2 + βe3 + γe4 .           No.          e1 + e3 + e4 , e2 + e3 + e4 ,           Yes.
+                                                                                     e1 + e2 + e3 + e4 + e5 .
+      55555
+        
+   11111
+  22222           αe1 + (1 − α − 3β)e2 + β(e3 + e4 + e5 ),                      e1 , e2 , e3 , e4 , e5 , e3 + e4 ,
+        
+  33354                 αe1 + (1 − α − β)e2 + βe3 ,                            e3 + e5 , e4 + e5 , e1 + e2 + e3 ,
+        
+  44543                 αe1 + (1 − α − β)e2 + βe4 ,                 No.          e1 + e2 + e4 , e1 + e2 + e5 ,           No.
+                          αe1 + (1 − α − β)e2 + βe5 .                                e1 + e2 + e3 + e4 + e5 .
+      55435
+
+        
+   11111                                                                               e1 , e2 , e3 , e4 , e5 ,
+  22233                                                                          e1 + e2 + e3 , e1 + e4 + e5 ,
+        
+  33322            (1 − α − β)e1 + αe2 + βe3 + γ(e4 − e5 ),
+                                                                                   e2 + e3 + e4 , e2 + e3 + e5 ,
+        
+  44444         (1 − 2α − β − γ)e1 + α(e2 + e3 ) + βe4 + γe5 .      No.                                                  Yes.
+                                                                                   e2 + e4 + e5 , e3 + e4 + e5 ,
+      55555                                                                          e1 + e2 + e3 + e4 + e5 .
+
+        
+   11111                                                                               e1 , e2 , e3 , e4 , e5 ,
+  22233                 e1 + α(e2 − e3 ) + β(e4 − e5 ),
+                                                                                   e1 + e2 + e3 , e1 + e4 + e5 ,
+        
+  33322                  (1 − α − β)e1 + αe4 + βe5 ,
+                                                                                   e2 + e3 + e4 , e2 + e3 + e5 ,
+        
+  45544                  (1 − α − β)e1 + αe2 + βe3 ,                No.                                                  Yes.
+                                                                                   e2 + e4 + e5 , e3 + e4 + e5 ,
+                   (1 − 2α − 2β)e1 + α(e2 + e3 ) + β(e4 + e5 ).
+   54455                                                                             e1 + e2 + e3 + e4 + e5 .
+      ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF QUANDLE RINGS                                                  13
+
+                        Table 4. Idempotents for quandles of order 5.
+                                                                                                                        
+Quandle X                          I Z[X]                        Is I Z[X]              I Z2 [X]               Is I Z2 [X]
+                                                                 a quandle?                                     a quandle?
+       
+  11122              α(e1 + e2 ) + βe4 + (1 − 2α − β)e5 ,                          e1 , e2 , e3 , e4 , e5 ,
+ 22211 
+               α(e1 + e2 ) + (1 − 2α − 2β)e3 + β(e4 + e5 ),                  e1 + e2 + e3 , e1 + e2 + e4 ,
+ 33333                 αe1 + βe2 + (1 − α − β)e3 ,                No.        e1 + e2 + e5 , e1 + e4 + e5 ,
+                                                                                                                 Yes.
+ 44544               αe1 + (1 − α)e2 + β(e4 − e5 ),                          e2 + e4 + e5 , e3 + e4 + e5 ,
+  55455                                                                          e1 + e2 + e3 + e4 + e5 .
+
+       
+  11122
+                                                                                   e1 , e2 , e3 , e4 , e5 ,
+ 22233          α(e1 + e2 + e3 ) + (1 − 3α − β)e4 + βe5 ,
+                                                                             e1 + e2 + e3 , e1 + e4 + e5 ,
+ 33311          (1 − α − β)e1 + αe2 + βe3 + γ(e4 − e5 ).          No.
+       
+ 44444                                                                       e2 + e4 + e5 , e3 + e4 + e5 ,       Yes.
+                                                                                 e1 + e2 + e3 + e4 + e5 .
+    55555
+       
+  11123
+ 22231                α(e1 + e2 + e3 ) + (1 − 3α)e4 ,
+                                                                                   e1 , e2 , e3 , e4 , e5 ,
+       
+ 33312                α(e1 + e2 + e3 ) + (1 − 3α)e5 ,
+                                                                    No.                e1 + e2 + e3 ,
+       
+ 44444                 αe1 + βe2 + (1 − α − β)e3 .                                                               No.
+                                                                                 e1 + e2 + e3 + e4 + e5 .
+  55555
+
+
+                                                                                   e1 , e2 , e3 , e4 , e5 ,
+       
+  11111                                                                        e1 + e2 + e3 , e1 + e2 + e4 ,
+ 22222 
+               −(α + β)e1 + αe2 + βe3 + (1 − γ)e4 + γe5 ,                    e1 + e2 + e5 , e1 + e3 + e4 ,
+ 33333        (1 − α − β − 2γ)e1 + αe2 + βe3 + γ(e4 + e5 ).       No.        e1 + e3 + e5 , e1 + e4 + e5 ,
+       
+ 55544                                                                                                           Yes.
+                                                                               e2 + e3 + e4 , e2 + e3 + e5 ,
+  44455                                                                        e2 + e4 + e5 , e3 + e4 + e5 ,
+                                                                                 e1 + e2 + e3 + e4 + e5 .
+
+
+       
+  11111                                                                            e1 , e2 , e3 , e4 , e5 ,
+ 22233           −2αe1 + α(e2 + e3 ) + βe4 + (1 − β)e5 ,
+                                                                               e1 + e2 + e3 , e1 + e4 + e5 ,
+       
+ 33322                 (1 − α − β)e1 + αe2 + βe3 ,
+                                                                    No.        e2 + e3 + e4 , e2 + e3 + e5 ,
+       
+ 55544         (1 − 2α − 2β)e1 + α(e2 + e3 ) + β(e4 + e5 ).                                                      Yes.
+                                                                               e2 + e4 + e5 , e3 + e4 + e5 ,
+  44455                                                                          e1 + e2 + e3 + e4 + e5 .
+
+       
+  11122
+ 22233                (1 − α − β)e1 + αe2 + βe3 ,                                e1 , e2 , e3 , e4 , e5 ,
+                           αe4 + (1 − α)e5 ,                                 e1 + e2 + e3 , e1 + e4 + e5 ,
+ 33311                                                            No.
+       
+ 55544        −(1 + 2α)(e1 + e2 + e3 ) + (2 + 3α)(e4 + e5 ).                 e2 + e4 + e5 , e3 + e4 + e5 ,       Yes.
+                                                                                 e1 + e2 + e3 + e4 + e5 .
+    44455
+
+
+                         e1 + α(e2 + e3 − e4 − e5 ),
+                       e1 + α(e2 − e3 + e4 − e5 ),
+  11111
+ 22534                 e1 + α(e2 − e3 − e4 + e5 ),
+       
+ 34352                      αe1 + (1 − α)e2 ,                                    e1 , e2 , e3 , e4 , e5 ,
+                                                                    No.
+       
+ 45243                      αe1 + (1 − α)e3 ,                                  e1 + e2 + e3 + e4 + e5 .          No.
+                              αe1 + (1 − α)e4 ,
+    53425
+                              αe1 + (1 − α)e5 ,
+                     (1 − 4α)e1 + α(e2 + e3 + e4 + e5 ).
+
+
+       
+  11222          α(e1 + e2 ) + β(e3 + e4 ) + (1 − 2α − 2β)e5 ,                     e1 , e2 , e3 , e4 , e5 ,
+ 22111 
+                   α(e1 + e2 ) + βe3 + (1 − 2α − β)e4 ,                      e1 + e2 + e3 , e1 + e2 + e4 ,
+ 33334            αe1 + (1 − α)e2 + β(e3 + e4 − 2e5 ),            No.        e1 + e2 + e5 , e1 + e3 + e4 ,
+                                                                                                                 Yes.
+ 44443               αe1 + (1 − α)e2 + β(e3 − e4 ).                          e2 + e3 + e4 , e3 + e4 + e5 ,
+    55555                                                                        e1 + e2 + e3 + e4 + e5 .
+14               MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+                          Table 5. Idempotents for quandles of order 5.
+                                                                                                                                        
+     Quandle X                       I Z[X]                       Is I Z[X]                     I Z2 [X]                       Is I Z2 [X]
+                                                                  a quandle?                                                    a quandle?
+        
+   11222                   α(e1 + e2 ) + (1 − 2α)e3 ,                                     e1 , e2 , e3 , e4 , e5 ,
+  22111 
+                         α(e1 + e2 ) + (1 − 2α)e4 ,                                 e1 + e2 , e3 + e5 , e4 + e5 ,
+  33354 
+                         α(e1 + e2 ) + (1 − 2α)e5 ,                No.              e1 + e2 + e3 , e1 + e2 + e4 ,                No.
+  44543                      αe1 + (1 − α)e2 ,                                      e1 + e2 + e5 , e3 + e4 + e5 ,
+   55435          (2 + 3α)(e1 + e2 ) − (1 + 2α)(e3 + e4 + e5 ).                         e1 + e2 + e3 + e4 + e5 .
+
+
+                                                                                          e1 , e2 , e3 , e4 , e5 ,
+        
+   11222            α(e1 + e2 ) − 2αe3 + βe4 + (1 − β)e5 ,                            e1 + e2 + e3 , e1 + e2 + e4 ,
+  22111 
+                α(e1 + e2 ) + (1 − 2α − 2β)e3 + β(e4 + e5 ),                        e1 + e2 + e5 , e1 + e3 + e4
+  33333          αe1 + (1 − α)e2 − e3 + βe4 + (1 − β)e5 ,          No.              e1 + e3 + e5 , e1 + e4 + e5 ,
+                                                                                                                                 Yes.
+  55544           αe1 + (1 − α)e2 − 2βe3 + β(e4 + e5 ).                             e2 + e3 + e4 , e2 + e3 + e5 ,
+      44455                                                                           e2 + e4 + e5 , e3 + e4 + e5 ,
+                                                                                        e1 + e2 + e3 + e4 + e5 .
+
+
+        
+   11222                  e3 + α(e1 + e2 − e4 − e5 ),
+  22111 
+                        e4 + α(e1 + e2 − e3 − e5 ),                                e1 , e2 , e3 , e4 , e5 , e3 + e4 ,
+  45354                 e5 + α(e1 + e2 − e3 − e4 ),                No.            e3 + e5 , e4 + e5 , e3 + e4 + e5 ,
+                                                                                                                                 No.
+  53543                      αe1 + (1 − α)e2 ,                                        e1 + e2 + e3 + e4 + e5 .
+   34435          (2 + 3α)(e1 + e2 ) − (1 + 2α)(e3 + e4 + e5 ).
+
+
+                                                                                          e1 , e2 , e3 , e4 , e5 ,
+                                                                                      e1 + e4 , e1 + e5 , e2 + e3 ,
+                                                                                      e2 + e4 , e2 + e5 , e3 + e4 ,
+        
+   13452                                                                                 e3 + e5 , e1 + e2 + e5 ,
+  32514                                                                             e1 + e3 + e4 , e1 + e3 + e5 ,
+                             e1 , e2 , e3 , e4 , e5 .
+  45321                                                            Yes.             e1 + e4 + e5 , e2 + e3 + e4 ,
+        
+  51243                                                                                                                          No.
+                                                                                      e2 + e3 + e5 , e2 + e4 + e5 ,
+   24135                                                                           e3 + e4 + e5 , e1 + e2 + e3 + e4 ,
+                                                                                e1 + e2 + e3 + e5 , e1 + e2 + e4 + e5 ,
+                                                                                e1 + e3 + e4 + e5 , e2 + e3 + e4 + e5 ,
+                                                                                        e1 + e2 + e3 + e4 + e5 .
+
+        
+   14532
+  32451                                                                       e1 , e2 , e3 , e4 , e5 , e1 + e2 + e3 + e4 ,
+        
+  25314                      e1 , e2 , e3 , e4 , e5 .                         e1 + e2 + e3 + e5 , e1 + e2 + e4 + e5 ,
+                                                                     Yes.
+        
+  51243                                                                       e1 + e3 + e4 + e5 , e2 + e3 + e4 + e5 ,            No.
+                                                                                          e1 + e2 + e3 + e4 + e5 .
+      43125
+        
+   14523
+  32154                                                                       e1 , e2 , e3 , e4 , e5 , e1 + e2 + e3 + e4 ,
+        
+  45312                      e1 , e2 , e3 , e4 , e5 .                         e1 + e2 + e3 + e5 , e1 + e2 + e4 + e5 ,
+                                                                     Yes.
+        
+  53241                                                                       e1 + e3 + e4 + e5 , e2 + e3 + e4 + e5 ,            No.
+                                                                                          e1 + e2 + e3 + e4 + e5 .
+   21435
+
+
+
+
+Remark 6.1. The following observations are apparent from the preceding tables:
+      (1) It has been conjectured in [8, Conjecture 3.10] that the integral quandle ring
+          of a finite latin quandle has only trivial idempotents. The data shows that the
+          conjecture holds for all quandles of order less than six.
+      (2) For the integral quandle ring of a quandle of order less than six, the family of
+          idempotents given by a linear expression of basis elements forms a trivial quandle
+      ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF QUANDLE RINGS                    15
+
+       with respect to the ring multiplication. Thus, each infinite set of idempotents
+       decomposes as a union of infinite trivial quandles.
+   The tables also show that all the idempotents of integral quandle rings have augmen-
+tation value 1. On the other hand, Proposition 3.1, preceding tables and Proposition
+7.3 show that idempotents of a mod 2 and that of a complex quandle ring can have
+augmentation value 0 and 1 both. In general, the following seems to be the case for
+integral quandle rings.
+Conjecture 6.2. Any non-zero idempotent of the integral quandle ring of a quandle
+has augmentation value 1.
+
+
+               7. Peirce spectra of complex quandle algebras
+   In this concluding section, we discuss Peirce spectrum of complex quandle algebras
+of finite rank. In associative algebras, the operator induced by multiplication by an
+idempotent is a projection onto a subspace, and hence has eigenvalues 1 and 0. For
+non-associative algebras, the eigenvalues of the operator induced by an idempotent can
+be arbitrary in general. Given an idempotent u of a non-associative algebra A over C, let
+σ(u) denote the Peirce spectrum of u, which is the set of all eigenvalues of the operator
+induced by u. The Peirce spectrum of an idempotent u induces the Peirce decomposition
+of the algebra A, which is the decomposition of A into a direct sum of corresponding
+eigenspaces. The Peirce spectrum σ(A) of the algebra A is the set of all possible
+distinct eigenvalues in σ(u) as u runs over all idempotents of A. Though challenging to
+compute in general, the Peirce spectrum is well-understood for some classes of algebras.
+For example, if A is a power-associative algebra, then σ(A) = {0, 21 , 1} [15]. Similarly,
+if A is a Hsiang algebra (which appears in the classification of cubic minimal cones [14,
+Chapter 6]), then σ(A) = {1, −1, 12 , − 12 }. See [11] for a nice survey about idempotents
+of non-associative algebras.
+   Note that, quandle algebras are non-commutative in general. Since our quandles are
+right-distributive, we consider right multiplication operators induced by idempotents.
+The quandle algebra of a trivial quandle is associative and it follows from the description
+of its idempotents (see (1)) that its Peirce spectrum is simply {1}. On the other hand,
+quandle algebra of a non-trivial quandle is non-associative, in fact, it is not power-
+associative [6]. This, together with the fact that quandle algebras are generated by
+idempotents, makes it interesting to explore their Peirce spectra.
+   Given a quandle X and an idempotent u ∈ C[X], let Su : C[X] → C[X] be the
+C-linear map Su (w) = wu.
+                                                          Pn
+Proposition 7.1. Let PnX be a finite quandle and u = i=1 αi ei an idempotent of C[X].
+Then Trace(Su ) = i=1 αi |Fixed(Sei )|, where Fixed(Sei ) is the set of basis elements
+fixed by Sei . Further, if X is latin, then Trace(Su ) = ε(u) = 0, 1.
+Proof. Note that each Sei is a permutation of the basis elements, and
+                            n
+                            X                   n
+                                                X                    n
+                                                                     X           
+                 Su (w) =         αi (wei ) =         αi Sei (w) =         αi Sei (w).
+                            i=1                 i=1                  i=1
+16          MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+Thus, we have
+                                 n
+                                 X                        n
+                                                          X
+                  Trace(Su ) =         αi Trace(Sei ) =         αi |Fixed(Sei )|.
+                                 i=1                      i=1
+
+In addition, if X is latin, then |Fixed(Sei )| = 1, and hence Trace(Su ) = ε(u) = 0, 1. 
+  Next, we compute idempotents and Peirce spectra of complex quandle algebras of
+rank three.
+Proposition 7.2. Let X be the quandle with multiplication table
+                                             
+                                      1 1 2
+                                X = 2 2 1 .
+                                      3 3 3
+               
+Then I(C[X]) = (1 − β)e1 + βe2 , αe1 + αe2 + (1 − 2α)e3 | β, α ∈ C .
+Proof. Let u = αe1 + βe2 + γe3 ∈ C[X] be a non-zero idempotent. Then the equality
+u = u2 gives
+          α = α2 + αβ + βγ,      β = β 2 + αβ + αγ         and γ = γ 2 + αγ + βγ.
+If γ = α = 0, then β = 1, and hence u = e2 . If γ = 0 and α 6= 0, then α = 1 − β and
+u = (1 − β)e1 + βe2 . Finally, if γ 6= 0, then the last equation of the above system gives
+γ = 1−α−β. Substituting value of γ in the first equation gives (α−β)(α+β) = (α−β),
+which further implies that α = β. Hence, we have u = αe1 + αe2 + (1 − 2α)e3 , which
+completes the proof.                                                                    
+Proposition 7.3. Let X be the quandle with multiplication table
+                                            
+                                      1 3 2
+                                X = 3 2 1 .
+                                      2 1 3
+Then
+         n              1    1    1      1    1    2      1    2    1    2    1    1 o
+I(C[X]) = e1 , e2 , e3 , e1 + e2 + e3 , − e1 − e2 + e3 , − e1 + e2 − e3 , e1 − e2 − e3 .
+                        3    3    3      3    3    3      3    3    3    3    3    3
+Proof. Notice that X ∼
+                     = R3 , the dihedral quandle of order three. Let u = αe1 + βe2 +
+γe3 ∈ C[X] be a non-zero idempotent. Comparing coefficients of the basis elements in
+u = u2 gives
+(13)                                   α = α2 + 2βγ,
+(14)                                   β = β 2 + 2γα,
+(15)                                   γ = γ 2 + 2αβ.
+If ε(u) = 0, then γ = −α − β. Substituting value of γ in (13) and (14) gives
+                   α = α2 − 2β 2 − 2αβ       and β = β 2 − 2α2 − 2αβ.
+Subtracting gives α − β = 3(α − β)(α + β). If α = β, then α = −3α2 . Hence, we have
+α = β − 31 and γ = 23 . If α 6= β, then α + β = 31 . Substituting value of γ in (15) gives
+αβ = − 29 . Solving the equations gives α = 23 and β = γ = − 31 or α = γ = − 13 and
+β = 23 .
+      ENHANCEMENTS OF LINK COLORINGS VIA IDEMPOTENTS OF QUANDLE RINGS                    17
+
+  Now, if ε(u) = 1, then γ = 1 − α − β. Substituting value of γ in (13) and (14) gives
+             α = α2 − 2β 2 − 2αβ + 2β      and β = β 2 − 2α2 − 2αβ + 2α.
+Subtracting gives α − β = (α − β)(α + β). If α = β, then α = 3α2 . This gives α = β = 0
+and γ = 1 or α = β = γ = 31 . If α 6= β, then α + β = 1, and hence γ = 0. Using (15),
+we obtain either α = 0 and β = 1 or α = 1 and β = 0. This completes the proof.       
+
+   By homogenising the idempotency equation u = u2 , the classical Bezóut’s theorem
+implies that either there are infinitely many solutions or the number of distinct solutions
+is at most 2dimC (A) . By including the zero idempotent in the counting, propositions 7.2
+and 7.3 illustrate this dichotomy.
+   As a consequence of propositions 7.2 and 7.3, we have
+Theorem 7.4. Let X be a non-trivial quandle of order three.
+   (1) If X is non-latin, then σ(C[X]) = C.
+   (2) If X is latin, then σ(C[X]) = {0, 1, −1}.
+Proof. Consider the ordering e1 < e2 < e3 of the basis of the quandle algebra. If
+u = (1 − β)e1 + βe2 , then Su is the identity operator. If u = αe1 + αe2 + (1 − 2α)e3 ,
+then Su has eigenvalues 1, 1 and 4α − 1. Hence, we obtain σ(C[X]) = C.
+  Since each Sei is a permutation matrix, a routine check shows thatσ(e1 ) = σ(e2 ) =
+σ(e3 ) = {1, −1}. Further, direct computations give σ 31 e1 + 13 e2 + 13 e3 = {0, 1} and
+  1         1     2        1        2     1       2         1        1 
+σ − e1 − e2 + e3 = σ − e1 + e2 − e3 = σ e1 − e2 − e3 = {0, 1, −1}.
+       3     3     3             3     3     3           3       3        3
+Hence, we obtain σ(C[X]) = {0, 1, −1}, which is desired.                                 
+Remark 7.5. Theorem 7.4(1) shows that the Peirce spectrum of the complex quandle
+algebra can be as large as possible when the underlying quandle is non-latin. It is
+intriguing to know how arbitrary can the Peirce spectrum of the complex quandle
+algebra of a latin quandle be. Meanwhile, computer assisted computations show that
+the set of idempotents of the complex quandle algebra of R5 , R7 and R9 consists of
+similar type of idempotents as for R3 , and that their Peirce spectra is again {0, 1, −1}.
+  In general, we believe that the following holds for each dihedral quandle of odd order.
+Conjecture 7.6. The Peirce spectrum of the complex quandle algebra of a dihedral
+quandle of odd order is {0, 1, −1}.
+  Any progress supporting Conjecture 7.6 will add to the evidence towards Conjecture
+3.10 of [8].
+  Acknowledgement. M.E. was partially supported by the Simons Foundation Col-
+laboration Grant 712462. The work was carried out when M.S. was visiting the Uni-
+versity of South Florida. He thanks the USIEF for the Fulbright-Nehru Academic and
+Professional Excellence Fellowship that funded the visit and the University of South
+Florida for the warm hospitality during his stay. M.S. also acknowledges support from
+the SwarnaJayanti Fellowship grant.
+18            MOHAMED ELHAMDADI, BRANDON NUNEZ, AND MAHENDER SINGH
+
+                                           References
+ [1] V. G. Bardakov, I. B. S. Passi and M. Singh, Quandle rings, J. Algebra Appl. 18 (2019), 1950157,
+     23 pp. 1
+ [2] V. G. Bardakov, I. B. S. Passi and M. Singh, Zero-divisors and idempotents in quandle rings,
+     Osaka J. Math. 59 (2022), 611–637. 1, 4, 5, 10
+ [3] A. S. Crans and S. Nelson, Hom quandles, J. Knot Theory Ramifications 23 (2014), no. 2, 1450010,
+     18 pp. 5, 6
+ [4] M. Eisermann, Homological characterization of the unknot, J. Pure Appl. Algebra 177 (2003), no.
+     2, 131–157. 1, 4
+ [5] M. Eisermann, Quandle coverings and their Galois correspondence, Fund. Math. 225 (2014), no.
+     1, 103–168. 1, 4
+ [6] M. Elhamdadi, N. Fernando and B. Tsvelikhovskiy, Ring theoretic aspects of quandles, J. Algebra.
+     526 (2019), 166–187. 1, 15
+ [7] M. Elhamdadi, A. Makhlouf, S. Silvestrov and E. Zappala, The derivation problem for quandle
+     algebras, Internat. J. Algebra Comput. 32 (2022), 985–1007. 1
+ [8] M. Elhamdadi, B. Nunez, M. Singh and D. Swain, Idempotents, free products and quandle cover-
+     ings, (2022), arXiv:2204.11288v2. 1, 2, 4, 5, 10, 14, 17
+ [9] R. Fenn and C. Rourke, Racks and links in codimension two, J. Knot Theory Ramifications 1
+     (1992), no. 4, 343–406. 6
+[10] D. E. Joyce, An algebraic approach to symmetry with applications to knot theory, Ph.D. Thesis,
+     University of Pennsylvania, 1979. 2
+[11] Y. Krasnov and V. G. Tkachev, Variety of idempotents in non-associative algebras, Topics
+     in Clifford analysis–special volume in honor of Wolfgang Sprössig, 405–436, Trends Math.,
+     Birkhäuser/Springer, 2019. 15
+[12] Maple 15 - Magma package-copywrite by Maplesoft, a division of Waterloo Maple, Inc, 1981–2011.
+     10
+[13] S. V. Matveev, Distributive groupoids in knot theory, Mat. Sb. (N.S.) 119(161) (1982), no. 1,
+     78–88, 160. 2
+[14] N. Nadirashvili, V. Tkachev and S. Vlăduţ, Nonlinear elliptic equations and non-associative alge-
+     bras, Mathematical Surveys and Monographs, 200. American Mathematical Society, Providence,
+     RI, 2014. viii+240 pp. 15
+[15] R. D. Schafer, An introduction to non-associative algebras, Pure and Applied Mathematics, Vol.
+     22 Academic Press, New York-London 1966 x+166 pp. 15
+[16] https://knotinfo.math.indiana.edu. 6
+
+     Department of Mathematics, University of South Florida, Tampa, FL 33620, U.S.A.
+     Email address: emohamed@math.usf.edu
+
+     Department of Mathematics, University of South Florida, Tampa, FL 33620, U.S.A.
+     Email address: nunez7@usf.edu
+
+  Department of Mathematical Sciences, Indian Institute of Science Education and
+Research (IISER) Mohali, Sector 81, SAS Nagar, P O Manauli, Punjab 140306, India
+  Email address: mahender@iisermohali.ac.in
+

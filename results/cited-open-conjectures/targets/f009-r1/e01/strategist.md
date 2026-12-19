@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Look for a negative multiplicity visible to the Klein four group V but invisible on all three order-two subgroups. Let V = F₂² act on six coordinates: (a,b) translates the first four indices indexed by F₂² and swaps the last two iff a=1. Take P = conv(S), where S consists of 0 and three to five V-orbits of binary words.",
+    "why": "On any face-valid candidate, Clarke's order-two result makes every cyclic restriction effective. That does not imply V-effectiveness: for example, the sum of the three nontrivial characters minus the trivial character restricts effectively to every proper subgroup. Binary coordinates also make the face test exact and cheap: P ∩ Z⁶ is precisely S.",
+    "compute": "Screen batches of 32 full-dimensional unions. For each g compute F_i(g) = [t^i](1-t)det(I-tg) Σ_m #(mP ∩ Fix(g) ∩ Z⁶)t^m, first for i=2,3; only counts through m=i are needed. Test all four linear characters λ. On a hit, enumerate face orbits and record, for each representative Q of dimension >1, a word in S ∩ Q fixed by every element stabilizing Q.",
+    "progress_signal": "The decisive number is Σ_g λ(g)F_i(g): −4 certifies multiplicity −1. Prioritize candidates where F_i(1) ≥ |F_i(g)| for every involution but the four-term sum is negative; these isolate the genuinely noncyclic obstruction."
+  },
+  {
+    "idea": "Exploit the edge exemption with C₄. Let g cycle the coordinates of Z⁴, let e=(1,1,1,1), and take P = conv(0, C₄u, C₄v, C₄w), with u=ke+(1,0,1,0), k=1,…,4. Choose one or two additional orbits from v=je+δ, 0≤j≤k, δ ∈ {−1,0,1}⁴, keeping only coordinate sums strictly between 0 and 4k+2.",
+    "why": "For full-dimensional P the only proper g-stable faces are the extrema of coordinate sum: 0 and the primitive edge [u,gu]. Its nonintegral midpoint is allowed. The fixed interval is exactly [0,(k+1/2)e], so its count is km+floor(m/2)+1. Thus the generator trace is known before searching: B(t)=φ[t](g)=1+t²+kt(1+t+t²+t³).",
+    "compute": "Vary the extra orbits in batches of 40, prioritizing those for which (v+g²v)/2 is an exposed nonintegral point of P_{g²}. Compute A_i=φ_i(1) and C_i=φ_i(g²); the latter needs only planar counts at (x,y,x,y) and the multiplier (1-t)(1-t²)². Check degrees 2 and 3 first. For the remaining face hypothesis, enumerate faces with stabilizer exactly ⟨g²⟩ and exhibit an integral (x,y,x,y) on each of dimension >1.",
+    "progress_signal": "At degree 2 the order-four sign multiplicity is exactly (A₂+C₂−2k−2)/4; at degree 3 it is (A₃+C₃−2k)/4. A negative integer with the face witnesses is a certificate, without any inference from periodic-looking counts."
+  },
+  {
+    "idea": "Build the failure of the local-to-global hypersurface argument into an S₃ family. In coordinates (x,z,h) ∈ Z² × Z × Z, set r(x,z,h)=(Rx,z,h), R(a,b)=(−b,a−b), and s(x,z,h)=((−x₂,−x₁),−z,h). With T=conv{(1,0),(0,1),(−1,−1)}, take the hull of T × {1} × [0,1], its s-image, and one or two S₃-orbits of (w,0,j), w ∈ {−2,…,2}², j ∈ {−1,0,1,2}.",
+    "why": "Each upper prism side is an empty lattice parallelogram with trivial stabilizer, so it passes the face test. Yet r identifies its two endpoints at each height in the global vertex orbits. Every invariant Laurent polynomial with Newton polytope P therefore restricts on that face, up to a monomial, to (1+X)(a+bY) with ab≠0, which is singular in the torus. The middle-layer orbits change the Ehrhart counts without removing this obstruction. Singularity alone is not the certificate.",
+    "compute": "Deduplicate middle-layer orbits and start with single orbits, then pairs. For each face-valid hull save a fixed lattice point per face-orbit representative of dimension >1. Compute A_i=φ_i(1), B_i=φ_i(s), C_i=φ_i(r) through degree 4. For s count only x₁=−x₂, z=0; for r the fixed polygon D is the integral projection to (z,h), so φ[t](r)=(1+t+t²)h*_D(t).",
+    "progress_signal": "Test the exact S₃ multiplicities (A_i+3B_i+2C_i)/6, (A_i−3B_i+2C_i)/6 and (A_i−C_i)/3. A negative value distinguishes an actual counterexample from a polytope that merely demonstrates the gap in the proof."
+  }
+]

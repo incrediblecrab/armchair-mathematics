@@ -1,0 +1,84 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Diameter 5 is the first possible failure: for d \u2264 4 every eligible distance is already an endpoint. A parallel search can test small realized graphs exactly while probing infinite families for failures beyond catalogued diameters.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The first round covered several infinite families but left realized sporadic graphs untested. An exact catalog screen is the most direct counterexample search; two parallel tests can explain why an interior distance might win or be ruled out.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "The diameter-7 code graph shows that an antipodal last layer can make the score drop. The sharper test is whether the drop begins two or more layers before the end. Antipodal covers let us test that using only early cosines.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The realized-array catalog is still an untested source of exact certificates. Each entry also gives explicit distance-j graphs whose second eigenvalue and distance ordering can differ from the original graph\u2019s.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The length-22 Golay quotient already has a strict endpoint drop. Changing its distance relation did not move that drop inward, but changing one parity check can alter both the last layers and the second eigenvalue. This gives a finite search around the two strongest near misses without assuming the new graphs are distance-regular.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The earlier screen tested single distance relations and discarded disconnected results. Unions of relations and connected components of disconnected relations give a finite new search in which every candidate is a realized graph.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The three Golay quotients are the only observed graphs with a strict endpoint drop. Appending check coordinates can increase the diameter by one or two, making the old winning distance interior. Unlike the fixed-length replacements, this gives a targeted way to test whether that lead survives.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 8,
+  "action": "team",
+  "reason": "Every counterexample needs a two-step score drop: an interior winner must beat the endpoint of its own parity. The three Golay examples show only one-step drops. Test the stronger obstruction before searching more extensions.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 9,
+  "action": "extremes",
+  "reason": "The formal-array search was restricted to orders allowed by the map genus bound. Removing that restriction lets us test whether an interior winner is compatible with distance-regularity constraints at diameters 5\u20137, a range that includes all three known endpoint drops.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "A connected two-sheeted cover can increase the diameter without changing the valency, potentially moving a Golay parent\u2019s winning distance into the interior. All distance-regular double covers of the three near misses can be screened exhaustively, without sampling edge signings.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 11,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors the conjecture. In 367 realized distance-regular presentations, all 615 eligible interior indices scored strictly below both endpoints. The three Golay-related graphs show why both endpoints are needed: each has T_{d\u22121}>T_d, but none has an interior winner. No explicit counterexample was found; the finite screens do not prove the conjecture.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 12,
+  "action": "stop",
+  "reason": "No counterexample was found. Across 367 realized distance-regular presentations, all 615 eligible interior scores were reported strictly below both endpoint scores. Even in the diameter-7 Golay example, the best interior score satisfies T\u2085 = 1925/141 < T\u2087 = 343/23 < T\u2086 = 63/4. This shows why d\u22121 must be included. The evidence favors the conjecture but does not prove it."
+ }
+]

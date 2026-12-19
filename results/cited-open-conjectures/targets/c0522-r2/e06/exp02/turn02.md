@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample in the two-layer family.** The minimum was **247 safe single-edge additions** to \(H\), or 19 translation orbits, attained by 317 representatives. In fact, every missing edge was safe in every graph tested: all the complements \(G=\overline H\) were 8-extendable, and none had even one indispensable edge.
+
+The enumeration covered all 60,130 offset triples with the lower-degree layer first, giving 648 representatives under relative translation and common scaling. For each representative, the bitset test found none of the ten Tutte obstruction shapes in \(H\) or after adding one edge from any missing-edge orbit. The addition test included shapes requiring degree eight and added **only the individual edge**, not its translates. Thus every induced ten-set in \(G-e\) has a perfect matching, so every 8-matching still extends after deletion.
+
+One minimizer uses internal offsets \(\{\pm1,\pm2\}\) and \(\{\pm1,\pm2,\pm3\}\) on the two copies of \(\mathbb Z_{13}\), with cross-offset set \(\{0\}\). Its complement has \(\delta(G)=18\), outside the conjectured set \(\{9,16,17\}\), but **all 247 edges are removable**. This rules out the proposed family, not a counterexample elsewhere.

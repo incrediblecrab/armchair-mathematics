@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test whether all odd prime-order groups can be ruled out at once. For \(G=C_p\), a negative multiplicity is equivalent to failure of a single coefficientwise inequality, and there is an explicit subpolytope designed to give exactly its right-hand side.",
+  "hypothesis": {
+    "idea": "Let F be the fixed slice and write d−dim F=k(p−1). Prove that h*(P;t) dominates h*(F;t)(1+t+⋯+t^(p−1))^k coefficientwise. The face hypothesis makes F a lattice polytope: a stable edge cannot be flipped at odd order. The proposed lower bound is exactly the numerator trace at every nonidentity element, so the difference divided by p gives the multiplicity polynomial of each nontrivial character.",
+    "why": "Modulo the fixed directions, select k vertex orbits whose rational spans are independent copies of the cyclotomic representation. Each projects to a (p−1)-simplex centered at zero, and its actual barycenter lies in F. Let C be the hull of F and these orbits. This retains the full fixed slice while discarding all vertices unnecessary to span the moving directions.",
+    "compute": "Verify that any lattice triangulation T of F extends to a triangulation of C combinatorially equal to the join of T with k simplex boundaries. For coverage, subtract the minimum barycentric coefficient in each orbit and transfer that mass to its barycenter in F; for intersections, use uniqueness of the remaining coefficients in each projected simplex cone. Then apply the Betke–McMullen box formula: the terms indexed by faces of T alone should give exactly h*(F;t)(1+t+⋯+t^(p−1))^k, including the empty-face term, with all other terms nonnegative. Stanley monotonicity from C to P finishes the inequality. Check the argument without assuming the orbit barycenters are integral or that the projected rays are primitive."
+  }
+}

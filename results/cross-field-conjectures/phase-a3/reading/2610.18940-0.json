@@ -1,0 +1,133 @@
+{
+ "sid": "2610.18940#0",
+ "paper": "2610.18940v1",
+ "title": "Index for a mutation loop",
+ "field": "Mathematics (cross-listed)",
+ "primary": "math.RT",
+ "tier": 1,
+ "label": "Conjecture 2",
+ "extracted_statement": "Let B be an n-by-n skew-symmetric integer matrix whose graph, with an edge ij when bᵢⱼ ≠ 0, is connected. Start with independent coordinates y₁,…,yₙ on the torus (ℂ*)ⁿ. A mutation at k replaces yₖ by 1/yₖ and each yᵢ, i ≠ k, by yᵢ yₖ^[bₖᵢ]₊ (1+yₖ)^(−bₖᵢ), where [a]₊ = max(a,0). It negates row and column k of B and elsewhere replaces bᵢⱼ by bᵢⱼ + [bᵢₖ]₊[bₖⱼ]₊ − [−bᵢₖ]₊[−bₖⱼ]₊. A mutation loop is a sequence of mutations and simultaneous permutations of coordinates and matrix labels returning B to itself; loops inducing the same rational map φ are identified. Let F be all fixed points on the maximal open subset of the initial torus where φ is defined as a map to the torus. Assume T(x) = det(Id − Dφ(x)) ≠ 0 at every x ∈ F, where Dφ is the coordinate Jacobian; then F is finite. If some positive power of φ is the identity, or if φ is primitive (φ ≠ ψᵐ for every mutation loop ψ at B and integer m ≥ 2), then I_g = ∑_{x∈F} T(x)^(g−1) is an integer for every integer g ≥ 1.",
+ "statement_quote": "Conjecture 2. Let ϕ be a non-degenerate mutation loop of an indecomposable seed. As-\nsume ϕ is either finite-order or primitive (Definition 2.8). Then Igϕ ∈ Z for any g ≥ 1.",
+ "page_hint": "§1.2, Conjecture 2, p. 3",
+ "statement_pdf_page": 3,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "A finite set I of indices.",
+  "A field F isomorphic to the field Q(zi | i ∈ I) of rational functions in |I| variables\n       with coefficients in Q, called the ambient field.",
+  "Definition 2.1. A (labeled, skew-symmetric) seed in F is a pair i = (B, y), where\n     • B = (bij )i,j∈I is an I × I skew-symmetric integral matrix.\n     • y = (yi )i∈I is a tuple of elements of F such that F ∼\n                                                            = Q(yi | i ∈ I).",
+  "The exchange matrix B can be encoded in a quiver Q with vertex set I such that\n                        bij = #{arrows i → j} − #{arrows j → i}.",
+  "We will use the notation [x]+ := max{x, 0}, and let\nsgn(x) ∈ {−1, 0, 1} denote the sign for any x ∈ R.",
+  "Definition 2.2. Let i be a seed in F. For each k ∈ I, the seed mutation directed to k\ncreates a new seed i′ = µk (i) = (B ′ , y′ ) in F by the following rule.\n                        (\n                         −bij                                      if k ∈ {i, j},\n                b′ij :=                                                           (2.1)\n                         bij + [bik ]+ [bkj ]+ − [−bik ]+ [−bkj ]+ otherwise.\n                        (\n                   ′     yk−1                       if i = k,\n                 yi :=             −sgn(bki ) −bki                                (2.2)\n                         yi (1 + yk          )      if i ̸= k.",
+  "A seed i = (B, y) is said to be indecomposable if B cannot be decomposed into a\nnon-trivial direct sum. It is equivalent to the condition that the associated quiver Q is\nconnected.",
+  "For σ ∈ SI , we define a new seed i′ = σ(i) = (B ′ , y′ ) by the rule\n                             b′ij := bσ−1 (i),σ−1 (j) ,   yj′ := yσ−1 (j) .              (2.3)",
+  "Definition 2.3. Let i be a seed in F. A sequence of seeds\n                               ϕ : i = i(0) → i(1) → · · · → i(L) ,                      (2.4)\nwhere each step i(ν) → i(ν+1) is either a mutation or a permutation of labels, is called\na mutation sequence with initial seed i. Write i(ν) = (B (ν) , y(ν) ) for ν = 0, . . . , L. The\nmutation sequence ϕ is called a mutation loop if B (L) = B (0) . We identify two mutation\nloops if the terminal seed i(L) is the same.",
+  "Let Gm be the multiplicative group scheme such that Gm (K) = K ∗ for any field K.",
+  "A mutation loop ϕ induces a birational map\nϕ : (Gm )I 99K (Gm )I , still denoted by the same symbol, as a composite of these birational\nmaps corresponding to mutations and coordinate permutations.",
+  "Definition 2.4 (Fixed point locus). Let Uϕ ⊂ (Gm )I be the maximal open subscheme\nwhere the ϕ-action is defined. Then we define the fixed point locus\n                                               Fixϕ ⊂ Uϕ\nas the equalizer of ϕ|Uϕ : Uϕ → (Gm )I and the inclusion Uϕ → (Gm )I .",
+  "Definition 2.8 (Primitivity). Given a mutation loop ϕ and a positive integer m ∈ Z>0 ,\ndefine the iterated mutation loop ϕm by periodically repeating the sequence of mutations\nand permutations defining ϕ. We say that a mutation loop ϕ is primitive if it does not\nadmit an expression ϕ = ψ m with a mutation loop ψ and m ≥ 2.",
+  "ϕm = 1 for some\nm ∈ Z>0",
+  "For each closed point [x] ∈\nFixϕ , consider the tangent map\n                              (dϕ)[x] : T[x] (Gm )I → T[x] (Gm )I ,                   (3.1)\nwhich is a linear map over the residue field Q([x]).",
+  "Definition 3.1. We say that ϕ is non-degenerate if det(1 − (dϕ)[x] ) ̸= 0 for all closed\npoints [x] ∈ Fixϕ .",
+  "Definition 3.2 (Index). For a non-degenerate mutation loop ϕ and any integer g ≥ 0,\ndefine\n                                X\n                        Igϕ :=       det(1 − (dϕ)x )g−1 ∈ Q.\n                                  x∈Fixϕ (Q)"
+ ],
+ "definition_pdf_pages": [
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5,
+  6,
+  7,
+  17,
+  11,
+  11,
+  11
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "Search scale: a connected 3×3 or 4×4 exchange matrix, a short loop word with a proof of primitivity, and one genus g ≥ 2.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "Theorem 4.11 proves the finite-order case and Theorem 6.3 covers non-degenerate period-one examples; the general primitive case is posed as open.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "Example 6.5 has a nonintegral coefficient in the refined index, but at t = 1 its sole fixed point has T = −2, so every required power sum is integral. A word that is not visibly a repetition need not be primitive as a group element.",
+  "where_to_look": "Choose a short infinite-order loop whose primitivity can be proved in its cluster modular group, certify the entire maximal-domain fixed algebra and invertibility of T, then compute the rational multiplication trace of T^(g−1) from Proposition 4.5, starting at g = 2.",
+  "promise": 7
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2610.18940",
+    "kind": "same or special case",
+    "why": "This is the paper posing Conjecture 2; its abstract reports integrality under certain conditions but does not say that every finite-order or primitive loop in the conjecture meets them."
+   },
+   {
+    "id": "10.48550/arxiv.2606.27006",
+    "kind": "related",
+    "why": "It proves integrality of genus-g torsion sums for twist knots with the meridian, but the excerpt does not identify those sums with indices of mutation loops satisfying Conjecture 2."
+   },
+   {
+    "id": "arXiv:2606.27006",
+    "kind": "related",
+    "why": "This is the arXiv record for the same twist-knot result, with no stated identification of its torsion sums with the conjectured mutation-loop indices."
+   },
+   {
+    "id": "arXiv:2402.17027",
+    "kind": "related",
+    "why": "It studies groups generated by rooted mutation loops preserving a seed, but its results concern cluster-algebra isomorphism and finiteness rather than genus-g indices."
+   },
+   {
+    "id": "10.48550/arxiv.2603.14338",
+    "kind": "related",
+    "why": "It proves that finite subgroups of cluster modular groups have fixed points under certain conditions, not that their genus-g indices are integers."
+   },
+   {
+    "id": "arXiv:2603.14338",
+    "kind": "related",
+    "why": "This is the arXiv record for the same fixed-point theorem, which makes no integrality claim for mutation loops."
+   },
+   {
+    "id": "arXiv:1704.06586",
+    "kind": "related",
+    "why": "It classifies cluster modular group elements by their fixed-point behavior without stating a result about the mutation-loop index."
+   },
+   {
+    "id": "10.48550/arxiv.0804.0787",
+    "kind": "related",
+    "why": "It constructs finite mutation classes of quivers, whereas Conjecture 2 concerns the index of an individual mutation loop."
+   },
+   {
+    "id": "arXiv:0804.0787",
+    "kind": "related",
+    "why": "This is the arXiv record for the same finite-mutation-class constructions, which give no genus-g index calculation."
+   },
+   {
+    "id": "arXiv:1004.4115",
+    "kind": "related",
+    "why": "Its mutation algorithm handles loops that are arrows in a quiver, not indices attached to loops of mutations."
+   },
+   {
+    "id": "arXiv:math/0105059",
+    "kind": "related",
+    "why": "It obtains cyclotomic integer coefficient rings for certain TQFTs, not ordinary integer values for the partition function identified with the mutation-loop index."
+   }
+  ],
+  "note": "No supplied hit proves integrality for every qualifying mutation loop at every genus g ≥ 1 or exhibits a qualifying loop and genus with a noninteger index."
+ },
+ "prior_hits_file": "prior/2610.18940-0/hits.json",
+ "pdf": "papers/pdf/2610.18940.pdf"
+}

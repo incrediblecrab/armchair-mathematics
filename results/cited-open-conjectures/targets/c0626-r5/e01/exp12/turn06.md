@@ -1,0 +1,13 @@
+REPORT:
+
+**No counterexample found.** Repeating an identical block cannot produce one, at any admissible rank. Cyclic bands are also ruled out at every even admissible rank and, regardless of rank, for every width \(w\le13\). This supports the conjecture within the tested family; it does not prove it for general \(G\).
+
+The target is \(3k=2r+2\), where \(k=\lceil D(C_3^r)/3\rceil\), and the sequence has exactly the conjectured threshold length \(4r+2\). The coordinate-sum functional forces a target subsequence to omit both marks. Thus each ordinary-term choice \(y\in\{0,1,2\}^r\) forces \(x=[-Fy]_3\), with indexed weight \(2^{\#\{i:x_i=1\}+\#\{i:y_i=1\}}\).
+
+**Exact rank-five result.** Over all **16,376,256** unordered second bases with column sums \(1\bmod3\), the minimum \(N_{12}\) was **768** and the maximum was **3488**. A minimizer has columns `00001, 00010, 00100, 01111, 22111`, read top to bottom. Its ordinary-term counts at lengths \(0,3,\ldots,18\) were \((1,12,696,2864,768,534,1)\). A separate indexed-subsequence computation on all 22 terms confirmed \(N_{12}=768\).
+
+**Why repeated blocks fail.** For \(F=M^{\oplus h}\), \(h\ge2\), put \(a=M^{-1}\mathbf1\). Reserve two blocks if \(h\equiv2\bmod3\), otherwise four. Each remaining triple contributes exactly \(6b\) terms by taking \(y_j=[-a+j\mathbf1]_3\), \(j=0,1,2\): the three \(y\)-digits sum to 3 in each coordinate, as do the three forced \(x\)-digits. In each reserved pair impose \(y+y'\equiv a\). Then \(x_i+x_i'=2\) exactly, while \(y_i+y_i'\) ranges over \(\{0,3\},\{1,4\}\), or \(\{2\}\) according to \(a_i\). The attainable total lengths therefore run in steps of 3 with endpoints bracketing \(2r\). All are multiples of 3, so they include \(2r+2\), the next multiple above \(2r\). This construction was also checked on 4,435 block instances.
+
+**Cyclic bands.** At even rank \(r=2m\), take opposite \(y\)-pairs equal to \((2,2)\) on \((m+2)/3\) pairs and \((1,0)\) elsewhere. Every opposite pair sums to \(1\bmod3\); circulant symmetry forces every opposite \(x\)-pair to sum to 2 exactly, giving total length \(2r+2\). At any rank \(r\ge3w-1\), an interval of \(k\) consecutive ones in \(y\) works: paired boundary windows see complementary parts of the seed, so their forced digits sum to 2, giving \(\sum x=2k\).
+
+Exact searches closed every remaining odd-rank gap for \(w\le13\): all invertible circulants at ranks 5 and 11; all **43,046,721** column-sum-one first columns at rank 17 via **158,684** symmetry classes; and all **531,441** padded width-13 seeds at each of ranks 23, 29 and 35. Every case had a target witness. Wider bands at odd ranks with \(r<3w-1\), and unrestricted single blocks above rank five, are not ruled out in general.

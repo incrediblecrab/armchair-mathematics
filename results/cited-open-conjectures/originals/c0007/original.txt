@@ -1,0 +1,1522 @@
+                                                    Some results on small ordered and cyclic Ramsey numbers
+                                                       Nino Bašić1,2,3 , Ivan Damnjanović∗1,4 , Dragan Stevanović†5 , and Ivan Stošić6
+                                                          1
+                                                           FAMNIT, University of Primorska, Koper, Slovenia, Glagoljaška 8, Koper, 6000, Slovenia
+                                                            2
+                                                              IAM, University of Primorska, Koper, Slovenia, Muzejski trg 2, Koper, 6000, Slovenia
+                                           3
+                                             Institute of Mathematics, Physics and Mechanics, Ljubljana, Slovenia, Jadranska ulica 19, Ljubljana, 1000, Slovenia
+                                                      4
+                                                        Faculty of Electronic Engineering, University of Niš, Aleksandra Medvedeva 4, Niš, 18104, Serbia
+                                               5
+                                                 College of Integrative Studies, Abdullah Al Salem University, Firdous Street, Block 3, Khaldiya, 72303, Kuwait
+                                                         6
+                                                           Faculty of Sciences and Mathematics, University of Niš, Višegradska 33, Niš, 18106, Serbia
+
+
+
+
+arXiv:2604.16188v1 [math.CO] 17 Apr 2026
+                                                                                                      Abstract
+                                                      Let k ∈ N and let H1 , H2 , . . . , Hk be simple graphs such that for each j ∈ {1, 2, . . . , k}, the vertex set
+                                                  of Hj is {0, 1, 2, . . . , nj − 1} for some nj ∈ N. The ordered Ramsey number Rord (H1 , H2 , . . . , Hk ) is the
+                                                  smallest n ∈ N for which every k-edge-coloring of the complete graph on the vertex set {0, 1, 2, . . . , n − 1}
+                                                  contains Hj as a monochromatic subgraph of color j for some j ∈ {1, 2, . . . , k}, with the vertices appearing
+                                                  in the same order as in Hj . Inspired by the work of Poljak, we apply the Kissat SAT solver to determine
+                                                  new small two-color ordered Ramsey numbers of various classes of graphs: monotone paths, monotone
+                                                  cycles, alternating paths, stars, complete graphs and nested matchings. In addition, we introduce the
+                                                  cyclic Ramsey numbers Rcyc (H1 , H2 , . . . , Hk ) as a natural relaxation of the ordered Ramsey numbers, and
+                                                  once again use Kissat to determine various such numbers for the two-color case. By observing structural
+                                                  patterns in the computational results, we determine all ordered or cyclic Ramsey numbers for several pairs
+                                                  of classes of graphs. Furthermore, we obtain some bounds on ordered and cyclic Ramsey numbers where one
+                                                  argument is a connected graph, while the other is a monotone path or a monotone cycle. We also explore how
+                                                  reinforcement learning can be used through the recently developed Reinforcement Learning for Graph Theory
+                                                  (RLGT) framework to obtain lower bounds on ordered and cyclic Ramsey numbers. Finally, we introduce
+                                                  the permutational Ramsey numbers to show how the different Ramsey-type formulations involving standard,
+                                                  ordered and cyclic Ramsey numbers can be unified within a group-theoretic framework.
+
+
+                                           Keywords: Ramsey numbers, ordered Ramsey numbers, cyclic Ramsey numbers, permutational Ramsey num-
+                                           bers, SAT, reinforcement learning.
+
+                                           Mathematics Subject Classification (2020): 05D10, 05C55.
+
+
+                                           1      Introduction
+                                           In this paper, we consider all graphs to be undirected, simple and finite, and we assume each graph to have a
+                                           vertex set of the form {0, 1, 2, . . . , n − 1} for some n ∈ N. Moreover, we use |G| to denote the order, i.e., the
+                                           number of vertices, of a graph G, and Kn to denote the complete graph of order n. We consider two graphs G1
+                                           and G2 to be equal, and denote this by G1 = G2 , if they have the same vertex set and the same edge set. In
+                                           addition, we say that two graphs G1 and G2 are rotationally isomorphic, and write G1 ∼      =ρ G2 , if there exists an
+                                           isomorphism φ : V (G1 ) → V (G2 ) of the form φ(v) = (v + s) mod |G1 | for some s ∈ Z.
+                                               By Ramsey’s theorem [54] from 1930, for any choice of graphs H1 , H2 , . . . , Hk with k ∈ N, every k-edge-
+                                           coloring of Kn with sufficiently large n ∈ N contains Hj as a monochromatic subgraph of color j for some
+                                           j ∈ {1, 2, . . . , k}. The smallest n for which the asserted claim holds is then referred to as the Ramsey number
+                                           R(H1 , H2 , . . . , Hk ). Despite its simple formulation, the problem of computing Ramsey numbers turns out to be
+                                           quite challenging. For instance, the Ramsey number R(K5 , K5 ) is still not known as of today [53]. Over the
+                                           last century, many mathematicians have taken an interest in studying Ramsey numbers and other Ramsey-type
+                                           results pertaining to generalizations of graphs, geometric configurations, and sequences; see [20,25,26,33,39,43,
+                                           46, 47, 53] and references therein.
+                                               One of the branches of Ramsey theory that has recently attracted considerable interest from researchers is
+                                           the study of ordered Ramsey numbers. For any graphs H1 , H2 , . . . , Hk with k ∈ N, the ordered Ramsey number
+                                               ∗ Corresponding author. Email: ivan.damnjanovic@elfak.ni.ac.rs (I. Damnjanović).
+                                               † On leave from the Mathematical Institute of the Serbian Academy of Sciences and Arts.
+
+
+
+
+                                                                                                           1
+           0         1         2         3          4                          0          1         2          3        4   5
+               (a) The alternating path P5alt .                                         (b) The alternating path P6alt .
+
+                             Figure 1: The alternating path graphs of orders five and six.
+
+
+Rord (H1 , H2 , . . . , Hk ) is defined as the smallest n ∈ N for which every k-edge-coloring of Kn contains Hj as a
+monochromatic subgraph of color j for some j ∈ {1, 2, . . . , k}, with the vertices appearing in the same order
+as in Hj . The definition is essentially the same as that of the Ramsey number R(H1 , H2 , . . . , Hk ), with the
+difference that the embedding φ : V (Hj ) → V (Kn ) is additionally required to be increasing. We note that
+Ramsey’s theorem implies that the ordered Ramsey numbers are well-defined. In fact, the following result is
+immediate.
+Proposition 1.1. For any graphs H1 , H2 , . . . , Hk with k ∈ N, we have
+
+                      R(H1 , H2 , . . . , Hk ) ⩽ Rord (H1 , H2 , . . . , Hk ) ⩽ R(K|H1 | , K|H2 | , . . . , K|Hk | ).
+
+In particular, Rord (Kn1 , Kn2 , . . . , Knk ) = R(Kn1 , Kn2 , . . . , Knk ) for any k ∈ N and n1 , n2 , . . . , nk ∈ N.
+    The systematic study of ordered Ramsey numbers was initiated independently by Balko, Cibulka, Král
+and Kynčl [4, 5], and Conlon, Fox, Lee and Sudakov [19]. Over the next decade, many researchers have
+taken an interest in studying the asymptotic properties of various classes of ordered Ramsey numbers; see,
+e.g., [4–8, 13, 19, 21, 31, 32, 34, 44, 45, 51, 55], and the survey [3] and references therein. Here, we take a different
+direction and are primarily interested in computing the exact values of small ordered Ramsey numbers.
+    For each n ∈ N, let Pnmon denote the monotone path graph of order n, i.e., the graph of order n in which two
+vertices are adjacent if and only if they are consecutive integers. Using a similar strategy as when proving the
+well-known Erdős–Szekeres theorem on monotonic subsequences [25], it is not difficult to obtain the following
+result; see [4, 5, 18, 19, 42].
+
+Theorem 1.2 ([5, Proposition 10]). For any k ∈ N and n1 , n2 , . . . , nk ∈ N, we have
+                                                                                    k
+                                                                                    Y
+                                      Rord (Pnmon
+                                               1
+                                                  , Pnmon
+                                                       2
+                                                          , . . . , Pnmon
+                                                                       k
+                                                                          )=1+          (nj − 1).
+                                                                                    j=1
+
+Moreover, it turns out that in the two-color case, if we replace one of the monotone paths with a complete
+graph, the ordered Ramsey number stays the same, as implicitly shown by Károlyi, Pach and Tóth; see [5, 35].
+Theorem 1.3 ([5, Lemma 18]). For any a, b ∈ N, we have Rord (Pamon , Kb ) = 1 + (a − 1)(b − 1).
+    Now, for any n ⩾ 3, let Cnmon denote the monotone cycle graph of order n, which arises from Pnmon by adding
+the edge {0, n − 1}. Also, for convenience, let C2mon := K2 . The following theorem was recently proved by Balko
+et al. [5], thereby extending an earlier result by Károlyi, Pach, Tóth and Valtr [36].
+Theorem 1.4 ([5, Theorem 4]). For any a, b ⩾ 2, we have Rord (Camon , Cbmon ) = 2ab − 3a − 3b + 6.
+    Another recent set of results concerning the computation of small ordered Ramsey numbers involves alter-
+nating paths. We define the alternating path graph of order n ∈ N, denoted by Pnalt , as the path graph of order
+n with the underlying path (0, n − 1, 1, n − 2, 2, n − 3, . . . , ⌊ n2 ⌋); see Figure 1. Balko et al. [5] initially determined
+Rord (Pnalt , Pnalt ) for n ⩽ 8, and obtained lower bounds for n ∈ {9, 10, . . . , 13}. Afterwards, Poljak [51] deter-
+mined Rord (Pnalt , Pnalt ) for n ∈ {9, 10} and improved the lower bound for n = 13. Kucheriya, Lo, Petr, Sgueglia
+and Yan [37] later found a general upper bound on Rord (Pnalt , Pnalt ) that led to the exact computation of these
+ordered Ramsey numbers for n ∈ {11, 12, 13}. All of these results can be succinctly summarized in Table 1.
+    Here, our goal is to systematically determine new small two-color ordered Ramsey numbers involving specific
+classes of graphs, such as monotone paths, monotone cycles and alternating paths, as well as other classes of
+graphs appearing in literature, such as stars, complete graphs and nested matchings. Besides diagonal numbers,
+we are also interested in computing off-diagonal numbers corresponding to either two different graphs of the
+same class, or two graphs from different classes. Inspired by the work of Poljak [50], we apply the Kissat
+
+
+                                                                    2
+                             n               1    2    3    4    5       6    7     8      9    10     11    12     13
+                    Rord (Pnalt , Pnalt )    1    2    4    7    9    12     15    17     20    23     25    28     31
+
+              Table 1: The ordered Ramsey numbers Rord (Pnalt , Pnalt ) for n ⩽ 13. Sources: [5, 37, 51].
+
+
+SAT solver [10, 11] to compute all the desired numbers. Our contribution extends the known results on the
+computation of ordered Ramsey numbers of graphs with a specific structure, and complements the existing
+results concerning the computation of ordered Ramsey numbers of graphs up to a fixed order [14, 48].
+    Apart from studying ordered Ramsey numbers, we introduce the cyclic Ramsey numbers, which arise nat-
+urally when replacing the total ordering of vertices with a cyclic ordering. Using Kissat, we compute cyclic
+Ramsey numbers alongside the ordered ones for the previously considered classes of graphs.
+    For any graphs H1 , H2 , . . . , Hk with k ∈ N, we define the cyclic Ramsey number Rcyc (H1 , H2 , . . . , Hk ) as
+the smallest n ∈ N for which every k-edge-coloring of Kn contains Hj as a monochromatic subgraph of color
+j for some j ∈ {1, 2, . . . , k}, with the vertices appearing in the same cyclic order as in Hj . More precisely, the
+embedding φ : V (Hj ) → V (Kn ) is additionally required to be increasing up to a cyclic permutation, i.e., there
+must exist t ∈ V (Hj ) such that (φ(t), φ(t+1), . . . , φ(|Hj |−1), φ(0), φ(1), . . . , φ(t−1)) is an increasing sequence.
+    In the same way that ordered Ramsey numbers correspond to vertex sets with a total ordering, cyclic Ramsey
+numbers correspond to vertex sets with a cyclic ordering. For this reason, it is natural to consider this relaxation
+of the ordered Ramsey numbers. We observe that Ramsey’s theorem implies that the cyclic Ramsey numbers
+are well-defined for any k ∈ N and any choice of graphs H1 , H2 , . . . , Hk . The next result immediately follows.
+Proposition 1.5. For any graphs H1 , H2 , . . . , Hk with k ∈ N, we have
+
+       R(H1 , H2 , . . . , Hk ) ⩽ Rcyc (H1 , H2 , . . . , Hk ) ⩽ Rord (H1 , H2 , . . . , Hk ) ⩽ R(K|H1 | , K|H2 | , . . . , K|Hk | ).
+
+In particular, Rord (Kn1 , Kn2 , . . . , Knk ) = Rcyc (Kn1 , Kn2 , . . . , Knk ) = R(Kn1 , Kn2 , . . . , Knk ) for any k ∈ N and
+n1 , n2 , . . . , nk ∈ N.
+    Finally, we demonstrate how reinforcement learning (RL) can be applied through the recently developed
+Reinforcement Learning for Graph Theory (RLGT) framework [22, 24] to obtain lower bounds on ordered and
+cyclic Ramsey numbers. Although the SAT solver based approach outperforms RL, the partial success of the
+RLGT framework indicates that RL could be a useful asset in tackling similar combinatorial problems in the
+future.
+    In Section 2, we define all the remaining classes of graphs whose ordered and cyclic Ramsey numbers we
+study. In addition, we give a few initial observations on the cyclic Ramsey numbers. Afterwards, in Section 3,
+we describe how the ordered and cyclic Ramsey number problems can be reduced to Boolean satisfiability (SAT)
+problems and how the Kissat SAT solver was configured to obtain the desired results. The computational results
+are then presented in Section 4, alongside the theorems and conjectures derived from these results. These include
+the determination of all ordered or cyclic Ramsey numbers for several pairs of classes of graphs, as well as some
+bounds on the ordered and cyclic Ramsey numbers where one argument is a connected graph, while the other
+is a monotone path or a monotone cycle. Subsequently, Section 5 discusses how RL can be applied to obtain
+lower bounds on ordered and cyclic Ramsey numbers and how the RLGT framework was configured to achieve
+this goal. Finally, Section 6 ends the paper with a brief conclusion and discusses possible directions for future
+research. In particular, we introduce the permutational Ramsey numbers to show how the different Ramsey-type
+formulations involving standard, ordered and cyclic Ramsey numbers can be unified within a group-theoretic
+framework. The source code used to obtain the computational results can be found in [9], together with all the
+constructed graphs that yield the desired lower bounds.
+
+
+2     Preliminaries
+In the present section, we first define a few additional classes of graphs that we will be interested in when
+computing ordered and cyclic Ramsey numbers. To begin, we consider a reverse alternating path graph of order
+n ∈ N, denoted by Pnralt , to be the path graph of order n with the underlying path (n − 1, 0, n − 2, 1, n − 3,
+2, . . . , ⌈ n2 ⌉ − 1); see Figure 2. It is natural to consider these graphs since they arise by reflecting the alternating
+paths, as noted by Kucheriya et al. [37]. Although Rord (Paralt , Pbralt ) = Rord (Paalt , Pbalt ) and Rcyc (Paralt , Pbralt ) =
+Rcyc (Paalt , Pbalt ) obviously hold for any a, b ∈ N, it does make sense to investigate reverse alternating paths
+when combining them with graphs from other classes. In particular, we will be interested in computing the
+off-diagonal numbers Rord (Paalt , Pbralt ) and Rcyc (Paalt , Pbralt ), which could behave differently from those involving
+only alternating paths.
+
+
+                                                                     3
+    0            1         2            3             4           5                    0             1           2           3             4       5       6
+            (a) The reverse alternating path P6ralt .                                               (b) The reverse alternating path P7ralt .
+
+                          Figure 2: The reverse alternating path graphs of orders six and seven.
+
+
+
+
+        0            1         2            3                         0            1           2             3           4             5       6       7
+   (a) The nested matching M4nest .                                                         (b) The nested matching M8nest .
+
+                                   Figure 3: The nested matching graphs of orders four and eight.
+
+
+   We define the start-central star graph of order n ∈ N, denoted by Snsc , as the star graph of order n in which
+vertex 0 is adjacent to all the other vertices. As noted by Balko et al. [5], it is straightforward to compute the
+ordered Ramsey numbers where all the arguments are start-central stars.
+Proposition 2.1 ([5, Observation 12]). For any k ∈ N and n1 , n2 , . . . , nk ⩾ 2, we have
+                                                                                                    k
+                                                                                                    X
+                                                   Rord (Snsc1 , Snsc2 , . . . , Snsck ) = 2 +            (nj − 2).
+                                                                                                    j=1
+
+Although the ordered Ramsey numbers of stars with different centers have been studied [18], in this work we
+restrict our attention to start-central stars.
+    We observe that any two stars of the same order are equivalent for the cyclic Ramsey number problem,
+regardless of their centers. For this reason, when computing cyclic Ramsey numbers, we can just write Sn ,
+which denotes any star of order n, instead of Snsc . The next result directly follows.
+Proposition 2.2. For any k ∈ N and n1 , n2 , . . . , nk ∈ N, we have
+
+                                                Rcyc (Sn1 , Sn2 , . . . , Snk ) = R(Sn1 , Sn2 , . . . , Snk ).
+
+Finally, for any even n ⩾ 2, let Mnnest denote the nested matching graph of order n, i.e., the 1-regular graph of
+order n in which each vertex v is adjacent only to n − 1 − v; see Figure 3.
+   It is easy to see that a cyclic Ramsey number is invariant under rotation of the vertices of any of its argument
+graphs. This yields the following result.
+Proposition 2.3. For some k ∈ N, let H1 , H2 , . . . , Hk and H1′ , H2′ , . . . , Hk′ be graphs such that Hj′ ∼
+                                                                                                              =ρ Hj for
+each j ∈ {1, 2, . . . , k}. Then
+
+                                                Rcyc (H1′ , H2′ , . . . , Hk′ ) = Rcyc (H1 , H2 , . . . , Hk ).
+
+As an immediate corollary of Propositions 1.5 and 2.3, we obtain the next result.
+Corollary 2.4. For graphs H1 , H2 , . . . , Hk with k ∈ N, let H′ be the set of all the k-tuples (H1′ , H2′ , . . . , Hk′ )
+such that Hj′ ∼
+              =ρ Hj for each j ∈ {1, 2, . . . , k}. Then
+                                   Rcyc (H1 , H2 , . . . , Hk ) ⩽                 min               Rord (H1′ , H2′ , . . . , Hk′ ).                           (1)
+                                                                          (H1′ ,H2′ ,...,Hk′ )∈H′
+
+We conclude the section with an example showing that the gap between the left-hand and right-hand side of (1)
+can be wide.
+
+
+                                                                                   4
+                                                                       qmon
+Example 2.5. Let n ⩾ 3 and for each j ∈ {0, 1, 2, . . . , n − 1}, let Pn,j  be the quasi-monotone path that arises
+        mon
+from Cn by deleting the edge {j, (j + 1) mod n}. Observe that these graphs form a single equivalence class
+                                   qmon
+under vertex rotation, and that Pn,n−1    = Pnmon . By using Kissat as described in Section 3, we can compute
+        qmon    qmon
+Rord (P5,a , P5,b ) for each a, b ∈ {0, 1, 2, 3, 4}; see Table 2.
+   Therefore, if we let k = 2 and H1 = H2 = P5mon , then the right-hand side of (1) equals min{16, 17} = 16.
+On the other hand, a quick computation via Kissat also gives Rcyc (P5mon , P5mon ) = 13; see Table 3. This
+demonstrates that the left-hand side of (1) can be notably lower than the right-hand side. If we additionally
+take into consideration the standard Ramsey numbers, a well-known result by Gerencsér and Gyárfás [27] gives
+R(P5 , P5 ) = 6. This shows that the cyclic Ramsey number problem does not simply come down to computing
+ordered Ramsey numbers, but instead relies on a structural pattern entirely different from both the standard
+and the ordered Ramsey number problems.                                                                         ♢
+
+                                                             b
+                                                                  0      1      2      3     4
+                                                     a
+                                                         0       16     16     16    16     17
+                                                         1              17     17    16     17
+                                                         2                     17    16     17
+                                                         3                           16     17
+                                                         4                                  17
+
+                                                          qmon    qmon
+               Table 2: The ordered Ramsey numbers Rord (P5,a  , P5,b  ) for any 0 ⩽ a ⩽ b ⩽ 4.
+
+
+3    Reduction to SAT
+Let H1 and H2 be two given graphs and let n ∈ N. The problem of finding a 2-edge-coloring of Kn that
+does not contain Hj as a monochromatic subgraph of color j for any j ∈ {1, 2} can naturally be modeled as a
+SAT problem. This approach is especially convenient when the embedding φ : V (Hj ) → V (Kn ) is additionally
+required to be increasing, i.e., in the context of ordered Ramsey number problems, as explained by Poljak [50].
+Here, we demonstrate how the same idea can be applied to cyclic Ramsey number problems. For completeness,
+we also include Poljak’s original approach.
+    Consider a 2-edge-coloring G of a complete graph Kn , and for each u, v ∈ V (Kn ) with u < v, let xu,v be
+a Boolean variable that indicates whether the edge {u, v} is colored with color 2. Also, for convenience, let
+xv,u := xu,v . Then, the nonexistence of H1 as a monochromatic subgraph of G of color 1, with the vertices
+appearing in the same order as in H1 , is equivalent to
+                                                 ^             _
+                                                                    xwu ,wv ,                               (2)
+                                              (w0 ,w1 ,w2 ,...,w|H1 |−1 )∈O1 uv∈E(H1 )
+
+where O1 comprises all the increasing |H1 |-tuples of elements in V (Kn ). Similarly, the nonexistence of H2 as a
+monochromatic subgraph of G of color 2, with the vertices appearing in the same order as in H2 , is equivalent
+to                                            ^              _
+                                                                    ¬xwu ,wv ,                                (3)
+                                             (w0 ,w1 ,w2 ,...,w|H2 |−1 )∈O2 uv∈E(H2 )
+
+where O2 comprises all the increasing |H2 |-tuples of elements in V (Kn ). By combining (2) and (3), we obtain
+a SAT problem with n2 variables whose resolution yields a bound on Rord (H1 , H2 ). If the SAT problem has a
+solution, then Rord (H1 , H2 ) ⩾ n + 1, and otherwise, we have Rord (H1 , H2 ) ⩽ n.
+    The above strategy can be adjusted to cover cyclic Ramsey number problems, so that the forbidden
+monochromatic subgraphs are those with the vertices appearing in the same cyclic order, rather than in the
+same order. In this case, the SAT clauses (2) and (3) should be replaced with
+                      ^                 _                             ^             _
+                                             xwu ,wv and                                  ¬xwu ,wv ,
+             (w0 ,w1 ,w2 ,...,w|H1 |−1 )∈C1 uv∈E(H1 )                          (w0 ,w1 ,w2 ,...,w|H2 |−1 )∈C2 uv∈E(H2 )
+
+respectively, where C1 (resp. C2 ) comprises all the |H1 |-tuples (resp. |H2 |-tuples) of elements in V (Kn ) that are
+increasing up to a cyclic permutation. If the obtained SAT problem has a solution, then Rcyc (H1 , H2 ) ⩾ n + 1,
+and otherwise, Rcyc (H1 , H2 ) ⩽ n. These SAT formulations can also be extended to more than two edge colors,
+but we focus on two-color Ramsey problems.
+    All the computed ordered and cyclic Ramsey numbers presented in Section 4 were obtained by solving the
+corresponding SAT problems. The variables were arranged in row-major order, i.e., as
+
+                   x0,1 , x0,2 , . . . , x0,n−1 , x1,2 , x1,3 , . . . , x1,n−1 , x2,3 , x2,4 , . . . , x2,n−1 , . . . , xn−2,n−1 .
+
+
+                                                                         5
+We used the Kissat SAT solver, primarily due to its strong performance in the main track of the SAT Competition
+2024. The source code used for generating SAT instances and processing the results is available in [9], together
+with all the computed data, organized as follows.
+ (1) The src folder contains C++ source code for generating SAT instances and an independent Python script
+     for the same purpose. The folder also includes bash scripts for automatizing the process of ordered and
+     cyclic Ramsey number computation, a Python script for parsing the Kissat output, and C++ code for
+     Ramsey score computation. The Ramsey scores can then optionally be used by a Python RL training
+     script; see Section 5.
+ (2) The kissat_output folder contains all output files produced by running Kissat on the generated SAT
+     instances.
+
+ (3) The parsed_graphs folder contains the graphs extracted from the Kissat output files using the Python
+     parsing script. These graphs are stored in the graph6 format [40, 41] and provide lower bounds for the
+     computed ordered and cyclic Ramsey numbers.
+ (4) The generated_tables folder contains automatically generated LATEX code used to produce the tables in
+     Section 4. This code was also generated using the Python parsing script.
+Further technical details on compiling and running Kissat, and on the structure and usage of the provided code,
+can be found in [9].
+
+
+4     Results
+In this section, we provide the computed values for small two-color ordered and cyclic Ramsey numbers of
+various classes of graphs, alongside the theorems and conjectures derived from the computational results. We
+begin with the bounds on the ordered and cyclic Ramsey numbers where one argument is a connected graph,
+while the other is a monotone path or a monotone cycle. The first of these results generalizes Theorem 1.3 and
+deals with the ordered Ramsey numbers of connected graphs versus monotone paths.
+
+Theorem 4.1. Let H be a connected graph of order a ∈ N. Then for any b ∈ N, we have Rord (H, Pbmon ) =
+1 + (a − 1)(b − 1).
+Proof. The theorem trivially holds if min{a, b} = 1, so we assume that a, b ⩾ 2. Since H is a subgraph of
+Ka , Theorem 1.3 implies Rord (H, Pbmon ) ⩽ 1 + (a − 1)(b − 1). Therefore, to complete the proof, it suffices to
+construct a 2-edge-coloring of Kn with n = (a − 1)(b − 1) that contains neither H as a monochromatic subgraph
+of color 1 nor Pbmon as a monochromatic subgraph of color 2, with the vertices required to appear in the same
+order.
+                                                                                                   x
+    Let f : {0, 1, 2, . . . , n−1} → {0, 1, 2, . . . , b−2} be the function defined by f (x) := ⌊ a−1 ⌋. Now, let G be the 2-
+edge-coloring of Kn such that the edge between any two distinct vertices u, v ∈ {0, 1, 2, . . . , n−1} is colored with
+color 1 if and only if f (u) = f (v). Suppose that G contains Pbmon as a monochromatic subgraph of color 2 with the
+increasing embedding φ : V (Pbmon ) → V (G). Then, for any v ∈ {0, 1, . . . , b − 2}, we have f (φ(v)) ̸= f (φ(v + 1)),
+hence f (φ(v + 1)) > f (φ(v)). This means that the numbers f (φ(0)), f (φ(1)), . . . , f (φ(b − 1)) are mutually
+distinct, which is impossible because the range of f contains only b − 1 numbers.
+    Now, suppose that G contains H as a monochromatic subgraph of color 1 with the increasing embedding
+φ : V (H) → V (G). In this case, for any vertices u, v ∈ V (H) adjacent in H, we have f (φ(u)) = f (φ(v)). Since
+H is connected, this implies that f maps all the numbers φ(0), φ(1), . . . , φ(a − 1) to the same value. However,
+this is impossible since each element in the codomain of f is the image of exactly a − 1 numbers.
+
+As direct corollaries of Theorem 4.1, we obtain the following results on ordered Ramsey numbers.
+Corollary 4.2. For any a, b ∈ N and path graph Pa of order a, we have Rord (Pa , Pbmon ) = 1 + (a − 1)(b − 1).
+Corollary 4.3. For any a ⩾ 3 and b ∈ N, and cycle graph Ca of order a, we have Rord (Ca , Pbmon ) = 1 + (a − 1)
+(b − 1).
+
+Corollary 4.4. For any a, b ∈ N and star graph Sa of order a, we have Rord (Sa , Pbmon ) = 1 + (a − 1)(b − 1).
+   With these results in mind, we consider monotone paths only in the study of cyclic Ramsey numbers, apart
+from the case of combining monotone paths with nested matchings, since Mnnest is disconnected for any even
+n ⩾ 4. Next, we provide a theorem that mirrors Theorem 4.1 and gives a lower bound on the cyclic Ramsey
+numbers of connected graphs versus monotone paths.
+
+
+                                                             6
+Theorem 4.5. Let H be a connected graph of order a ∈ N. Then for any b ∈ N, we have
+
+                                   1 + (a − 1)(b − 2) ⩽ Rcyc (H, Pbmon ) ⩽ 1 + (a − 1)(b − 1).
+
+Proof. The upper bound follows directly from Proposition 1.5 and Theorem 4.1, while the lower bound is trivial
+when a = 1 or b ⩽ 2. Now, suppose that a ⩾ 2 and b ⩾ 3. To complete the proof, it remains to construct a
+2-edge-coloring of Kn with n = (a − 1)(b − 2) that contains neither H as a monochromatic subgraph of color 1
+nor Pbmon as a monochromatic subgraph of color 2, with the vertices required to appear in the same cyclic order.
+                                                                                                           x
+    Let f : {0, 1, 2, . . . , n − 1} → {0, 1, 2, . . . , b − 3} be the function defined by f (x) := ⌊ a−1    ⌋. Now, let G be the
+2-edge-coloring of Kn such that the edge between any two distinct vertices u, v ∈ {0, 1, 2, . . . , n − 1} is colored
+with color 1 if and only if f (u) = f (v). As in Theorem 4.1, one can show that G does not contain H as a
+monochromatic subgraph of color 1, so we omit the proof.
+    Now, by way of contradiction, assume that G contains Pbmon as a monochromatic subgraph of color 2
+with the embedding φ : V (Pbmon ) → V (G) that is increasing up to a cyclic permutation. Since there exists
+t ∈ {0, 1, 2, . . . , b − 1} such that (φ(t), φ(t + 1), . . . , φ(b − 1), φ(0), φ(1), . . . , φ(t − 1)) is an increasing sequence,
+it follows that (f (φ(t)), f (φ(t + 1)), . . . , f (φ(b − 1)), f (φ(0)), f (φ(1)), . . . , f (φ(t − 1))) is nondecreasing. Using
+the same argument as in Theorem 4.1, we conclude that
+
+               f (φ(t)) < f (φ(t + 1)) < · · · < f (φ(b − 1)) ⩽ f (φ(0)) < f (φ(1)) < · · · < f (φ(t − 1)),
+
+hence these b numbers have at least b − 1 different values. This yields a contradiction since the range of f
+contains only b − 2 elements.
+   We mention in passing that the upper bound in Theorem 4.5 is sharp; see Corollary 4.21. In addition, the
+lower bound also appears to be sharp; see Conjecture 4.16. The following theorem can also be proved using the
+same technique as in the proofs of Theorems 4.1 and 4.5, so we omit the proof.
+Theorem 4.6. Let H be a connected graph of order a ∈ N. Then for any b ⩾ 2, we have Rcyc (H, Cbmon ) ⩾
+1 + (a − 1)(b − 1).
+   We note that the bound in Theorem 4.6 is sharp; see Theorem 4.12. In the remainder of the section, we
+present the computational results obtained via Kissat. While doing so, we assume that both argument graphs
+have at least three vertices, since otherwise it is trivial to obtain the desired ordered or cyclic Ramsey number.
+
+4.1     Paths and cycles
+We first investigate the ordered and cyclic Ramsey numbers involving paths and cycles. The computed cyclic
+Ramsey numbers of monotone paths versus monotone paths are shown in Table 3. These results, together with
+Theorem 4.5, lead to the following conjecture.
+Conjecture 4.7. For any b ⩾ a ⩾ 3, we have Rcyc (Pamon , Pbmon ) = 1 + (a − 1)(b − 2).
+
+
+                           b
+                               3    4   5    6       7      8       9   10     11      12    13     14      15
+                   a
+                       3       3    5    7    9     11     13     15    17     19      21    23   ⩾ 25    ⩾ 26
+                       4            7   10   13     16     19     22    25   ⩾ 25    ⩾ 26
+                       5                13   17     21     25   ⩾ 28
+                       6                     21     26   ⩾ 31
+                       7                          ⩾ 31   ⩾ 34
+                       8                                 ⩾ 34
+
+              Table 3: Cyclic Ramsey numbers Rcyc (Pamon , Pbmon ) with 3 ⩽ a ⩽ b, a ⩽ 8 and b ⩽ 15.
+
+    Motivated by the Ramsey numbers summarized in Table 1, we study the ordered and cyclic Ramsey numbers
+of alternating paths versus alternating paths. The computed values are reported in Tables 4 and 5. Although it
+does not seem easy to notice a pattern for the ordered Ramsey numbers, the cyclic numbers exhibit a behavior
+leading to the following conjecture.
+
+Conjecture 4.8. For any a, b ⩾ 2, we have Rcyc (Paalt , Pbalt ) = a + b − 2 − (ab mod 2).
+As in the case of ordered Ramsey numbers, the cyclic Ramsey numbers of monotone paths seem to be larger
+and grow more rapidly than those of alternating paths.
+
+
+
+
+                                                                7
+          b
+                  3   4        5       6        7             8         9           10          11            12         13         14         15        16          17          18         19        20        21     22
+ a
+      3           4   6        7        8        9           11       12          13            14         15            16      18          19        20            21          22         23        24        25     27
+      4               7        8       10       11           12       14          15            16         17            19      20          21      ⩾ 22          ⩾ 23        ⩾ 24       ⩾ 26
+      5                        9       11       12           14       15          17            18         19            20    ⩾ 22        ⩾ 23      ⩾ 24          ⩾ 25
+      6                                12       14           15       17          18            19       ⩾ 21          ⩾ 22    ⩾ 23        ⩾ 24
+      7                                         15           16       18        ⩾ 19          ⩾ 21       ⩾ 22
+      8                                                      17     ⩾ 19        ⩾ 20          ⩾ 22
+
+                      Table 4: Ordered Ramsey numbers Rord (Paalt , Pbalt ) with 3 ⩽ a ⩽ b, a ⩽ 8 and b ⩽ 22.
+
+
+          b
+                  3    4       5            6        7              8           9          10            11            12          13       14           15         16          17          18             19          20
+  a
+      3           3    5       5         7        7                 9      9               11          11            13         13          15        15         17          17             19          19             21
+      4                6       7         8        9                10     11               12          13            14         15          16      ⩾ 17       ⩾ 18        ⩾ 19           ⩾ 20        ⩾ 21           ⩾ 22
+      5                        7         9        9                11     11               13        ⩾ 13          ⩾ 15       ⩾ 15        ⩾ 17      ⩾ 17       ⩾ 19        ⩾ 19           ⩾ 21        ⩾ 21           ⩾ 23
+      6                                 10       11                12     13             ⩾ 14        ⩾ 15          ⩾ 16       ⩾ 17        ⩾ 18      ⩾ 19       ⩾ 20        ⩾ 21           ⩾ 22        ⩾ 23           ⩾ 24
+      7                                          11              ⩾ 13   ⩾ 13             ⩾ 15        ⩾ 15          ⩾ 17
+      8                                                          ⩾ 14   ⩾ 15             ⩾ 16
+
+                          Table 5: Cyclic Ramsey numbers Rcyc (Paalt , Pbalt ) with 3 ⩽ a ⩽ b, a ⩽ 8 and b ⩽ 20.
+
+   We now turn to mixed comparisons and first consider the cyclic Ramsey numbers of alternating paths versus
+monotone paths; see Table 6. In this case, the pattern seems to differ depending on whether the monotone path
+argument is P3mon . Since P3mon ∼ =ρ P3alt , we focus only on the case where the monotone path is of order at least
+four. In this situation, the following conjecture naturally arises.
+Conjecture 4.9. For any a ⩾ 3 and b ⩾ 4, we have Rcyc (Paalt , Pbmon ) = 1 + (a − 1)(b − 2).
+
+
+                               b
+                                            3                4          5            6               7             8           9          10        11        12      13             14          15
+                      a
+                          3              3          5                 7            9             11         13                15          17       19         21      23        ⩾ 25        ⩾ 26
+                          4              5          7                10           13             16         19                22        ⩾ 25     ⩾ 27
+                          5              5          9                13           17             21         25              ⩾ 29
+                          6              7         11                16           21             26       ⩾ 30
+                          7              7         13                19           25           ⩾ 30       ⩾ 32
+                          8              9         15                22         ⩾ 29           ⩾ 31       ⩾ 32
+                          9              9         17              ⩾ 25         ⩾ 29
+                          10            11         19              ⩾ 28
+                          11            11       ⩾ 21
+                          12            13       ⩾ 23
+                          13            13       ⩾ 25
+                          14            15       ⩾ 26
+                          15            15
+                          16            17
+
+                          Table 6: Cyclic Ramsey numbers Rcyc (Paalt , Pbmon ) with 3 ⩽ a ⩽ 16 and 3 ⩽ b ⩽ 15.
+
+   As the next step, we extend the analysis to reverse alternating paths and investigate the ordered and cyclic
+Ramsey numbers of alternating paths versus reverse alternating paths. The resulting values are given in Tables 7
+and 8. As in the case of alternating paths versus alternating paths, the ordered Ramsey numbers seem to follow
+a pattern that is difficult to decipher, while the cyclic numbers appear to be the same as when both arguments
+are alternating paths.
+Conjecture 4.10. For any a, b ⩾ 2, we have Rcyc (Paalt , Pbralt ) = a + b − 2 − (ab mod 2).
+
+
+                  b
+                          3        4        5            6         7        8             9          10            11          12          13       14        15          16      17       18         19        20
+          a
+              3           5        6     7            8           10    11            12          13             14            15          17       18        19       20         21       22         23        24
+              4                    7     8           10           11    12            14          15             16            17          19       20        21     ⩾ 22
+              5                         10           11           13    14            15          17             18          ⩾ 19        ⩾ 21
+              6                                      12           14    15            17        ⩾ 18           ⩾ 19
+              7                                                   15    16          ⩾ 18        ⩾ 19
+              8                                                         18          ⩾ 19
+
+                      Table 7: Ordered Ramsey numbers Rord (Paalt , Pbralt ) with 3 ⩽ a ⩽ b, a ⩽ 8 and b ⩽ 20.
+
+
+
+                                                                                                                   8
+          b
+              3   4   5      6       7           8      9     10     11        12     13   14         15          16     17   18   19   20
+  a
+      3       3   5   5      7      7            9      9     11     11        13     13   15         15          17     17   19   19   21
+      4           6   7      8      9           10     11     12     13        14     15   16       ⩾ 17        ⩾ 18   ⩾ 19
+      5               7      9      9           11     11     13   ⩾ 13      ⩾ 15   ⩾ 15
+      6                     10     11           12     13   ⩾ 14   ⩾ 15      ⩾ 16
+      7                          ⩾ 11         ⩾ 13   ⩾ 13   ⩾ 15
+      8                                       ⩾ 14   ⩾ 15   ⩾ 16
+
+                  Table 8: Cyclic Ramsey numbers Rcyc (Paalt , Pbralt ) with 3 ⩽ a ⩽ b, a ⩽ 8 and b ⩽ 20.
+
+   Theorem 1.4 determines all the ordered Ramsey numbers of monotone cycles. Since any monotone cycle is
+rotationally isomorphic only to itself, the ordered and cyclic Ramsey numbers coincide when all arguments are
+monotone cycles. This leads to the next corollary.
+Corollary 4.11. For any a, b ⩾ 2, we have Rcyc (Camon , Cbmon ) = 2ab − 3a − 3b + 6.
+    We conclude this subsection by combining monotone cycles with monotone and alternating paths. For the
+cyclic Ramsey numbers of monotone cycles versus monotone paths, we directly determine all of these numbers
+instead of presenting a table with computed values.
+Theorem 4.12. For any a ⩾ 2 and b ∈ N, we have Rcyc (Camon , Pbmon ) = 1 + (a − 1)(b − 1).
+Proof. Theorem 4.6 directly gives Rcyc (Camon , Pbmon ) ⩾ 1 + (a − 1)(b − 1). By Proposition 1.5 and Corollary 4.3,
+we have Rcyc (Camon , Pbmon ) ⩽ Rord (Camon , Pbmon ) = 1 + (a − 1)(b − 1). Therefore, Rcyc (Camon , Pbmon ) = 1 + (a − 1)
+(b − 1).
+As is turns out, the ordered and cyclic Ramsey numbers of monotone cycles versus monotone paths coincide.
+   Finally, Tables 9 and 10 contain the computed ordered and cyclic Ramsey numbers of monotone cycles
+versus alternating paths, respectively. Although there is not much computational data available, it makes sense
+to pose the following two conjectures.
+
+Conjecture 4.13. For any a ⩾ 3 and b ⩾ 2, we have Rord (Camon , Pbalt ) = ⌈(a − 12 )(b − 1)⌉.
+Conjecture 4.14. For any a ⩾ 2 and b ∈ N, we have Rcyc (Camon , Pbalt ) = 1 + (a − 1)(b − 1).
+Note that the cyclic Ramsey numbers of monotone cycles versus alternating paths appear to be the same as
+those of monotone cycles versus monotone paths.
+
+                                          b
+                                                 3      4      5         6      7      8        9          10
+                                 a
+                                     3           5      8     10     13        15     18   ⩾ 20       ⩾ 23
+                                     4           7     11     14     18      ⩾ 21   ⩾ 25   ⩾ 28
+                                     5           9     14     18     23      ⩾ 27   ⩾ 32   ⩾ 34
+                                     6          11     17     22   ⩾ 28      ⩾ 33   ⩾ 38
+                                     7          13     20   ⩾ 26   ⩾ 33      ⩾ 37
+                                     8          15     23   ⩾ 30   ⩾ 37      ⩾ 42
+                                     9          17   ⩾ 26   ⩾ 33   ⩾ 37
+                                     10         19   ⩾ 29   ⩾ 34
+
+                          Table 9: Ordered Ramsey numbers Rord (Camon , Pbalt ) with 3 ⩽ a, b ⩽ 10.
+
+
+                                          b
+                                                 3      4      5         6      7      8        9          10
+                                 a
+                                     3           5      7      9     11        13     15   ⩾ 17       ⩾ 19
+                                     4           7     10     13     16        19   ⩾ 22   ⩾ 25       ⩾ 25
+                                     5           9     13     17     21      ⩾ 25   ⩾ 29   ⩾ 27
+                                     6          11     16     21   ⩾ 26      ⩾ 30   ⩾ 32
+                                     7          13     19   ⩾ 25   ⩾ 31      ⩾ 31
+                                     8          15     22   ⩾ 26   ⩾ 30      ⩾ 29
+                                     9          17   ⩾ 25   ⩾ 27   ⩾ 30
+                                     10         19   ⩾ 27   ⩾ 28
+
+                          Table 10: Cyclic Ramsey numbers Rcyc (Camon , Pbalt ) with 3 ⩽ a, b ⩽ 10.
+
+
+
+
+                                                                     9
+4.2    Stars versus paths and cycles
+A well-known result by Burr and Roberts [16] determines all standard Ramsey numbers whose arguments are
+star graphs.
+Theorem 4.15 ([16]). For any k ∈ N and n1 , n2 , . . . , nk ⩾ 2, let t be the number of odd integers among
+n1 , n2 , . . . , nk . Then we have
+                                                        (P
+                                                          k
+                                                              (nj − 2) + 1, if t is even and positive,
+                           R(Sn1 , Sn2 , . . . , Snk ) = Pj=1
+                                                          k
+                                                          j=1 (nj − 2) + 2, otherwise.
+
+With Proposition 2.2 in mind, Theorem 4.15 determines all the cyclic Ramsey numbers for star graphs, while
+Proposition 2.1 does the same for the ordered Ramsey numbers involving start-central stars.
+    We now turn our attention to the ordered and cyclic Ramsey numbers where one argument is a start-central
+star, while the other is a path or a cycle. We begin by investigating the cyclic Ramsey numbers of start-central
+stars versus monotone paths; see Table 11. Our computational results suggest the following conjecture.
+
+Conjecture 4.16. For any a ⩾ 3 and b ⩾ 4, we have Rcyc (Sa , Pbmon ) = 1 + (a − 1)(b − 2).
+
+
+                           b
+                                   3           4          5          6          7          8          9     10     11   12        13          14          15
+                  a
+                      3             3        5          7          9         11         13         15       17     19   21        23     ⩾ 25        ⩾ 26
+                      4             5        7         10         13         16         19         22       25   ⩾ 27
+                      5             5        9         13         17         21         25       ⩾ 29
+                      6             7       11         16         21         26       ⩾ 31
+                      7             7       13         19         25       ⩾ 31       ⩾ 33
+                      8             9       15         22         29       ⩾ 34
+                      9             9       17         25       ⩾ 30
+                      10           11       19       ⩾ 28
+                      11           11       21
+                      12           13       23
+                      13           13       25
+                      14           15     ⩾ 26
+                      15           15
+
+                               Table 11: Cyclic Ramsey numbers Rcyc (Sa , Pbmon ) with 3 ⩽ a, b ⩽ 15.
+
+   As before, the ordered Ramsey numbers involving alternating or reverse alternating paths do not seem to
+exhibit an easily discernible structure; see Tables 12 and 13. On the other hand, our computed values of cyclic
+Ramsey numbers of stars versus alternating paths, which are given in Table 14, lead to the following conjecture.
+Conjecture 4.17. For any a ⩾ 3 and b ⩾ 4, we have Rcyc (Sa , Pbalt ) = a + b − 2 − (ab mod 2).
+
+
+                  b
+                               3           4          5          6          7          8          9         10     11        12          13          14          15
+         a
+             3                5            6          7          8         10         11         12         13     14     15             17          18          19
+             4                6            7          9         10         12         13         14         15     17     18             19        ⩾ 20        ⩾ 21
+             5                8            9         11         12         13         14         16         17   ⩾ 19   ⩾ 20           ⩾ 21
+             6                9           10         12         13         15         16       ⩾ 18       ⩾ 19   ⩾ 20
+             7               10           11         14         15       ⩾ 17       ⩾ 18       ⩾ 19
+             8               12           13         15         16       ⩾ 18       ⩾ 19       ⩾ 21
+             9               13           14       ⩾ 16       ⩾ 17       ⩾ 20
+             10              14           15       ⩾ 18       ⩾ 19       ⩾ 21
+             11              15           16       ⩾ 19       ⩾ 20       ⩾ 22
+             12              17           18       ⩾ 20       ⩾ 21       ⩾ 24
+             13            ⩾ 18         ⩾ 19       ⩾ 22
+             14            ⩾ 19         ⩾ 20       ⩾ 23
+             15            ⩾ 20         ⩾ 21       ⩾ 24
+
+                               Table 12: Ordered Ramsey numbers Rord (Sasc , Pbalt ) with 3 ⩽ a, b ⩽ 15.
+
+
+
+
+                                                                                       10
+                    b
+                            3              4          5          6          7          8           9      10      11      12      13    14      15
+           a
+               3             4          6          7          8          9         11          12         13      14      15      16    18      19
+               4             5          7          8         10         11         13          14         15      16      18      19    20    ⩾ 21
+               5             6          9         10         12         13         14          15         17    ⩾ 18    ⩾ 20    ⩾ 21
+               6             7         10         11         13         14         16        ⩾ 17       ⩾ 19    ⩾ 20
+               7             8         11         12         15         16       ⩾ 18        ⩾ 19       ⩾ 20
+               8             9         13         14         16       ⩾ 17       ⩾ 19        ⩾ 20
+               9            10         14         15       ⩾ 17       ⩾ 18       ⩾ 21
+               10           11         15         16       ⩾ 19       ⩾ 20       ⩾ 22
+               11           12         16         17       ⩾ 20       ⩾ 21       ⩾ 23
+               12           13         18       ⩾ 19       ⩾ 21       ⩾ 22
+               13           14       ⩾ 19       ⩾ 20       ⩾ 23
+               14           15       ⩾ 20       ⩾ 21       ⩾ 24
+               15           16       ⩾ 21       ⩾ 22       ⩾ 25
+
+                            Table 13: Ordered Ramsey numbers Rord (Sasc , Pbralt ) with 3 ⩽ a, b ⩽ 15.
+
+
+                        b
+                                 3    4           5          6          7          8           9         10      11      12      13    14      15
+            a
+                3             3        5          5          7          7          9           9         11      11      13      13    15      15
+                4             5        6          7          8          9         10          11         12      13      14      15    16    ⩾ 17
+                5             5        7          7          9          9         11          11         13    ⩾ 13    ⩾ 15    ⩾ 15
+                6             7        8          9         10         11         12        ⩾ 13       ⩾ 14    ⩾ 15
+                7             7        9          9         11       ⩾ 11       ⩾ 13        ⩾ 13
+                8             9       10         11         12       ⩾ 13       ⩾ 14        ⩾ 15
+                9             9       11         11       ⩾ 13       ⩾ 13       ⩾ 15
+                10           11       12         13       ⩾ 14       ⩾ 15       ⩾ 16
+                11           11       13       ⩾ 13       ⩾ 15       ⩾ 15
+                12           13       14       ⩾ 15       ⩾ 16       ⩾ 17
+                13           13       15       ⩾ 15       ⩾ 17       ⩾ 17
+                14           15       16       ⩾ 17       ⩾ 18       ⩾ 19
+                15           15       17       ⩾ 17       ⩾ 19       ⩾ 19
+
+                             Table 14: Cyclic Ramsey numbers Rcyc (Sa , Pbalt ) with 3 ⩽ a, b ⩽ 15.
+
+    In other words, the cyclic Ramsey numbers of stars versus alternating paths seem to be the same as those of
+alternating paths versus alternating paths, or alternating paths versus reverse alternating paths. We mention
+in passing that, by a reflection argument, Rcyc (Sa , Pbalt ) = Rcyc (Sa , Pbralt ) holds for any a, b ∈ N.
+    Now, we combine start-central stars with monotone cycles and consider the corresponding ordered and cyclic
+Ramsey numbers. Instead of presenting tables with computed values, we directly determine all of these Ramsey
+numbers.
+Theorem 4.18. For any a ∈ N and b ⩾ 2, we have Rord (Sasc , Cbmon ) = 1 + (a − 1)(b − 1).
+Proof. Since Pbmon is a subgraph of Cbmon , Corollary 4.4 implies
+                                           Rord (Sasc , Cbmon ) ⩾ Rord (Sasc , Pbmon ) = 1 + (a − 1)(b − 1).
+Thus, it suffices to prove that any 2-edge-coloring of Kn with n = 1 + (a − 1)(b − 1) contains Sasc as a monochro-
+matic subgraph of color 1 or Cbmon as a monochromatic subgraph of color 2, with the vertices required to appear
+in the same order.
+    Let G be a 2-edge-coloring of Kn that does not contain Sasc as a forbidden subgraph. Now, let G1 be the
+subgraph of G induced on the vertices v > 0 such that the edge {0, v} is of color 2. Observe that |G1 | ⩾
+n − (a − 1) = 1 + (a − 1)(b − 2). Since G1 does not contain Sasc as a monochromatic subgraph of color 1 with
+                                                                                        mon
+the vertices appearing in the same order, Corollary 4.4 implies that G1 contains Pb−1        as a monochromatic
+subgraph of color 2 with a consistent vertex ordering. By attaching the vertex 0 to the endpoints of this path
+in the original graph G, we obtain a forbidden monochromatic subgraph Cbmon .
+The following result is an immediate corollary of Proposition 1.5, Theorem 4.6 and Theorem 4.18.
+Corollary 4.19. For any a ∈ N and b ⩾ 2, we have Rcyc (Sa , Cbmon ) = 1 + (a − 1)(b − 1).
+
+4.3    Complete graphs versus paths, cycles and stars
+By Proposition 1.5, when all arguments are complete graphs, the cyclic Ramsey numbers coincide with the
+ordered and the standard Ramsey numbers. For further results on these numbers, the reader can refer to the
+survey [53] by Radziszowski and references therein.
+
+
+                                                                                       11
+    In the present subsection, we study the ordered and cyclic Ramsey numbers where one of the arguments is
+a complete graph, while the other is a path, a cycle, or a star. A well-known result by Parsons [49] determines
+all the standard Ramsey numbers of complete graphs versus paths.
+Theorem 4.20 ([49]). For any a, b ∈ N, we have R(Ka , Pb ) = 1 + (a − 1)(b − 1).
+
+The above theorem, together with Theorem 1.3 and Proposition 1.5, yields the following corollary.
+Corollary 4.21. For any a, b ∈ N, we have Rcyc (Ka , Pbmon ) = 1 + (a − 1)(b − 1).
+In other words, the standard, ordered and cyclic Ramsey numbers all coincide when one of the arguments is a
+complete graph and the other is a monotone path.
+   Recall that the ordered and cyclic Ramsey numbers of monotone paths appear to be larger than the cor-
+responding numbers of alternating paths. If we compare these two types of paths in combination with the
+complete graphs, our computational results indicate that the situation seems to be different; see Tables 15
+and 16. As it turns out, alternating paths appear to yield identical cyclic Ramsey numbers and larger ordered
+Ramsey numbers. Moreover, the results suggest the following conjectures.
+Conjecture 4.22. For any a ⩾ 2 and b ⩾ 3, we have Rord (Ka , Pbalt ) = ⌈ 3ab−5a
+                                                                            2   ⌉ − 2b + 5.
+
+Conjecture 4.23. For any a, b ∈ N, we have Rcyc (Ka , Pbalt ) = 1 + (a − 1)(b − 1).
+
+
+                                           b
+                                               3           4          5          6          7      8
+                                   a
+                                       3        5          8         10         13         15     18
+                                       4        7         11         15       ⩾ 19       ⩾ 22   ⩾ 26
+                                       5        9         15       ⩾ 20       ⩾ 25       ⩾ 30
+                                       6       11       ⩾ 18       ⩾ 25       ⩾ 31
+                                       7       13       ⩾ 22       ⩾ 29       ⩾ 36
+                                       8       15       ⩾ 25       ⩾ 33       ⩾ 37
+
+                     Table 15: Ordered Ramsey numbers Rord (Ka , Pbalt ) with 3 ⩽ a, b ⩽ 8.
+
+
+                                           b
+                                               3           4          5          6          7      8
+                                   a
+                                       3        5          7          9         11         13     15
+                                       4        7         10         13       ⩾ 16       ⩾ 19   ⩾ 22
+                                       5        9         13       ⩾ 17       ⩾ 21       ⩾ 25
+                                       6       11         16       ⩾ 21       ⩾ 26       ⩾ 31
+                                       7       13       ⩾ 19       ⩾ 25       ⩾ 31
+                                       8       15       ⩾ 22       ⩾ 29
+
+                      Table 16: Cyclic Ramsey numbers Rcyc (Ka , Pbalt ) with 3 ⩽ a, b ⩽ 8.
+
+   Next, we study the ordered and cyclic Ramsey numbers of complete graphs versus monotone cycles. Since
+any complete graph or monotone cycle is rotationally isomorphic only to itself, it follows that Rord (Ka , Cbmon ) =
+Rcyc (Ka , Cbmon ) for any a ∈ N and b ⩾ 2, i.e., the two numbers coincide for these pairs of graphs. The computed
+values are reported in Table 17 and indicate very rapid growth.
+
+                                           b
+                                                    3          4          5          6      7      8
+                                   a
+                                       3          6          9         12         15       18   ⩾ 21
+                                       4          9       ⩾ 14       ⩾ 19       ⩾ 24
+                                       5       ⩾ 14       ⩾ 23       ⩾ 32
+                                       6       ⩾ 18       ⩾ 30       ⩾ 39
+                                       7       ⩾ 23       ⩾ 36       ⩾ 44
+                                       8       ⩾ 28       ⩾ 37
+
+     Table 17: Ordered and cyclic Ramsey numbers Rord (Ka , Cbmon ) = Rcyc (Ka , Cbmon ) with 3 ⩽ a, b ⩽ 8.
+
+    In the rest of the subsection, we combine complete graphs with start-central stars. We proceed by finding
+all the ordered Ramsey numbers of complete graphs versus start-central stars.
+Theorem 4.24. For any a, b ∈ N, we have Rord (Ka , Sbsc ) = 1 + (a − 1)(b − 1).
+
+
+
+                                                                    12
+Proof. The theorem trivially holds if min{a, b} = 1, so we assume that a, b ⩾ 2. Since Pamon is a subgraph of
+Ka , Corollary 4.4 implies
+                                Rord (Ka , Sbsc ) ⩾ Rord (Pamon , Sbsc ) = 1 + (a − 1)(b − 1).
+Therefore, to complete the proof, it suffices to show that any 2-edge-coloring of Kn with n = 1 + (a − 1)(b − 1)
+contains Ka as a monochromatic subgraph of color 1 or Sbsc as a monochromatic subgraph of color 2, with the
+vertices appearing in the same order.
+    We carry out the proof by induction on a using a similar approach to Theorem 4.18. To begin, the statement
+trivially holds for a = 2, so we assume that a ⩾ 3. Let G be a 2-edge-coloring of Kn that does not contain Sbsc
+as a forbidden subgraph. Now, let G1 be the subgraph of G induced on the vertices v > 0 such that the edge
+{0, v} is of color 1. Observe that |G1 | ⩾ n − (b − 1) = 1 + (a − 2)(b − 1). Since G1 does not contain Sbsc as a
+monochromatic subgraph of color 2 with the vertices appearing in the same order, by induction, we have that
+G1 contains Ka−1 as a monochromatic subgraph of color 1 with a consistent vertex ordering. By attaching the
+vertex 0 to all the vertices of this copy of Ka−1 in the original graph G, we obtain a forbidden monochromatic
+subgraph Ka .
+Recall the following well-known result shown by Chvátal [17].
+Theorem 4.25 ([17]). For any a, b ∈ N and tree T of order a, we have R(T, Kb ) = 1 + (a − 1)(b − 1).
+The standard and cyclic Ramsey numbers of complete graphs versus stars clearly coincide, hence we obtain the
+following result.
+Corollary 4.26. For any a, b ∈ N, we have Rcyc (Ka , Sb ) = 1 + (a − 1)(b − 1).
+We mention in passing that Corollary 4.26 can also be proved through Proposition 1.5, Theorem 4.6 and
+Theorem 4.24. Therefore, the standard, ordered and cyclic Ramsey numbers of complete graphs versus start-
+central stars are identical.
+
+4.4    Nested matchings versus all classes
+In the last subsection, we deal with nested matchings and investigate the ordered and cyclic Ramsey numbers
+where at least one argument is a nested matching. To begin, we combine nested matchings with themselves, in
+which case the ordered Ramsey numbers can be explicitly determined.
+Theorem 4.27. For any even a, b ⩾ 2, we have Rord (Manest , Mbnest ) = a + b − 2.
+Proof. First, we show that Rord (Manest , Mbnest ) ⩾ a + b − 2 by constructing a 2-edge-coloring of Kn with n =
+a + b − 3 that contains neither Manest as a monochromatic subgraph of color 1 nor Mbnest as a monochromatic
+subgraph of color 2, with a consistent vertex ordering.
+    Let G be the 2-edge-coloring of Kn such that an edge between any two distinct vertices u, v ∈ {0, 1, 2, . . . ,
+n − 1} is colored with color 2 if and only if a2 − 1 ⩽ u, v ⩽ n − a2 . If G contains a forbidden subgraph Mbnest
+of color 2, then all of its vertices lie in { a2 − 1, a2 , . . . , n − a2 } since the remaining vertices are incident only to
+edges of color 1. However, the set { a2 − 1, a2 , . . . , n − a2 } contains n − a + 2 = b − 1 < b elements, yielding a
+contradiction.
+    Now, suppose that G contains a forbidden subgraph Manest of color 1. Let u1 v1 , u2 v2 , . . . , u a2 v a2 be the edges
+of this copy of Manest , so that
+                                      u1 < u2 < · · · < u a2 < v a2 < · · · < v2 < v1 .
+Observe that u a2 ⩾ a2 − 1 and v a2 ⩽ n − a2 . This implies that the edge u a2 v a2 is of color 2, which is impossible.
+Therefore, Rord (Manest , Mbnest ) ⩾ a + b − 2.
+    We complete the proof by showing that any 2-edge-coloring of Kn with n = a + b − 2 contains Manest as a
+monochromatic subgraph of color 1 or Mbnest as a monochromatic subgraph of color 2, with a consistent vertex
+ordering. Consider the edges of the form {j, n − 1 − j} with j ∈ {0, 1, 2, . . . , n2 − 1}. Since there are n2 = a2 + 2b − 1
+of them, it follows that at least a2 of these edges are of color 1 or at least 2b of them are of color 2. This implies
+that the given 2-edge-coloring of Kn contains a forbidden subgraph, hence Rord (Manest , Mbnest ) ⩽ a + b − 2.
+    The computational results for the cyclic Ramsey numbers of nested matchings are shown in Table 18.
+Motivated by the computed values, we partially determine these numbers. To this end, we need the following
+lemma on the largest monochromatic nested matchings in complete graphs with a circulant edge coloring.
+Lemma 4.28. Let n, k ∈ N and let G be a k-edge-coloring of Kn such that the automorphism 01 12 23 ···      n−2 n−1
+                                                                                                                   
+                                                                                                       ··· n−1 0
+is edge-color-preserving. Then, for any selected c ∈ {1, 2, . . . , k}, a largest monochromatic nested matching M
+of color c contained in G, with the vertices appearing in cyclic order, can be constructed using the following
+algorithm:
+
+
+                                                             13
+ 1: v0 ← n, j ← 1, M ← ∅
+ 2: while true do
+ 3:    uj ← j − 1
+ 4:    W = {w : uj < w < vj−1 and {w, uj } is of color c}
+ 5:    if W = ∅ then
+ 6:       break
+ 7:    end if
+ 8:    vj ← max W
+ 9:    M ← M ∪ {uj vj }
+10:    j ←j+1
+11: end while
+
+Proof. Observe that, by construction, M is indeed a monochromatic nested matching of color c contained in
+G with a consistent vertex cyclic ordering. Let M ′ be a largest monochromatic nested matching of color c
+contained in G, with the vertices appearing in cyclic order. We carry out the proof by showing that M ′ can
+be transformed without changing the number of edges into another monochromatic nested matching of color c
+that is contained in M .
+    If no edge in G is of color c, we are done, so we assume that at least one edge is of color c. Since G has a
+circulant edge coloring, the edge colors in M ′ do not change regardless of how we rotate M ′ . Therefore, we can
+assume without loss of generality that the edges of M ′ are u′1 v1′ , u′2 v2′ , . . . , u′p vp′ for some p ∈ N, so that
+                                          0 = u′1 < u′2 < · · · < u′p < vp′ < · · · < v2′ < v1′ .
+Note that u′1 = u1 . In addition, we can replace v1′ with the largest vertex whose edge connecting it to u1 = 0
+is of color c, without disrupting the nested matching structure. Thus, without loss of generality, we can write
+v1′ = v1 .
+    After these initial transformations, the following two-step procedure should be applied iteratively for each
+j = 2, 3, . . . , p. If u′j ̸= uj , then all the vertices u′j , u′j+1 , . . . , u′p , vp′ , . . . , vj+1
+                                                                                                     ′
+                                                                                                         , vj′ should be rotated to the left so
+       ′
+that uj becomes uj = uj−1 + 1. Note that this operation does not break the nested matching structure, and
+since the edge coloring of G is circulant, the edge colors also do not change. Subsequently, the newly obtained
+vertex vj′ should be replaced with the largest vertex below vj−1 whose edge connecting it to uj is of color c. This
+again keeps the nested matching structure intact. After executing all the described steps, the nested matching
+M ′ transforms into a subgraph of M , which completes the proof.
+
+                                                     b
+                                                         4   6     8    10    12       14       16
+                                            a
+                                                4        5    8    9    12    13      16       17
+                                                6            10   12    14    16      18       20
+                                                8                 13    16    17      20       21
+                                                10                      18    20      22       24
+                                                12                            21      24     ⩾ 25
+                                                14                                  ⩾ 26     ⩾ 27
+
+Table 18: Cyclic Ramsey numbers Rcyc (Manest , Mbnest ) with even a, b, alongside 4 ⩽ a ⩽ b, a ⩽ 14 and b ⩽ 16.
+
+We are now in a position to partially determine the cyclic Ramsey numbers of nested matchings.
+Theorem 4.29. Let a, b ⩾ 2 be even, with at least one of them not divisible by four. Then Rcyc (Manest , Mbnest ) =
+a + b − 2.
+Proof. By Proposition 1.5 and Theorem 4.27, we have Rcyc (Manest , Mbnest ) ⩽ a + b − 2. Therefore, it suffices to
+find a 2-edge-coloring of Kn with n = a + b − 3 that contains neither Manest as a monochromatic subgraph of
+color 1 nor Mbnest as a monochromatic subgraph of color 2, with the vertices appearing in the same cyclic order.
+Without loss of generality, we assume that a ≡ 2 (mod 4). Moreover, since the result is trivial for min{a, b} = 2,
+we assume that a ⩾ 6 and b ⩾ 4.
+    Let G be the 2-edge-coloring of Kn such that the edge between any two distinct vertices u, v ∈ {0, 1, 2, . . . ,
+                                                                                     a                        a
+n − 1} is colored with
+                a
+                       color 1 if and only if their circular distance is at most 2 − 1, i.e., |v − u| ⩽ 2 − 1 or
+|v − u| ⩾ n − 2 − 1 . We prove that G does not contain a forbidden subgraph using Lemma 4.28. For c = 2,
+Lemma 4.28 asserts that the nested matching M with the edges u1 v1 , u2 v2 , . . . , u b −1 v b −1 defined by
+                                                                                                         2         2
+
+
+                               uj = j − 1       and      vj = n − a2 + 1 − j       (j ∈ {1, 2, . . . , 2b − 1}),
+is a largest monochromatic nested matching of color 2 contained in G, with the vertices in cyclic order. Note
+that all the edges connecting the vertices between u b −1 + 1 = 2b − 1 and v b −1 − 1 = a2 + 2b − 2 are of color 1.
+                                                                   2                             2
+
+
+
+
+                                                                       14
+Since M has 2b − 1 edges, this implies that G does not contain Mbnest as a monochromatic subgraph of color 2,
+with the vertices appearing in cyclic order.
+    Now, we apply Lemma 4.28 for c = 1. In this case, we get that the nested matching M with the edges u1 v1 ,
+u2 v2 , . . . , u a2 −1 v a2 −1 defined by
+
+                                            uj = j − 1            and       vj = n − j        (j ∈ {1, 2, . . . , a−2
+                                                                                                                   4 }),
+
+and
+                                                                                                     a+6          a
+                               uj = j − 1               and           vj = a − 1 − j      (j ∈ { a+2
+                                                                                                  4 , 4 , . . . , 2 − 1}),
+
+is a largest monochromatic nested matching of color 1 contained in G, with the vertices in cyclic order. Since
+this matching has a2 − 1 edges, we conclude that G does not contain Manest as a monochromatic subgraph of
+color 1, with the vertices appearing in cyclic order.
+   By employing the idea from the proof of Theorem 4.29, and by setting the target graph order to n =
+a + b − 5 and changing the circular distance edge coloring threshold from a2 − 1 to a2 − 2, one can prove that
+Rcyc (Manest , Mbnest ) ⩾ a + b − 4 when 4 | a, b. However, the results given in Table 18 indicate that this lower
+bound is not optimal. Instead, the computational results yield the following conjecture.
+Conjecture 4.30. Let a, b ⩾ 4 be divisible by four. Then Rcyc (Manest , Mbnest ) = a + b − 3.
+   Next, we combine nested matchings with monotone paths and consider the corresponding ordered and
+cyclic Ramsey numbers. Our computational results are shown in Tables 19 and 20 and suggest the following
+conjectures.
+Conjecture 4.31. For any even a ⩾ 2 and any b ∈ N, we have Rord (Manest , Pbmon ) = 1 + (a − 1)(b − 1).
+Conjecture 4.32. For any even a ⩾ 2 and any b ⩾ 3, we have
+                                          (
+                                             ab   a
+                              nest  mon
+                       Rcyc (Ma , Pb ) = ab  2 − 2 − b + 3,                                          if a ≡ 0 (mod 4),
+                                                  a
+                                             2 − 2 + 1,                                              if a ≡ 2 (mod 4).
+
+
+                                        b
+                                                    3             4         5       6          7       8        9        10          11
+                               a
+                                   4             7         10             13      16        19        22      25         28        ⩾ 31
+                                   6            11         16             21      26        31      ⩾ 36    ⩾ 39
+                                   8            15         22             29    ⩾ 36      ⩾ 43
+                                   10           19         28           ⩾ 37
+                                   12           23       ⩾ 32
+                                   14           27
+                                   16         ⩾ 31
+
+          Table 19: Ordered Ramsey numbers Rord (Manest , Pbmon ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 11.
+
+
+               b
+                   3       4        5           6             7         8       9        10    11    12    13       14        15     16   17   18   19   20
+      a
+          4         4      5      6             7          8            9     10       11      12    13    14       15        16     17   18   19   20   21
+          6         7     10     13            16         19           22     25     ⩾ 28
+          8         8     11     14            17         20           23   ⩾ 26     ⩾ 29
+          10       11     16     21          ⩾ 23       ⩾ 28
+          12       12     17   ⩾ 22          ⩾ 26
+          14       15     22   ⩾ 25          ⩾ 27
+          16       16   ⩾ 23   ⩾ 26
+
+           Table 20: Cyclic Ramsey numbers Rcyc (Manest , Pbmon ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 20.
+
+   If we replace the monotone paths with the alternating paths, then the growth of the ordered and cyclic
+Ramsey numbers appears to be linear; see Tables 21 and 22. Despite this, both of these Ramsey numbers do
+not seem to exhibit an easily discernible structure. Similarly, the ordered and cyclic Ramsey numbers of nested
+matchings versus monotone cycles seem to follow a pattern that is difficult to decipher; see Tables 23 and 24.
+For further results on the particular case of Rord (Manest , C3mon ), i.e., Rord (Manest , K3 ), the reader can refer to
+the papers [7] and [8] by Balko and Poljak.
+
+
+
+
+                                                                                    15
+           b
+                      3       4           5                6          7          8          9             10             11           12            13     14       15          16          17      18   19    20
+  a
+      4               6    7              8              9           10         11         12             13             14         15           16        17       18          19          20      21   22    23
+      6               8   10             11             12           13         14         15             16             17         18           19        20       21          22          23      24   25    26
+      8              11   12             14             15           16         17         18             19             20         21           22        23       24        ⩾ 25        ⩾ 26    ⩾ 27
+      10             13   15             17             18           19         20         21             22           ⩾ 23       ⩾ 24         ⩾ 25
+      12             15   17             19             21           22       ⩾ 23       ⩾ 24           ⩾ 25
+      14             18   20             22           ⩾ 23         ⩾ 25       ⩾ 25
+      16             20   22           ⩾ 24           ⩾ 26         ⩾ 27
+
+               Table 21: Ordered Ramsey numbers Rord (Manest , Pbalt ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 20.
+
+
+           b
+                      3           4           5                6          7          8          9         10                11            12        13     14            15          16      17    18    19    20
+  a
+      4               4        6           6              8             8         10        10            12              12           14           14     16         16          18         18    20    20    22
+      6               7        8           9             10            11         12        13            14              15           16           17     18         19          20         21    22    23    24
+      8               8       10          10             12            12         14        14            16              16           18           18     20       ⩾ 20        ⩾ 22
+      10             11       12          13             14            15         16        17          ⩾ 18            ⩾ 19         ⩾ 20
+      12             12       14          15           ⩾ 16          ⩾ 17       ⩾ 18
+      14             15       16          17           ⩾ 18          ⩾ 19       ⩾ 20
+      16             16       18        ⩾ 19           ⩾ 20          ⩾ 21
+
+                   Table 22: Cyclic Ramsey numbers Rcyc (Manest , Pbalt ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 20.
+
+
+                                                           b
+                                                                          3          4              5              6             7             8           9       10          11
+                                                  a
+                                                      4                7          10         13             16             19               22            25       28     ⩾ 31
+                                                      6               11          16         21             26             31             ⩾ 36          ⩾ 36
+                                                      8               16          22         29           ⩾ 36           ⩾ 43             ⩾ 40
+                                                      10              20        ⩾ 28       ⩾ 35
+                                                      12            ⩾ 25        ⩾ 31
+                                                      14            ⩾ 27
+                                                      16            ⩾ 30
+
+           Table 23: Ordered Ramsey numbers Rord (Manest , Cbmon ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 11.
+
+
+               b
+                          3              4              5             6          7              8              9            10       11        12        13        14     15         16     17    18     19    20
+  a
+      4                  6               6           7                8          9          10            11              12         13        14        15        16     17         18     19    20     21    22
+      6                  9              12          15               18         21          24          ⩾ 27            ⩾ 27
+      8                 12              14          17               20       ⩾ 23        ⩾ 26          ⩾ 29
+      10                15              20        ⩾ 24             ⩾ 27       ⩾ 28
+      12                18            ⩾ 22        ⩾ 25
+      14              ⩾ 21            ⩾ 24        ⩾ 26
+      16              ⩾ 23            ⩾ 26
+
+               Table 24: Cyclic Ramsey numbers Rcyc (Manest , Cbmon ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 20.
+
+   The computational results for the ordered and cyclic Ramsey numbers of nested matchings versus start-
+central stars are shown in Tables 25 and 26. Once again, the ordered numbers appear to behave in a complicated
+manner. As for the cyclic Ramsey numbers, the computed results suggest the following conjecture.
+Conjecture 4.33. For any even a ⩾ 2 and any b ⩾ 2, we have
+                                               (
+                                                 a + b − 3, if 4 | a and b is odd,
+                         Rcyc (Manest , Sb ) =
+                                                 a + b − 2, otherwise.
+
+           b
+                      3       4          5                 6          7          8          9            10            11            12            13         14    15          16          17      18    19   20
+ a
+      4               6    7             9          10               11         13         14         15             16            18         19           20       21          22          24      25    26   27
+      6               8   10            12          13               15         16         17         19             20            21         23           24       25        ⩾ 27        ⩾ 28    ⩾ 29
+      8              11   13            14          16               18         19         21         22             23          ⩾ 25       ⩾ 26         ⩾ 28
+      10             13   15            17          19               20         22       ⩾ 24       ⩾ 25           ⩾ 27
+      12             15   18            20          21             ⩾ 23       ⩾ 25       ⩾ 26
+      14             18   20            22        ⩾ 24             ⩾ 26       ⩾ 27
+      16             20   22          ⩾ 25        ⩾ 27             ⩾ 28
+
+                   Table 25: Ordered Ramsey numbers Rord (Manest , Sbsc ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 20.
+
+
+                                                                                                               16
+           b
+                 3   4       5      6            7      8      9     10         11         12       13       14          15        16     17   18     19     20
+  a
+      4          4    6      6      8       8          10     10     12         12         14     14       16            16      18       18   20     20     22
+      6          7    8      9     10      11          12     13     14         15         16     17       18            19      20       21   22   ⩾ 23   ⩾ 24
+      8          8   10     10     12      12          14     14     16         16       ⩾ 18   ⩾ 18     ⩾ 20          ⩾ 20    ⩾ 22     ⩾ 22
+      10        11   12     13     14      15          16   ⩾ 17   ⩾ 18       ⩾ 19       ⩾ 20   ⩾ 21     ⩾ 22
+      12        12   14     14     16    ⩾ 16        ⩾ 18   ⩾ 18   ⩾ 20       ⩾ 20       ⩾ 21
+      14        15   16     17   ⩾ 18    ⩾ 19        ⩾ 20   ⩾ 21   ⩾ 21       ⩾ 23
+      16        16   18   ⩾ 18   ⩾ 20    ⩾ 20        ⩾ 22   ⩾ 22   ⩾ 23
+
+                Table 26: Cyclic Ramsey numbers Rcyc (Manest , Sb ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 20.
+
+    Although we do not prove Conjecture 4.33, we apply Lemma 4.28 to show that the conjectured values are
+all lower bounds.
+Proposition 4.34. For any a ⩾ 4 divisible by four and any odd b ⩾ 3, we have Rcyc (Manest , Sb ) ⩾ a + b − 3.
+Proof. The statement trivially holds for b = 3, so we assume that b ⩾ 5. Let G be the 2-edge-coloring of Kn
+with n = a + b − 4 such that the edge between any two distinct vertices is colored with color 2 if and only if
+their circular distance is at most b−32 . In this case, G has a circulant edge coloring, and each vertex is incident
+to b − 3 edges of color 2 and a − 2 edges of color 1. It is straightforward to see that G does not contain Sb as a
+monochromatic subgraph of color 2. In addition, by applying Lemma 4.28 to G for c = 1, we conclude that a
+largest monochromatic nested matching of color 1 contained in G, with the vertices in cyclic order, has a2 − 1
+edges. Therefore, G does not contain Manest as a monochromatic subgraph of color 1, with the vertices in cyclic
+order. Thus, Rcyc (Manest , Sb ) ⩾ a + b − 3.
+
+Proposition 4.35. Let a ⩾ 2 be even and b ⩾ 2 such that a ≡ 2 (mod 4) or b is even. Then Rcyc (Manest , Sb ) ⩾
+a + b − 2.
+Proof. Let n = a + b − 3. First, suppose that a ≡ 2 (mod 4), and let G be the 2-edge-coloring of Kn such that
+the edge between any two distinct vertices is colored with color 1 if and only if their circular distance is at most
+a                                                                             nest
+2 − 1. As shown in the proof of Theorem 4.29, G does not contain Ma                as a monochromatic subgraph of
+color 1, with the vertices in cyclic order, when b is even. The same argument applies when b is odd. In addition,
+since each vertex of G is incident to a − 2 edges of color 1 and b − 2 edges of color 2, it follows that G also does
+not contain Sb as a monochromatic subgraph of color 2. Therefore, Rcyc (Manest , Sb ) ⩾ n + 1 = a + b − 2.
+    Now, suppose that b is even, and let G be the 2-edge-coloring of Kn such that the edge between any two
+distinct vertices is colored with color 2 if and only if their circular distance is at most 2b − 1. In this case, each
+vertex of G is again incident to a − 2 edges of color 1 and b − 2 edges of color 2, hence G does not contain
+Sb as a monochromatic subgraph of color 2. By applying Lemma 4.28 to G for c = 1, it follows that a largest
+monochromatic nested matching of color 1 contained in G, with the vertices in cyclic order, has a2 − 1 edges.
+Therefore, G does not contain Manest as a monochromatic subgraph of color 1, with the vertices in cyclic order,
+implying Rcyc (Manest , Sb ) ⩾ n + 1 = a + b − 2.
+    We conclude the section by investigating the ordered and cyclic Ramsey numbers of nested matchings versus
+complete graphs. The resulting values are given in Tables 27 and 28. Although the ordered numbers do not
+seem to exhibit an easily discernible structure, the following conjecture on the cyclic Ramsey numbers naturally
+arises.
+Conjecture 4.36. For any even a ⩾ 2 and any b ⩾ 2, we have Rcyc (Manest , Kb ) = ab
+                                                                                 2 .
+
+
+
+                                             b
+                                                        3      4          5          6          7        8         9          10
+                                    a
+                                        4               7     10      13         16          19        22         25     ⩾ 28
+                                        6              11     16      21         26        ⩾ 31      ⩾ 36
+                                        8              16     23    ⩾ 31       ⩾ 36        ⩾ 42
+                                        10             20   ⩾ 29    ⩾ 35
+                                        12           ⩾ 25   ⩾ 31
+                                        14           ⩾ 27
+                                        16           ⩾ 30
+
+               Table 27: Ordered Ramsey numbers Rord (Manest , Kb ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 10.
+
+
+
+
+                                                                              17
+                                          b
+                                                 3      4      5        6        7        8        9     10
+                                 a
+                                     4           6      8     10     12        14       16       18      20
+                                     6           9     12     15     18        21     ⩾ 24     ⩾ 26
+                                     8          12     16     20   ⩾ 23      ⩾ 26     ⩾ 28
+                                     10         15   ⩾ 20   ⩾ 24   ⩾ 26
+                                     12         18   ⩾ 23   ⩾ 25   ⩾ 27
+                                     14       ⩾ 21   ⩾ 25   ⩾ 26
+                                     16       ⩾ 23   ⩾ 27
+
+         Table 28: Cyclic Ramsey numbers Rcyc (Manest , Kb ) with even 4 ⩽ a ⩽ 16 and any 3 ⩽ b ⩽ 10.
+
+
+5    Reinforcement learning
+In addition to using Kissat to compute the ordered and cyclic Ramsey numbers presented in Section 4, we also
+demonstrate how RL can be used to obtain lower bounds on Ramsey numbers. The idea of applying RL to
+extremal graph theory was recently introduced in the pioneering work of Wagner [59] and has since attracted
+considerable attention.
+    In particular, Ghebleh et al. [30] reimplemented Wagner’s original approach to improve its stability and
+readability, and subsequently used the new framework to obtain a series of theoretical results [28–30]. These
+include new lower bounds on small standard Ramsey numbers involving complete bipartite graphs, wheel graphs
+and book graphs [53]. Concurrently, Angileri et al. [1] systematized the previous work by implementing four
+distinct RL environments specialized for graph theory, and later used their framework [2] to contribute to the
+study of Brouwer’s conjecture [15].
+    In this work, we employ the recently developed RLGT framework [22], which builds upon previous approaches
+through its ease of use, clean interface and modular design. We use the Deep Cross-Entropy agent together
+with the Linear Build environment, as this combination achieved the strongest performance in the reported
+experimental results.
+    In our setting, the agent iteratively interacts with the environment to construct a 2-edge-coloring of Kn by
+executing n2 binary actions. Each action determines whether the next edge is colored with color 1 or color 2,
+               
+
+with the edges arranged in a predetermined order, such as the row-major order described in Section 3. The
+action selection mechanism is governed by a configurable policy network. An episode consisting of n2 actions
+produces a single 2-edge-coloring of Kn .
+    Each constructed graph is assigned a score value, and the agent aims to learn how to build colorings that
+maximize this score. The Deep Cross-Entropy method [12,56] follows an evolutionary strategy: in each iteration,
+it generates a population of graphs and selects a configurable number of top-performing episodes. These episodes
+are then used to train the policy network, which influences how future actions are selected. Additionally, another
+subset of top-performing episodes can be carried over to the next generation.
+    For more details on standard RL terminology, the reader can refer to the standard textbooks [38, 52, 57, 58].
+Further technical details on using the RLGT framework are available in the framework documentation [23].
+    With the framework in place, the remaining step is to define the score function. As noted by Ghebleh et
+al. [29], in the context of standard Ramsey numbers, a natural choice is
+                                     u                   }                         u                  }
+                       X                  ^                          X                  ^
+            −                        v          ¬xwu ,wv ~ −                       v          xwu ,wv ~ ,      (4)
+             (w0 ,w1 ,w2 ,...,w|H1 |−1 )∈S1    uv∈E(H1 )                (w0 ,w1 ,w2 ,...,w|H2 |−1 )∈S2   uv∈E(H2 )
+
+
+where the xu,v are the Boolean variables described in Section 3, S1 (resp. S2 ) comprises all the |H1 |-tuples (resp.
+|H2 |-tuples) of elements in V (Kn ) with mutually distinct entries, and J·K denotes the Iverson bracket, i.e.,
+                                                    (
+                                                      1, if P holds,
+                                             JP K =
+                                                      0, otherwise.
+
+    Essentially, (4) counts the number of forbidden embeddings of H1 and H2 in a given 2-edge-coloring of
+Kn , with the negative signs converting a minimization problem into a maximization one. With this choice of
+score function, the RLGT framework can be used to heuristically search for edge colorings that maximize the
+score. If the best score equals zero, then we have found a 2-edge-coloring of Kn that avoids both forbidden
+monochromatic subgraphs, which yields a lower bound on the corresponding Ramsey number. If the attained
+best score is negative, then no useful information is obtained. Due to the nondeterministic nature of parameter
+initialization and action selection, multiple runs may sometimes be required to achieve the desired result.
+
+
+
+                                                                   18
+    When investigating ordered and cyclic Ramsey numbers, the same idea can be applied with minor modifi-
+cations to the score function. For ordered Ramsey numbers, we use
+                                   u                  }                     u                  }
+                      X                 ^                        X              ^
+          −                        v         ¬xwu ,wv ~ −                   v          xwu ,wv ~ ,
+             (w0 ,w1 ,w2 ,...,w|H1 |−1 )∈O1    uv∈E(H1 )                  (w0 ,w1 ,w2 ,...,w|H2 |−1 )∈O2       uv∈E(H2 )
+
+
+while for cyclic Ramsey numbers, we use
+                                 u                                 }                                       u                      }
+                     X                ^                                               X                           ^
+           −                     v                         ¬xwu ,wv ~ −                                    v               xwu ,wv ~ ,
+              (w0 ,w1 ,w2 ,...,w|H1 |−1 )∈C1   uv∈E(H1 )                  (w0 ,w1 ,w2 ,...,w|H2 |−1 )∈C2       uv∈E(H2 )
+
+
+where O1 , O2 , C1 and C2 are defined as in Section 3. The only difference is that we consider only the appropriate
+forbidden embeddings: increasing embeddings for ordered Ramsey numbers, and the embeddings increasing up
+to a cyclic permutation for cyclic Ramsey numbers.
+    We provide the Python RL training script rlgt_trainer.py, located in the folder src in [9]. The script
+uses RLGT to perform agent–environment interactions and computes the Ramsey score functions through an
+external dynamically linked library implemented in C++. In this library, the main function accepts an array of
+graphs G1 , G2 , . . . , Gp and, for each graph Gj , counts the number of embeddings φ : V (H) → V (Gj ), where H
+is a given pattern graph.
+    Additionally, the function can be configured to count only increasing embeddings, or embeddings that are
+increasing up to a cyclic permutation, thereby providing direct support for ordered and cyclic Ramsey number
+problems. For each j ∈ {1, 2, . . . , p}, the function recursively generates all sequences corresponding to possible
+embeddings φ : V (H) → V (Gj ) according to the selected counting mode.
+    The implementation supports graphs of order at most 64. Graphs are represented using a 64 × 64 adjacency
+matrix stored in bitmask format as 64 unsigned 64-bit integers. Bitwise operations on these integers are used
+to check whether a partially constructed embedding is valid. If the procedure detects that a partial embedding
+cannot be extended to a full embedding, the recursive call terminates early. The function then returns the total
+number of full embeddings.
+    To improve performance, the computation is parallelized. For each of the graphs G1 , G2 , . . . , Gp , a separate
+task is created and executed within a thread pool to maximize CPU utilization on modern multi-core systems.
+For more technical details, the reader can refer to the folder src/score_computation in [9].
+Example 5.1. By executing the Python RL training script, it is not difficult to find a 2-edge-coloring of K11
+that does not contain P6alt as a monochromatic subgraph in the ordered Ramsey number problem. This yields
+the best possible lower bound Rord (P6alt , P6alt ) ⩾ 12. By performing analogous computations, we can also obtain
+the lower bounds Rord (P6alt , P7alt ) ⩾ 13, Rord (P6alt , P8alt ) ⩾ 14 and Rord (P7alt , P7alt ) ⩾ 14. However, these three
+lower bounds are not optimal, since Rord (P6alt , P7alt ) = 14, Rord (P6alt , P8alt ) = 15 and Rord (P7alt , P7alt ) = 15; see
+Table 4. If we attempt to prove the corresponding optimal lower bounds, the training procedure typically gets
+stuck at a best attained reward of −1 or −2 after sufficiently many learning iterations. Therefore, in these cases
+the RL-based approach fails and is outperformed by the SAT-based approach.                                                  ♢
+
+
+6     Conclusion
+We have introduced the cyclic Ramsey numbers as a natural relaxation of the ordered Ramsey numbers, and
+computed new small two-color ordered and cyclic Ramsey numbers for several classes of graphs: monotone
+paths, monotone cycles, alternating paths, reverse alternating paths, start-central stars, complete graphs and
+nested matchings. All of these numbers were obtained by solving the corresponding SAT problems using the
+Kissat SAT solver. The computational results then helped us determine all ordered or cyclic Ramsey numbers
+for several pairs of classes of graphs, together with some bounds on the ordered and cyclic Ramsey numbers
+where one argument is a connected graph, while the other is a monotone path or a monotone cycle.
+    Here, we note that while Kissat was typically able to find good lower bounds for both ordered and cyclic
+Ramsey numbers, it was much more successful in finding upper bounds for the ordered case. This can be
+explained by the fact that SAT instances for cyclic Ramsey numbers tend to have a noticeably greater number
+of clauses.
+    We also explored how RL can be applied to ordered and cyclic Ramsey number problems using the RLGT
+framework. While RL can sometimes provide useful lower bounds, it does not always find the optimal bound,
+even for Ramsey numbers below 20. Moreover, the RL-based approach is not capable of finding upper bounds at
+all. In contrast, the SAT-based approach typically finds optimal lower bounds below 20 with ease, and in many
+cases it can compute the exact Ramsey number, especially for the ordered case. For larger Ramsey numbers,
+
+
+                                                                   19
+Kissat may struggle to find a precise upper bound, although it often still provides a valid lower bound. Despite
+these limitations, the partial success of the RL-based approach suggests that it could still be a valuable tool for
+tackling similar combinatorial problems in the future.
+    We believe that cyclic Ramsey numbers could be a fruitful topic for future research. While much is known
+about the asymptotic behavior of standard and ordered Ramsey numbers, the asymptotic behavior of cyclic
+Ramsey numbers remains largely unexplored. By Proposition 1.5, a natural question arises regarding whether
+cyclic Ramsey numbers behave asymptotically more like ordered Ramsey numbers or standard Ramsey numbers.
+For instance, Theorems 4.1 and 4.5 show that when one argument is a monotone path and the other is a connected
+graph, cyclic Ramsey numbers behave asymptotically like ordered Ramsey numbers up to a constant factor. A
+natural research direction is to investigate whether the same holds for other classes of graphs. We believe that
+a good starting point for this would be to verify or refute some of Conjectures 4.7–4.10, 4.13, 4.14, 4.16, 4.17,
+4.22, 4.23, 4.30–4.33 and 4.36.
+    We now show how the different Ramsey-type formulations involving standard, ordered and cyclic Ramsey
+numbers can be unified within a group-theoretic framework. First, we extend the notion of rotational isomor-
+phism in the following manner. Let Sym(n) denote the symmetric group on n elements, i.e., the group of all
+permutations of the set {0, 1, 2, . . . , n − 1}, where the group operation is the composition of permutations. For
+any two graphs G1 and G2 of the same order, and any group Γ ⩽ Sym(|G1 |), we write G1 ∼                 =Γ G2 if there
+exists an isomorphism φ : V (G1 ) → V (G2 ) such that φ ∈ Γ. The relation ∼       =Γ defined in this way is clearly an
+equivalence relation. Moreover, given two graphs G1 and G2 with |G1 | = |G2 | = n, the relation G1 ∼         =ρ G2 is
+now equivalent to G1 ∼     =Γ G2 with Γ = 01 12 23 ···  n−2 n−1
+                                                    ··· n−1 0    , where  0 1 2 ··· n−2 n−1
+                                                                          1 2 3 ··· n−1 0     is the cyclic shift by one
+position to the left.
+    Now, consider graphs H1 , H2 , . . . , Hk with k ∈ N and groups Γ1 , Γ2 , . . . , Γk such that Γj ⩽ Sym(|Hj |) for
+each j ∈ {1, 2, . . . , k}. We define the permutational Ramsey number R(H1Γ1 , H2Γ2 , . . . , HkΓk ) as the smallest
+n ∈ N such that every k-edge-coloring of Kn contains a monochromatic subgraph Hj′ ∼          =Γj Hj of color j for some
+j ∈ {1, 2, . . . , k}, with the vertices appearing in the same order as in Hj′ . By Ramsey’s theorem, all of these
+numbers are well-defined. With this in mind, the standard, ordered and cyclic Ramsey numbers can be viewed
+as permutational Ramsey numbers corresponding to specific choices of Γ1 , Γ2 , . . . , Γk .
+ (1) The ordered Ramsey number Rord (H1 , H2 , . . . , Hk ) is the permutational Ramsey number R(H1Γ1 , H2Γ2 , . . . ,
+     HkΓk ), where all the groups Γ1 , Γ2 , . . . , Γk are trivial and contain only the identity permutation.
+ (2) The standard Ramsey number R(H1 , H2 , . . . , Hk ) is the permutational Ramsey number R(H1Γ1 , H2Γ2 , . . . ,
+     HkΓk ), where all the groups Γ1 , Γ2 , . . . , Γk contain all possible permutations, i.e., Γj = Sym(|Hj |) for each
+     j ∈ {1, 2, . . . , k}.
+                                                                                                Γ1   Γ2
+ (3) The cyclic Ramsey number Rcyc (H1 , H2 , . . . , Hk ) is the permutational Ramsey
+                                                                                   D number R(H1 , H2E, . . . ,
+                                                                                                             0 1 2 ··· |Hj |−2 |Hj |−1
+       HkΓk ), where all the groups Γ1 , Γ2 , . . . , Γk are cyclic and of the form Γj =                     1 2 3 ··· |Hj |−1    0
+                                                                                                                                         for
+       each j ∈ {1, 2, . . . , k}.
+   We believe that it is natural to ask how different choices of Γ1 , Γ2 , . . . , Γk affect the permutational Ramsey
+numbers. Moreover, by selecting Γ1 , Γ2 , . . . , Γk according to a specific pattern, it is possible to construct several
+additional natural generalizations of Ramsey numbers.
+Definition 6.1. The reflective Ramsey number Rref (H1 , H2 , . . . , Hk ) is the permutational Ramsey number
+    Γ1     Γ2          Γk
+R(H
+D 1 , H2 , . . . , Hk ), where each  E group Γj consists of the identity permutation and the reflection, i.e., Γj =
+     0        1      2    ··· |Hj |−1
+  |Hj |−1 |Hj |−2 |Hj |−3 ···    0
+                                        for each j ∈ {1, 2, . . . , k}.
+
+Definition 6.2. The dihedral Ramsey number Rdih (H1 , H2 , . . . , Hk ) is the permutational Ramsey number
+R(H1Γ1 , H2Γ2 , . . . , HkΓk ), where all the groups Γ1 , Γ2 , . . . , Γk are dihedral and of the form
+                                     D                                                                  E
+                                        0 1 2 ··· |Hj |−2 |Hj |−1         0       1       2    ··· |Hj |−1
+                                Γj =    1 2 3 ··· |Hj |−1    0
+                                                                   ,   |Hj |−1 |Hj |−2 |Hj |−3 ···    0
+
+for each j ∈ {1, 2, . . . , k}.
+Definition 6.3. The alternating Ramsey number Ralt (H1 , H2 , . . . , Hk ) is the permutational Ramsey num-
+ber R(H1Γ1 , H2Γ2 , . . . , HkΓk ), where Γj is the alternating group on the set {0, 1, 2, . . . , |Hj | − 1} for each j ∈
+{1, 2, . . . , k}.
+The next observation immediately follows.
+Proposition 6.4. For any graphs H1 , H2 , . . . , Hk with k ∈ N, we have
+          R(H1 , . . . , Hk ) ⩽ Rdih (H1 , . . . , Hk ) ⩽ Rcyc (H1 , . . . , Hk ), Rref (H1 , . . . , Hk ) ⩽ Rord (H1 , . . . , Hk ),    (5)
+and R(H1 , . . . , Hk ) ⩽ Ralt (H1 , . . . , Hk ) ⩽ Rord (H1 , . . . , Hk ).
+
+
+                                                                      20
+                                         0       1        2        3       4
+
+
+                                    Figure 4: The graph H from Example 6.5.
+
+
+We conclude the paper with the following example, which demonstrates that each inequality from (5) can be
+strict.
+Example 6.5. The src/sat_solving folder in [9] contains a Python script for generating SAT instances,
+which supports reflective and dihedral Ramsey numbers in addition to the ordered and cyclic ones. By exe-
+cuting this script several times together with Kissat, it is not difficult to compute that Rord (P7alt , P7alt ) = 15,
+Rref (P7alt , P7alt ) = 14 and Rcyc (P7alt , P7alt ) = Rdih (P7alt , P7alt ) = 11.
+   Now, let H be the unicyclic graph of order five shown in Figure 4. Using the same two programs, we obtain
+Rord (H, H) = Rref (H, H) = 12, Rcyc (H, H) = 10 and Rdih (H, H) = 9. This means that each inequality from (5)
+can be strict, even in the diagonal case. Moreover, since the groups associated with the cyclic Ramsey numbers
+tend to have a greater order than those for the reflective Ramsey numbers, it is natural to expect that the cyclic
+Ramsey numbers are smaller than the reflective ones.                                                                ♢
+
+
+Acknowledgments
+N. Bašić is supported in part by the Slovenian Research Agency (research program P1-0294). I. Damnjanović
+is supported by the Ministry of Science, Technological Development and Innovation of the Republic of Serbia,
+grant number 451-03-34/2026-03/200102, and the Science Fund of the Republic of Serbia, grant #6767, Lazy
+walk counts and spectral radius of threshold graphs — LZWK.
+
+
+Conflict of interest
+The authors declare that they have no conflict of interest.
+
+
+References
+ [1] F. Angileri, G. Lombardi, A. Fois, R. Faraone, C. Metta, M. Salvi, L. A. Bianchi, M. Fantozzi, S. G.
+     Galfrè, D. Pavesi, M. Parton and F. Morandin, A systematization of the Wagner framework: Graph theory
+     conjectures and reinforcement learning, in: D. Pedreschi, A. Monreale, R. Guidotti, R. Pellungrini and
+     F. Naretto (eds.), Discovery Science, vol. 15243 of Lecture Notes in Computer Science, Springer, Cham,
+     Switzerland, 2025, pp. 325–338, https://doi.org/10.1007/978-3-031-78977-9_21.
+ [2] F. Angileri, G. Lombardi, A. Fois, R. Faraone, C. Metta, M. Salvi, L. A. Bianchi, M. Fantozzi, S. G. Galfrè,
+     D. Pavesi, M. Parton and F. Morandin, Analyzing RL components for Wagner’s framework via Brouwer’s
+     conjecture, Mach. Learn. 114 (2025), Art. No. 242, https://doi.org/10.1007/s10994-025-06890-2.
+ [3] M. Balko, A survey on ordered Ramsey numbers, 2025, arXiv:2502.02155 [math.CO].
+ [4] M. Balko, J. Cibulka, K. Král and J. Kynčl, Ramsey numbers of ordered graphs, Electron. Notes Discrete
+     Math. 49 (2015), 419–424, https://doi.org/10.1016/j.endm.2015.06.059.
+ [5] M. Balko, J. Cibulka, K. Král and J. Kynčl, Ramsey numbers of ordered graphs, Electron. J. Comb. 27
+     (2020), #P1.16, https://doi.org/10.37236/7816.
+ [6] M. Balko, V. Jelínek and P. Valtr, On ordered Ramsey numbers of bounded-degree graphs, J. Comb.
+     Theory Ser. B 134 (2019), 179–202, https://doi.org/10.1016/j.jctb.2018.06.002.
+ [7] M. Balko and M. Poljak, On off-diagonal ordered Ramsey numbers of nested matchings, Discrete Math.
+     346 (2023), 113223, https://doi.org/10.1016/j.disc.2022.113223.
+ [8] M. Balko and M. Poljak, On ordered Ramsey numbers of matchings versus triangles, Electron. J. Comb.
+     31 (2024), #P2.23, https://doi.org/10.37236/12107.
+
+
+                                                         21
+ [9] N. Bašić, I. Damnjanović, D. Stevanović and I. Stošić, Some results on small ordered and cyclic Ramsey
+     numbers: Supplementary material (GitHub repository), https://github.com/Ivan-Damnjanovic/ord-
+     ram-num.
+[10] A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks and F. Pollitt, CaDiCaL, Gimsatul, IsaSAT and
+     Kissat entering the SAT competition 2024, in: M. J. H. Heule, M. Iser, M. Järvisalo and M. Suda (eds.),
+     Proceedings of SAT Competition 2024: Solver, Benchmark and Proof Checker Descriptions, vol. B-2024-1 of
+     Department of Computer Science Report Series B, University of Helsinki, Helsinki, Finland, 2024, pp. 8–10.
+[11] A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks and F. Pollitt, CaDiCaL, Gimsatul, IsaSAT
+     and Kissat entering the SAT competition 2024 (GitHub repository), https://github.com/arminbiere/
+     kissat.
+[12] P.-T. de Boer, D. P. Kroese, S. Mannor and R. Y. Rubinstein, A tutorial on the cross-entropy method,
+     Ann. Oper. Res. 134 (2005), 19–67, https://doi.org/10.1007/s10479-005-5724-z.
+[13] D. Bradač, P. Morawski, B. Sudakov and Y. Wigderson, Ordered Ramsey numbers of graphs with m edges,
+     Proc. Amer. Math. Soc. 154 (2026), 927–942, https://doi.org/10.1090/proc/17442.
+[14] D. Brosch, B. Lidický, S. Miyasaki and D. Puges, Lower and upper bounds for small canonical and ordered
+     Ramsey numbers, 2025, arXiv:2511.04364 [math.OC].
+[15] A. E. Brouwer and W. H. Haemers, Spectra of Graphs, Universitext, Springer, New York, NY, 2012,
+     https://doi.org/10.1007/978-1-4614-1939-6.
+[16] S. A. Burr and J. A. Roberts, On Ramsey numbers for stars, Util. Math. 4 (1973), 217–220.
+[17] V. Chvátal, Tree-complete graph Ramsey numbers, J. Graph Theory 1 (1977), 93, https://doi.org/10.
+     1002/jgt.3190010118.
+[18] S. A. Choudum and B. Ponnusamy, Ordered Ramsey numbers, Discrete Math. 247 (2002), 79–92, https:
+     //doi.org/10.1016/S0012-365X(01)00161-3.
+[19] D. Conlon, J. Fox, C. Lee and B. Sudakov, Ordered Ramsey numbers, J. Comb. Theory Ser. B 122 (2017),
+     353–383, https://doi.org/10.1016/j.jctb.2016.06.007.
+[20] D. Conlon, J. Fox and B. Sudakov, Recent developments in graph Ramsey theory, in: A. Czumaj, A. Geor-
+     gakopoulos, D. Kráľ, V. Lozin and O. Pikhurko (eds.), Surveys in Combinatorics 2015, vol. 424 of London
+     Mathematical Society Lecture Note Series, Cambridge University Press, Cambridge, UK, 2015, pp. 49–118,
+     https://doi.org/10.1017/CBO9781316106853.
+[21] C. Cox and D. Stolee, Ordered Ramsey numbers of loose paths and matchings, Discrete Math. 339 (2016),
+     499–505, https://doi.org/10.1016/j.disc.2015.09.026.
+[22] I. Damnjanović, U. Milivojević, I. Ðorđević and D. Stevanović, RLGT: A reinforcement learning framework
+     for extremal graph theory, 2026, arXiv:2602.17276 [cs.LG].
+[23] I. Damnjanović, U. Milivojević, I. Ðorđević and D. Stevanović, RLGT: A reinforcement learning framework
+     for extremal graph theory (GitHub documentation), https://ivan-damnjanovic.github.io/rlgt/.
+[24] I. Damnjanović, U. Milivojević, I. Ðorđević and D. Stevanović, RLGT: A reinforcement learning framework
+     for extremal graph theory (GitHub repository), https://github.com/Ivan-Damnjanovic/rlgt.
+[25] P. Erdős and Gy. Szekeres, A combinatorial problem in geometry, Compos. Math. 2 (1935), 463–470,
+     http://eudml.org/doc/88611.
+[26] P. Frankl, J. Pach, C. Reiher and V. Rödl, Borsuk and Ramsey type questions in Euclidean space, in:
+     S. Butler, J. Cooper and G. Hurlbert (eds.), Connections in Discrete Mathematics: A Celebration of the
+     Work of Ron Graham, Cambridge University Press, Cambridge, UK, 2018, pp. 259–277, https://doi.
+     org/10.1017/9781316650295.
+[27] L. Gerencsér and A. Gyárfás, On Ramsey-type problems, Ann. Univ. Sci. Budap. Rolando Eötvös Sect.
+     Math. 10 (1967), 167–170.
+[28] M. Ghebleh, S. Al-Yakoob, A. Kanso and D. Stevanović, Graphs having two main eigenvalues and arbitrarily
+     many distinct vertex degrees, Appl. Math. Comput. 495 (2025), 129311, https://doi.org/10.1016/j.
+     amc.2025.129311.
+
+
+                                                      22
+[29] M. Ghebleh, S. Al-Yakoob, A. Kanso and D. Stevanović, Reinforcement learning for graph theory, II.
+     Small Ramsey numbers, Art Discrete Appl. Math. 8 (2025), #P1.07, https://doi.org/10.26493/2590-
+     9770.1788.8af.
+[30] M. Ghebleh, S. Al-Yakoob, A. Kanso and D. Stevanović, Reinforcement learning for graph theory, I:
+     Reimplementation of Wagner’s approach, Discrete Appl. Math. 380 (2026), 468–479, https://doi.org/
+     10.1016/j.dam.2025.10.047.
+[31] A. Girão, B. Janzer and O. Janzer, Ordered Ramsey numbers of powers of paths, 2024, arXiv:2401.02360
+     [math.CO].
+[32] L. Gishboliner, Z. Jin and B. Sudakov, Ramsey problems for monotone paths in graphs and hypergraphs,
+     Combinatorica 44 (2024), 509–529, https://doi.org/10.1007/s00493-024-00082-7.
+[33] R. L. Graham, B. L. Rothschild and J. H. Spencer, Ramsey Theory, 2nd edition, John Wiley & Sons, Inc.,
+     New York, NY, 1990.
+[34] K. Grinerová, Multi-colored ordered Ramsey numbers, Bachelor’s thesis, Faculty of Mathematics and
+     Physics, Charles University, Prague, Czech Republic, 2024, http://hdl.handle.net/20.500.11956/
+     193039.
+[35] Gy. Károlyi, J. Pach and G. Tóth, Ramsey-type results for geometric graphs, I, Discrete Comput. Geom.
+     18 (1997), 247–255, https://doi.org/10.1007/PL00009317.
+[36] Gy. Károlyi, J. Pach, G. Tóth and P. Valtr, Ramsey-type results for geometric graphs, II, Discrete Comput.
+     Geom. 20 (1998), 375–388, https://doi.org/10.1007/PL00009391.
+[37] G. Kucheriya, A. Lo, J. Petr, A. Sgueglia and J. Yan, Ordered Ramsey and Turán numbers of alternating
+     paths and their variants, 2026, arXiv:2603.12358 [math.CO].
+[38] M. Lapan, Deep Reinforcement Learning Hands-On, 2nd edition, Packt Publishing, Birmingham, UK, 2020.
+[39] Y. Li and Q. Lin, Elementary Methods of Graph Ramsey Theory, vol. 211 of Applied Mathematical Sciences,
+     Springer, Cham, Switzerland, 2022, https://doi.org/10.1007/978-3-031-12762-5.
+[40] B. D. McKay, Description of graph6, sparse6 and digraph6 encodings, 2022, https://users.cecs.anu.
+     edu.au/~bdm/data/formats.txt.
+[41] B. D. McKay and A. Piperno, Practical graph isomorphism, II, J. Symb. Comput. 60 (2014), 94–112,
+     https://doi.org/10.1016/j.jsc.2013.09.003.
+[42] K. G. Milans, D. Stolee and D. B. West, Ordered Ramsey theory and track representations of graphs, J.
+     Comb. 6 (2015), 445–456, https://doi.org/10.4310/JOC.2015.v6.n4.a3.
+[43] R. Morris, Some recent results in Ramsey theory, 2026, arXiv:2601.05221 [math.CO].
+[44] D. Mubayi and A. Suk, Ramsey numbers of cliques versus monotone paths, Eur. J. Comb. 118 (2024),
+     103922, https://doi.org/10.1016/j.ejc.2024.103922.
+[45] D. Neidinger and D. B. West, Ramsey numbers of interval 2-chromatic ordered graphs, Graphs Comb. 35
+     (2019), 1065–1076, https://doi.org/10.1007/s00373-019-02057-8.
+[46] J. Nešetřil and V. Rödl (eds.), Mathematics of Ramsey Theory, vol. 5 of Algorithms and Combinatorics,
+     Springer, Berlin, Heidelberg, Germany, 1990, https://doi.org/10.1007/978-3-642-72905-8.
+[47] L. Nguyen Van Thé, A survey on structural Ramsey theory and topological dynamics with the Kechris–
+     Pestov–Todorcevic correspondence in mind, Zb. Rad. (Beogr.) 17(25) (2015), 189–207.
+[48] W. Overman, J. F. Alm, K. Coffey and C. Langhoff, Some ordered Ramsey numbers of graphs on four ver-
+     tices, Australas. J. Comb. 88 (2024), 266–281, https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p266.
+     pdf.
+[49] T. D. Parsons, The Ramsey numbers r(Pm , Kn ), Discrete Math. 6 (1973), 159–162, https://doi.org/10.
+     1016/0012-365X(73)90045-9.
+[50] M. Poljak, Computing and estimating ordered Ramsey numbers, Bachelor’s thesis, Faculty of Mathematics
+     and Physics, Charles University, Prague, Czech Republic, 2020, http://hdl.handle.net/20.500.11956/
+     119412.
+
+
+                                                      23
+[51] M. Poljak, Off-diagonal ordered Ramsey numbers, Master’s thesis, Faculty of Mathematics and Physics,
+     Charles University, Prague, Czech Republic, 2023, http://hdl.handle.net/20.500.11956/182079.
+[52] W. B. Powell, Reinforcement Learning and Stochastic Optimization: A Unified Framework for Sequen-
+     tial Decisions, 1st edition, John Wiley & Sons, Inc., Hoboken, NJ, 2022, https://doi.org/10.1002/
+     9781119815068.
+
+[53] S. P. Radziszowski, Small Ramsey numbers, Electron. J. Comb. (2024), DS1.17, https://doi.org/10.
+     37236/21.
+[54] F. P. Ramsey, On a problem of formal logic, Proc. Lond. Math. Soc. (2) 30 (1930), 264–286, https:
+     //doi.org/10.1112/plms/s2-30.1.264.
+
+[55] D. Rohatgi, Off-diagonal ordered Ramsey numbers of matchings, Electron. J. Comb. 26 (2019), #P2.21,
+     https://doi.org/10.37236/8085.
+[56] R. Y. Rubinstein, Optimization of computer simulation models with rare events, Eur. J. Oper. Res. 99
+     (1997), 89–112, https://doi.org/10.1016/S0377-2217(96)00385-2.
+
+[57] R. S. Sutton and A. G. Barto, Reinforcement Learning: An Introduction, 2nd edition, Adaptive Computa-
+     tion and Machine Learning, MIT Press, Cambridge, MA, 2018.
+[58] Cs. Szepesvári, Algorithms for Reinforcement Learning, 1st edition, Synthesis Lectures on Artificial Intel-
+     ligence and Machine Learning, Springer, Cham, Switzerland, 2010, https://doi.org/10.1007/978-3-
+     031-01551-9.
+
+[59] A. Zs. Wagner, Constructions in combinatorics via neural networks, 2021, arXiv:2104.14516 [math.CO].
+
+
+
+
+                                                      24
+

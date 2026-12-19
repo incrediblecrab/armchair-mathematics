@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"None of the listed papers is the original: King, Tollu, and Toumazet posed the coefficient-3 case in Conjecture 3.3 of their 2004 paper, “Stretched Littlewood-Richardson coefficients and Kostka coefficients.”"}

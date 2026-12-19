@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target period eight at m=12. A smallest-residual argument narrows the search to at most seven moved items without deleting any unmoved item or assuming the cycle starts at truth.",
+  "hypothesis": {
+    "idea": "In any strictly profitable loop, a swap with the smallest residual set must share an item with another swap label. A label is the mover together with the unordered pair of swapped items.",
+    "why": "Suppose a smallest-residual label e is isolated. Let z be its higher endpoint in the opponent’s report. On the agreeing side of e, the residual set at the first differing pick is R = {z} plus the items below z in both reports. R is fixed across uses of e because neither endpoint participates in another label. Between a use and its undo, some other swap must change a restricted order on R; otherwise the two utility gains are exact negatives. That swap has both endpoints strictly below z in both reports. Its own residual set is therefore a proper subset of R: it excludes z, and no item outside R can be below its agreeing endpoint in both reports. This contradicts minimality. In eight moves each label occurs at least twice, so there are at most four labels, and the required overlap leaves at most seven distinct endpoints.",
+    "compute": "Enumerate the 2+6 and 4+4 eight-move label schedules up to symmetry, anchoring a minimum-residual move at a shared endpoint. At m=12 solve for full reports, retaining all spectator items in every RR allocation. First require closure and strict gains; then impose weak superiority over every alternative adjacent cut using one utility-gap vector per agent. For surviving loops, solve truthful entry and loop constraints jointly rather than fixing the first feasible utilities. Accept only a rational instance with a replay listing every mover’s full menu scores from truth through the repeated labeled profile."
+  }
+}

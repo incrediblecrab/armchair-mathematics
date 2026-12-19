@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The conjecture is true. Assuming at most p+1 directions, the interpolation proof forces U=qX. This makes det(X^[p],X,U) vanish identically, although it equals the nonzero polynomial M_jG. Thus every nonplanar p-point set determines at least p+2 directions, ruling out a counterexample for every prime.","hypothesis":null}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search the curvature of an entire classical equality face rather than perturbing one six-row matrix. Fixing only the slopes of the pinned settings gives an LP that optimizes the Bell matrix and allows arbitrarily many unpinned settings on both sides. It also exposes a cubic test when the quadratic term ties.",
+  "hypothesis": {
+    "idea": "A two-sided perturbation of a rank-one equality configuration beats the normalized witness diag(1,t)/√(1+t²), either at quadratic order or through a nonzero cubic term at exact quadratic equality.",
+    "why": "Gauge the pinned settings to +e₁ and write M=[[R,B],[C,0]], with ΣRᵢⱼ=1, every column of B summing to zero, and every row of C summing to zero. Tilt pinned Alice and Bob vectors at slopes aᵢ and bⱼ using (1−z²,2z)/(1+z²), with z=taᵢ/2 or tbⱼ/2. The free settings optimize independently because their mutual block is zero. For the unnormalized diag(1,t) witness, a free column h contributes t² f(h,a)/2+O(t⁴), where f(h,a)=√[(h·a²)²+4(h·a)²] and a² denotes componentwise squares. The pinned block supplies the cubic coefficient aᵀRb.",
+    "compute": "Use 40 runs, starting with 3–6 pinned settings per side. Enumerate rays h,k of the sign-hyperplane arrangements restricted to the zero-sum subspaces. For each rational slope pair a,b, maximize K=Σλₕf(h,a)+Σμₖf(k,b)−ΣRᵢⱼ(aᵢ²+bⱼ²) over R and nonnegative ray weights, subject to ΣRᵢⱼ=1 and |sᵀRd|+Σλₕ|s·h|+Σμₖ|d·k|≤1 for all pinned signs s,d. These constraints give β_C=1 exactly; ray splitting preserves them and cannot decrease K by the triangle inequality. The projected score minus √(1+t²) is (K−1)t²/2+(aᵀRb)t³+O(t⁴). Prioritize K>1 and exact ties K=1 with aᵀRb≠0; for near ties, test finite t rather than trusting the expansion. For any apparent excess, reconstruct B from columns λₕh and C from rows μₖkᵀ, choose rational t, align each free vector with its exact projected field, and compute both β_C and ‖H‖F² exactly."
+  }
+}

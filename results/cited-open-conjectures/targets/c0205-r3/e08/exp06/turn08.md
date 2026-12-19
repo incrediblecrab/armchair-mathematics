@@ -1,0 +1,12 @@
+REPORT:
+No counterexample. The rooted \((9,10)\) and \((10,11)\) splices are excluded, as is the unrooted \((8,10)\) variant with nine internal heavy arcs. These exclusions are consistent with a \((3,3)\)-vertex theorem for \(k=3\); they do not prove one or challenge the \(k=2\) theorem.
+
+**Rooted splices.** At private orders \(9,10,11\), respectively, **0 of 8,995**, **0 of 8,428**, and **0 of 5,909** sampled strongly 3-connected closures passed every internal heavy arc. The exhaustive test also gave zero. The key is that splitting the two deletions across sides does not rescue a heavy arc \(u\to v\). With the far side on \(W\), put \(P=O\cap U\). If \(u\in P\), deleting \(T\cup P\) in the closure leaves \(U\setminus P\) with no exit. Since \(|T|+|P|\le2\), strong 3-connectivity forces \(U=P\), but then \(d^+(u)\le (|P|-1)+|T|+2\le3\), contradicting heaviness. Thus moving \(P\) into the separator preserves the witness and puts the root on \(W\). Reversal handles the other orientation.
+
+Consequently, counting distinct available heavy-arc endpoints using Lemma 2.1 leaves no order-9 profile. At orders 10 and 11 the only private low-out/low-in class sizes are \((5,5)\) and \((5,6)\), up to reversal, with exactly two arcs from the low-out to the low-in class forming a matching. All **5** and **8** remaining port cases, respectively, were UNSAT; each refutation was checked by unit propagation.
+
+**Unrooted splice.** The exact maximum number of simultaneously critical internal heavy arcs is **zero**, not nine. A full 18-vertex cut test allowed both port bijections and both deleted vertices to vary, without contracting either side. Requiring even one internal heavy arc to be the sole crossing was UNSAT in all five endpoint symmetry classes on each side. Thus every strongly 3-connected assembly in this variant has exactly **54 of 63** arcs critical: 48 light arcs and six crossings.
+
+One explicit nonminimal assembly has outgoing row masks, with bit \(v\) denoting head \(v\),
+`[22,37,73,7,680,2256,4234,120,10752,21504,35072,1792,3328,98817,204802,201728,184320,24836]`.
+It passed all 172 vertex-deletion checks and has nine vertices of each degree pair \((3,4)\) and \((4,3)\). Its failure is visible directly: after removing \(4\to3\), the paths \(4\to5\to6\to3\), \(4\to7\to3\), and \(4\to9\to14\to1\to2\to3\) have disjoint interiors. No two vertex deletions can block all three bypasses.

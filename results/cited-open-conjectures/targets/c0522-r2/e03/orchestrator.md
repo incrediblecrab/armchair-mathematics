@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The complement-distance constraint rules out the entire residual-size-six regime and gives a new exhaustive split at (ν,k)=(16,4), rather than another family search.",
+  "hypothesis": {
+    "idea": "Search for a counterexample at (16,4) through its complement H. Necessarily Δ(H)≤5, and either H has diameter two or H has diameter three with a distance-three pair xy completing a K₃,₅ when xy is added.",
+    "why": "For an indispensable edge xy, take a Tutte barrier after deleting xy from its matchable residual. If a third component exists besides the two split by xy, any vertex there is a common H-neighbor of x and y. Otherwise the barrier is empty, and the two odd sides have every cross edge except xy in H. Both sides have size at least three because the residual had minimum degree at least two. Thus H has diameter at most three. At residual size six, Δ(H)≤3: diameter two gives ν≤10, while a distance-three pair forces K₃,₃ minus xy. Its four nonendpoint vertices are saturated. Each endpoint has at most one outside neighbor, and every other outside vertex must neighbor both outside neighbors to stay within distance three of all four saturated vertices. Again ν≤10, contradicting ν≥12. At residual size eight the only distance-three split is 3+5.",
+    "compute": "Run two symmetry-broken SAT searches at (16,4): root the K₃,₅ minus xy in the diameter-three branch; in the diameter-two branch require every nonedge of H to have a common neighbor and every vertex to have degree at least three (16≤1+5d(v)). Require a residual Tutte witness for every edge of G, allowing irregular graphs and unmatchable halves. Check each candidate by exact perfect-matching DP on all 12,870 eight-sets. Accept only with complementary positivity throughout and an explicit forced-edge residual with matching counts for every edge; report branch exhaustion only on UNSAT."
+  }
+}

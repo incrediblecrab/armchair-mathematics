@@ -1,0 +1,8 @@
+REPORT:
+Every nontrivial filling tested admits the prescribed boundary colors \(0,1,2\) with all three corners seeing at least three colors inside the disk. **No mask failed, and no counterexample to Conjecture 1.4 was found.**
+
+The exhaustive search covered **8,045** triangular cores without separating triangles of orders 4–15, with **185,064** inequivalent outer-face markings. All **5,298,803,915,400** marked-core/insertion-mask pairs passed. The bare triangle contributes one additional nontrivial case: inserting its center gives the witness `0123`. A single base coloring worked for every mask and outer-face choice on 7,464 cores, including 5,848 of the 6,244 order-15 cores.
+
+The certificate used open neighborhoods. For each witness, every selected face was rainbow, so giving its inserted vertex the missing fourth color satisfied that vertex and all three corners. The same witness certified every submask still touching each deficient base vertex. For each such vertex, the search separately checked the branch omitting all its incident faces; together these branches cover every remaining submask. This certified the full count in 198,924 mask checks, without requiring properness.
+
+The hypothesis therefore **holds for arbitrary finite recursive fillings from these cores**, not just one insertion layer. At each selected face, permute the child filling’s colors to match the parent’s rainbow triple. The child satisfies all three shared corners, and untouched parent vertices keep their neighborhoods. Thus every previously certified root mask still has \(D^*=0\) when its selected faces receive such fillings. This rules out that route to a counterexample, not counterexamples outside the family.

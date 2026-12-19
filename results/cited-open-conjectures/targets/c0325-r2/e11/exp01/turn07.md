@@ -1,0 +1,10 @@
+REPORT:
+
+No counterexample. For all **14,190** normalized height-two red inputs, allowing **arbitrary real blue lines**, every nice completion with \(6\le b\le15\) in which every blue was unsafe had **all blues parallel**. Consequently, zero reds were unsafe. This rules out the hypothesis for the specified red box, not for arbitrary rational red arrangements.
+
+The inputs reduced to 3,530 affine-equivalence classes. Seven had fewer than six finite red-red crossings, so they could not supply distinct witnesses for six unsafe blues. The remaining search had two exhaustive cases:
+
+- **Some blue contains two or more red-red crossings.** Pairs of crossings determined 59,951 candidate anchor lines. Exact compatibility and cover tests found **49,438 completions**, counted once per blue set per red representative. All were parallel families; **49,428** had a primitive blue coefficient outside height two.
+- **Every blue contains exactly one red-red crossing.** The unique blue through the origin determined the pencil parameter. Across 3,523 pencils, the only generic completion was the parallel family through all crossings. Exact projective quadratic tests examined **1,058,088** exceptional parameter keys with a viable pair incidence, including **752,619** irreducible real-quadratic conjugate pairs. None added a nonparallel completion. No all-unsafe family remained to split by oriented-matroid changes.
+
+As a check beyond the original box, take singleton \(z=0\) and affine reds \(x=0,\ y=0,\ x+y=1,\ x-2y=2,\ 2x-2y=-1,\ 2x+y=2\). Take the 12 distinct blue lines \(23x+19y=(23x+19y)(P)\) through their finite crossings \(P\), and homogenize. The maximum primitive blue coefficient is **233**. All 72 transversals were independent, and every rank-two flat had a singleton part. Of 91 antipodal base pairs, **26** matched \(F_1F_6F_{12}\), and all 26 gave lattices; one such base contains \((12,-12,1)\). The search therefore supports the proposed conclusion on this family and leaves the general question unresolved.

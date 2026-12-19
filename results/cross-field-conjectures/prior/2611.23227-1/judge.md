@@ -1,0 +1,33 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"10.48550/arxiv.2611.23227","kind":"same or special case","why":"This is the source paper: its abstract characterizes existence of a finite-bond Gaussian TNS, while the quoted passage leaves open whether the prescribed TNS structure suffices."},
+    {"id":"10.48550/arxiv.2611.17936","kind":"related","why":"Its Gaussian PEPS construction includes p+ip superconductors, but the bond dimension depends on the allowed error and the result does not claim exact representation."},
+    {"id":"10.48550/arxiv.1507.08837","kind":"related","why":"It constructs Gaussian fermionic PEPS with p-wave superconducting pairing, showing representable examples rather than deciding whether exceptional pairing functions exist."},
+    {"id":"10.48550/arxiv.2306.10457","kind":"related","why":"It discusses a topological obstruction for chiral Gaussian PEPS, but does not identify a fine-tuned BCS state that the prescribed structure cannot represent."},
+    {"id":"10.48550/arxiv.2204.02478","kind":"related","why":"Its lower bound concerns the bond dimension needed to approximate a one-dimensional hopping ground state by Gaussian matrix product states, not exact representation of the two-dimensional BCS states."},
+    {"id":"10.48550/arxiv.2008.11176","kind":"related","why":"It reports improving energy accuracy as Gaussian PEPS bond dimension increases, which does not establish exact representation at finite bond dimension."},
+    {"id":"10.48550/arxiv.2208.04623","kind":"related","why":"It constructs particle-number-conserving Gaussian PEPS and reports accurate approximations to Dirac Fermi seas, not an exact result for fine-tuned BCS pairing functions."},
+    {"id":"arXiv:2208.04623","kind":"related","why":"This is the arXiv record for the same number-conserving Gaussian PEPS construction and Dirac Fermi sea approximations."},
+    {"id":"10.48550/arxiv.1404.5268","kind":"related","why":"Its bond-dimension-three fermionic PEPS are exact for a family of doped resonating-valence-bond superconductors, not a characterization of which BCS amplitudes the prescribed TNS can realize."},
+    {"id":"10.48550/arxiv.1912.08219","kind":"related","why":"It constructs fermionic tensor networks for particular topological insulators by charge pumping, without testing the BCS exception."},
+    {"id":"10.48550/arxiv.1004.2563","kind":"related","why":"It maps states obtained from projective or fermionic PEPS constructions into Grassmann tensor product states, rather than proving that arbitrary BCS amplitudes arise from the prescribed network."},
+    {"id":"arXiv:1004.2563","kind":"related","why":"This is the arXiv record for the same Grassmann representation of states already obtained from projective or fermionic PEPS constructions."},
+    {"id":"10.48550/arxiv.1101.5610","kind":"related","why":"Its local Grassmann tensor network encodes averages of local operators in projective states, which is not an exact tensor-network representation of the BCS wavefunction itself."},
+    {"id":"arXiv:1101.5610","kind":"related","why":"This is the arXiv record for the same construction for local observable averages rather than BCS wavefunctions."},
+    {"id":"10.48550/arxiv.2302.03879","kind":"related","why":"It constructs a fermionic tensor representation for a quantum spin Hall fixed-point wavefunction and variational states for that phase, not a criterion for BCS representability."},
+    {"id":"arXiv:2302.03879","kind":"related","why":"This is the arXiv record for the same quantum spin Hall tensor-wavefunction construction."},
+    {"id":"10.48550/arxiv.2304.06744","kind":"related","why":"It extends Gaussian fermionic PEPS constructions to three spatial dimensions under rotation constraints, rather than resolving the two-dimensional BCS exception."},
+    {"id":"10.48550/arxiv.2609.25458","kind":"related","why":"It studies expressivity after applying Gaussian unitaries to matrix product states, which is a different tensor-network structure."},
+    {"id":"10.48550/arxiv.2605.12907","kind":"related","why":"It reviews Grassmann tensor-network methods for fermionic systems but states no criterion for exact BCS wavefunction representation."},
+    {"id":"arXiv:2605.12907","kind":"related","why":"This is the arXiv record for the same methodological review of Grassmann tensor networks."},
+    {"id":"10.48550/arxiv.2404.13123","kind":"related","why":"It constructs gauged Gaussian PEPS as a variational ansatz for lattice gauge theories rather than characterizing exact representations of BCS states."},
+    {"id":"10.5281/zenodo.19351766","kind":"related","why":"The deposit provides data and plots about gauge fixing and translation invariance in gauged Gaussian fermionic PEPS, with no stated BCS representability result."},
+    {"id":"10.5281/zenodo.19351765","kind":"related","why":"This record likewise describes algorithmic data for gauged Gaussian fermionic PEPS, not evidence for or against a fine-tuned exception."},
+    {"id":"arXiv:1908.07545","kind":"related","why":"It proves exact isometric TNS representations for two-dimensional string-net liquids, a different state family and network constraint."},
+    {"id":"10.48550/arxiv.2412.00923","kind":"related","why":"It proves exact tree tensor-network representations for one-dimensional Bethe wavefunctions, not the prescribed representation for two-dimensional BCS wavefunctions."},
+    {"id":"arXiv:2412.00923","kind":"related","why":"This is the arXiv record for the same exact tree-network construction for Bethe wavefunctions."},
+    {"id":"arXiv:2510.11431","kind":"related","why":"Its universal exact representation of fermionic wavefunctions uses symmetric functions on an enlarged space, not the prescribed TNS."}
+  ],
+  "note":"No supplied hit proves that even one admissible fine-tuned pair u(k), v(k) lacks an exact representation in the prescribed structure, or that every such pair has one."
+}

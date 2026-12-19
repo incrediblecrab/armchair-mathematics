@@ -1,0 +1,6 @@
+REPORT:
+No counterexample found. **Zero flip sets were tested on seed `12030002`.** The seed ID came without a generator, labeled facial walks, or ordered hole rims, and no seed data were present in the workspace. The unflipped `BC` control therefore could not be independently reproduced, and the flip hypothesis remains unresolved.
+
+Exact enumeration of the guarded length-two filling accepted **60 of 256 labeled rim words**: 12 of type `A`, 24 of type `B`, and 24 of type `C`. For each fixed `B` or `C` rim word, exactly 144 interior assignments satisfy every vertex without help from exterior neighbors. Thus a fixed exterior `BC` witness has at least **20,736** valid lifts across the two holes. Of the logged `{9,11}` support `BC BD DC DD`, only `BC` survives both fillings. This identifies the target but does not show that a flip destroys it.
+
+For a single flip, 28 of 256 labeled corner words preserve an already-valid map for **every** assignment of outside neighbor-color masks; this rises to 52 when both ends of the added diagonal already have degree at least three. These are local counts, not counts of legal flips on the seed. The computation gives no new evidence against Conjecture 1.4.

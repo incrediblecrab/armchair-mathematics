@@ -1,0 +1,10 @@
+REPORT:
+**The eight-packet family is ruled out for every admissible \(n=4m\).** The \(2n\) packet points already contain an \(n\)-point zero sum, regardless of the extra point. This eliminates the proposed counterexample, not the conjecture.
+
+At \(n=20\), exact subset counting found **228,627,720** zero-sum 20-subsets before adding the extra point. One certificate uses \(P=\{0,4,8,12,16\}\) and \(Q=P+1\): take horizontal coordinates \(Q\cup\{0,8,16\}\) at height 0, \(Q\) at height 1, and \(P\cup\{1,5\}\) at height 5. These are 20 distinct points with integer coordinate sums \((160,40)\). Exhaustive computation through \(n=100\) verified a base-only witness for **all 651 admissible packet choices**, covering all 13,860 extensions.
+
+The computation extends to a proof. For \(m\ge6\), form \(r_a=\lfloor(m-1+a)/2\rfloor\) disjoint four-point blocks at each corner \((a,b)\). Split each block \(2:2\) between its two packets, except at \((1,1)\), where two splits become \(1:3\) and \(3:1\). Each packet supplies \(2r_a\le m\) points. Both coordinate sums of every block are divisible by 4.
+
+Label each of the \(2m-2\) blocks by its height sum divided by 4, modulo \(m\). At \((1,1)\) all three splits occur. Their labels are distinct: they are different integer weighted averages of two distinct odd divisors of \(4m\), both in \([1,m]\). By the paper’s Lemma 2.5 with \(k=m-1\), a sequence of \(2m-2\) labels in \(C_m\) with no \(m\)-term zero sum would use at most two labels. Thus some \(m\) blocks give \(n\) points with height sum zero modulo \(n\).
+
+At least one selected packet is partial. Otherwise four packets are full; since \(2r_0<m\), these must be all four at \(a=1\), whose height sum is \(2m\bmod 4m\), not zero. The horizontal sum is already divisible by 4, and varying the selection in the partial packet realizes every correction in \(4C_n\) by Lemma 2.3 applied to its indices \(C_m\). This gives the required zero sum. The explicit witness covers \(m=5\); for \(m<5\) there are not two divisors congruent to 1 modulo 4.

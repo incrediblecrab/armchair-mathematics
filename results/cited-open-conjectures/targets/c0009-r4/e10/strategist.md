@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (8,4,24), look for four interleaved global blue path levels rather than four consecutive red cliques.",
+    "why": "A blue increasing path on four vertices is unavoidable: three longest-path levels would partition 24 vertices into three red cliques of size at most seven. If the maximum blue path order is exactly four, every blue four-cycle must close a path visiting levels 1,2,3,4 in order. Interleaving the levels changes red nesting without losing this characterization.",
+    "compute": "Start with the level word 1⁶2⁶3⁶4⁶. At each of its three boundaries, exchange the last k letters on the left with the first k on the right, independently taking k=1 or 2. Test all eight words. In forward vertex order, force nonincreasing level pairs red; leave adjacent-level rises free and require each vertex above level 1 to have a blue predecessor one level lower. Make rises of two levels blue. Make each 1-to-4 edge blue exactly when its endpoints have no blue 1-2-3-4 path. These choices maximize blue edges safely. Search the at most 108 adjacent-level bits for avoidance of both red orientations.",
+    "progress_signal": "For a model, emit the ordered edge bits and count (I,R,C) directly on sorted subsets of the 24 vertices. Only (0,0,0) refutes the prediction; eight UNSAT results exclude these eight words, not all height-four colorings."
+  },
+  {
+    "idea": "At (6,6,27), test colorings periodic along the linear order with period two or three, but with no wraparound symmetry.",
+    "why": "If color depends only on edge length, any five strictly decreasing red lengths realize a red alternating six-path: start with the largest span and nest each shorter span against the current endpoint. Letting color also depend on the left endpoint residue can interrupt that nesting. Unlike a circular distance coloring, this keeps the linear cut.",
+    "compute": "For p=2,3 give edge i<j the bit x[j−i,i mod p], using respectively 51 and 75 bits. Generate the two red-path clauses and the blue-perimeter clause for every sorted six-subset whose minimum is less than p. This is exact for the family: subtracting p from every vertex preserves all edge bits whenever the minimum is at least p. Solve one instance per period.",
+    "progress_signal": "A satisfying bit table is an explicit object. Expand it on vertices 0 through 26 and report (I,R,C) over all 296,010 six-subsets, including translates. UNSAT for both periods is evidence only against these two families."
+  },
+  {
+    "idea": "At (10,5,40), interleave the unrelated 19-vertex (9,3) witness A and 20-vertex (7,4) witness B, leaving all cross edges and one new vertex free.",
+    "why": "Both cores have red-path margin, and neither contains a blue five-cycle: their increasing blue paths visit at most three and four consecutive red cliques, respectively. Their internal blue edge counts are 73 and 113. Any completion needs at least 496 blue edges, and deleting the new vertex loses at most 27, so at least 283 of the 380 A–B edges must be blue. This gives a cheap exact rejection test before searching completions.",
+    "compute": "Make 20 layouts: put the next A vertex immediately before each B vertex except B_h, for h=0,…,19, preserving both core orders. On the 380 cross edges build a conflict graph: two edges conflict if they are the only cross edges of a sorted five-perimeter whose three internal edges are blue. A matching of 98 conflicts leaves at most 282 cross edges blue and rejects the layout. For survivors, try the new vertex first at the middle gap, then at either end. Solve with all five-perimeter constraints, including those with four cross edges, and separate red paths in both orientations by interval DP.",
+    "progress_signal": "Report matching sizes by h to distinguish certified layout exclusions from timeouts. For any full model, retain the final linear order and emit its edge bits and exact (I,R,C) at 40; a feasible 39-vertex interleaving alone is not a counterexample."
+  }
+]

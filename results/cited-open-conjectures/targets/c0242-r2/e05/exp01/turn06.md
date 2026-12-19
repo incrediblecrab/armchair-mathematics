@@ -1,0 +1,7 @@
+REPORT: No counterexample. The consecutive-window search excludes deficit four for every \(n\le244\). Of the 121 odd window orders \(N\le241\), the prime bound settled all three target sizes for 67; I fully enumerated the ternary kernels for the other 54. The next row, \(N=243\), was not fully enumerated.
+
+Of the 54 complete kernels, 47 contained only zero, five had size three, and two had size five. I tested all 284 ordered-pair/initial-bit choices. **None of the 104 choices with two nonzero relations gave a Boolean prefix.** Exactly 12 nonconstant prefixes survived, all with one zero relation and deficit two at \(N+1\). Six stayed Boolean at \(N+2\), reaching deficit three: one profile and its complement at each of \(n=35,63,143\). None stayed Boolean at \(N+3\).
+
+An exact near miss is the indicator of \(\{14,15,20,21\}\) on \(0,\ldots,35\). Its highest nonzero forward difference at zero is \(\Delta_{\mathrm{fwd}}^{32}F(0)=2{,}481{,}240\); orders 33 through 35 vanish. The unique continuation has \(q_F(36)=31{,}635{,}810\), so neither it nor its complement extends to deficit four.
+
+Gluing two nonzero relations looks unpromising on the completed rows: it failed at Boolean compatibility, before extrapolation was needed. This supports the conjecture within the tested range, which lies inside the paper’s reported \(n\le8192\) verification; it does not settle the conjecture globally.

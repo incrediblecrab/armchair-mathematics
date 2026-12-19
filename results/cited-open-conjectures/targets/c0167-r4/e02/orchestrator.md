@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A local spectral bound could settle the conjecture, not just exclude another family. Put t=λ₂, g=λ₁−t, and let s⁻ be the sum of squares of negative adjacency eigenvalues. For t≥0, the log's filter shows that s⁻≥2t+1 suffices: g²+2t+1−2λ₁=(g−1)². The positive and negative supports of a λ₂-eigenvector each contain a connected induced piece of spectral radius at least t. Extend these to a connected bipartition. The two induced s⁻ values sum to at most s⁻(G), by block pinching. Thus one part contributing its radius plus one, and the other its radius, is enough.",
+  "hypothesis": {
+    "idea": "Every connected nonclique H other than P₃ and K₄ minus an edge satisfies s⁻(H)≥ρ(H)+1. Test this exact exception list.",
+    "why": "Writing k=χ(H), the Ando–Lin bound gives s⁻≥max{2m/k,ρ²/(k−1)}, hence always s⁻≥ρ for k≥2. The extra one already follows if ρ≥k or 2m≥k(k+1). For k≥4, a K_k-free k-critical subgraph has at least k+2 vertices and minimum degree k−1; at order k+2, Brooks' theorem excludes regularity and parity supplies the two extra degree units. Thus the hard case is a K_k with fewer than k additional edges.",
+    "compute": "Fix that clique. If its exterior contains two edges, it contains an induced P₃, K₃, or 2K₂, each contributing s⁻=2 by pinching. Otherwise the exterior has at most one edge. For a vertex with r clique neighbors, the least eigenvalue −y of the clique plus that vertex satisfies y(y−1)=r−r²/(k−1+y); test y≥√3, which gives s⁻≥k+1, for k≥6 and 2≤r<k. This leaves fringe vertices with at most one clique neighbor: bound their effect on ρ by the Perron equations and check small k exactly. If the lemma holds, only an exceptional part paired with a clique or another exception remains beyond the log's two-clique proof. Then t≤(1+√17)/2, so the connected-graph bound R≥√(n−1) restricts any failure to n≤13; enumerate cross-edge patterns up to symmetry and certify any violation exactly."
+  }
+}

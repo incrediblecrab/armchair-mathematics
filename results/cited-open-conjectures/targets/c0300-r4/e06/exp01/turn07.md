@@ -1,0 +1,8 @@
+REPORT:
+**No order-25 counterexample was found.** All **72,938,777** candidate classes in the reduced kernel-expansion census passed. For the chosen degree-two vertex \(x\) in each candidate, the exact maximum of \(\Pr(u,v\in I)\) on \(G-x\), with every core marginal exactly \(3/8\), was \(1/4\) in **22,447,015** cases and \(3/8\) in **50,491,762** cases. None merely met the \(1/8\) threshold.
+
+The computation certified each pass with a rational distribution. The upper bounds were also exact: the joint probability cannot exceed either terminal’s marginal \(3/8\); when the core contains a path \(u-a-b-v\), joint inclusion misses both \(a\) and \(b\), whose disjoint inclusion events have total probability \(6/8\). Thus the smaller optimum is at most \(1/4\). Even in that worst case, the probability available to \(x\) is \(1/4+1/4=1/2\), exceeding its demand by \(1/8\).
+
+**Rebuildable worst case.** Decode graph6 `XFaBA?GB?E?G?G?K?@_?G??_?B??@_??_??H??B???E???FH???` with zero-based vertices. Delete \(x=24\), whose neighbors are \(2,5\). Sample uniformly from the eight hexadecimal masks `2c3c36 2c3c36 8f0f07 70f0f8 83c3c1 83c3c1 500008 500008`, where bit \(i\) denotes vertex \(i\). Each mask is independent, each core vertex occurs three times, and exactly two masks contain both terminals. The path \(2-3-0-5\) proves optimality. Adding vertex 24 to the fifth, sixth, and seventh masks gives every vertex of the full graph marginal exactly \(3/8\).
+
+The joint-probability criterion is valid; **it yields no obstruction at order 25**. Using the stated smallest-counterexample reductions and the reported census through 24, the first unresolved order is therefore **26**. This supports, but does not prove, the fractional conjecture \(\chi_f(G)\le 8/3\).

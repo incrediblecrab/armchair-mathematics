@@ -1,0 +1,1 @@
+{"id":"arXiv:2207.09257","confidence":"high","why":"The attribution identifies Conjecture 6.2 in Elhamdadi, Nunez, and Singh’s “Enhancements of link colorings via idempotents of quandle rings” as the original source."}

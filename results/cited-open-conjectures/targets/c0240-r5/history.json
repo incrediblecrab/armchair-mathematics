@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Start with an exact small-case search, a construction search seeded by a non-star equality case, and a literature check. The quoted sentence reports a conjecture; the mathematical claim to test is the proposed maximum density.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The fourteen positive relaxations at m=4 are the clearest unresolved lead. None of the tested satellite rules won, but those rules do not exhaust the pairwise-compatible additions. An exact pivot search can distinguish a genuine gain from one that depends on incompatible omissions.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The original positive-gain masks remain the strongest lead. The fourteen proved CRT targets represent at most ten affine classes: multiplication by 15 modulo 28 fixes the mod-7 coordinate and negates the mod-4 coordinate. Matching the two lists by count would therefore be misleading.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Search for a necessary obstruction before spending more runs on clique optimization. Even the proposed five-row target has a toggle bound once a full-row pair is pinned: label rows 1, 3, 4 at position j by v_j, v_{j+2}, v_{j+2}, respectively. The four partial positions then read four consecutive labels. This makes the unpinned cases, not the partial-profile relaxation itself, the remaining issue there.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Search for a counterexample whose pairwise intersections can all be witnessed by at most seven translates. This goes beyond majority and satellite rules: it tests every intersecting signature family on those translates. The witness filter also gives a rigorous reduction in which masks need testing.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "A member containing exactly two distinct translates rules out a strict counterexample, even if arbitrarily many witnesses are needed for the other pairs. This raises the minimum witness count to three and strengthens the unrestricted cutoff from L\u22641/2 to L\u22642/3.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 7,
+  "action": "synth",
+  "reason": "The existing binary certificates at lengths 13, 14 and 15 imply bounds at 26, 28 and 30 by a two-point fibre construction. Combined with the logged odd cases, this moves the first possible counterexample to n=31 without a separate search at each even modulus.",
+  "confirmed": false,
+  "sandbox_runs": 66
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Audit n=31, the first unresolved modulus. The prime two-star bound gives a new constraint on every surviving triple pin: each of its three shifts must occur as the sole pin witness of some family member. This can cut the candidate pool without guessing that member\u2019s entire signature.",
+  "confirmed": false,
+  "sandbox_runs": 67
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Audit 33, the smallest unresolved modulus. At 31, binary bases closed every case left by the mean bound. The order-three symmetry at 33 makes that hypothesis cheaper to test without assuming the family itself is symmetric.",
+  "confirmed": false,
+  "sandbox_runs": 70
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Test 35, the smallest unresolved modulus. A strict counterexample must have H>2/3, so some distinct translate differs from B by at most five additions: otherwise H\u226434/64<2/3. This gives an exhaustive search without enumerating every subset.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test 37, the smallest unresolved modulus. The mean bound makes the search exhaustive: if every nonzero shift adds at least six points, then H\u226436/64<2/3. If the minimum is exactly five, at least four opposite shift pairs must attain it; three pairs give at most 42/64.",
+  "confirmed": false,
+  "sandbox_runs": 74
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test 39, the first unresolved modulus. A counting argument eliminates the largest branch of the proposed search: if \u00b113 are the only close shifts, distance five cannot survive the mean bound, and distance four forces a single overlap profile.",
+  "confirmed": false,
+  "sandbox_runs": 76
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Audit 41 and 43 together. At both primes, a strict counterexample must have smaller-side size at most seven or a shift adding at most four points. This removes the expensive five-run search. No counterexample is currently known from the search.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ },
+ {
+  "epoch": 14,
+  "action": "stop-claim-verified",
+  "reason": "No certified counterexample emerged. The reported censuses and folding bound give maximum density exactly 2^(\u2212|B|) whenever the odd part of n is at most 43. At n=45, the first unresolved modulus, no explicit family has both a strict density gain and the required pairwise intersections. The evidence favors the conjecture but does not prove it for all n.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ }
+]

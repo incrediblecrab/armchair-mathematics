@@ -1,0 +1,9 @@
+REPORT:
+
+The nine-terminal hypothesis is ruled out. On **all 50 nine-vertex planar triangulations**, every paired-path profile of odd girth at least 9 admits an unscaled \((7:3)\)-coloring. The exact maximum separator score is therefore \(\Delta=0\) on each core. This supports Conjecture 1 at \(k=3\) but does not settle it in general.
+
+**Capped prism.** After completing the six prism terminals and sorting the three rung labels, there were 2,729,884 triangle-eligible labelings. For 2,728,976, one coloring of the six terminals extended to every locally eligible choice of cap spokes. Of the remaining 908, splitting on the spoke choices at one cap certified 718; splitting at two certified the last 190. None remained unresolved.
+
+**Other 49 triangulations.** Exactly 24 had treewidth 3 and 25 had treewidth 4. Each can be completed to a 4-tree with five \(K_5\) bags. Adding a missing pair preserves odd girth by choosing an even length \(L\in[2,8]\) with \(9-d_{\rm odd}\le L\le d_{\rm even}\), then adding paths of lengths \(L\) and \(9-L\); the old parity distances sum to at least 9. A centroid bag has branches of at most two bags. The exact coloring-orbit computation retained 436 minimal one-bag boundary messages and 2,720 two-bag messages. Of 777 eligible centroid label classes, 430 had a coloring compatible with every branch message. For each of the other 347, no choice of branches totaling at most four bags eliminated all centroid colorings.
+
+**Why this certifies the bound.** For endpoint triples \(A,B\), the two paths extend exactly when \(p-1\le 3-|A\cap B|\le p\). Thus the terminal colorings counted above extend on every private path. Summing the seven color-mask inequalities gives \(\Delta\le0\), and the zero separator attains equality. The nonplanar all-\(p=3\) \(K_8\) control, by contrast, gave odd girth 9, \(\Delta=4\), and exact weights \(W=80,\ A=34\), with \(3W-7A=2>0\). No planar counterexample was found.

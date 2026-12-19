@@ -1,0 +1,6 @@
+REPORT:
+**No natural \(A_n\) action on \(k\)-subsets gives a counterexample.** For \(n\ge5\) and \(1\le k\le n/2\), Fulman–Guralnick’s Theorem 3.4 gives \(\delta\ge1/3\), a margin of \(58/975\) above \(89/325\). Complementation gives the same proportion for \(n-k\). The two proper subset sizes for \(A_3\) both give regular actions with \(\delta=2/3\). For \(k=0,n\), the induced permutation group is trivial, hence not simple.
+
+I computed all 622 cases with \(n=3\) or \(5\le n\le50\) and \(1\le k\le\lfloor n/2\rfloor\). For each even cycle type with multiplicities \(m_i\), I counted its \(n!/\prod_i i^{m_i}m_i!\) permutations as derangements exactly when no union of cycles had size \(k\). Singletons attained the minimum for every tested \(n\).
+
+The **minimum observed was \(13/36\)** for \(A_6\) on singletons: the only even cycle types without a fixed point are \((4,2)\) and \((3,3)\), giving \((90+40)/360=13/36\). Excluding singletons and their complements, the minimum was \(25/63\) for \(A_7\) on pairs: only \((7)\) and \((3,3,1)\) have no union of cycles of size two, giving \((720+280)/2520=25/63\). The theorem rules out this entire family, not other alternating-group actions or Question 2.24 in general.

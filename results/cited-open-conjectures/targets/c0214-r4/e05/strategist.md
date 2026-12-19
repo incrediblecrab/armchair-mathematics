@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test two nonrectangular shapes joined by an internal column of arbitrary length L≥1. Put c=L+9. The first three rows occupy columns [c+2,c+4], [c+1,c+3], [c,c+2]; the next L rows occupy only column c. Below them put (6,4,3,1)/(3,1), translating both coordinates by L+3.",
+    "why": "The existing evidence favors positivity, but this tests a different mechanism: the long chain has a nontrivial shape at each end. Its contribution depends jointly on two filling values, not just on when one attachment cell enters.",
+    "compute": "Let A_t(a) and B_t(b) count fillings of the upper and lower pieces with their column-c contact cells fixed at a and b. Compute these by threshold-ideal DP. Then P_L(t)=Σ_{0≤a≤b<t} A_t(a)B_t(b) binom(L+b−a,b−a). The shape has L+19 cells and contains a chain of L+2 cells, so order-polynomial reciprocity makes Q_L(t)=P_L(t)/binom(t+L+1,L+2) a polynomial of degree 17. Interpolate Q_L(0) from t=1,…,18; the target coefficient is Q_L(0)/(L+2).",
+    "progress_signal": "This test can settle every L, not just a cutoff. Multiplying Q_L(0) by (L+3)⋯(L+19) gives a polynomial in L of degree at most 17: at each interpolation node t the filling sum has degree at most t−1. Recover that numerator exactly and isolate its real roots. A negative value at a positive integer certifies the corresponding shape; otherwise the entire family is excluded."
+  },
+  {
+    "idea": "Test long bands of three or four consecutive ranks. Write D(w)=(w,w−2,w−4,…) down to its last positive part, and take D(w)/D(w−q) for q=3,4 and 13≤w≤41.",
+    "why": "Increasing w repeats the interior pattern of incomparable cells without increasing the height beyond q. This separates repeated branching from the long-chain mechanism. For q=3, odd w gives two surviving diagonal cells while even w gives an ordinary-skew control with just one.",
+    "compute": "Sweep the slices j−i=0,1,… . Each slice has at most two cells because i+j lies in q consecutive ranks. Store counts by the weakly increasing tuple on the current slice; row and column comparisons with the next tuple give coordinate bounds, so two-dimensional prefix sums suffice. For n cells compute P(0),…,P(n) exactly, set c_k to the kth forward difference at 0, and test Σ_{k=1}^n (−1)^(k−1)c_k/k.",
+    "progress_signal": "Record the minimum exact linear coefficient separately for each thickness and width parity. A negative sum gives a certificate consisting of w, q and the integer vector (c₁,…,cₙ). A small positive sum is not a near-counterexample; an all-positive run excludes precisely the tested bands."
+  },
+  {
+    "idea": "Redistribute thickness inside a fixed-size shape. Start with S=(7,6,4,3,1)/(5,2). Replace coordinate i by a consecutive block I_i, with |I₃|=a, |I₅|=b and all other blocks singletons. Replace each cell (i,j) of S by the cells (r,s) in I_i×I_j with r≤s. Test a,b≥1 with a+b=8,9,10,11.",
+    "why": "At fixed u=a+b, every candidate has the same width u+5, the same binom(u+2,2)+u+6 cells, and the same full central staircase on I₃∪I₄∪I₅. What changes is where the two outer portions meet that staircase. Thus a change in sign with imbalance cannot be attributed to increasing size or to adding a thin bridge.",
+    "compute": "Expand the inner and outer diagrams separately to obtain explicit strict partitions μ and λ. On [μ,λ] start with v₀ concentrated at μ and iterate v_{k+1}(β)=Σ_{α⊊β}v_k(α). Compute each inclusive sum by sweeping legal single-cell additions in a fixed linear extension, then subtract v_k. This gives c_k=v_k(λ) and the exact linear coefficient. The largest ambient staircase has only 2^16 ideals.",
+    "progress_signal": "Compare the linear coefficients at fixed u from balanced to maximally imbalanced. Reflection across the antidiagonal exchanges a and b and reverses the order, so swapped parameters must give identical chain vectors. For any negative result, retain the expanded partitions and independently reconstruct the coefficient from linear-extension descent counts."
+  }
+]

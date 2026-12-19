@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. Rather than extending the top-deficit cutoff by one, test whether every fixed degree admits a finite exact decision for all index pairs. Start at the first open degree, t=5.",
+  "hypothesis": {
+    "idea": "For each fixed width k, the positive ratios r_k(s)=P_{s+1,k}/P_{s,k} are eventually increasing in s and ordered by k, with an effectively certifiable threshold S. Once m−1≥S, pairing the splits (k,t−k) and (t−k,k) should make each paired contribution nonnegative.",
+    "why": "Write F_k(s)=Σ_{j≤k}P_{s,j}. By RSK and unitary character orthogonality, F_k(s) is the s-th moment of |tr U(k)|², supported on [0,k²] with upper endpoint k². Put h_s=P_{s,k}=F_k(s)−F_{k−1}(s). Expanding h_s h_{s+2}−h_{s+1}² gives A_s−B_s: A_s is the sum of the two same-measure Hankel minors, and B_s is the cross integral of (xy)^s(x−y)². Both are positive moment sequences, but B_s has upper endpoint at most L=k²(k−1)², strictly below the endpoint k⁴ of A_s. Thus the exact checks A_S≥B_S and A_{S+1}≥L A_S imply log-convexity for every s≥S. The resulting ratios increase to k², so checking r_k(S)≥(k−1)² orders adjacent widths thereafter.",
+    "compute": "Find a common S by exact integer comparisons for widths through t−1. For k<l=t−k and n≥m−1≥S, ratio ordering gives P_{m−1,k}P_{n,l}≥P_{m−1,l}P_{n,k}; use this to bound the sum of the two shifted differences, treating k=l separately. For each remaining short m≥2, isolate F_{t−1}(n+1)−F_{t−1}(n) in the full D; every remaining term involves width ≤t−2 and has total absolute value bounded by an explicit C_m((t−2)²)^n. Use moment-ratio monotonicity of F_{t−1} to certify domination from one exact cutoff onward, then check the finite remainder. Complete t=5 first and reuse the certificate for successive degrees. Only an exact negative full D is a counterexample."
+  }
+}

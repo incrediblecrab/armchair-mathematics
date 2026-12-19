@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The two-axis extension has an exact pruning rule, but two rounds have already focused on the dyadic cube. Test it alongside two families with different obstructions. Each branch has known D and an exact test at k=D/n.",
+  "hypothesis": {
+    "idea": "Test (A) the cube plus (2,0,0) and (0,2,0) in C₈³⊕C₂²; (B) 23 cyclically labeled edges of a simple graph on nine vertices in C₂⁸⊕C₄; (C) four signed coordinate pairs, with two copies of each sign, plus 13 arbitrary terms in C₃⁷.",
+    "why": "A: A projected 8-sum lies in one height layer. Upstairs it is monochromatic. Downstairs the three nonnegative coordinates x, y, 2−x−y have totals divisible by 8 summing to 16, so one total is zero: only the three triangle edges need screening. B: Binary edge-incidence vectors lie in the eight-dimensional even-weight space; a subset cancels there exactly when every vertex has even degree. C: The 16 signed-axis terms can supply a prescribed target of Hamming weight w in every length from w to 16−w if w>0, and in every even length from 0 to 16 otherwise.",
+    "compute": "A: Require both new sites occupied, exclude tagged 8-sums by the edge screen, then test length 24 at population 47. B: Enumerate unlabeled nine-vertex graphs with 23 edges. Seek labels in C₄ making every Eulerian edge subset of size 4 or 12 have nonzero label sum; the reserve lemma makes the size-4 constraint necessary. C: Project the 13 extras onto the three unpaired coordinates. Discard any profile with an odd projected zero-sum of size 3 through 11: the signed axes complete it to 15 regardless of its tags. On survivors test arbitrary four-coordinate tags using the exact length spectrum. For any hit, retain the full sequence and independently compute the indexed coefficient N₂₄, N₁₂, or N₁₅ respectively."
+  }
+}

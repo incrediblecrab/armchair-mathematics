@@ -1,0 +1,219 @@
+{
+ "sid": "2611.33203#3",
+ "paper": "2611.33203v1",
+ "title": "Comments on \"Jackknife Standard Errors for Clustered Regression\"",
+ "field": "Economics (econometrics)",
+ "primary": "econ.EM",
+ "tier": 1,
+ "label": "Section 4.1, footnotes 24–25 and 28 (orthogonalization claim in the proof of Hansen's Theorem 3)",
+ "extracted_statement": "Under Hansen's Assumption 3, does residualizing the regressors of interest against the nuisance regressors leave the jackknife standard error unchanged for arbitrary cluster sizes? Let X = [A,B] be a real n × k matrix of rank k < n, with A and B having k₁,k₂ ≥ 1 columns, k = k₁+k₂. Partition the rows into G ≥ 2 nonempty clusters. Put Z = A−B(BᵀB)⁻¹BᵀA, W = [Z,B], and r = (r₁,0) ≠ 0. Subscript g selects cluster g and −g deletes it. Assume for each g that X_{−g} has rank k or that Z_gᵀB_g = 0 and Z_{−g} has rank k₁. For D = X or W and y in Rⁿ set b(D) = (DᵀD)⁻¹Dᵀy, let b_{−g}(D) be a least-squares solution after deleting g, and put s²(D) = ∑[rᵀ(b_{−g}(D)−b(D))]². Is s²(X) = s²(W) for every such X,r,y? One may use minimum-norm least-squares solutions to test the identity.",
+ "statement_quote": "As inference concerns the coefficients of X1 only, least-squares estimation and inference\nis unaffected if we replace X1 in X with the residual Ẋ1 .",
+ "page_hint": "Section 4.1, p. 12, quoting Hansen p. 30; footnotes 24–25 and 28 discuss the jackknife claim under Assumption 3.",
+ "statement_pdf_page": 12,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Here Yg as well as ug are ng ×1 and Xg is ng ×k (g = 1, . . . , G).\nSample size is n = n1 + . . . + nG and G is the number of clusters.",
+  "Furthermore, we assume\nthat the n × k design matrix X has rank equal to k.",
+  "We assume G > 1 and n > k throughout, which rules out trivial cases\nonly.",
+  "Partition X = [X(1) , X(2) ], and suppose R loads only on X(1) .",
+  "Then for each g = 1, . . . , G, either (1) X ′ X − Xg′ Xg is invertible, or (2) Ẋ(1)g\n                                                                                  ′\n                                                                                       X(2)g = 0 and",
+  "′             ′\nẊ(1) Ẋ(1) − Ẋ(1)g Ẋ(1)g is invertible. [Here Ẋ(1) is the orthogonal projection of X(1) on the ortho-\ncomplement of the column space of X(2) , Ẋ(1)g represents the submatrix of Ẋ(1) corresponding to\nthe g-th cluster, while X(2)g represents the submatrix of X(2) corresponding to the g-th cluster.15 ]",
+  "The least-squares estimator β̂ = (X ′ X)−1 X ′ Y is then unbiased",
+  "Let ν 2 = R′ V R denote the variance of θ̂ = R′ β̂, and let\nν̂ 2i = R′ V̂i R (i = 1, . . . , 5) denote the corresponding variance estimators.",
+  "G\n                                                X\n                                        V̂5 =         (β̂ −g − β̂)(β̂ −g − β̂)′\n                                                g=1",
+  "β̂ −g = (X ′ X − Xg′ Xg )− (X ′ Y − Xg′ Yg )                                (3)\n\nfor some choice of generalized inverse (g-inverse)."
+ ],
+ "definition_pdf_pages": [
+  2,
+  2,
+  2,
+  8,
+  8,
+  9,
+  3,
+  8,
+  4,
+  4
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "If false, one rational design, partition, contrast and response would suffice; a 3×2 design with cluster sizes 2 and 1 already allows a singular deletion.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "B. E. Hansen (2026), p. 30, proof of Theorem 3.",
+  "status": "proved",
+  "status_note": "The change from [A,B] to [Z,B] bijects the least-squares solution sets without changing the first coefficient block, and Lemma A.11(c) makes that block unique even after a singular deletion, so every jackknife summand agrees.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "Footnote 24 gives a 3×2 design where the two Moore–Penrose calculations differ, but explicitly notes that it violates both readings of Assumption 3.",
+  "where_to_look": "Write C=(BᵀB)⁻¹BᵀA and use Za+Bb=Aa+B(b−Ca) on each retained row set; this avoids assuming that the minimum-norm solution itself transforms equivariantly.",
+  "promise": 0
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2009.06621",
+    "kind": "same or special case",
+    "why": "Ding reports identical coefficients and equivalence for several standard errors in full and partial regressions, but the abstract does not establish that the inference used in Hansen's theorem is covered."
+   },
+   {
+    "id": "10.48550/arxiv.2307.00369",
+    "kind": "same or special case",
+    "why": "The paper states the coefficient identity for any subset of regressors and explicitly distinguishes cases of covariance equivalence from cases where inference requires a further computation."
+   },
+   {
+    "id": "10.22004/ag.econ.241330",
+    "kind": "same or special case",
+    "why": "The paper proves the regression-anatomy formulation of the Frisch–Waugh–Lovell (FWL) coefficient identity, but the excerpt makes no corresponding claim about standard errors or tests."
+   },
+   {
+    "id": "10.7275/tjvd-q081",
+    "kind": "related",
+    "why": "This instrumental-variables analogue gives identical full- and partial-regression coefficients but qualifies covariance equality by how the estimator uses the design and by a degrees-of-freedom correction."
+   },
+   {
+    "id": "10.48550/arxiv.2307.12731",
+    "kind": "related",
+    "why": "This arXiv record likewise states an instrumental-variables result with conditions on covariance equality, not the claimed invariance for least-squares inference."
+   },
+   {
+    "id": "10.7275/hwyj-a059",
+    "kind": "related",
+    "why": "The result uses oblique projections for nonlinear GMM rather than the stated orthogonalization for least squares."
+   },
+   {
+    "id": "10.48550/arxiv.2311.15829",
+    "kind": "related",
+    "why": "Despite the FWL title, the equivalence described is between row-wise and conventional computation, not between original and residualized regressors."
+   },
+   {
+    "id": "10.48550/arxiv.2407.06387",
+    "kind": "related",
+    "why": "The paper contrasts including covariates with partialing them out in rank-rank regression, but discusses coefficient interpretation rather than invariance of inference."
+   },
+   {
+    "id": "10.82308/50523",
+    "kind": "related",
+    "why": "The thesis studies OLS and GLS efficiency for subsets of regressors in partitioned models, not the effect of replacing one block by its residual."
+   },
+   {
+    "id": "10.48550/arxiv.2210.17199",
+    "kind": "related",
+    "why": "The paper characterizes what linear restrictions an F-test tests and when a restriction amounts to omitting design columns, a different operation from residualizing retained columns."
+   },
+   {
+    "id": "10.48550/arxiv.2610.41722",
+    "kind": "related",
+    "why": "Its projection result concerns what regression residuals identify about error covariance, not whether residualizing a regressor preserves its estimated coefficient covariance."
+   },
+   {
+    "id": "arXiv:2609.01804",
+    "kind": "related",
+    "why": "The paper links robust OLS variance estimation to the full regression projection but does not compare inference before and after the regressor substitution."
+   },
+   {
+    "id": "10.48550/arxiv.2611.38460",
+    "kind": "related",
+    "why": "The paper distinguishes unique OLS solutions from minimum-norm solutions under rank deficiency, but does not compare either solution before and after orthogonalization."
+   },
+   {
+    "id": "10.22004/ag.econ.356027",
+    "kind": "related",
+    "why": "The excerpt raises the issue of coefficient estimability under rank deficiency without analyzing the residualized design."
+   },
+   {
+    "id": "arXiv:2205.03288",
+    "kind": "related",
+    "why": "The paper connects partial leverage in clustered regressions with jackknife variance calculations, but reports no invariance result for those calculations."
+   },
+   {
+    "id": "10.48550/arxiv.2301.04527",
+    "kind": "related",
+    "why": "The paper develops cluster-jackknife variance estimators for OLS without stating whether they are unchanged by residualizing the target regressors."
+   },
+   {
+    "id": "arXiv:2301.04527",
+    "kind": "related",
+    "why": "This record describes the same OLS jackknife and bootstrap methods without comparing the two designs."
+   },
+   {
+    "id": "10.48550/arxiv.2406.08880",
+    "kind": "related",
+    "why": "The result establishes asymptotic validity for two-way cluster-jackknife inference, not equality of inference under a change of regressors."
+   },
+   {
+    "id": "arXiv:2406.08880",
+    "kind": "related",
+    "why": "This record likewise reports validity of two-way cluster variance estimators without an orthogonalization identity."
+   },
+   {
+    "id": "10.48550/arxiv.2406.09473",
+    "kind": "related",
+    "why": "The paper describes removing fixed effects without introducing extra bias in an instrumental-variables estimator, which is not equality of OLS estimates and inference."
+   },
+   {
+    "id": "arXiv:2406.09473",
+    "kind": "related",
+    "why": "This record likewise concerns bias after removing fixed effects in judge designs rather than invariance of least-squares inference."
+   },
+   {
+    "id": "10.5281/zenodo.21934450",
+    "kind": "related",
+    "why": "The software applies FWL to covariate-adjusted linkage disequilibrium without stating an inference equivalence."
+   },
+   {
+    "id": "10.5281/zenodo.24433341",
+    "kind": "related",
+    "why": "This software record identifies an application of FWL but gives no result about inference for a regression coefficient."
+   },
+   {
+    "id": "10.5281/zenodo.21934451",
+    "kind": "related",
+    "why": "This record describes the same FWL covariate-adjustment package, not a proof of inferential invariance."
+   },
+   {
+    "id": "10.5281/zenodo.21932569",
+    "kind": "related",
+    "why": "This record also describes an FWL application without comparing standard errors or tests."
+   },
+   {
+    "id": "10.5281/zenodo.23961926",
+    "kind": "related",
+    "why": "The reported FWL identity concerns a product of fitted Bitcoin exponents, not equality of inference before and after residualization."
+   },
+   {
+    "id": "10.5281/zenodo.20157721",
+    "kind": "related",
+    "why": "The study applies FWL length adjustment and then changes the model by adding interactions, so the change in significance is not a counterexample to the stated substitution."
+   },
+   {
+    "id": "10.5281/zenodo.24061154",
+    "kind": "related",
+    "why": "The archive reports a fixed-effects FWL analysis with state-clustered inference but no comparison of results under the two designs."
+   },
+   {
+    "id": "10.5281/zenodo.21765412",
+    "kind": "related",
+    "why": "The record compares a raw-score model with a residual-score model but does not say that both retained the same other regressors."
+   },
+   {
+    "id": "10.5281/zenodo.21759685",
+    "kind": "related",
+    "why": "The reported AIC difference between raw- and residual-score models is not identified as a comparison under the stated regressor replacement."
+   },
+   {
+    "id": "10.5281/zenodo.20007669",
+    "kind": "related",
+    "why": "This record likewise evaluates residual scoring without showing that only the target regressor changed in an otherwise identical least-squares fit."
+   }
+  ],
+  "note": "The claim keeps the other regressors in the design; the closest hits establish the FWL coefficient identity and some full-versus-partial standard-error identities, but none shows that Hansen's inference is preserved or changed by that replacement."
+ },
+ "prior_hits_file": "prior/2611.33203-3/hits.json",
+ "pdf": "papers/pdf/2611.33203.pdf"
+}

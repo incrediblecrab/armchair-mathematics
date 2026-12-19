@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test whether one coordinate can select between two different product cuts. Unlike the reversed-complement search, the two sections need not be mirror images. For fixed section templates, a bipartite min-cut finds the best repair of all cross-section conflicts exactly.",
+  "hypothesis": {
+    "idea": "At (n,p,q)=(62,12,12), then (61,12,12), distinguish coordinate n. On [n−1], let section b use a (12−b,11+b)-product template, for b=0,1. Choose the cuts independently, then retain arbitrary subfamilies of the two templates.",
+    "why": "Within each section, the distinguished bit supplies exactly the missing common one or common omission. Only cross-section pairs can fail. Common left shifts on [n−1] preserve feasibility and inclusion while sorting both templates into the order intersecting block, free coordinate if present, union block. Thus aligned templates suffice even when the original cuts cross.",
+    "compute": "For each b enumerate intersecting-block lengths 12−b+2i and union-block lengths 11+b+2j, with i+j=19 at n=62 or 18 at n=61. Require at least 12−b+i ones in the first block and 11+b+j omissions in the last. For each template pair, group masks by counts on the common refinement. Join opposite profiles a,c when I=Σ max(0,a_l+c_l−d_l)<12 or n−1−|a|−|c|+I<12, where d_l are cell sizes. Weight profiles by their binomial multiplicities. Total weight minus minimum vertex-cover weight is the exact maximum even for partial orbits: averaging a fractional cover over cell permutations preserves cost, and the bipartite quotient has an integral optimum. Extract and verify the retained profiles if the size reaches 2,470,802,868,028,532 at n=62 or 1,054,698,583,487,139 at n=61; otherwise report the exact maximum for this template class only."
+  }
+}

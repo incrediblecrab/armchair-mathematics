@@ -1,0 +1,7 @@
+REPORT:
+
+**The cube-face hypothesis is ruled out.** Every admissible marking gives a graph with a \((7:3)\)-coloring, so none can violate Conjecture 1 at \(k=3\), even with different vertex weights.
+
+Of the 4,128 labeled gap assignments passing the shared-edge compatibility test, 384 had odd girth 7 and 3,744 had odd girth 9. These counts omit block offsets, but the result covers every offset. Each block has independence number 7, and all nine independent four-sets of its rim extend to size 7. Testing all 256 cube-corner traces found a simultaneous maximum in every admissible assignment: the 3,736 nonregular assignments had between 3 and 14 such rim traces, and the eight all-regular assignments allowed all corners to be selected. Thus the exact multiplicity-weight optimum is always \(M=42\), giving \(3W-7M=288-294=-6\), not the required positive value.
+
+The coloring test was stronger: of the 108 admissible cube-symmetry classes, 97 mapped to \(C_7\); the remaining 11 did not map to \(C_7\) but did map to \(KG(7,3)\). The exact corner test required each pair of endpoint colors to admit walks of both rim-arc lengths \(r\) and \(9-r\). This suffices for every offset: fill each marked rim arc with its prescribed walk, give the off-rim branch vertex the color of the rim branch vertex with the same two neighbors, and fill their length-seven connecting path with a closed seven-step walk. The resulting disjoint triples certify \(\chi_f\le 7/3\) for the entire family, not for planar graphs in general.

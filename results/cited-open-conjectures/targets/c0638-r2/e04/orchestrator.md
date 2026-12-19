@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. The exact sweep and Lemma 3.8 establish positive minors for every n≤512. The tested family closest to equality is covered by the lemma for n≥128, and the negative surrogate minors became positive when computed from the actual LIS counts. The evidence favors the conjecture but does not prove it for all n.","hypothesis":null}

@@ -1,0 +1,1358 @@
+{
+ "sid": "2610.26467#2",
+ "queries": {
+  "object": "Finite magmas satisfying H but falsifying T",
+  "names": [
+   "finite magma countermodel",
+   "finite groupoid counterexample",
+   "finite separating algebra",
+   "finite binar"
+  ],
+  "queries": [
+   "finite magma countermodel \"(y*((z*x)*z))*(y*x)\" \"(y*z)*((x*(w*z))*x)\"",
+   "finite groupoid identity \"(y((zx)z))(yx)\"",
+   "five-operation magma identities finite counterexamples",
+   "magma equational implications requiring infinite countermodels",
+   "finite model property for groupoid identities",
+   "residual finiteness of relatively free algebras"
+  ],
+  "code_terms": [
+   "(y*((z*x)*z))*(y*x)",
+   "(y*z)*((x*(w*z))*x)",
+   "Mace4"
+  ]
+ },
+ "failed": [
+  "github-code:(y*((z*x)*z))*(y*x)",
+  "github-code:(y*z)*((x*(w*z))*x)",
+  "openalex-citers",
+  "s2-citers"
+ ],
+ "hits": {
+  "github-code:2610.26467": [],
+  "github-issues:2610.26467": [],
+  "github-issues:(y*((z*x)*z))*(y*x)": [
+   {
+    "body": "### Problem or step id\n\nErdos207.erdos_207.R1.H2\n\n### Finding\n\nA reduction step (H1, H2, ...) is false\n\n### Pull request concerned (if any)\n\nThe merged reduction `reductions/Erdos207.erdos_207.R1.lean`\n\n### Evidence\n\n`H2` states:\n\n```lean\ndef H2 : Prop :=\n  ∀ g : ℕ, 2 ≤ g → ∀ᶠ n : ℕ in Filter.atTop, n % 6 = 1 ∨ n % 6 = 3 →\n    ∀ H : Finset (Finset (Fin n)), H.IsBlockDesign 2 3 → ∀ E ⊆ H,\n      2 ≤ E.card → E.card ≤ g → E.card + 3 ≤ (E.biUnion id).card\n```\n\nThis claims that **every** Steiner triple system on `n` points (for all large admissible `n`) has the property that any `j ≤ g` triples span at least `j + 3` points. The original problem only asks that **some** such system exists, which is the Kwan–Sah–Sawhney–Simkin theorem.\n\nCounterexample for `g = 4`: a Pasch configuration is 4 triples on 6 points, for example `{a,b,c}, {a,d,e}, {b,d,f}, {c,e,f}`. Then `E.card + 3 = 7 > 6 = (E.biUnion id).card`. Steiner triple systems containing a Pasch configuration exist for infinitely many `n` in both residue classes. For example, the projective systems PG(k−1, 2) on `n = 2^k − 1` points: every plane is a Fano plane, and the 4 lines of a Fano plane avoiding a fixed point form a Pasch configuration. Here `2^k − 1 ≡ 1 (mod 6)` for odd `k` and `≡ 3 (mod 6)` for even `k ≥ 2`. So the `∀ᶠ n` claim fails for `g = 4`, and H2 is false. The tree through R1 cannot close.\n\nThe root `Erdos207.erdos_207` is already marked as settled elsewhere (arXiv:2201.04554). This report is about the unsound step only.\n\n### Independence\n\n- [x] This report is not about my own proof (reviews of your own work are not counted).\n",
+    "number": 163724,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "Review: Erdos207.erdos_207.R1.H2 — H2 is false (a Pasch configuration: 4 triples on 6 points)",
+    "url": "https://github.com/lefttosolve2/open-math-agents/issues/163724"
+   }
+  ],
+  "github-issues:(y*z)*((x*(w*z))*x)": [],
+  "github-code:Mace4": [],
+  "github-issues:Mace4": [],
+  "datacite:finite magma countermodel \"(y*((z*x)*z))*(y*x)\" \"(y*z)*((x*(w*z))*x)\"": [
+   {
+    "id": "10.5169/seals-1096944",
+    "title": "On the equation x/y+y/z+z/x=4m",
+    "published": "2025",
+    "publisher": "Schweizerische Mathematische Gesellschaft",
+    "abstract": ""
+   },
+   {
+    "id": "10.60692/t2cws-d7256",
+    "title": "z-Compact spaces",
+    "published": "2009",
+    "publisher": "OpenAlex",
+    "abstract": "z-compact and z-Lindelof spaces are studied.Characterizations of z-compact spaces and z-Lindelof spaces, using multifunctions, are given.Our main results are .A space X is z-compact iff for every space Y and z-closed graph multifunction on X into Y the image of every z-closed set in X, is closed in Y.A space X is z-Lindelof iff for every P-space Y and z-closed graph multifunction on X into Y the image of every z-closed set in X is closed in Y. يتم دراسة المساحات z - compact و z - Lindelof. يتم إعطاء توصيفات المساحات z - compact والمساحات z - Lindelof، باستخدام وظائف متعددة. نتائجنا الرئيسية هي. A الفضاء X هو z - compact iff لكل مساحة Y والرسم البياني المغلق z متعدد الوظائف على X إلى Y يتم إغلاق صورة كل مجموعة z - closed في X، في Y.A الفضاء X هو z - Lindelof iff لكل P - space Y والرسم البياني المغلق z متعدد الوظائف على X إلى Y يتم إغلاق صورة كل مجموعة z - closed في X في Y. z-compact and z-Lindelof spaces are studied.Characterizations of z-compact spaces and z-Lindelof spaces, using multifunctions, are given.Our main results are .A space X is z-compact iff for every space Y and z-closed graph multifunction on X into Y the image of every z-closed set in X, is closed in Y.A space X is "
+   },
+   {
+    "id": "10.5281/zenodo.17199812",
+    "title": "test test",
+    "published": "2025",
+    "publisher": "Zenodo Afshin",
+    "abstract": "NFDI4Earth commitment signatories record this is a sample note"
+   },
+   {
+    "id": "10.60692/8h8w8-sc728",
+    "title": "z-Compact spaces",
+    "published": "2009",
+    "publisher": "OpenAlex",
+    "abstract": "z-compact and z-Lindelof spaces are studied.Characterizations of z-compact spaces and z-Lindelof spaces, using multifunctions, are given.Our main results are .A space X is z-compact iff for every space Y and z-closed graph multifunction on X into Y the image of every z-closed set in X, is closed in Y.A space X is z-Lindelof iff for every P-space Y and z-closed graph multifunction on X into Y the image of every z-closed set in X is closed in Y. يتم دراسة المساحات z - compact و z - Lindelof. يتم إعطاء توصيفات المساحات z - compact والمساحات z - Lindelof، باستخدام وظائف متعددة. نتائجنا الرئيسية هي. A الفضاء X هو z - compact iff لكل مساحة Y والرسم البياني المغلق z متعدد الوظائف على X إلى Y يتم إغلاق صورة كل مجموعة z - closed في X، في Y.A الفضاء X هو z - Lindelof iff لكل P - space Y والرسم البياني المغلق z متعدد الوظائف على X إلى Y يتم إغلاق صورة كل مجموعة z - closed في X في Y. z-compact and z-Lindelof spaces are studied.Characterizations of z-compact spaces and z-Lindelof spaces, using multifunctions, are given.Our main results are .A space X is z-compact iff for every space Y and z-closed graph multifunction on X into Y the image of every z-closed set in X, is closed in Y.A space X is "
+   },
+   {
+    "id": "10.5169/seals-1049642",
+    "title": "The equation x/y + y/z + z/x = 4 revisited",
+    "published": "2023",
+    "publisher": "Schweizerische Mathematische Gesellschaft",
+    "abstract": ""
+   },
+   {
+    "id": "10.5281/zenodo.17199811",
+    "title": "test test",
+    "published": "2025",
+    "publisher": "Zenodo Afshin",
+    "abstract": "NFDI4Earth commitment signatories record this is a sample note"
+   },
+   {
+    "id": "10.48550/arxiv.2306.16574",
+    "title": "On Lengths of $\\mathbb{F}_2[x,y,z]/(x^{d_1}, y^{d_2},z^{d_3}, x+y+z)$",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we provide a formula for the vector space dimension of the ring $\\mathbb{F}_2[x,y,z]/(x^{d_1}, y^{d_2},z^{d_3}, x+y+z)$ over $\\mathbb{F}_2$ when $d_1,d_2,d_3$ all lie between successive powers of $2$. For general $d_1,d_2,d_3$, we provide a simple algorithm to calculate the vector space dimension of $\\mathbb{F}_2[x,y,z]/(x^{d_1}, y^{d_2},z^{d_3}, x+y+z)$ by combining our formula with certain results of Chungsim Han (1992). We edited the paper to reflect the fact that Theorem 1.2 of this paper follows from Theorem 3.8 in Han's paper: \"The Hilbert-Kunz function of a diagonal hypersurface.\" We are grateful to Cheng Meng for bringing this to our attention"
+   },
+   {
+    "id": "10.11588/diglit.42077.14",
+    "title": "Offener Brief an einen jungen Baubeflissenen",
+    "published": "1909",
+    "publisher": "NN",
+    "abstract": ""
+   },
+   {
+    "id": "10.5169/seals-406717",
+    "title": "Die Klerikalen und die Schule",
+    "published": "1916",
+    "publisher": "Deutsch-schweizerischer Freidenkerbund",
+    "abstract": ""
+   },
+   {
+    "id": "10.5169/seals-687363",
+    "title": "Christmas service and party of Swiss Catholics",
+    "published": "1947",
+    "publisher": "Federation of Swiss Societies in the United Kingdom",
+    "abstract": ""
+   },
+   {
+    "id": "10.5281/zenodo.24622883",
+    "title": "Infinitely many solutions of x^y y^z = z^x with x != z: a counterexample to a conjecture of Z.-W. Sun (MathOverflow 387042)",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Counterexample to Conjecture 1 of MathOverflow 387042 (Z.-W. Sun, 2021), which lists seven solutions of x^y y^z = z^x (x, y, z >= 2, x != z) as the only ones. We give four solutions outside that list, (1875,1125,375), (3375,1875,1125), (25600,16000,6400) and (31104,20736,5184), found by a search over smooth numbers, and the infinite family z = u^(u-2)(u-2), x = uz, y = (u-2)z for every integer u >= 3. Machine-checked in Lean 4 / Mathlib (Lean v4.33.1, Mathlib 0df444a): the four identities, the family with x, y, z >= 2 and x != z, the infinitude of the solution set, the negation of the conjecture, and the identity behind a second family (u = m^2+3, m a positive even integer, z = u^(m^2/2) m, x = uz, y = m^2 z). The reduction to z^(u-v-1) = v u^v (u = x/z, v = y/z) is a paper argument. No claim of completeness is made. Preliminary version; written by Claude Code agents directed by the author."
+   },
+   {
+    "id": "10.48611/isbn.978-2-8124-4212-4.p.0507",
+    "title": "[Lettres] W – X – Y – Z",
+    "published": "2011",
+    "publisher": "Classiques Garnier",
+    "abstract": ""
+   },
+   {
+    "id": "10.48611/isbn.978-2-406-18006-7.p.0817",
+    "title": "[Lettres] W – X – Y – Z",
+    "published": "2025",
+    "publisher": "Classiques Garnier",
+    "abstract": ""
+   },
+   {
+    "id": "10.5281/zenodo.24623301",
+    "title": "Infinitely many solutions of x^y y^z = z^x with x != z: a counterexample to a conjecture of Z.-W. Sun (MathOverflow 387042)",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Counterexample to Conjecture 1 of MathOverflow 387042 (Z.-W. Sun, 2021), which lists seven solutions of x^y y^z = z^x (x, y, z >= 2, x != z) as the only ones. We give four solutions outside that list, (1875,1125,375), (3375,1875,1125), (25600,16000,6400) and (31104,20736,5184), found by a search over smooth numbers, and the infinite family z = u^(u-2)(u-2), x = uz, y = (u-2)z for every integer u >= 3. Machine-checked in Lean 4 / Mathlib (Lean v4.33.1, Mathlib 0df444a): the four identities, the family with x, y, z >= 2 and x != z, the infinitude of the solution set, the negation of the conjecture, and the identity behind a second family (u = m^2+3, m a positive even integer, z = u^(m^2/2) m, x = uz, y = m^2 z). The reduction to z^(u-v-1) = v u^v (u = x/z, v = y/z) is a paper argument. No claim of completeness is made. Preliminary version; written by Claude Code agents directed by the author."
+   },
+   {
+    "id": "10.5281/zenodo.24622884",
+    "title": "Infinitely many solutions of x^y y^z = z^x with x != z: a counterexample to a conjecture of Z.-W. Sun (MathOverflow 387042)",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Counterexample to Conjecture 1 of MathOverflow 387042 (Z.-W. Sun, 2021), which lists seven solutions of x^y y^z = z^x (x, y, z >= 2, x != z) as the only ones. We give four new solutions, (1875,1125,375), (3375,1875,1125), (25600,16000,6400) and (31104,20736,5184), found by a search over smooth numbers, and the infinite family z = u^(u-2)(u-2), x = uz, y = (u-2)z for every integer u >= 3. The four solutions, the family and the negation of the conjecture are machine-checked in Lean 4 / Mathlib (Lean v4.33.1). A reduction to z^(u-v-1) = v u^v (u = x/z, v = y/z) and a second family (u = m^2+3, m even) are paper observations. No claim of completeness is made. Preliminary version; written by Claude Code agents directed by the author."
+   },
+   {
+    "id": "10.48550/arxiv.hep-ph/9809322",
+    "title": "Is the lepton flavour changing observable in $Z \\to μ^\\pm + τ^\\mp$ decay?",
+    "published": "1998",
+    "publisher": "arXiv",
+    "abstract": "Neutrino oscillations as suggested by the recent Super-Kamiokande result imply that lepton numbers could be violated, and Z$\\to μ^{\\mp} +τ^{\\pm}$ is a typical manifestation. We point out that for this mode, the GIM cancelation is much milder with only a logarithmic behavior $\\log (m_3 /m_2)$ where $m_j$ is the neutrino mass. The ratio $Γ$(Z $\\to μ^{\\mp} + τ^{\\pm})/Γ($Z $ \\to μ^{-} + μ^{+})$ could be about $10^{-5}-10^{-6}$, in sharp contrast with the vanishingly small rate $τ^{\\pm}\\to μ^{\\pm} + γ$ strongly suppressed by a quadratic power $(m_3^2-m_2^2)/ M_{\\rm W}^2$. Being complementary to neutrino oscillation experiments, measurements of Z$\\to μ^{\\mp} +τ^{\\pm}$ -- which are at hand with the present colliders -- would give one more constraint to the lepton mixing angle $\\sin 2θ_{jk}$ and the neutrino mass ratio $m_j/m_k$. 5 LaTeX pages (text) + 1 postscript page for the figures"
+   },
+   {
+    "id": "10.48550/arxiv.2102.01789",
+    "title": "A new type of functional equations on semigroups with involutions",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "Let $S$ be a commutative semigroup, $K$ a quadratically closed commutative field of characteristic different from $2$, $G$ a $2$-cancellative abelian group and $H$ an abelian group uniquely divisible by $2$. The aim of this paper is to determine the general solution $f:S^2\\to K$ of the d'Alembert type equation: $$ f(x+y,z+w)+f(x+σ(y),z+τ(w)) =2f(x,z)f(y,w),\\quad\\quad (x,y,z,w\\in S) $$ the general solution $f:S^2\\to G$ of the Jensen type equation: $$ f(x+y,z+w)+f(x+σ(y),z+τ(w)) =2f(x,z),\\quad\\quad (x,y,z,w\\in S) $$ the general solution $f:S^2\\to H$ of the quadratic type equation quation: $$ f(x+y,z+w)+f(x+σ(y),z+τ(w)) =2f(x,z)+2f(y,w),\\quad\\quad (x,y,z,w\\in S) $$ where $σ,τ: S\\to S$ are two involutions."
+   },
+   {
+    "id": "10.48550/arxiv.2406.15389",
+    "title": "The stability of a biadditive functional equation via a new direct method",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "Addressing stability in functional equations is a critical task with broad implications across mathematics and its applications. In this paper, we present a novel direct method for proving the stability of the following equation, \\begin{eqnarray*} f(x,y)=αf(f_1(x,y))+βf(f_2(x,y)) \\end{eqnarray*} subjecting to certain constraints on the constants $α$ and $β$, as well as the functions $f_1(x,y)$ and $f_2(x,y)$. We introduce the direct method to prove the stability of the following functional equation and inequality, \\begin{eqnarray*} \\|f(x+y,z-w)+f(x-y,z+w)-2f(x,z)+2f(y,w)\\| \\leq \\|x\\|^p\\|y\\|^p\\|z\\|^p\\|w\\|^p; \\end{eqnarray*} \\begin{eqnarray*} \\begin{split} \\;&amp;\\|f\\left(x+y,z-w\\right)+af\\left(\\frac{x-y}{a},z+w\\right)-2f(x,z)+2f(y,w) \\|\\\\ \\;&amp;\\leq \\left\\| ρ\\left(f(x+y,z-w)+f(x-y,z+w)-2f(x,z)+2f(y,w)\\right)\\right\\|. \\end{split} \\end{eqnarray*} This technique efficiently confirms stability, outperforming traditional proof methods in simplicity and efficacy. The application of our direct approach to various equations solidifies its validity, ensuring stable behavior across different mathematical contexts."
+   },
+   {
+    "id": "10.48550/arxiv.1710.08763",
+    "title": "On the 1-3-5 conjecture and related topics",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "The 1-3-5 conjecture of Z.-W. Sun states that any $n\\in\\mathbb N=\\{0,1,2,\\ldots\\}$ can be written as $x^2+y^2+z^2+w^2$ with $w,x,y,z\\in\\mathbb N$ such that $x+3y+5z$ is a square. In this paper, via the theory of ternary quadratic forms and related modular forms, we study the integer version of the 1-3-5 conjecture and related weighted sums of four squares with certain linear restrictions. Here are two typical results in this paper: (i) There is a finite set $A$ of positive integers such that any sufficiently large integer not in the set $\\{16^ka:\\ a\\in A,\\ k\\in\\mathbb N\\}$ can be written as $x^2+y^2+z^2+w^2$ with $x,y,z,w\\in\\mathbb Z$ and $x+3y+5z\\in\\{4^k:\\ k\\in\\mathbb N\\}$. (ii) Any positive integer can be written as $x^2+y^2+z^2+2w^2$ with $x,y,z,w\\in\\mathbb Z$ and $x+y+2z+2w=1$. Also, any sufficiently large integer can be written as $x^2+y^2+z^2+2w^2$ with $x,y,z,w\\in\\mathbb Z$ and $x+2y+3z=1$. 19 pages"
+   },
+   {
+    "id": "10.25950/cb6e3ef2",
+    "title": "High-symmetry surface energies in cubic lattices and broken bond model v003",
+    "published": "2018",
+    "publisher": "OpenKIM",
+    "abstract": "Calculates the surface energy of several high symmetry surfaces and produces a broken-bond model fit. In latex form, the fit equations are given by: E_{FCC} (\\vec{n}) = p_1 (4 \\left( |x+y| + |x-y| + |x+z| + |x-z| + |z+y| +|z-y|\\right)) + p_2 (8 \\left( |x| + |y| + |z|\\right)) + p_3 (2 ( |x+ 2y + z| + |x+2y-z| + |x-2y + z| + |x-2y-z| + |2x+y+z| + |2x+y-z| +|2x-y+z| +|2x-y-z| +|x+y+2z| +|x+y-2z| +|x-y+2z| +|x-y-2z| ) + c E_{BCC} (\\vec{n}) = p_1 (6 \\left( | x+y+z| + |x+y-z| + |-x+y-z| + |x-y+z| \\right)) + p_2 (8 \\left( |x| + |y| + |z|\\right)) + p_3 (4 \\left( |x+y| + |x-y| + |x+z| + |x-z| + |z+y| +|z-y|\\right)) +c. In Python, these two fits take the following form: def BrokenBondFCC(params, index): import numpy x, y, z = index x = x / numpy.sqrt(x**2.+y**2.+z**2.) y = y / numpy.sqrt(x**2.+y**2.+z**2.) z = z / numpy.sqrt(x**2.+y**2.+z**2.) return params[0]*4* (abs(x+y) + abs(x-y) + abs(x+z) + abs(x-z) + abs(z+y) + abs(z-y)) + params[1]*8*(abs(x) + abs(y) + abs(z)) + params[2]*(abs(x+2*y+z) + abs(x+2*y-z) +abs(x-2*y+z) +abs(x-2*y-z) + abs(2*x+y+z) +abs(2*x+y-z) +abs(2*x-y+z) +abs(2*x-y-z) + abs(x+y+2*z) +abs(x+y-2*z) +abs(x-y+2*z) +abs(x-y-2*z))+params[3] def BrokenBondBCC(params, x, y, z"
+   }
+  ],
+  "datacite:finite groupoid identity \"(y((zx)z))(yx)\"": [
+   {
+    "id": "10.48550/arxiv.math/0701713",
+    "title": "Linear groupoids and the associated wreath products",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "A groupoid identity is said to be linear of length $2k$ if the same $k$ variables appear on both sides of the identity exactly once. We classify and count all varieties of groupoids defined by a single linear identity. For $k=3$, there are 14 nontrivial varieties and they are in the most general position with respect to inclusion. Hentzel et. al. showed that the linear identity $(xy)z = y(zx)$ implies commutativity and associativity in all products of at least 5 factors. We complete their project by showing that no other linear identity of any length behaves this way, and by showing how the identity $(xy)z = y(zx)$ affects products of fewer than 5 factors; we include distinguishing examples produced by the finite model builder Mace4. The corresponding combinatorial results for labelled binary trees are given. We associate a certain wreath product with any linear identity. Questions about linear groupoids can therefore be transferred to groups and attacked by group-theoretical computational tools, e.g., GAP. Systematic notation and diagrams for linear identities are devised. A short equational basis for Boolean algebras involving the identity $(xy)z = y(zx)$ is presented, together w"
+   },
+   {
+    "id": "10.48550/arxiv.1509.01707",
+    "title": "The finite basis problem for the monoid of 2 by 2 upper triangular tropical matrices",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "For each positive $n$, let $u_n = v_n$ denote the identity obtained from the Adjan identity $(xy) (yx) (xy) (xy) (yx) = (xy) (yx) (yx) (xy) (yx)$ by substituting $(xy) \\rightarrow (x_1 x_2 \\dots x_n)$ and $(yx) \\rightarrow (x_n \\dots x_2 x_1)$. We show that every monoid which satisfies $u_n = v_n$ for each positive $n$ and generates the variety containing the bicyclic monoid is nonfinitely based. This implies that the monoid of 2 by 2 upper triangular tropical matrices over the tropical semiring is nonfinitely based. published in Bull. Aust. Math. Soc"
+   },
+   {
+    "id": "10.48550/arxiv.1604.02865",
+    "title": "Spectrum and genus of commuting graphs of some classes of finite rings",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "The commuting graph of a non-commutative ring $R$ with center $Z(R)$ is a simple undirected graph whose vertex set is $R\\setminus Z(R)$ and two vertices $x, y$ are adjacent if and only if $xy = yx$. In this paper, we compute the spectrum and genus of commuting graphs of some classes of finite rings."
+   },
+   {
+    "id": "10.48550/arxiv.0708.2358",
+    "title": "Buchsteiner loops",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "Buchsteiner loops are those which satisfy the identity $x\\backslash (xy \\cdot z) = (y \\cdot zx)/ x$. We show that a Buchsteiner loop modulo its nucleus is an abelian group of exponent four, and construct an example where the factor achieves this exponent. 33 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2012.01374",
+    "title": "$g$-noncommuting graph of a finite group relative to its subgroups",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "Let $H$ be a subgroup of a finite non-abelian group $G$ and $g \\in G$. Let $Z(H, G) = \\{x \\in H : xy = yx, \\forall y \\in G\\}$. We introduce the graph $Δ_{H, G}^g$ whose vertex set is $G \\setminus Z(H, G)$ and two distinct vertices $x$ and $y$ are adjacent if $x \\in H$ or $y \\in H$ and $[x,y] \\neq g, g^{-1}$, where $[x,y] = x^{-1}y^{-1}xy$. In this paper, we determine whether $Δ_{H, G}^g$ is a tree among other results. We also discuss about its diameter and connectivity with special attention to the dihedral groups. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1509.00796",
+    "title": "About spectrum of $T_2$-quasigroups",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We give information about some properties and spectrum of quasigroups with the following identity $x(y \\cdot yx) = y$. 7 pages"
+   },
+   {
+    "id": "10.5281/zenodo.23658591",
+    "title": "No Evidence for G2 Subalgebra Dimension Ratio in 7-Dimensional Simple Malcev Algebras — E8 Intelligence Research",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "FINDING: The search returned no result on a \"7-dimensional simple Malcev algebra G2 Lie subalgebra dimension ratio.\" The retrieved material is generic Lie-algebra pedagogy (sl(2) subalgebras, sl_2(C)-modules, SU(2)) plus one structural paper on the Lie algebra associated to a Malcev algebra. No 7-dimensional simple Malcev algebra, no G2 subalgebra, and no dimension ratio appears in the evidence. MATH: - Malcev algebra defining identity (from the arXiv paper): (xy)(xz) = ((xy)z)x + ((yz)x)x + ((zx)x)y — a Malcev algebra is a non-associative algebra satisfying this, generalizing Lie algebras (which additionally satisfy anticommutativity + Jacobi). - Standard fact (not in the retrieved text, but the only rigorous anchor for the query): the only simple finite-dimensional Malcev algebra that is not a Lie algebra is the 7-dimensional one, which is the traceless part of the Cayley (octonion) algebra, sl(2,𝕆) ≅ 𝕆₀, with multiplication [x,y] = xy − yx. - G2 = Aut(𝕆) = Der(𝕆), dim G2 = 14. Its Author: Andrew Stewart Caldin, Independent Researcher, UK. Part of the E8 Intelligence Research series. Platform: e8intelligence.com ASC Watermark: ASC-1301025 | Published via Hermes E8 Intelligence Pl"
+   },
+   {
+    "id": "10.48550/arxiv.1809.07095",
+    "title": "Some properties of Neumann quasigroups",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "Any Neumann quasigroup $(Q, \\cdot)$ (quasigroup with Neumann identity $ x \\cdot(yz \\cdot yx) = z$ is called Neumann quasigroup) can be presented in the form $x\\cdot y = x-y$, where $(Q, +)$ is an abelian group. Automorphism group of Neumann quasigroup coincides with the group $Aut(Q, +)$. Any Schweizer quasigroup (quasigroup with Schweizer identity $xy \\cdot xz = zy$ is called Schweizer quasigroup) is a Neumann quasigroup and vice versa. Any Neumann quasigroup is a GA-quasigroup. 7 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2012.14513",
+    "title": "From $A$ to $B$ to $Z$",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "The variety generated by the Brandt semigroup ${\\bf B}_2$ can be defined within the variety generated by the semigroup ${\\bf A}_2$ by the single identity $x^2y^2\\approx y^2x^2$. Edmond Lee asked whether or not the same is true for the monoids ${\\bf B}_2^1$ and ${\\bf A}_2^1$. We employ an encoding of the homomorphism theory of hypergraphs to show that there is in fact a continuum of distinct subvarieties of ${\\bf A}_2^1$ that satisfy $x^2y^2\\approx y^2x^2$ and contain ${\\bf B}_2^1$. A further consequence is that the variety of ${\\bf B}_2^1$ cannot be defined within the variety of ${\\bf A}_2^1$ by any finite system of identities. Continuing downward, we then turn to subvarieties of ${\\bf B}_2^1$. We resolve part of a further question of Lee by showing that there is a continuum of distinct subvarieties all satisfying the stronger identity $x^2y\\approx yx^2$ and containing the monoid $M({\\bf z}_\\infty)$, where ${\\bf z}_\\infty$ denotes the infinite limit of the Zimin words ${\\bf z}_0=x_0$, ${\\bf z}_{n+1}={\\bf z}_n x_{n+1}{\\bf z}_n$."
+   },
+   {
+    "id": "10.48550/arxiv.gr-qc/0311053",
+    "title": "Noncommutative Unification of General Relativity and Quantum Mechanics. A Finite Model",
+    "published": "2003",
+    "publisher": "arXiv",
+    "abstract": "We construct a model unifying general relativity and quantum mechanics in a broader structure of noncommutative geometry. The geometry in question is that of a transformation groupoid given by the action of a finite group G on a space E. We define the algebra of smooth complex valued functions on the groupoid, with convolution as multiplication, in terms of which the groupoid geometry is developed. Owing to the fact that the group G is finite the model can be computed in full details. We show that by suitable averaging of noncommutative geometric quantities one recovers the standard space-time geometry. The quantum sector of the model is explored in terms of the regular representation of the groupoid algebra, and its correspondence with the standard quantum mechanics is established. 20 LaTex pages, General Relativity and Gravitation, in press"
+   },
+   {
+    "id": "10.6084/m9.figshare.34045710",
+    "title": "材料构成模型",
+    "published": "2026",
+    "publisher": "figshare",
+    "abstract": "混凝土的拉伸损伤演变;混凝土的压缩损伤演变；钢材的双线性应力-应变关系"
+   },
+   {
+    "id": "10.48550/arxiv.1501.04331",
+    "title": "Commutative, idempotent groupoids and the constraint satisfaction problem",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "A restatement of the Algebraic Dichotomy Conjecture, due to Maroti and McKenzie, postulates that if a finite algebra A possesses a weak near-unanimity term, then the corresponding constraint satisfaction problem is tractable. A binary operation is weak near-unanimity if and only if it is both commutative and idempotent. Thus if the dichotomy conjecture is true, any finite commutative, idempotent groupoid (CI groupoid) will be tractable. It is known that every semilattice (i.e., an associative CI groupoid) is tractable. A groupoid identity is of Bol-Moufang type if the same three variables appear on either side, one of the variables is repeated, the remaining two variables appear once, and the variables appear in the same order on either side (for example, $x(x(yz))\\approx(x(xy))z$). These identities can be thought of as generalizations of associativity. We show that there are exactly 8 varieties of CI groupoids defined by a single additional identity of Bol-Moufang type, derive some of their important structural properties, and use that structure theory to show that 7 of the varieties are tractable. We also characterize the finite members of the variety of CI groupoids satisfying t"
+   },
+   {
+    "id": "10.48550/arxiv.math/0507477",
+    "title": "The quantum algebra $U_q(sl_2)$ and its equitable presentation",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "We show that the quantum algebra $U_q(sl_2)$ has a presentation with generators $x,x^{-1},y,z$ and relations $x x^{-1}=1$, $x^{-1} x=1$, $\\frac{qxy-q^{-1}yx}{q-q^{-1}}=1$, $\\frac{qyz-q^{-1}zy}{q-q^{-1}}=1$, $\\frac{qzx-q^{-1}xz}{q-q^{-1}}=1$. We call this the equitable presentation. We investigate the action of $x,x^{-1},y,z$ on finite-dimensional $U_q(sl_2)$-modules. Accepted for publication in J. Algebra"
+   },
+   {
+    "id": "10.48550/arxiv.1506.04378",
+    "title": "Rainbow connectivity of the non-commuting graph of a finite group",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "Let $G$ be a finite non-abelian group. The non-commuting graph $Γ_G$ of $G$ has the vertex set $G\\setminus Z(G)$ and two distinct vertices $x$ and $y$ are adjacent if $xy\\ne yx$, where $Z(G)$ is the center of $G$. We prove that the rainbow $2$-connectivity of $Γ_G$ is $2$. In particular, the rainbow connection number of $Γ_G$ is $2$. Moreover, for any positive integer $k$, we prove that there exist infinitely many non-abelian groups $G$ such that the rainbow $k$-connectivity of $Γ_G$ is $2$. 8 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2601.03312",
+    "title": "Enumerating AG-monoids algebraically",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "An AG-monoid is an AG-groupoid (a groupoid satisfying the identity called left invertive law $(xy)z=(zy)x$) and having a left identiy. In this paper we enumerate AG-monoids algebraically and then implement them in GAP to compute them computationally."
+   },
+   {
+    "id": "10.17863/cam.82903",
+    "title": "The Uniformisation of the Equation zw=wz",
+    "published": "2022",
+    "publisher": "Springer Nature",
+    "abstract": "The positive solutions of the equation xy=yx$$x^y = y^x$$ have been discussed for over two centuries. Goldbach found a parametric form for the solutions, and later a connection was made with the classical Lambert function, which was also studied by Euler. Despite the attention given to the real equation xy=yx$$x^y=y^x$$, the complex equation zw=wz$$z^w = w^z$$ has virtually been ignored in the literature. In this expository paper, we suggest that the problem should not be simply to parametrise the solutions of the equation, but to uniformize it. Explicitly, we construct a pair z(t) and w(t) of functions of a complex variable t that are holomorphic functions of t lying in some region D of the complex plane that satisfy the equation z(t)w(t)=w(t)z(t)$$z(t)^{w(t)} = w(t)^{z(t)}$$ for t in D. Moreover, when t is positive these solutions agree with those of xy=yx$$x^y=y^x$$."
+   },
+   {
+    "id": "10.48550/arxiv.1101.4305",
+    "title": "On the eigenvector algebra of the product of elements with commutator one in the first Weyl algebra",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "Let $A_1=K &lt; X, Y | [Y,X]=1&gt;$ be the (first) Weyl algebra over a field $K$ of characteristic zero. It is known that the set of eigenvalues of the inner derivation $\\ad (YX)$ of $A_1$ is $\\Z$. Let $ A_1\\ra A_1$, $X\\mapsto x$, $Y\\mapsto y$, be a $K$-algebra homomorphism, i.e. $[y,x]=1$. It is proved that the set of eigenvalues of the inner derivation $\\ad (yx)$ of the Weyl algebra $A_1$ is $\\Z$ and the eigenvector algebra of $\\ad (yx)$ is $K&lt; x,y&gt; $ (this would be an easy corollary of the Problem/Conjecture of Dixmier of 1968 [still open]: {\\em is an algebra endomorphism of $A_1$ an automorphism?}). 16 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2606.28582",
+    "title": "Magnetic symmetry implications of the zero- and applied-field Hall effect of UNi$_4$B",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "The zero-field and applied-field Hall effects in noncollinear antiferromagnets provide evidence for topological states of matter and are tied to materials' magnetic symmetry. For UNi$_4$B, the antiferromagnetic state with $T_\\mathrm{N}=20$ K at zero and low magnetic field is debated due to recent magnetoelectric measurements and theory work calling into question the proposed toroidal arrangement of magnetic dipole moments. For a magnetic field applied within the plane of uranium magnetic moments, the field-dependent Hall resistivity of UNi$_4$B shows a curved response for $ρ_{yz}$ ($H{\\parallel}x$, $I{\\parallel}z$) and $ρ_{zx}$ ($H{\\parallel}y$, $I{\\parallel}x$) up to $\\sim$8 T at 2 K, while an out-of-plane field results in linear behavior of $ρ_{yx}$ ($H{\\parallel}z$, $I{\\parallel}x$) up to 16 T. Analysis using conventional empirical relationships for the Hall effect indicate that an intrinsic effect from momentum-space Berry curvature contributes significantly to the curved transverse resistivity. Moreover, a finite zero-field Hall effect emerges at the onset of magnetic order for $ρ_{yz}$ and $ρ_{zx}$, further supporting an intrinsic origin of the Hall response. Symmetry argumen"
+   },
+   {
+    "id": "10.48550/arxiv.1402.5296",
+    "title": "Left Transitive AG-groupoids",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "An AG-groupoid is an algebraic structure that satisfies the left invertive law: (ab)c =(cb)a. We prove that the class of left transitive AG-groupoids (AG-groupoids satisfying the identity, ab.ac = bc) coincides with the class of T2-AG-groupoids. We also develop a simple procedure to test whether an arbitrary groupoid is left transitive AG-groupoid or not. Further we prove that, (i). Every left transitive AG-groupoid is transitively commutative AG-groupoid (ii) For left transitive AG-groupoid the properties of flexibility, right alternativity, AG*, right nuclear square, middle nuclear square and commutative semigroup are equivalent. This paper has been withdrawn by the author(s) due to crucial errors in the table on page 2"
+   },
+   {
+    "id": "10.5281/zenodo.21583419",
+    "title": "Some Generalization of Certain Commutativity Theorems on Semi-Prime Rings",
+    "published": "2021",
+    "publisher": "Zenodo",
+    "abstract": "In this paper we have proved that, let n>1 be a fixed positive integer and R be a semi-prime ring which satisfies any one of the following polynomial identities [A] (i) [[(?xy)?^n-x^n y^(n ),x],z]=0 or (ii) [[(?xy)?^n-y^n x^(n ),x],z]=0 [B] (i) [[(?xy)?^n-x^n y^(n ),y],z]=0 or (ii) [[(?xy)?^n-y^n x^(n ),y],z]=0 for allx,y,z?R, then R is commutative."
+   }
+  ],
+  "datacite:five-operation magma identities finite counterexamples": [
+   {
+    "id": "10.5281/zenodo.24429757",
+    "title": "A REVERSED ZAGREB-INDEX INEQUALITY: EXACT DEFECT IDENTITIES AND INFINITE COUNTEREXAMPLES",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "An upper bound on the second Zagreb index recently stated in MATCH has thewrong inequality direction. We give the exact nonnegative defect, identify the smallest connectedcounterexample, and construct infinite counterexample families, including unicyclic graphs ofmaximum degree three. A complementary sharp upper bound and two corrections to equalitystatements in the same article are proved. All claims admit direct finite-arithmetic verification."
+   },
+   {
+    "id": "10.5281/zenodo.24360387",
+    "title": "Seeded infinite models of the Austin identities E5093 and E5107",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Version 2. Kisielewicz showed that every finite magma satisfying x = y◇(y◇(y◇(x◇(z◇y)))) (E5093) has at most one element and asked whether the identity has a nontrivial model. A countably infinite model was first announced by vkg on the Lean Zulip in August 2026. We give an independent construction on the natural numbers by completing finite partial tables, and the same argument applies to the companion identity x = y◇(y◇(y◇(z◇(x◇y)))) (E5107). The construction accepts a prescribed finite seed: every admissible finite table extends to a model on the natural numbers that keeps its entries. A single seed with twelve entries thereby refutes five implications from the public SAIR research collections: E5093 ⇒ E10218, E5107 ⇒ E5012, E40951 ⇒ E40070, E40951 ⇒ E4916 and E5107 ⇒ E22818. The premises have only trivial finite models, so finite search cannot refute these implications. All proofs have been checked in Lean 4. Changes from version 1: version 1 described the E5093 question as open; it was first answered by vkg (Lean Zulip, #Equational, topic \"A countably infinite model of Equation 5093\", 5 August 2026). Version 2 credits that result, adds the companion identity E5107, the seeded "
+   },
+   {
+    "id": "10.5281/zenodo.24340685",
+    "title": "Seeded infinite models of the Austin identities E5093 and E5107",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Version 2. Kisielewicz showed that every finite magma satisfying x = y◇(y◇(y◇(x◇(z◇y)))) (E5093) has at most one element and asked whether the identity has a nontrivial model. A countably infinite model was first announced by vkg on the Lean Zulip in August 2026. We give an independent construction on the natural numbers by completing finite partial tables, and the same argument applies to the companion identity x = y◇(y◇(y◇(z◇(x◇y)))) (E5107). The construction accepts a prescribed finite seed: every admissible finite table extends to a model on the natural numbers that keeps its entries. A single seed with twelve entries thereby refutes five implications from the public SAIR research collections: E5093 ⇒ E10218, E5107 ⇒ E5012, E40951 ⇒ E40070, E40951 ⇒ E4916 and E5107 ⇒ E22818. The premises have only trivial finite models, so finite search cannot refute these implications. All proofs have been checked in Lean 4. Changes from version 1: version 1 described the E5093 question as open; it was first answered by vkg (Lean Zulip, #Equational, topic \"A countably infinite model of Equation 5093\", 5 August 2026). Version 2 credits that result, adds the companion identity E5107, the seeded "
+   },
+   {
+    "id": "10.5281/zenodo.24429758",
+    "title": "A REVERSED ZAGREB-INDEX INEQUALITY: EXACT DEFECT IDENTITIES AND INFINITE COUNTEREXAMPLES",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "An upper bound on the second Zagreb index recently stated in MATCH has thewrong inequality direction. We give the exact nonnegative defect, identify the smallest connectedcounterexample, and construct infinite counterexample families, including unicyclic graphs ofmaximum degree three. A complementary sharp upper bound and two corrections to equalitystatements in the same article are proved. All claims admit direct finite-arithmetic verification."
+   },
+   {
+    "id": "10.5281/zenodo.24807283",
+    "title": "Counterexamples to two signed triangular partition truncations",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Both of Ballantine and Merca's conjectures about signed triangular truncations fail as printed. For \\(Q_2\\), the expression can be negative at a positive truncation, and the predicted strict positivity fails for every positive truncation index. For \\(Q_0\\), a positive truncation gives zero where the conjecture requires a positive value, and the printed zero truncation gives a negative value. Conjecture 2 for \\(Q_2\\), p. 23 and Conjecture 1 for \\(Q_0\\), p. 23. For \\(a\\in\\{0,2\\}\\), let \\(Q_a(r)\\) count partitions of the integer \\(r\\) into distinct positive parts, excluding parts congruent to \\(a\\) modulo \\(4\\). Set \\(Q_a(0)=1\\) for the empty partition and \\(Q_a(r)=0\\) for \\(r<0\\). Write \\(T_j=j(j+1)/2\\) for the \\(j\\)th triangular number, with \\(j\\ge0\\). For non-negative integers \\(n\\) and \\(k\\), the conjectures ask whether \\[ L_{a,k}(n)=(-1)^{k-1}\\left(\\sum_{j=0}^{2k-1}(-1)^{T_j}Q_a(n-T_j)-C_a(n)\\right) \\] is always non-negative and is positive exactly when \\(n\\ge T_{2k}=k(2k+1)\\). The correction \\(C_2(n)=\\chi_n\\) equals \\((-1)^{n/2}\\) if \\(n=s(s+1)\\) for an integer \\(s\\ge0\\), and is zero otherwise. The correction \\(C_0(n)=\\xi_n\\) equals \\(1\\) at \\(n=0\\), equals \\(2(-1)^s\\) at \\(n=4s"
+   },
+   {
+    "id": "10.5281/zenodo.24807282",
+    "title": "Counterexamples to two signed triangular partition truncations",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Both of Ballantine and Merca's conjectures about signed triangular truncations fail as printed. For \\(Q_2\\), the expression can be negative at a positive truncation, and the predicted strict positivity fails for every positive truncation index. For \\(Q_0\\), a positive truncation gives zero where the conjecture requires a positive value, and the printed zero truncation gives a negative value. Conjecture 2 for \\(Q_2\\), p. 23 and Conjecture 1 for \\(Q_0\\), p. 23. For \\(a\\in\\{0,2\\}\\), let \\(Q_a(r)\\) count partitions of the integer \\(r\\) into distinct positive parts, excluding parts congruent to \\(a\\) modulo \\(4\\). Set \\(Q_a(0)=1\\) for the empty partition and \\(Q_a(r)=0\\) for \\(r<0\\). Write \\(T_j=j(j+1)/2\\) for the \\(j\\)th triangular number, with \\(j\\ge0\\). For non-negative integers \\(n\\) and \\(k\\), the conjectures ask whether \\[ L_{a,k}(n)=(-1)^{k-1}\\left(\\sum_{j=0}^{2k-1}(-1)^{T_j}Q_a(n-T_j)-C_a(n)\\right) \\] is always non-negative and is positive exactly when \\(n\\ge T_{2k}=k(2k+1)\\). The correction \\(C_2(n)=\\chi_n\\) equals \\((-1)^{n/2}\\) if \\(n=s(s+1)\\) for an integer \\(s\\ge0\\), and is zero otherwise. The correction \\(C_0(n)=\\xi_n\\) equals \\(1\\) at \\(n=0\\), equals \\(2(-1)^s\\) at \\(n=4s"
+   },
+   {
+    "id": "10.48550/arxiv.math/0303165",
+    "title": "Engel-like Identities Characterizing Finite Solvable Groups",
+    "published": "2003",
+    "publisher": "arXiv",
+    "abstract": "In the paper we characterize the class of finite solvable groups by two-variable identities in a way similar to the characterization of finite nilpotent groups by Engel identities. More precisely, a sequence of words $u_1,...,u_n,... $ is called correct if $u_k\\equiv 1$ in a group $G$ implies $u_m\\equiv 1$ in a group $G$ for all $m&gt;k$. We are looking for an explicit correct sequence of words $u_1(x,y),...,u_n(x,y),...$ such that a group $G$ is solvable if and only if for some $n$ the word $u_n$ is an identity in $G$. Let $u_1=x^{-2}y\\min x$, and $u_{n+1} = [xu_nx\\min,yu_ny\\min]$. The main result states that a finite group $G$ is solvable if and only if for some $n$ the identity $u_n(x,y)\\equiv 1$ holds in $G$. In the language of profinite groups this result implies that the provariety of prosolvable groups is determined by a single explicit proidentity in two variables. The proof of the main theorem relies on reduction to J.Thompson's list of minimal non-solvable simple groups, on extensive use of arithmetic geometry (Lang - Weil bounds, Deligne's machinery, estimates of Betti numbers, etc.) and on computer algebra and geometry (SINGULAR, MAGMA) . 63 pages, LateX"
+   },
+   {
+    "id": "10.5281/zenodo.24710974",
+    "title": "Separating marginal and probabilistic tail calibration",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We prove the two nonimplications conjectured by Allen, Koh, Segers and Ziegel (2025), Appendix C: marginal tail calibration does not imply probabilistic tail calibration, and conversely. Both examples use continuous nonnegative observations and continuous shifted-exponential predictive distributions issued from observed covariates. Exact finite-threshold identities and uniform limits establish the claims; rational coefficients make the cancellation transparent. No certified global priority or empirical forecasting claim. ChatGPT assisted research, proof, verification and writing. AI systems are not scholarly authors. Original text CC BY 4.0, original code MIT, to the extent rights held."
+   },
+   {
+    "id": "10.5281/zenodo.24710973",
+    "title": "Separating marginal and probabilistic tail calibration",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We prove the two nonimplications conjectured by Allen, Koh, Segers and Ziegel (2025), Appendix C: marginal tail calibration does not imply probabilistic tail calibration, and conversely. Both examples use continuous nonnegative observations and continuous shifted-exponential predictive distributions issued from observed covariates. Exact finite-threshold identities and uniform limits establish the claims; rational coefficients make the cancellation transparent. No certified global priority or empirical forecasting claim. ChatGPT assisted research, proof, verification and writing. AI systems are not scholarly authors. Original text CC BY 4.0, original code MIT, to the extent rights held."
+   },
+   {
+    "id": "10.5281/zenodo.20271825",
+    "title": "A Single-Point Reduction of E677 ⊨_fin E255",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We study finite magmas satisfying the identity E677: a = b ◇ (a ◇ ((b ◇ a) ◇ b)) and the open question of whether every such magma also satisfies E255: ((x ◇ x) ◇ x) ◇ x = x. We prove that E255 at any element x with left-orbit period p ≥ 5 is equivalent to a single self-squaring identity: c_{p−4} ◇ c_{p−4} = c_{p−5}. We further prove that left-orbit periods 2 and 3 are algebraically impossible, and eliminate period 4 by case analysis for magma sizes n ≤ 9. We establish two proved equivalence classes: (i) E255 is equivalent to the fixed-point property (L_z ∘ S has a fixed point for every z), and (ii) the squaring map S being an endomorphism (S(a ◇ b) = S(a) ◇ S(b)) is equivalent to the intertwining condition S ∘ L_a = L_{S(a)} ∘ S. These two classes are distinct: a database scan of all 239 known finite E677 magmas finds 103 that satisfy E255 but fail S-endo, refuting the direction E255 ⇒ S-endo. The converse direction (S-endo ⇒ E255) remains open and is uncontradicted across all 239 models. We prove a defect propagation theorem: in any finite E677 magma, if three \"inner\" pairs from an E677 chain avoid the defect set D, so does the fourth. In a minimal counterexample where S fails to"
+   },
+   {
+    "id": "10.5281/zenodo.20047799",
+    "title": "A Single-Point Reduction of E677 ⊨_fin E255",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We study finite magmas satisfying the identity E677: a = b ◇ (a ◇ ((b ◇ a) ◇ b)) and the open question of whether every such magma also satisfies E255: ((x ◇ x) ◇ x) ◇ x = x. We prove that E255 at any element x with left-orbit period p ≥ 5 is equivalent to a single self-squaring identity: c_{p−4} ◇ c_{p−4} = c_{p−5}. We further prove that left-orbit periods 2 and 3 are algebraically impossible, and eliminate period 4 by case analysis for magma sizes n ≤ 9. We establish two proved equivalence classes: (i) E255 is equivalent to the fixed-point property (L_z ∘ S has a fixed point for every z), and (ii) the squaring map S being an endomorphism (S(a ◇ b) = S(a) ◇ S(b)) is equivalent to the intertwining condition S ∘ L_a = L_{S(a)} ∘ S. These two classes are distinct: a database scan of all 239 known finite E677 magmas finds 103 that satisfy E255 but fail S-endo, refuting the direction E255 ⇒ S-endo. The converse direction (S-endo ⇒ E255) remains open and is uncontradicted across all 239 models. We prove a defect propagation theorem: in any finite E677 magma, if three \"inner\" pairs from an E677 chain avoid the defect set D, so does the fourth. In a minimal counterexample where S fails to"
+   },
+   {
+    "id": "10.5281/zenodo.23714391",
+    "title": "Excluding the Nonfull Four-Cover Branch in Height-Five Frankl Counterexamples",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This research preprint gives an exclusion conditional on the structural results in Tian’s preprint of the nonfull four-cover branch (branch C) in Chenxiao Tian’s August 2026 arXiv preprint classification of hypothetical 5-minimal empty-set-free counterexamples to Frankl’s union-closed sets conjecture. The proof uses critical-coordinate frequency identities, height-two deficit disjointness, a collision-free lower-to-upper doubleton transport map, and a maximal-avoider frequency argument. It rules out branch C under Tian’s Lemmas 2.1–2.3 and Theorems 4.1 and 7.8, subject to independent specialist verification. Tian’s branches A and B are not addressed by this result; the complete height-five case and the unrestricted Frankl conjecture are not claimed. Source, finite-check code, and SHA-256 checksums accompany the manuscript. This is a research preprint, not a peer-reviewed publication."
+   },
+   {
+    "id": "10.5281/zenodo.23714390",
+    "title": "Excluding the Nonfull Four-Cover Branch in Height-Five Frankl Counterexamples",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This research preprint gives an exclusion conditional on the structural results in Tian’s preprint of the nonfull four-cover branch (branch C) in Chenxiao Tian’s August 2026 arXiv preprint classification of hypothetical 5-minimal empty-set-free counterexamples to Frankl’s union-closed sets conjecture. The proof uses critical-coordinate frequency identities, height-two deficit disjointness, a collision-free lower-to-upper doubleton transport map, and a maximal-avoider frequency argument. It rules out branch C under Tian’s Lemmas 2.1–2.3 and Theorems 4.1 and 7.8, subject to independent specialist verification. Tian’s branches A and B are not addressed by this result; the complete height-five case and the unrestricted Frankl conjecture are not claimed. Source, finite-check code, and SHA-256 checksums accompany the manuscript. This is a research preprint, not a peer-reviewed publication."
+   },
+   {
+    "id": "10.5281/zenodo.8115003",
+    "title": "PERMUTATION GROUPS IN MAGMA",
+    "published": "2023",
+    "publisher": "Zenodo",
+    "abstract": "Groups arise in several different categories in Magma. In the case of the category of permutation groups and the category of soluble groups defined by a power-conjugate presentation, all groups in the category are finite. However, the finitely-presented group category, the polycyclic group category, the abelian group category and the matrix group category contain both finite and infinite groups. In the case of the abelian group category and the matrix group category, a large number of functions are available for finite groups only. In the near future, these functions will be extended to finite finitely-presented groups of moderate order. In this paper we discuss the group of permutations , solve some problems that are only available for finite groups."
+   },
+   {
+    "id": "10.5281/zenodo.8115002",
+    "title": "PERMUTATION GROUPS IN MAGMA",
+    "published": "2023",
+    "publisher": "Zenodo",
+    "abstract": "Groups arise in several different categories in Magma. In the case of the category of permutation groups and the category of soluble groups defined by a power-conjugate presentation, all groups in the category are finite. However, the finitely-presented group category, the polycyclic group category, the abelian group category and the matrix group category contain both finite and infinite groups. In the case of the abelian group category and the matrix group category, a large number of functions are available for finite groups only. In the near future, these functions will be extended to finite finitely-presented groups of moderate order. In this paper we discuss the group of permutations , solve some problems that are only available for finite groups."
+   },
+   {
+    "id": "10.5281/zenodo.23503003",
+    "title": "PolyFoamMesh — Mathematics and Numerical Foundations of the Polyhedral Dual",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This volume documents the mathematical and numerical core of PolyFoamMesh: the barycentric dual for tetrahedral, hex-dominant and cut-cell input; exact boundary tiling and volume identities; star-shapedness, non-orthogonality, skewness and aspect metrics; the over-relaxed two-point flux and its consistency; M-matrix and gradient-discretisation analysis; repair loops; boundary-layer mathematics; guarantees and counterexamples. Internal Technical Report A, v2.3.0, development snapshot 2026-10-20; Independent researcher; ORCID 0009-0002-6976-5506; CC BY 4.0; software GPL-3.0-or-later."
+   },
+   {
+    "id": "10.5281/zenodo.23503002",
+    "title": "PolyFoamMesh — Mathematics and Numerical Foundations of the Polyhedral Dual",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This volume documents the mathematical and numerical core of PolyFoamMesh: the barycentric dual for tetrahedral, hex-dominant and cut-cell input; exact boundary tiling and volume identities; star-shapedness, non-orthogonality, skewness and aspect metrics; the over-relaxed two-point flux and its consistency; M-matrix and gradient-discretisation analysis; repair loops; boundary-layer mathematics; guarantees and counterexamples. Internal Technical Report A, v2.3.0, development snapshot 2026-10-20; Independent researcher; ORCID 0009-0002-6976-5506; CC BY 4.0; software GPL-3.0-or-later."
+   },
+   {
+    "id": "10.5281/zenodo.24635850",
+    "title": "Counterexamples to 73 Selected Mathematical Claims",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We collect explicit counterexamples to selected statements in analysis, number theory, probability, geometry, matrix theory, and combinatorics. The collection contains 73 claim-level entries. The arguments include analytic constructions, exhaustive finite obstructions, modular recurrence certificates, and a consequence of a published prime-race computation. Alternative witnesses are retained where they strengthen the hypotheses or provide different proofs. Each entry identifies the precise assertion it addresses. Computational claims are accompanied by reproducible code or an identified external result. No general claim of historical priority is made. The accompanying archive contains editable LaTeX source and 13 Python verification programs."
+   },
+   {
+    "id": "10.48550/arxiv.math/9507206",
+    "title": "Disjunctive identities of finite groups and identities of regular representations",
+    "published": "1995",
+    "publisher": "arXiv",
+    "abstract": "In this paper we explicitly compute finite bases of disjunctive identities and finite bases of regular representations for a number of interesting finite groups. AMS-TeX, 30 pages, no figures"
+   },
+   {
+    "id": "10.5281/zenodo.8212788",
+    "title": "Grant-Block/SMB_FiniteElementModels: SMB Finite Element Models",
+    "published": "2023",
+    "publisher": "Zenodo",
+    "abstract": "Input files and analysis used in a research project modeling the Socorro Magma Body"
+   }
+  ],
+  "datacite:magma equational implications requiring infinite countermodels": [
+   {
+    "id": "10.5281/zenodo.24360387",
+    "title": "Seeded infinite models of the Austin identities E5093 and E5107",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Version 2. Kisielewicz showed that every finite magma satisfying x = y◇(y◇(y◇(x◇(z◇y)))) (E5093) has at most one element and asked whether the identity has a nontrivial model. A countably infinite model was first announced by vkg on the Lean Zulip in August 2026. We give an independent construction on the natural numbers by completing finite partial tables, and the same argument applies to the companion identity x = y◇(y◇(y◇(z◇(x◇y)))) (E5107). The construction accepts a prescribed finite seed: every admissible finite table extends to a model on the natural numbers that keeps its entries. A single seed with twelve entries thereby refutes five implications from the public SAIR research collections: E5093 ⇒ E10218, E5107 ⇒ E5012, E40951 ⇒ E40070, E40951 ⇒ E4916 and E5107 ⇒ E22818. The premises have only trivial finite models, so finite search cannot refute these implications. All proofs have been checked in Lean 4. Changes from version 1: version 1 described the E5093 question as open; it was first answered by vkg (Lean Zulip, #Equational, topic \"A countably infinite model of Equation 5093\", 5 August 2026). Version 2 credits that result, adds the companion identity E5107, the seeded "
+   },
+   {
+    "id": "10.48550/arxiv.2602.16324",
+    "title": "Case Study: Saturations as Explicit Models in Equational Theories",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "Automated theorem provers (ATPs) can disprove conjectures by saturating a set of clauses, but the resulting saturated sets are opaque certificates. In the unit equational fragment, a saturated set can in fact be read as a convergent rewrite system defining an explicit, possibly infinite, model -- but this is not widely known, even amongst frequent users of ATPs. Moreover, ATPs do not emit these explicit certificates for infinite (counter-)models. We present such a certificate construction in full, implement it in Vampire and E, and apply it to the recent Equational Theories Project, where hundreds of implications do not admit finite countermodels. The resulting rewrite systems can be checked for confluence and termination by existing certified tools, yielding trustworthy countermodels."
+   },
+   {
+    "id": "10.5281/zenodo.24340685",
+    "title": "Seeded infinite models of the Austin identities E5093 and E5107",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Version 2. Kisielewicz showed that every finite magma satisfying x = y◇(y◇(y◇(x◇(z◇y)))) (E5093) has at most one element and asked whether the identity has a nontrivial model. A countably infinite model was first announced by vkg on the Lean Zulip in August 2026. We give an independent construction on the natural numbers by completing finite partial tables, and the same argument applies to the companion identity x = y◇(y◇(y◇(z◇(x◇y)))) (E5107). The construction accepts a prescribed finite seed: every admissible finite table extends to a model on the natural numbers that keeps its entries. A single seed with twelve entries thereby refutes five implications from the public SAIR research collections: E5093 ⇒ E10218, E5107 ⇒ E5012, E40951 ⇒ E40070, E40951 ⇒ E4916 and E5107 ⇒ E22818. The premises have only trivial finite models, so finite search cannot refute these implications. All proofs have been checked in Lean 4. Changes from version 1: version 1 described the E5093 question as open; it was first answered by vkg (Lean Zulip, #Equational, topic \"A countably infinite model of Equation 5093\", 5 August 2026). Version 2 credits that result, adds the companion identity E5107, the seeded "
+   },
+   {
+    "id": "10.5281/zenodo.24340686",
+    "title": "A countably infinite model of Kisielewicz's identity E5093",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Kisielewicz showed that every finite magma satisfying x = y◇(y◇(y◇(x◇(z◇y)))) has at most one element and asked whether the identity has a nontrivial model. We construct one on the natural numbers. The key observation is that a two-step walk in a partial multiplication table prescribes the endpoint of a three-step walk. We prove that every missing entry can be filled while preserving these prescriptions. The union of the resulting finite tables gives the required operation. The proof has been checked in Lean 4. Note on priority: a countably infinite model of E5093 was first announced by vkg on 2026-08-05 on the Lean Zulip (#Equational, topic \"A countably infinite model of Equation 5093\"), with a Lean 4 formalization. That result predates this record. The construction given here was found independently and is different: it works directly on the natural numbers through finite admissible partial tables, and its formalization uses only Lean core and Std. The phrase \"open question (5)\" in the attached PDF refers to the Equational Theories Project paper (arXiv:2512.07087), which listed the question as open. The record contains the paper (PDF and LaTeX source) and the Lean 4.24.0 formaliz"
+   },
+   {
+    "id": "10.5281/zenodo.19380600",
+    "title": "A Spine Isolation Theorem for Magma Implications",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We classify the 4,694 magma equations of the Equational Theories Project by spine type,the path from the parse-tree root to the leftmost occurrence of the distinguished variable, intopure left-spine, pure right-spine, mixed, trivial, and product-LHS families. We prove that a pureleft-spine equation of depth n cannot imply any equation with an incompatible spine: neitherright-spine, nor mixed-spine, nor left-spine of depth m where n ∤ m. Parts (b) and (c) extendthe first-letter invariant of Corollary 10.4 in the Equational Theories Project blueprint to asystematic spine-type classification. Part (a) introduces a new family of separating magmas,cyclic groups with the successor operation, yielding a complete divisibility characterization. Thetheorem is validated with zero exceptions on the full 22-million-pair Lean-verified implicationgraph, resolving 1,540,946 ordered pairs. The core separation arguments are formally verified inLean 4, with no Mathlib dependency."
+   },
+   {
+    "id": "10.5281/zenodo.19392933",
+    "title": "A Spine Isolation Theorem for Magma Implications",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We classify the 4,694 magma equations of the Equational Theories Project by spine type,the path from the parse-tree root to the leftmost occurrence of the distinguished variable, intopure left-spine, pure right-spine, mixed, trivial, and product-LHS families. We prove that a pureleft-spine equation of depth n cannot imply any equation with an incompatible spine: neitherright-spine, nor mixed-spine, nor left-spine of depth m where n ∤ m. Parts (b) and (c) extendthe first-letter invariant of Corollary 10.4 in the Equational Theories Project blueprint to asystematic spine-type classification. Part (a) introduces a new family of separating magmas,cyclic groups with the successor operation, yielding a complete divisibility characterization. Thetheorem is validated with zero exceptions on the full 22-million-pair Lean-verified implicationgraph, resolving 1,540,946 ordered pairs. The core separation arguments are formally verified inLean 4, with no Mathlib dependency. v2 (2026-04-02): Corrected mirror image count from 554 to 266. The previous count used a variabletransposition operation instead of the correct tree-structure mirror (recursively swapping left andright children at every bina"
+   },
+   {
+    "id": "10.5281/zenodo.23910089",
+    "title": "Equational Theories Project: AI-Assisted Mass Collaboration on Magma Identity Implications — E8 Intelligence Research",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "FINDING: The Equational Theories Project (Terence Tao et al.) is the current flagship Polymath-style mass-collaboration effort — applying AI-assisted, large-scale distributed proof search to the algebra of equational theories (magma identities), not a new geometric constant. | MATH: Core object is the lattice of equational theories over a single binary operation (magmas). Tao's project enumerated implications among ~4,694 equational laws (Hawaiian-style identities, e.g. x*(y*z)=(x*y)*z associativity, x*y=y*x commutativity) and resolved ~22 million pairwise implication questions, reducing the implication graph to a verified Hasse-diagram-like partial order. Key structural result: the implication relation forms a preorder; its quotient is a partial order (a lattice-like poset) on equivalence classes of theories. No new numerical constant (no 0.618, 1.618, φ, base-60) is produced. | CONNECTION: The relevant geometric-harmony link is structural, not numeric — the implication poset is a lat Author: Andrew Stewart Caldin, Independent Researcher, UK. Part of the E8 Intelligence Research series. Platform: e8intelligence.com ASC Watermark: ASC-1360821 | Published via Hermes E8 Intelligence "
+   },
+   {
+    "id": "10.5281/zenodo.19658028",
+    "title": "A Spine Isolation Theorem for Magma Implications",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We classify the 4,694 magma equations of the Equational Theories Project by spine type,the path from the parse-tree root to the leftmost occurrence of the distinguished variable, intopure left-spine, pure right-spine, mixed, trivial, and product-LHS families. We prove that a pureleft-spine equation of depth n cannot imply any equation with an incompatible spine: neitherright-spine, nor mixed-spine, nor left-spine of depth m where n ∤ m. Parts (b) and (c) extendthe first-letter invariant of Corollary 10.4 in the Equational Theories Project blueprint to asystematic spine-type classification. Part (a) introduces a new family of separating magmas,cyclic groups with the successor operation, yielding a complete divisibility characterization. Thetheorem is validated with zero exceptions on the full 22-million-pair Lean-verified implicationgraph, resolving 1,540,946 ordered pairs. The core separation arguments are formally verified inLean 4, with no Mathlib dependency. v3 (2026-04-19): Tightened theorem text and expanded the Lean formalization. Fixed source-vs-target scope in Parts (b)/(c); rewrote the mixed-spine proof via a unified leftmost-leaf lemma; made the depth hypothesis n ≥ 2 exp"
+   },
+   {
+    "id": "10.5281/zenodo.19380599",
+    "title": "A Spine Isolation Theorem for Magma Implications",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We classify the 4,694 magma equations of the Equational Theories Project by spine type,the path from the parse-tree root to the leftmost occurrence of the distinguished variable, intopure left-spine, pure right-spine, mixed, trivial, and product-LHS families. We prove that a pureleft-spine equation of depth n cannot imply any equation with an incompatible spine: neitherright-spine, nor mixed-spine, nor left-spine of depth m where n ∤ m. Parts (b) and (c) extendthe first-letter invariant of Corollary 10.4 in the Equational Theories Project blueprint to asystematic spine-type classification. Part (a) introduces a new family of separating magmas,cyclic groups with the successor operation, yielding a complete divisibility characterization. Thetheorem is validated with zero exceptions on the full 22-million-pair Lean-verified implicationgraph, resolving 1,540,946 ordered pairs. The core separation arguments are formally verified inLean 4, with no Mathlib dependency. v3 (2026-04-19): Tightened theorem text and expanded the Lean formalization. Fixed source-vs-target scope in Parts (b)/(c); rewrote the mixed-spine proof via a unified leftmost-leaf lemma; made the depth hypothesis n ≥ 2 exp"
+   },
+   {
+    "id": "10.48550/arxiv.2609.00706",
+    "title": "A Certificate-Producing Cascade for Equational Implication: The SAIR EQT2 Stage 2 Solver",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "The SAIR Mathematics Distillation Challenge on Equational Theories asks a solver to classify whether one magma identity implies another and, for either verdict, to return a certificate accepted by a deterministic Lean judge. We present a single-file solver organized as a cheapest-first cascade. Its false branch combines coefficient tests over structured algebra families, bounded finite-model search, an explicit central-groupoid witness, and several infinite-carrier witnesses. Its true branch is a proof-producing ordered unit superposition procedure with Knuth-Bendix ordering, bidirectional demodulation, indexing, memoised substitution, and anytime size deepening. Search results remain outside the trusted base: successful derivations are replayed as small Lean terms, and countermodels are rechecked by the competition judge. The frozen solver is a 189,504-byte Python file with SHA-256 f2392533c9f4c03b.... In local runs through official judge revision 2848228, it produced accepted certificates for all 1,889 rows of the six public sets with no language-model calls. Separate measurements recorded full agreement on the 800 published Stage 1 evaluation-distribution problems, 100 accepted "
+   },
+   {
+    "id": "10.5281/zenodo.22854094",
+    "title": "Structure-First Automated Reasoning for Equational Theories: 197/200 Cumulative Lean-Verified Coverage on the SAIR Stage-2 Public Sample",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Structure-First Automated Reasoning for Equational Theories This preprint reports cumulative Lean-verified coverage of 197/200 (98.5%) problems on the public SAIR Mathematics Distillation Challenge — Equational Theories Stage-2 sample_200 development set. The result was obtained through a sequence of independently frozen solver branches combining structure-first automated reasoning, critical-pair reasoning, completion-based search, finite-model search, and exact constraint-satisfaction methods. The verified progression was: 175/200 → 178/200 → 187/200 → 195/200 → 196/200 → 197/200. The transition from 175/200 to 178/200 corresponds to the addition of the critical-pair module to the encoding-safe baseline. Completion-based reasoning subsequently increased verified coverage to 187/200. A frozen homogeneous V8 run reached 195/200. Two additional residual problems were independently verified in later experiments, including an exact finite-magma CSP countermodel accepted by the Lean Judge. Important interpretation: the reported 197/200 is cumulative Lean-verified coverage across independently frozen solver branches. It is not a single homogeneous full-200 benchmark score, not an officia"
+   },
+   {
+    "id": "10.5281/zenodo.22854093",
+    "title": "Structure-First Automated Reasoning for Equational Theories: 197/200 Cumulative Lean-Verified Coverage on the SAIR Stage-2 Public Sample",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Structure-First Automated Reasoning for Equational Theories This preprint reports cumulative Lean-verified coverage of 197/200 (98.5%) problems on the public SAIR Mathematics Distillation Challenge — Equational Theories Stage-2 sample_200 development set. The result was obtained through a sequence of independently frozen solver branches combining structure-first automated reasoning, critical-pair reasoning, completion-based search, finite-model search, and exact constraint-satisfaction methods. The verified progression was: 175/200 → 178/200 → 187/200 → 195/200 → 196/200 → 197/200. The transition from 175/200 to 178/200 corresponds to the addition of the critical-pair module to the encoding-safe baseline. Completion-based reasoning subsequently increased verified coverage to 187/200. A frozen homogeneous V8 run reached 195/200. Two additional residual problems were independently verified in later experiments, including an exact finite-magma CSP countermodel accepted by the Lean Judge. Important interpretation: the reported 197/200 is cumulative Lean-verified coverage across independently frozen solver branches. It is not a single homogeneous full-200 benchmark score, not an officia"
+   },
+   {
+    "id": "10.25504/fairsharing.41a1ec",
+    "title": "FAIRsharing record for: Equational Theories Project",
+    "published": "2026",
+    "publisher": "FAIRsharing",
+    "abstract": "This FAIRsharing record describes: The purpose of this project, launched on Sep 25, 2024, is to explore the space of equational theories of magmas, ordered by implication. To begin with we shall focus only on theories of a single equation, and specifically on the 4694 equational laws involving at most four magma operations, up to symmetry and relabeling. We will accumulate both “proven” and “conjectured” implications and anti-implications: proven assertions will be verified in the proof assistant language Lean, and “conjectured” assertions represent all claims (either human-generated or computer-generated) that have not yet been verified in Lean. The current status of the project can be found on the dashboard. The source of this description is the metadata record on FAIRsharing.org, an educational and informative resource that describes and links databases, standards, and data policies. FAIRsharing also creates collections of these resources and recommendations of databases and standards based on 3rd party data policies."
+   },
+   {
+    "id": "10.5281/zenodo.19962805",
+    "title": "The d=6 Exact-Base Branch for E677 Magmas",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We isolate and formalize a d=6 exact-base branch in finite E677 magmas. In the branch considered here, a distinguished element x has left orbit c_0 = x, c_1 = x ◇ x, c_2 = x ◇ c_1, ..., c_5 = x ◇ c_4, together with an outsider element A satisfying the exact-base rows A ◇ A = c_1, A ◇ x = c_3, c_3 ◇ c_3 = c_1. Under the d=6 gap-1 context hypotheses, these rows force c_4 ◇ x = x, and therefore ((x ◇ x) ◇ x) ◇ x = x. The Lean formalization exposes this result through D6ExactBasePacket.fixer in lean/E677/D6Publication.lean. The theorem is independent of the large gap-1 dispatcher and verifies with only standard Lean axioms (propext, Classical.choice, Quot.sound)."
+   },
+   {
+    "id": "10.5281/zenodo.24294129",
+    "title": "Finite Triviality of Four Order-Five Equational Laws and Their Duals",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We settle the finite-model status of four single equational laws of order five, numbered 21714, 21864, 21865 and 21866 in the Equational Theories Project, together with their four duals (24200, 24199, 24197 and 24201). Every finite magma satisfying any of these laws has at most one element. For Equation 21866, the argument turns a left inverse of a canonical map on ordered pairs into a two-sided inverse by finiteness; a rigidity lemma for directed paths then forces all elements to coincide. Equation 21714 reduces to Equation 21866 by four explicit algebraic identities. Equations 21864 and 21865 yield the right-projection identity by finite equational derivations, supplied in full as Lean certificates. All eight statements have been checked against the Equational Theories Project's Lean library with its pinned Lean 4.29.1 toolchain (commit 8b87204d5b201e1cf6c69b8dcabb0558109bee00). The proofs do not rule out nontrivial infinite models, and hence do not establish that any of these laws is an Austin law. The supplementary archive (\"Order5_Finite_Lean_Certificates_ElKhatibi.zip\") contains the Lean 4 proof modules, the verification script (\"VERIFY_ETP.sh\"), and a SHA-256 manifest."
+   },
+   {
+    "id": "10.5281/zenodo.24294128",
+    "title": "Finite Triviality of Four Order-Five Equational Laws and Their Duals",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We settle the finite-model status of four single equational laws of order five, numbered 21714, 21864, 21865 and 21866 in the Equational Theories Project, together with their four duals (24200, 24199, 24197 and 24201). Every finite magma satisfying any of these laws has at most one element. For Equation 21866, the argument turns a left inverse of a canonical map on ordered pairs into a two-sided inverse by finiteness; a rigidity lemma for directed paths then forces all elements to coincide. Equation 21714 reduces to Equation 21866 by four explicit algebraic identities. Equations 21864 and 21865 yield the right-projection identity by finite equational derivations, supplied in full as Lean certificates. All eight statements have been checked against the Equational Theories Project's Lean library with its pinned Lean 4.29.1 toolchain (commit 8b87204d5b201e1cf6c69b8dcabb0558109bee00). The proofs do not rule out nontrivial infinite models, and hence do not establish that any of these laws is an Austin law. The supplementary archive (\"Order5_Finite_Lean_Certificates_ElKhatibi.zip\") contains the Lean 4 proof modules, the verification script (\"VERIFY_ETP.sh\"), and a SHA-256 manifest."
+   },
+   {
+    "id": "10.5281/zenodo.22214743",
+    "title": "A self-contained solver for magma law implications, with kernel-checked certificates",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We describe a solver for implications between equational laws of magmas, built for Stage 2 of the SAIR competition. Each answer is a Lean 4 certificate checked by the organizer’s kernel: either a finite magma satisfying the hypothesis and violating the goal, or a proof of the implication. The solver is a single Python file of 108,748 bytes using only the standard library. It consults no database, embeds no lookup table, contains no problem-specific case, and makes no call to a language model. On a 200-problem sample set it settles all 200. The judge admits proofs whose axioms lie within propext, Classical.choice and Quot.sound; the proofs of implications here close over none of the three. Source, measurements and per-problem results are public under Apache-2.0."
+   },
+   {
+    "id": "10.5281/zenodo.24310725",
+    "title": "Four Order-Five Austin Laws and Their Duals: Explicit Countably Infinite Tree Models",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We settle the infinite-model status of four single equational laws of order five, numbered 21714, 21864, 21865 and 21866 in the Equational Theories Project, together with their four duals (24200, 24199, 24197 and 24201). In a preceding preprint (DOI: 10.5281/zenodo.24294129), we proved that every finite magma satisfying any of these laws has at most one element. Here we construct explicit nontrivial countably infinite models for all eight equations. For Equation 21866, the construction uses finite ordered binary trees with two distinguished leaves. A decidable four-rule reachability relation defines a total binary operation, and a two-step transport invariant establishes the defining identity for arbitrary trees. The other three equations follow by specialization, while their duals are obtained by reversing the multiplication. The construction also exhibits an injective but nonsurjective canonical map on ordered pairs, in contrast with the bijectivity forced by finiteness in the preceding proof. Consequently, all eight equations are Austin laws. Furthermore, the complete nonempty cardinality spectrum of each equation consists of cardinality one and every infinite cardinality, by th"
+   },
+   {
+    "id": "10.5281/zenodo.22398301",
+    "title": "A self-contained solver for magma law implications, with kernel-checked certificates",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We describe a solver for implications between equational laws of magmas, built for Stage 2 of the SAIR competition. Each answer is a Lean 4 certificate checked by the organizer’s kernel: either a finite magma satisfying the hypothesis and violating the goal, or a proof of the implication. The solver is a single Python file of 108,748 bytes using only the standard library. It consults no database, embeds no lookup table, contains no problem-specific case, and makes no call to a language model. On a 200-problem sample set it settles all 200. The judge admits proofs whose axioms lie within propext, Classical.choice and Quot.sound; the proofs of implications here close over none of the three. Source, measurements and per-problem results are public under Apache-2.0."
+   },
+   {
+    "id": "10.5281/zenodo.22397159",
+    "title": "A self-contained solver for magma law implications, with kernel-checked certificates",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We describe a solver for implications between equational laws of magmas, built for Stage 2 of the SAIR competition. Each answer is a Lean 4 certificate checked by the organizer’s kernel: either a finite magma satisfying the hypothesis and violating the goal, or a proof of the implication. The solver is a single Python file of 108,748 bytes using only the standard library. It consults no database, embeds no lookup table, contains no problem-specific case, and makes no call to a language model. On a 200-problem sample set it settles all 200. The judge admits proofs whose axioms lie within propext, Classical.choice and Quot.sound; the proofs of implications here close over none of the three. Source, measurements and per-problem results are public under Apache-2.0."
+   }
+  ],
+  "datacite:finite model property for groupoid identities": [
+   {
+    "id": "10.48550/arxiv.2610.01543",
+    "title": "A groupoid model for Rørdam's finite-infinite $C^*$-algebra",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We construct a groupoid model for Rordam's example of a simple, nuclear, separable $C^*$-algebra containing a finite and an infinite projection. This groupoid model arises from a (crossed product of a) carefully chosen model for the inductive limit construction in Rordam's original approach, which we show to yield a Cartan subalgebra of the limit. In particular, this procedure yields a locally compact, second countable, Hausdorff, étale, amenable, minimal and topologically principal groupoid whose unit space is compact, and whose $C^*$-algebra contains an infinite and a non-zero finite projection. Hence, this groupoid is amenable, and yet does not have comparison. 27 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2606.17206",
+    "title": "Finite basis property for finite graded algebras",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "Let $G$ be a finite group and let $\\F$ be a finite field. We prove that any finite-dimensional $G$-graded associative algebra $A$ over $\\F$ has a finite basis for its $G$-graded polynomial identities. 11 pages"
+   },
+   {
+    "id": "10.48550/arxiv.0906.4401",
+    "title": "Groupoid identities common to four abelian group operations",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "We exhibit a finite basis M for a certain variety $\\mathbf{V}$ of medial groupoids. The set M consists of the medial law (xy)(zt)=(xz)(yt) and five other identities involving four variables. The variety $\\mathbf{V}$ is generated by the four groupoids $\\pm x\\pm y$ on the integers. Since $\\mathbf{V}$ is a very natural variety, proving it to be finitely based should be of interest. In an earlier paper, we made a conjecture which implies that $\\mathbf{V}$ is finitely based. In this paper, we show that $\\mathbf{V}$ is finitely based by proving that M is a basis. Based on our proof, we think that our conjecture will be difficult to prove. We used four medial groupoids to define $\\mathbf{V}$. We also present a finite basis for the variety generated by any proper subset of these four groupoids. In an earlier paper with R. Padmanabhan, we gave the corresponding finite bases when the constant zero is allowed."
+   },
+   {
+    "id": "10.48550/arxiv.2509.24145",
+    "title": "Spectral continuity for étale groupoids with the Rapid decay property",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "We show that the reduced groupoid C*-algebras of continuous fields of étale groupoids satisfying the rapid decay property yield continuous fields of C*-algebras. This establishes a new sufficient criterion that applies in the non-amenable case where the full and reduced groupoid algebras may differ. Potential applications include convergence of spectra in inverse systems of finite-index subgroups and magnetic models on hyperbolic lattices."
+   },
+   {
+    "id": "10.48550/arxiv.2611.03064",
+    "title": "Higher Groupoids of Gauge Potentials in Higher Gauge Theories admitting Weights",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We construct an explicit small model for the $\\infty$-groupoid of null-concordances of higher gauge curvatures by algorithmically trivializing their nonlinear Bianchi identities. More precisely, for a finite-type Sullivan minimal Bianchi algebra equipped with positive integer weights, we organize weighted potentials and higher gauge parameters at each fixed curvature into an $\\infty$-groupoid whose gauge transformations are linear in the parameters. We prove that this model is naturally equivalent to the $\\infty$-groupoid of null-concordances through an intermediate total-form model, with explicit projection and section maps and simplicial homotopies. When nonempty, its connected components form a torsor for the degree-zero cohomology of an associated weighted gauge complex, and its higher homotopy groups are computed by the higher cohomology of this complex. 34 pages. Comments are welcome"
+   },
+   {
+    "id": "10.48550/arxiv.2605.09563",
+    "title": "Yoshida algebra for groupoids",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we extend the notion of the Yoshida algebra of a finite group introduced in \\cite{Yos83} to finite groupoids and investigate its fundamental properties. Our main results show that the center of the Yoshida algebra of a finite groupoid is isomorphic to the center of the corresponding groupoid algebra, and that there exists a surjective ring homomorphism from the crossed Burnside ring of a finite groupoid, introduced in \\cite{Shi26+}, onto the center of the Yoshida algebra of a finite groupoid."
+   },
+   {
+    "id": "10.48550/arxiv.1408.0991",
+    "title": "Varieties of groupoids and quasigroups generated by linear-bivariate polynomials over ring Z_n",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "Some varieties of groupoids and quasigroups generated by linear-bivariate polynomials $P(x,y)=a+bx+cy$ over the ring $\\mathbb{Z}_n$ are studied. Necessary and sufficient conditions for such groupoids and quasigroups to obey identities which involve one, two, three (e.g. Bol-Moufang type) and four variables w.r.t. $a$, $b$ and $c$ are established. Necessary and sufficient conditions for such groupoids and quasigroups to obey some inverse properties w.r.t. $a$, $b$ and $c$ are also established. This class of groupoids and quasigroups are found to belong to some varieties of groupoids and quasigroups such as medial groupoid(quasigroup), F-quasigroup, semi automorphic inverse property groupoid(quasigroup) and automorphic inverse property groupoid(quasigroup). 24 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2612.01690",
+    "title": "Quasi-regular representations, algebraic covers, and singular ideals",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We use the theory of groupoid C*-algebras to characterize, for discrete amenable groups, when quasi-regular representations from subgroups weakly contain the left regular representation in terms of an algebraic property of the finite limits of the subgroups' conjugates. We provide an appropriate generalization to non-amenable groups. This leads to a characterization of when the singular ideal in an étale groupoid C*-algebra is zero in terms of an algebraic property of the underlying topology of the groupoid. As applications, we completely characterize when Nekrashevych algebras from self-similar groups are Kirchberg algebras and simplicity for holonomy groupoid C*-algebras of regular foliations on manifolds. No LLMs were used in the research or production of this paper. Comments are welcome. (v2: added mild assumption on germ groupoid of self-similar action)"
+   },
+   {
+    "id": "10.48550/arxiv.1701.01577",
+    "title": "Identities of graded simple algebras",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "We study identities of finite dimensional algebras over a field of characteristic zero, graded by an arbitrary groupoid $Γ$. First we prove that its graded colength has a polynomially bounded growth. For any graded simple algebra $A$ we prove the existence of the graded PI-exponent, provided that $Γ$ is a commutative semigroup. If $A$ is simple in a non-graded sense the existence of the graded PI-exponent is proved without any restrictions on $Γ$."
+   },
+   {
+    "id": "10.48550/arxiv.1707.04516",
+    "title": "A dichotomy for groupoid C*-algebras",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "We study the finite versus infinite nature of C*-algebras arising from etale groupoids. For an ample groupoid G, we relate infiniteness of the reduced C*-algebra of G to notions of paradoxicality of a K-theoretic flavor. We construct a pre-ordered abelian monoid S(G) which generalizes the type semigroup introduced by Rørdam and Sierakowski for totally disconnected discrete transformation groups. This monoid reflects the finite/infinite nature of the reduced groupoid C*-algebra of G. If G is ample, minimal, and topologically principal, and S(G) is almost unperforated we obtain a dichotomy between stable finiteness and pure infiniteness for the reduced C*-algebra of G. 40 pages. Version 2: Section 9.2 updated to reflect intersection with earlier results of Suzuki; thanks to Suzuki for alerting us. Proofs of Proposition 5.2 and Lemma 9.7 simplified using the refinement property (correcting an oversight in the proof of Proposition 5.2)"
+   },
+   {
+    "id": "10.48550/arxiv.2611.16079",
+    "title": "Every classifiable stably finite $C^*$-algebra has an untwisted étale groupoid model",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We show that every classifiable stably finite $C^*$-algebra is isomorphic to the $C^*$-algebra of a second countable, locally compact Hausdorff, principal étale groupoid. Equivalently, every such $C^*$-algebra has a $C^*$-diagonal whose Weyl twist is trivial. Together with Evington and Sibbel's recent result for all UCT Kirchberg algebras, this provides untwisted principal groupoid models for every classifiable $C^*$-algebra. 116 pages"
+   },
+   {
+    "id": "10.48550/arxiv.gr-qc/0311053",
+    "title": "Noncommutative Unification of General Relativity and Quantum Mechanics. A Finite Model",
+    "published": "2003",
+    "publisher": "arXiv",
+    "abstract": "We construct a model unifying general relativity and quantum mechanics in a broader structure of noncommutative geometry. The geometry in question is that of a transformation groupoid given by the action of a finite group G on a space E. We define the algebra of smooth complex valued functions on the groupoid, with convolution as multiplication, in terms of which the groupoid geometry is developed. Owing to the fact that the group G is finite the model can be computed in full details. We show that by suitable averaging of noncommutative geometric quantities one recovers the standard space-time geometry. The quantum sector of the model is explored in terms of the regular representation of the groupoid algebra, and its correspondence with the standard quantum mechanics is established. 20 LaTex pages, General Relativity and Gravitation, in press"
+   },
+   {
+    "id": "10.48550/arxiv.math/0001020",
+    "title": "A Galois correspondence for II_1 factors and quantum groupoids",
+    "published": "2000",
+    "publisher": "arXiv",
+    "abstract": "We establish a Galois correspondence for finite quantum groupoid actions on II_1 factors and show that every finite index and finite depth subfactor is an intermediate subalgebra of a quantum groupoid crossed product. Moreover, any such a subfactor is completely and canonically determined by a quantum groupoid and its coideal *-subalgebra. This allows to express the bimodule category of a subfactor in terms of the representation category of a corresponding quantum groupoid and the principal graph as the Bratteli diagram of an inclusion of certain C^*-algebras related to it. 32 pages, Latex"
+   },
+   {
+    "id": "10.48550/arxiv.2001.00376",
+    "title": "The type semigroup, comparison and almost finiteness for ample groupoids",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We prove that a minimal second countable ample groupoid has dynamical comparison if and only if its type semigroup is almost unperforated. Moreover, we investigate to what extent a not necessarily minimal almost finite groupoid has an almost unperforated type semigroup. Finally, we build a bridge between coarse geometry and topological dynamics by characterizing almost finiteness of the coarse groupoid in terms of a new coarsely invariant property for metric spaces, which might be of independent interest in coarse geometry. As a consequence, we are able to construct new examples of almost finite principal groupoids lacking other desirable properties, such as amenability or even a-T-menability. This behaviour is in stark contrast to the case of principal transformation groupoids associated to group actions. Revised version. To appear in Ergodic Theory and Dynamical Systems"
+   },
+   {
+    "id": "10.48550/arxiv.2203.12068",
+    "title": "Groupoid models for diagrams of groupoid correspondences",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "A diagram of groupoid correspondences is a homomorphism to the bicategory of étale groupoid correspondences. We study examples of such diagrams, including complexes of groups and self-similar higher-rank graphs. We encode the diagram in a single groupoid, which we call its groupoid model. The groupoid model is defined so that there is a natural bijection between its actions on a space and suitably defined actions of the diagram. We describe the groupoid model in several cases, including a complex of groups or a self-similar group. We show that the groupoid model is a bilimit in the bicategory of groupoid correspondences. 57 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1503.04906",
+    "title": "A Finite Model Property for Intersection Types",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We show that the relational theory of intersection types known as BCD has the finite model property; that is, BCD is complete for its finite models. Our proof uses rewriting techniques which have as an immediate by-product the polynomial time decidability of the preorder &lt;= (although this also follows from the so called beta soundness of BCD). In Proceedings ITRS 2014, arXiv:1503.04377"
+   },
+   {
+    "id": "10.48550/arxiv.2107.03980",
+    "title": "The ideal intersection property for essential groupoid C*-algebras",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We characterise, in several complementary ways, étale groupoids with locally compact Hausdorff space of units whose essential groupoid C*-algebra has the ideal intersection property, assuming that the groupoid is topologically transitive and either Hausdorff or $σ$-compact. This leads directly to a characterisation of the simplicity of this C*-algebra which, for Hausdorff groupoids, agrees with the reduced groupoid C*-algebra. Specifically, we prove for topologically transitive groupoids that the ideal intersection property is equivalent to the absence of essentially confined amenable sections of isotropy groups. For topologically transitive groupoids with compact space of units we moreover show that this is equivalent to the uniqueness of equivariant pseudo-expectations. A key technical idea underlying our results is a new notion of groupoid action on C*-algebras including the essential groupoid C*-algebra itself. For minimal groupoids, we further obtain a relative version of Powers averaging property. Examples arise from suitable group representations into simple groupoid \\Cstar-algebras. This is illustrated by the example of the quasi-regular representation of Thompson's group $"
+   },
+   {
+    "id": "10.48550/arxiv.2107.06042",
+    "title": "Finite Model Property and Bisimulation for LFD",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "Recently, Baltag and van Benthem arXiv:2103.14946 [cs.LO] introduced a new decidable logic of functional dependence (LFD) with local dependence formulas and dependence quantifiers. The language is interpreted over dependence models, which are pairs of first-order structures with a set of available variable assignments, also called a team. The team associated with a dependence model can be seen as a labelled transition system over which LFD becomes a modal logic, where the dependence quantifiers become modalities and local dependence formulas are treated as special atoms. In this paper, we introduce appropriate notions of bisimulation characterizing LFD (and some related logics) as a fragment of first order logic (FOL), and show it is equivalent to a notion of bisimulation along more standard lines proposed in arXiv:2102.10368 [cs.LO], yet more efficient for bisimilarity-checking. Our main result is that LFD has the finite model property (FMP), by a new application of Herwig's theorem on extending partial isomorphisms. 15 pages, submitted for GandALF 2021 conference"
+   },
+   {
+    "id": "10.48550/arxiv.2306.17613",
+    "title": "Amenability, exactness and weak containment property for groupoids",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "From the mid-1970s, Eberhard Kirchberg undertook a remarkable extensive study of $C^*$-algebras exactness whose applications spread out to many branches of analysis. In this review we focus on the case of groupoid $C^*$-algebras for which the notion of exactness needs to be better understood. In particular some versions of exactness play an important role in the study of the weak containment problem, that is whether the coincidence of the full and reduced groupoid $C^*$-algebras implies the amenability of the groupoid or not. Minor changes to the version to appear in M\\\"unster J. Math. arXiv admin note: text overlap with arXiv:1605.05117"
+   },
+   {
+    "id": "10.48550/arxiv.2109.08313",
+    "title": "Finite Model Property and Bisimulation for LFD",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "Recently, Baltag and van Benthem introduced a decidable logic of functional dependence (LFD) that extends the logic of Cylindrical Relativized Set Algebras (CRS) with atomic local dependence statements. Its semantics can be given in terms of generalised assignment models or their modal counterparts, hence the logic is both a first-order and a modal logic. We show that LFD has the finite model property (FMP) using Herwig's theorem on extending partial isomorphisms, and prove a bisimulation invariance theorem characterizing LFD as a fragment of first-order logic. In Proceedings GandALF 2021, arXiv:2109.07798. An extended version of this paper appears at arXiv:2107.06042"
+   }
+  ],
+  "datacite:residual finiteness of relatively free algebras": [
+   {
+    "id": "10.48550/arxiv.math/0504212",
+    "title": "On the residual finiteness of outer automorphisms of relatively hyperbolic groups",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "We show that every virtually torsion-free subgroup of the outer automorphism group of a conjugacy separable hyperbolic group is residually finite. As a result, we are able to prove that the group of outer automorphisms of every finitely generated Fuchsian group and of every free-by-finite group is resudually finite. We also generalize the main result for relatively hyperbolic groups. 12 pages, an addendum is added that generalizes the reults for relatively hyperbolic groups"
+   },
+   {
+    "id": "10.48550/arxiv.math/0608685",
+    "title": "On the residual finiteness of outer automorphisms of relatively hyperbolic groups",
+    "published": "2006",
+    "publisher": "arXiv",
+    "abstract": "We show that every virtually torsion-free subgroup of the outer automorphism group of a conjugacy separable relatively hyperbolic group is residually finite. As a direct consequence, we obtain that the outer automorphism group of a limit group is residually finite. 11 pages, 1 figure. Section 3 is replaced by Theorem 1.3. More detailed arguments. Added new references. To appear in Journal of Pure and Applied Algebra"
+   },
+   {
+    "id": "10.48550/arxiv.2002.11232",
+    "title": "Residual finiteness for central pushouts",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We prove that pushouts $A*_CB$ of residually finite-dimensional (RFD) $C^*$-algebras over central subalgebras are always residually finite-dimensional provided the fibers $A_p$ and $B_p$, $p\\in \\mathrm{spec}~C$ are RFD, recovering and generalizing results by Korchagin and Courtney-Shulman. This then allows us to prove that certain central pushouts of amenable groups have RFD group $C^*$-algebras. Along the way, we discuss the problem of when, given a central group embedding $H\\le G$, the resulting $C^*$-algebra morphism is a continuous field: this is always the case for amenable $G$ but not in general. 8 pages + references; changes reflect referee comments"
+   },
+   {
+    "id": "10.48550/arxiv.2307.10692",
+    "title": "The construction principle and non homogeneity of uncountable relatively free groups",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "In [11] Sklinos proved that any uncountable free group is not $\\aleph_1$-homogenenous. This was later generalized by Belegradek in [1] to torsion-free residually finite relatively free groups, leaving open whether the assumption of residual finiteness was necessary. In this paper we use methods arising from the classical analysis of relatively free groups in infinitary logic to answer Belegradek's question in the negative. Our methods are general and they also applications in varieties with torsion, for example we show that if $V$ contains a non-solvable group, then any uncountable $V$-free group is not $\\aleph_1$-homogenenous."
+   },
+   {
+    "id": "10.48550/arxiv.1501.02521",
+    "title": "Coherence of relatively quasi-free algebras",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We prove coherence of relatively quasi-free algebras over noetherian rings. Chase criterion for coherence is used. 8 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2006.14541",
+    "title": "Relatively free algebras of finite rank",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "Let $\\mathbb{K}$ be a field of characteristic zero and $B=B_0+B_1$ a finite dimensional associative superalgebra. In this paper we investigate the polynomial identities of the relatively free algebras of finite rank of the variety $\\mathfrak V$ defined by the Grassmann envelope of $B$. We also consider the $k$-th Grassmann Envelope of $B$, $G^{(k)}(B)$, constructed with the $k$-generated Grassmann algebra, instead of the infinite dimensional Grassmann algebra. We specialize our studies for the algebra $UT_2(G)$ and $UT_2(G^{(k)})$, which can be seen as the Grassmann envelope and $k$-th Grassmann envelope, respectively, of the superalgebra $UT_2(\\mathbb{K}[u])$, where $u^2=1$."
+   },
+   {
+    "id": "10.48550/arxiv.2512.16585",
+    "title": "Residual Finiteness Growth in Virtually Nilpotent Groups",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "The residual finiteness growth $\\text{RF}_G: \\mathbb{N} \\to \\mathbb{N}$ of a finitely generated group $G$ is a function that gives the smallest value of the index $[G:N]$ with $N$ a normal subgroup not containing a non-trivial element $g$, in function of the word norm of that element $g$. It has been studied for several classes of finitely generated groups, including free groups, linear groups and virtually abelian groups. This paper shows that if $G$ is virtually nilpotent, then $\\text{RF}_G = \\log^δ$ for some $δ\\in \\mathbb{N}\\cup\\{0\\}$, with moreover an explicit formula for $δ$ in terms of Lie algebras. This implies in particular that it is an invariant of the complex Mal'cev completion, leading to the application that residual finiteness growth is a profinite invariant for virtually nilpotent groups. 25 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1805.07630",
+    "title": "Free quandles and knot quandles are residually finite",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "In this note, residual finiteness of quandles is defined and investigated. It is proved that free quandles and knot quandles of tame knots are residually finite and Hopfian. Residual finiteness of quandles arising from residually finite groups (conjugation, core and Alexander quandles) is established. Further, residual finiteness of automorphism groups of some residually finite quandles is also discussed. 12 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2109.01387",
+    "title": "Free wreath products with amalgamation",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We define and study a notion of free wreath product with amalgamation for compact quantum groups. These objects were already introduced in the case of duals of discrete groups under the name \"free wreath products of pairs\" in a previous work of ours. We give several equivalent descriptions and use them to establish properties like residual finiteness, the Haagerup property or a smash product decomposition. 16 pages. Minor corrections and updates"
+   },
+   {
+    "id": "10.48550/arxiv.1405.7546",
+    "title": "Minimal Varieties and Identities of Relatively Free Algebras",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "Let $K$ be a field of characteristic zero and let $\\mathfrak{M}_5$ be the variety of associative algebras over $K$, defined by the identity $[x_1,x_2][x_3,x_4,x_5]$. It is well-known that such variety is a minimal variety and that is generated by the algebra $$A=\\begin{pmatrix} E_0 &amp; E\\\\ 0 &amp; E\\\\ \\end{pmatrix},$$ where $E=E_0\\oplus E_1$ is the Grassmann algebra. In this paper, for any positive integer $k$, we describe the polynomial identities of the relatively free algebras of rank $k$ of $\\mathfrak{M}_5$, \\[F_k(\\mathfrak{M}_5)=\\dfrac{K\\langle x_1,\\dots, x_k \\rangle}{K\\langle x_1,\\dots, x_k \\rangle\\cap T(\\mathfrak{M}_5)}.\\] It turns out that such algebras satisfy the same polynomial identities of some algebras used in the description of the subvarieties of $\\mathfrak{M}_5$, given by Di Vincenzo, Drensky and Nardozza. 19 pages, minor corrections"
+   },
+   {
+    "id": "10.48550/arxiv.2503.22664",
+    "title": "Identities of relatively free algebras of Lie nilpotent associative algebras",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we consider the relatively free algebra of rank $n$, $F_n(\\mathfrak{N}_p)$, in the variety of Lie nilpotent associative algebras of index $p$, denoted by $\\mathfrak{N}_p$, over a field of characteristic zero. We describe an explicit minimal basis for the polynomial identities of $F_n(\\mathfrak{N}_p)$ when $p=3$ and $p=4$, for all $n$, except for $F_3(\\mathfrak{N}_4)$. In the general case, we exhibit a lower and an upper bound for the minimal $k$ such that $[x_1,x_2]\\cdots[x_{2k-1},x_{2k}]$ is an identity for $F_n(\\mathfrak{N}_p)$ for all $n$ and for all $p$. 28 pages; some typos were corrected"
+   },
+   {
+    "id": "10.48550/arxiv.1311.2683",
+    "title": "Strong solvability and residual finiteness for finitely decidable varieties",
+    "published": "2013",
+    "publisher": "arXiv",
+    "abstract": "If V is a finitely generated variety such that the first-order theory of the finite members of V is decidable, we show that V is residually finite, and in fact has a finite bound on the sizes of subdirectly irreducible algebras. This result generalizes known results which assumed that V has modular congruence lattices. Our proof of the theorem in its full generality proceeds by showing that strongly solvable radicals of algebras in V are strongly abelian."
+   },
+   {
+    "id": "10.48550/arxiv.0912.2368",
+    "title": "Bounding the residual finiteness of free groups",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "We find a lower bound to the size of finite groups detecting a given word in the free group, more precisely we construct a word w_n of length n in non-abelian free groups with the property that w_n is the identity on all finite quotients of size ~ n^{2/3} or less. This improves on a previous result of Bou-Rabee and McReynolds quantifying the lower bound of the residual finiteness of free groups. 6 pages, no figures; final version"
+   },
+   {
+    "id": "10.48550/arxiv.1607.06576",
+    "title": "Invariant theory of relatively free right-symmetric and Novikov algebras",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "Algebras with the polynomial identity (x,y,z)=(x,z,y), where (x,y,z)=x(yz)-(xy)z is the associator, are called right-symmetric. Novikov algebras are right-symmetric algebras satisfying additionally the polynomial identity x(yz)=y(xz). We consider the d-generated free right-symmetric algebra F(R) and the free Novikov algebra F(N) over a filed K of characteristic 0. The general linear group GL(K,d) with its canonical action on the d-dimensional vector space with basis the generators of F(R) and F(N) acts on F(R) and F(N) as a group of linear automorphisms. For a subgroup G of GL(K,d) we study the algebras of G-invariants in F(R) and F(N). For a large class of groups G we show that these algebras of invariants are never finitely generated. The same result holds for any subvariety of the variety R of right-symmetric algebras which contains the subvariety L of left-nilpotent of class 3 algebras in R. Dedicated to Askar Dzhumadil'daev on the occasion of his 60th birthday"
+   },
+   {
+    "id": "10.48550/arxiv.2207.03079",
+    "title": "On $τ$-tilting finiteness of symmetric algebras of polynomial growth",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we report on the $τ$-tilting finiteness of some classes of finite-dimensional algebras over an algebraically closed field, including symmetric algebras of polynomial growth, $0$-Hecke algebras and $0$-Schur algebras. Consequently, we find that derived equivalence preserves the $τ$-tilting finiteness over symmetric algebras of polynomial growth, and self-injective cellular algebras of polynomial growth are $τ$-tilting finite. Furthermore, the representation-finiteness and $τ$-tilting finiteness over $0$-Hecke algebras and $0$-Schur algebras (with few exceptions) coincide. 18 pages, final version, published by Taiwanese Journal of Mathematics"
+   },
+   {
+    "id": "10.48550/arxiv.0807.0862",
+    "title": "Quantifying Residual Finiteness",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "We introduce the concept of quantifying the extent to which a finitely generated group is residually finite. The quantification is carried out for some examples including free groups, the first Grigorchuk group, finitely generated nilpotent groups, and certain arithmetic groups such as $SL_n(\\mathbb{Z})$. In the context of finite nilpotent quotients, we find a new characterization of nilpotent groups. 11 pages, 0 figures, streamlined proof of Theorem 2.4"
+   },
+   {
+    "id": "10.48550/arxiv.2509.11170",
+    "title": "Residual Finiteness of Graph Wreath Products",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "We prove necessary and sufficient conditions for when graph wreath products are residually finite, generalising known results for the permutational wreath product and free product cases. 10 pages"
+   },
+   {
+    "id": "10.14288/1.0389719",
+    "title": "Amalgamated Products of Strongly RFD $\\mathrm{C}^*$-algebras arising from locally compact groups",
+    "published": "2020",
+    "publisher": "Banff International Research Station for Mathematical Innovation and Discovery",
+    "abstract": "Residual finite dimensionality is the $\\mathrm{C}^*$-algebraic analogue for maximal almost periodicity and residual finiteness for groups. Just as with the analogous group-theoretic properties, there is significant interest in when residual finite dimensionality is preserved under standard constructions, in particular amalgamated free products. In general, this question is quite difficult; however the answer is known when the amalgam is finite dimensional or when the two $\\mathrm{C}^*$-algebras are commutative. In moving beyond these cases, group theoretic restrictions suggest that we consider central amalgams. We generalize the commutative case to pairs of so-called ``strongly residually finite dimensional\" $\\mathrm{C}^*$-algebras amalgamated over a central subalgebra. Examples of strongly residually finite dimensional $\\mathrm{C}^*$-algebras include group $\\mathrm{C}^*$-algebras associated to virtually abelian groups, certain just-infinite groups, and Lie groups with only finite dimensional irreducible unitary representations. Though this property may seem restrictive, a recent result of Thom indicates that it is in fact necessary. This is joint work with Tatiana Shulman."
+   },
+   {
+    "id": "10.5446/57762",
+    "title": "Amalgamated Products of Strongly RFD C∗-algebras arising from locally compact groups",
+    "published": "2019",
+    "publisher": "Banff International Research Station (BIRS) for Mathematical Innovation and Discovery",
+    "abstract": "Residual finite dimensionality is the C∗-algebraic analogue for maximal almost periodicity and residual finiteness for groups. Just as with the analogous group-theoretic properties, there is significant interest in when residual finite dimensionality is preserved under standard constructions, in particular amalgamated free products. In general, this question is quite difficult; however the answer is known when the amalgam is finite dimensional or when the two C∗-algebras are commutative. In moving beyond these cases, group theoretic restrictions suggest that we consider central amalgams. We generalize the commutative case to pairs of so-called ``strongly residually finite dimensional\" C∗-algebras amalgamated over a central subalgebra. Examples of strongly residually finite dimensional C∗-algebras include group C∗-algebras associated to virtually abelian groups, certain just-infinite groups, and Lie groups with only finite dimensional irreducible unitary representations. Though this property may seem restrictive, a recent result of Thom indicates that it is in fact necessary. This is joint work with Tatiana Shulman."
+   },
+   {
+    "id": "10.48550/arxiv.math/0412399",
+    "title": "Constants of Weitzenböck derivations and invariants of unipotent transformations acting on relatively free algebras",
+    "published": "2004",
+    "publisher": "arXiv",
+    "abstract": "In commutative algebra, a Weitzenböck derivation is a nonzero triangular linear derivation of the polynomial algebra $K[x_1,...,x_m]$ in several variables over a field $K$ of characteristic 0. The classical theorem of Weitzenböck states that the algebra of constants is finitely generated. (This algebra coincides with the algebra of invariants of a single unipotent transformation.) In this paper we study the problem of finite generation of the algebras of constants of triangular linear derivations of finitely generated (not necessarily commutative or associative) algebras over $K$ assuming that the algebras are free in some sense (in most of the cases relatively free algebras in varieties of associative or Lie algebras). In this case the algebra of constants also coincides with the algebra of invariants of some unipotent transformation. \\par The main results are the following: 1. We show that the subalgebra of constants of a factor algebra can be lifted to the subalgebra of constants. 2. For all varieties of associative algebras which are not nilpotent in Lie sense the subalgebras of constants of the relatively free algebras of rank $\\geq 2$ are not finitely generated. 3. We describ"
+   }
+  ],
+  "arxiv:finite magma countermodel \"(y*((z*x)*z))*(y*x)\" \"(y*z)*((x*(w*z))*x)\"": [
+   {
+    "id": "arXiv:2306.16574",
+    "title": "On Lengths of $\\mathbb{F}_2[x,y,z]/(x^{d_1}, y^{d_2},z^{d_3}, x+y+z)$",
+    "published": "2023",
+    "abstract": "In this paper, we provide a formula for the vector space dimension of the ring $\\mathbb{F}_2[x,y,z]/(x^{d_1}, y^{d_2},z^{d_3}, x+y+z)$ over $\\mathbb{F}_2$ when $d_1,d_2,d_3$ all lie between successive powers of $2$. For general $d_1,d_2,d_3$, we provide a simple algorithm to calculate the vector space dimension of $\\mathbb{F}_2[x,y,z]/(x^{d_1}, y^{d_2},z^{d_3}, x+y+z)$ by combining our formula with certain results of Chungsim Han (1992). We edited the paper to reflect the fact that Theorem 1.2 of this paper follows from Theorem 3.8 in Han's paper: \"The Hilbert-Kunz function of a diagonal hypersurface.\" We are grateful to Cheng Meng for bringing this to our attention"
+   },
+   {
+    "id": "arXiv:hep-ph/9809322",
+    "title": "Is the lepton flavour changing observable in $Z \\to μ^\\pm + τ^\\mp$ decay?",
+    "published": "1998",
+    "abstract": "Neutrino oscillations as suggested by the recent Super-Kamiokande result imply that lepton numbers could be violated, and Z$\\to μ^{\\mp} +τ^{\\pm}$ is a typical manifestation. We point out that for this mode, the GIM cancelation is much milder with only a logarithmic behavior $\\log (m_3 /m_2)$ where $m_j$ is the neutrino mass. The ratio $Γ$(Z $\\to μ^{\\mp} + τ^{\\pm})/Γ($Z $ \\to μ^{-} + μ^{+})$ could be about $10^{-5}-10^{-6}$, in sharp contrast with the vanishingly small rate $τ^{\\pm}\\to μ^{\\pm} + γ$ strongly suppressed by a quadratic power $(m_3^2-m_2^2)/ M_{\\rm W}^2$. Being complementary to neutrino oscillation experiments, measurements of Z$\\to μ^{\\mp} +τ^{\\pm}$ -- which are at hand with the present colliders -- would give one more constraint to the lepton mixing angle $\\sin 2θ_{jk}$ and the neutrino mass ratio $m_j/m_k$. 5 LaTeX pages (text) + 1 postscript page for the figures"
+   },
+   {
+    "id": "arXiv:2102.01789",
+    "title": "A new type of functional equations on semigroups with involutions",
+    "published": "2021",
+    "abstract": "Let $S$ be a commutative semigroup, $K$ a quadratically closed commutative field of characteristic different from $2$, $G$ a $2$-cancellative abelian group and $H$ an abelian group uniquely divisible by $2$. The aim of this paper is to determine the general solution $f:S^2\\to K$ of the d'Alembert type equation: $$ f(x+y,z+w)+f(x+σ(y),z+τ(w)) =2f(x,z)f(y,w),\\quad\\quad (x,y,z,w\\in S) $$ the general solution $f:S^2\\to G$ of the Jensen type equation: $$ f(x+y,z+w)+f(x+σ(y),z+τ(w)) =2f(x,z),\\quad\\quad (x,y,z,w\\in S) $$ the general solution $f:S^2\\to H$ of the quadratic type equation quation: $$ f(x+y,z+w)+f(x+σ(y),z+τ(w)) =2f(x,z)+2f(y,w),\\quad\\quad (x,y,z,w\\in S) $$ where $σ,τ: S\\to S$ are two involutions."
+   },
+   {
+    "id": "arXiv:2406.15389",
+    "title": "The stability of a biadditive functional equation via a new direct method",
+    "published": "2024",
+    "abstract": "Addressing stability in functional equations is a critical task with broad implications across mathematics and its applications. In this paper, we present a novel direct method for proving the stability of the following equation, \\begin{eqnarray*} f(x,y)=αf(f_1(x,y))+βf(f_2(x,y)) \\end{eqnarray*} subjecting to certain constraints on the constants $α$ and $β$, as well as the functions $f_1(x,y)$ and $f_2(x,y)$. We introduce the direct method to prove the stability of the following functional equation and inequality, \\begin{eqnarray*} \\|f(x+y,z-w)+f(x-y,z+w)-2f(x,z)+2f(y,w)\\| \\leq \\|x\\|^p\\|y\\|^p\\|z\\|^p\\|w\\|^p; \\end{eqnarray*} \\begin{eqnarray*} \\begin{split} \\;&amp;\\|f\\left(x+y,z-w\\right)+af\\left(\\frac{x-y}{a},z+w\\right)-2f(x,z)+2f(y,w) \\|\\\\ \\;&amp;\\leq \\left\\| ρ\\left(f(x+y,z-w)+f(x-y,z+w)-2f(x,z)+2f(y,w)\\right)\\right\\|. \\end{split} \\end{eqnarray*} This technique efficiently confirms stability, outperforming traditional proof methods in simplicity and efficacy. The application of our direct approach to various equations solidifies its validity, ensuring stable behavior across different mathematical contexts."
+   },
+   {
+    "id": "arXiv:1710.08763",
+    "title": "On the 1-3-5 conjecture and related topics",
+    "published": "2017",
+    "abstract": "The 1-3-5 conjecture of Z.-W. Sun states that any $n\\in\\mathbb N=\\{0,1,2,\\ldots\\}$ can be written as $x^2+y^2+z^2+w^2$ with $w,x,y,z\\in\\mathbb N$ such that $x+3y+5z$ is a square. In this paper, via the theory of ternary quadratic forms and related modular forms, we study the integer version of the 1-3-5 conjecture and related weighted sums of four squares with certain linear restrictions. Here are two typical results in this paper: (i) There is a finite set $A$ of positive integers such that any sufficiently large integer not in the set $\\{16^ka:\\ a\\in A,\\ k\\in\\mathbb N\\}$ can be written as $x^2+y^2+z^2+w^2$ with $x,y,z,w\\in\\mathbb Z$ and $x+3y+5z\\in\\{4^k:\\ k\\in\\mathbb N\\}$. (ii) Any positive integer can be written as $x^2+y^2+z^2+2w^2$ with $x,y,z,w\\in\\mathbb Z$ and $x+y+2z+2w=1$. Also, any sufficiently large integer can be written as $x^2+y^2+z^2+2w^2$ with $x,y,z,w\\in\\mathbb Z$ and $x+2y+3z=1$. 19 pages"
+   },
+   {
+    "id": "arXiv:2009.10346",
+    "title": "Permuting triderivations and permuting trihomomorphisms in complex Banach algebras",
+    "published": "2020",
+    "abstract": "In this paper, we solve the following tri-additive $s$-functional inequalities \\begin{eqnarray}\\label{0.1} &amp;&amp; \\nonumber \\| f(x+y, z-w, a+b) + f(x-y, z+w, a-b) \\\\ &amp;&amp; \\nonumber\\qquad -2 f(x, z, a) + 2 f(x, w, b) -2f(y, z, b) +2 f(y, w, a)\\| \\\\ &amp;&amp; \\quad \\le \\left \\|s \\left(2f\\left(\\frac{x+y}{2}, z-w, a+b \\right) + 2f\\left(\\frac{x-y}{2}, z+w, a-b\\right) \\right. \\right. \\\\ &amp;&amp; \\qquad \\left. \\left. -2 f(x, z, a) + 2 f(x, w, b) -2f(y, z, b) +2 f(y, w, a)\\right)\\right\\| , \\nonumber \\end{eqnarray} \\begin{eqnarray}\\label{0.2} &amp;&amp; \\nonumber \\left\\|2f\\left(\\frac{x+y}{2}, z-w, a+b \\right) + 2f\\left(\\frac{x-y}{2}, z+w, a-b\\right) \\right. \\\\ &amp;&amp; \\nonumber \\qquad \\left. -2 f(x, z, a) + 2 f(x, w, b) -2f(y, z, b) +2 f(y, w, a)\\right\\| \\\\ &amp;&amp; \\quad \\le \\|s ( f(x+y, z-w, a+b) + f(x-y, z+w, a-b) \\\\ &amp;&amp; \\nonumber\\qquad -2 f(x, z, a) + 2 f(x, w, b) -2f(y, z, b) +2 f(y, w, a) )\\| , \\end{eqnarray} where $s$ is a fixed nonzero complex number with $|s |&lt; 1$. Moreover, we prove the Hyers-Ulam stability and hyperstability of permuting triderivations and permuting trihomomorphisms in Banach algebras and unital $C^*$-algebras, associated with the tri-"
+   },
+   {
+    "id": "arXiv:1605.03074",
+    "title": "Some variants of Lagrange's four squares theorem",
+    "published": "2016",
+    "abstract": "Lagrange's four squares theorem is a classical theorem in number theory. Recently, Z.-W. Sun found that it can be further refined in various ways. In this paper we study some conjectures of Sun and obtain various refinements of Lagrange's theorem. We show that any nonnegative integer can be written as $x^2+y^2+z^2+w^2$ $(x,y,z,w\\in\\mathbb Z)$ with $x+y+z+w$ (or $x+y+z+2w$, or $x+2y+3z+w$) a square (or a cube). Also, every $n=0,1,2,\\ldots$ can be represented by $x^2+y^2+z^2+w^2$ $(x,y,z,w\\in\\mathbb Z)$ with $x+y+3z$ (or $x+2y+3z$) a square (or a cube), and each $n=0,1,2,\\ldots$ can be written as $x^2+y^2+z^2+w^2$ $(x,y,z,w\\in\\mathbb Z)$ with $(10w+5x)^2+(12y+36z)^2$ (or $x^2y^2+9y^2z^2+9z^2x^2$) a square. We also provide an advance on the 1-3-5 conjecture of Sun. Our main results are proved by a new approach involving Euler's four-square identity 20 pages, final published version"
+   },
+   {
+    "id": "arXiv:2306.00822",
+    "title": "Semigroup of transformations with restricted partial range: Regularity, abundance and some combinatorial results",
+    "published": "2023",
+    "abstract": "Suppose that $X$ be a nonempty set. Denote by $\\mathcal{T}(X)$ the full transformation semigroup on $X$. For $\\varnothing \\neq Z\\subseteq Y\\subseteq X$, let $\\mathcal{T}(X,Y,Z)=\\{α\\in \\mathcal{T}(X): Yα\\subseteq Z \\}$. Then $\\mathcal{T}(X,Y,Z)$ is a subsemigroup of $\\mathcal{T}(X)$. In this paper, we characterize the regular elements of the semigroup $\\mathcal{T}(X,Y,Z)$, and present a necessary and sufficient condition under which $\\mathcal{T}(X,Y,Z)$ is regular. Furthermore, we investigate the abundance of the semigroup $\\mathcal{T}(X,Y,Z)$ for the case $Z\\subsetneq Y\\subsetneq X$. In addition, we compute the cardinalities of $\\mathcal{T}(X,Y,Z)$, ${\\rm Reg}(\\mathcal{T}(X,Y,Z))$ and ${\\rm E}(\\mathcal{T}(X,Y,Z))$ when $X$ is finite, respectively. 15 pages"
+   },
+   {
+    "id": "arXiv:1611.03300",
+    "title": "X, Y and Z States",
+    "published": "2016",
+    "abstract": "Many new states in the charmonium mass region were recently discovered by BaBar, Belle, CLEO-c, CDF, D0, BESIII, LHCb and CMS Collaborations. We use the QCD Sum Rule approach to study the possible structure of some of these states. Contribution for the proceedings of the \"XII Quark Confinement and the Hadron Spectrum - CONF12\" conference"
+   },
+   {
+    "id": "arXiv:2109.09639",
+    "title": "Positive integer solutions to $(x+y)^2+(y+z)^2+(z+x)^2=12xyz$",
+    "published": "2021",
+    "abstract": "In this paper, we give a specific way of describing positive integer solutions of a Diophantine equation $(x+y)^2+(y+z)^2+(z+x)^2=12xyz$ and introduce a generalized cluster pattern behind it. Addition of Remark 1.4, which explain the history of discovering of Theorem 1.1, correction of the equation (3.2), replacement of Example 3.7, 3.11 to be related to Example 3.6, 14 pages"
+   },
+   {
+    "id": "arXiv:2603.28216",
+    "title": "Off-diagonal Rado numbers for $x+y+c=z$ and $x+y+k=z$",
+    "published": "2026",
+    "abstract": "The study of Ramsey-type problems for linear equations originated with Schur's theorem and was later placed in a systematic framework by Richard Rado. In the off-diagonal setting, one fixes a pair of linear equations $(\\mathcal{E}_1, \\mathcal{E}_2)$ and seeks the least integer $N$ such that every red--blue coloring of $\\{1,2,\\dots,N\\}$ contains either a red solution to $\\mathcal{E}_1$ or a blue solution to $\\mathcal{E}_2$. This threshold integer is referred to as the off-diagonal Rado number of the system $(\\mathcal{E}_1, \\mathcal{E}_2)$. In this work, we study the discrete and continuous two-color off-diagonal Rado numbers for the nonhomogeneous linear equations $x+y+c=z$ and $x+y+k=z$, where $c\\leq k$. In the discrete setting, $c$ and $k$ are nonnegative integers, whereas in the continuous setting, they are nonnegative real numbers. We determine the exact discrete and continuous two-color off-diagonal Rado numbers for this pair of shifted Schur equations. 12 pages; revised exposition with improved presentation and English, and removal of redundant steps. Main results remain unchanged"
+   },
+   {
+    "id": "arXiv:1604.06723",
+    "title": "Refining Lagrange's four-square theorem",
+    "published": "2016",
+    "abstract": "Lagrange's four-square theorem asserts that any $n\\in\\mathbb N=\\{0,1,2,\\ldots\\}$ can be written as the sum of four squares. This can be further refined in various ways. We show that any $n\\in\\mathbb N$ can be written as $x^2+y^2+z^2+w^2$ with $x,y,z,w\\in\\mathbb Z$ such that $x+y+z$ (or $x+2y$, $x+y+2z$) is a square (or a cube). We also prove that any $n\\in\\mathbb N$ can be written as $x^2+y^2+z^2+w^2$ with $x,y,z,w\\in\\mathbb N$ such that $P(x,y,z)$ is a square, whenever $P(x,y,z)$ is among the polynomials \\begin{gather*} x,\\ 2x,\\ x-y,\\ 2x-2y,\\ a(x^2-y^2)\\ (a=1,2,3),\\ x^2-3y^2,\\ 3x^2-2y^2, \\\\x^2+ky^2\\ (k=2,3,5,6,8,12),\\ (x+4y+4z)^2+(9x+3y+3z)^2, \\\\x^2y^2+y^2z^2+z^2x^2,\\ x^4+8y^3z+8yz^3, x^4+16y^3z+64yz^3. \\end{gather*} We also pose some conjectures for further research; for example, our 1-3-5-Conjecture states that any $n\\in\\mathbb N$ can be written as $x^2+y^2+z^2+w^2$ with $x,y,z,w\\in\\mathbb N$ such that $x+3y+5z$ is a square. 24 pages, final published version"
+   },
+   {
+    "id": "arXiv:hep-ph/9511257",
+    "title": "CP violation in $η\\to ππ$ by Higgs - $η$ mixing through two-loop quantum effects",
+    "published": "1995",
+    "abstract": "Strictly within the standard electro-weak interaction, CP violation in the flavour conserving process $η\\ra π+ π$ could originate from the mixing of the $η$ meson with the virtual scalar Higgs $ H^{0}$ via $ W^{+}+W^{-}$ and $Z^{0}+Z^{0}$ exchange. The parity-violation carried by these weak gauge bosons makes the mixing possible at two-loop level. Nowhere the Kobayashi-Maskawa (KM) phase mechanism is needed. For the Higgs mass between 100-600 GeV, the $η\\ra π+π$ branching ratio is found to be $3\\cdot 10^{-26} - 2\\cdot 10^{-29}$, hence unconventional CP violation mechanisms are the only ones that could give rise to its observation at the existing or near future $η$ factories, unless the Higgs mass is improbably as light as 10 MeV. 7 Pages use LaTex, + 1 figure ( Postscript file )"
+   },
+   {
+    "id": "arXiv:1701.05868",
+    "title": "Restricted sums of four squares",
+    "published": "2017",
+    "abstract": "We refine Lagrange's four-square theorem in new ways by imposing some restrictions involving powers of two (including $1$). For example, we show that each $n=1,2,3,\\ldots$ can be written as $x^2+y^2+z^2+w^2$ $(x,y,z,w\\in\\mathbb N=\\{0,1,2,\\ldots\\})$ with $|x+y-z|\\in\\{4^k:\\ k\\in\\mathbb N\\}$ (or $|2x-y|\\in\\{4^k:\\ k\\in\\mathbb N\\}$, or $x+y-z\\in\\{\\pm 8^k:\\ k\\in\\mathbb N\\}\\cup\\{0\\}\\subseteq\\{t^3:\\ t\\in\\mathbb Z\\}$), and that we can write any positive integer as $x^2+y^2+z^2+w^2$ $(x,y,z,w\\in\\mathbb Z)$ with $x+y+2z$ (or $x+2y+2z$) a power of four. We also prove that any $n\\in\\mathbb N$ can be written as $x^2+y^2+z^2+2w^2$ $(x,y,z,w\\in\\mathbb Z)$ with $x+y+z+w$ a square (or a cube). In addition, we pose some open conjectures for further research; for example, we conjecture that any integer $n&gt;1$ can be written as $a^2+b^2+3^c+5^d$ with $a,b,c,d\\in\\mathbb N$. 31 pages, final published version"
+   },
+   {
+    "id": "arXiv:2606.08890",
+    "title": "Polynomial Corners Over finite Fields",
+    "published": "2026",
+    "abstract": "Recently there has been some progress in understanding the density of a subset of $[N]^2$ that avoids polynomial patterns. Kravitz, Kuca, and Leng showed that if $P\\in\\mathbb{Z}[z]$ satisfies certain conditions, then any set $A\\subseteq[N]^2$ does not contain $(x,y),(x+P(z),y),(x,y+P(z))$, we must have \\[ |A|\\ll_P\\frac{N^2}{(\\log\\log\\log N)^c} \\] for some small constant $c$. In this article, we show a similar result in $(\\mathbb{F}_p)^2$ where we get a better bound on the density of a set $A\\subseteq (\\mathbb{F}_p)^2$ not containing $(x,y),(x+P(z),y),(x,y+P(z))$ with some conditions on $P\\in \\mathbb{F}_p[z]$."
+   },
+   {
+    "id": "arXiv:1811.08341",
+    "title": "Sums of squares with restrictions involving primes",
+    "published": "2018",
+    "abstract": "The well-known Lagrange's four-square theorem states that any integer $n\\in\\mathbb{N}=\\{0,1,2,...\\}$ can be written as the sum of four squares. Recently, Z.-W. Sun investigated the representations of $n$ as $x^2+y^2+z^2+w^2$ with certain linear restrictions involving the integer variables $x,y,z,w$. In this paper, via the theory of quadratic forms, we further study the representations $n=x^2+y^2+z^2+w^2$ (resp., $n=x^2+y^2+z^2+2w^2$) with certain linear restrictions involving primes. For example, we obtain the following results: (i) Each positive integer $n&gt;1$ can be written as $x^2+y^2+z^2+2w^2$ ($x,y,z,w\\in\\mathbb N$) with $x+y$ prime. (ii) Every positive integer can be written as $x^2+y^2+z^2+2w^2$ ($x,y,z,w\\in\\mathbb N$) with $x+2y$ prime. (iii) Let $k$ be any positive integer, and let $d\\ge 2^{k-1}$ be a positive odd integer with $4d^2+1$ prime. Then any sufficiently large integer can be written as $x^2+y^2+z^2+2w^2$ $(x,y,z,w\\in\\mathbb N)$ with $x+2dy=p^k$ for some prime $p$. 15 pages, refined version"
+   },
+   {
+    "id": "arXiv:2604.26575",
+    "title": "Flux-Mediated Correspondence Between Real- and Momentum-Space Nonsymmorphicity",
+    "published": "2026",
+    "abstract": "Momentum-space nonsymmorphic symmetries have recently attracted significant interest in both artificial and condensed-matter crystals, whereas real-space nonsymmorphic symmetries have long played an important role in the study of crystalline topological phases. Here, we establish a general theory of momentum-space crystallographic groups that emerge from projective representations of real-space crystallographic groups in the presence of gauge flux, applicable in particular to real-space nonsymmorphic groups. A central result is a flux-mediated ``bi-nonsymmorphicity'' relation that reveals a structural correspondence between real-space and momentum-space nonsymmorphicity mediated by gauge flux. This relation implies that, under a symmetric gauge flux, real-space nonsymmorphicity can enforce momentum-space nonsymmorphicity, and that in some cases a symmetric gauge flux requires nonsymmorphicity in both real and momentum space. Our work not only identifies a fundamental structure in projective crystal symmetries, but also provides guiding principles for designing artificial crystals and condensed-matter platforms that exhibit both real-space and momentum-space nonsymmorphic symmetries"
+   },
+   {
+    "id": "arXiv:0909.4287",
+    "title": "On the algebraic K-theory of the coordinate axes over the integers",
+    "published": "2009",
+    "abstract": "We show that K_{2i}(Z[x,y]/(xy),(x,y)) is free abelian of rank 1 and that K_{2i+1}(Z[x,y]/(xy),(x,y)) is finite of order (i!)^2. We also compute K_{2i+1}(Z[x,y]/(xy),(x,y)) in low degrees. Final version, to appear in Homology, Homotopy and Applications"
+   },
+   {
+    "id": "arXiv:2208.06254",
+    "title": "New structures for uninorms on bounded lattices",
+    "published": "2022",
+    "abstract": "In this article, we study new methods for constructing uninorms on bounded lattices. First, we present new methods for constructing uninorms on bounded lattices under the additional constraints and prove that some of these constraints are sufficient and necessary for the uninorms. Second, we show that the additional constraints on $t$-norms ($t$-conorms) and $t$-subnorms ($t$-subconorms) of some uninorms are exactly sufficient and necessary. At last, we give new constructions of uninorms on arbitrary bounded lattices by interation based on $t$-conorms and $t$-conorms. 28pages"
+   },
+   {
+    "id": "arXiv:2308.08237",
+    "title": "The maximum four point condition matrix of a tree",
+    "published": "2023",
+    "abstract": "$\\newcommand{\\Max}{\\mathrm{Max4PC}}$ The Four point condition (4PC henceforth) is a well known condition characterising distances in trees $T$. Let $w,x,y,z$ be four vertices in $T$ and let $d_{x,y}$ denote the distance between vertices $x,y$ in $T$. The 4PC condition says that among the three terms $d_{w,x} + d_{y,z}$, $d_{w,y} + d_{x,z}$ and $d_{w,z} + d_{x,y}$ the maximum value equals the second maximum value. We define an $\\binom{n}{2} \\times \\binom{n}{2}$ sized matrix $\\Max_T$ from a tree $T$ where the rows and columns are indexed by size-2 subsets. The entry of $\\Max_T$ corresponding to the row indexed by $\\{w,x\\}$ and column $\\{y,z\\}$ is the maximum value among the three terms $d_{w,x} + d_{y,z}$, $d_{w,y} + d_{x,z}$ and $d_{w,z} + d_{x,y}$. In this work, we determine basic properties of this matrix like rank, give an algorithm that outputs a family of bases, and find the determinant of $\\Max_T$ when restricted to our basis. We further determine the inertia and the Smith Normal Form (SNF) of $\\Max_T$."
+   },
+   {
+    "id": "arXiv:1606.08153",
+    "title": "Proof of a Conjecture of Z.-W. Sun on Trigonometric Series",
+    "published": "2016",
+    "abstract": "Recently, Z. W. Sun introduced a sequence $(S_n)_{n\\geq 0}$, where $S_n=\\frac{\\binom{6n}{3n} \\binom{3n}{n}}{2(2n+1)\\binom{2n}{n}}$, and found one congruence and two convergent series on $S_n$ by {\\tt{Mathematica}}. Furthermore, he proposed some related conjectures. In this paper, we first give analytic proofs of his two convergent series and then confirm one of his conjectures by invoking series expansions of $\\sin(t\\arcsin(x))$ and $\\cos(t\\arcsin(x)).$ 7 pages, to appear in Utilitas Math"
+   },
+   {
+    "id": "arXiv:1010.6216",
+    "title": "Schanuel's conjecture and algebraic powers z^w and w^z with z and w transcendental",
+    "published": "2010",
+    "abstract": "We give a brief history of transcendental number theory, including Schanuel's conjecture (S). Assuming (S), we prove that if z and w are complex numbers, not 0 or 1, with z^w and w^z algebraic, then z and w are either both rational or both transcendental. A corollary is that if (S) is true, then we can find four distinct transcendental positive real numbers x, y, s, t such that the three numbers x^y=/=y^x and s^t=t^s are all integers. Another application (possibly known) is that (S) implies the transcendence of the numbers sqrt(2)^sqrt(2)^sqrt(2), i^i^i, and i^e^pi. We also prove that if (S) holds and a^a^z=z, where a=/=0 is algebraic and z is irrational, then z is transcendental. 6 pages. Corrected a mistake in the paragraph after (4.5), updated [15]"
+   },
+   {
+    "id": "arXiv:1609.06913",
+    "title": "Two-sided multiplication operators on the space of regular operators",
+    "published": "2016",
+    "abstract": "Let $W$, $X$, $Y$ and $Z$ be Dedekind complete Riesz spaces. For $A\\in L^{r}(Y, Z)$ and $B\\in L^{r}(W, X)$ let $M_{A,\\,B}$ be the two-sided multiplication operator from $L^{r}(X, Y)$ into $L^r(W,\\,Z)$ defined by $M_{A,\\,B}(T)=ATB$. We show that for every $0\\leq A_0\\in L^{r}_{n}(Y, Z)$, $|M_{A_0, B}|(T)=M_{A_0, |B|}(T)$ holds for all $B\\in L^{r}(W, X)$ and all $T\\in L^{r}_{n}(X, Y)$. Furthermore, if $W$, $X$, $Y$ and $Z$ are Dedekind complete Banach lattices such that $X$ and $Y$ have order continuous norms, then $|M_{A,\\, B}|=M_{|A|, \\,|B|}$ for all $ A\\in L^{r}(Y, Z)$ and all $B\\in L^{r}(W, X)$. Our results generalize the related results of Synnatzschke and Wickstead, respectively. 7 pages"
+   },
+   {
+    "id": "arXiv:2607.10218",
+    "title": "From local weight selection to Zeno slowdown in an open Su-Schrieffer-Heeger chain with a single local loss",
+    "published": "2026",
+    "abstract": "We study a quadratic open SSH chain with a single-site loss and show that the many-body fermionic Lindblad problem admits an exact reduction to a finite non-Hermitian one-body matrix with a rank-one imaginary impurity. Its rapidities generate the complete Liouvillian spectrum and reveal three mechanisms governing the slowest relaxation. At weak loss, decay is selected by the clean local spectral weight at the lossy site, yielding the generic law $Δ_{\\mathcal L}\\simγN^{-3}$ and, in the topological regime, exponentially smaller edge-controlled gaps. At intermediate loss, a centered bulk-loss geometry reaches an exact exceptional point on the real-$γ$ axis. Symmetry-related rapidity pairs coalesce simultaneously, including the pair at the lower rapidity edge. Exact real-space dynamics at this lower-edge exceptional point exhibits a polynomially enhanced exponential tail, whereas a matched high-energy control with the same parity-even one-body decay edge but no lower-edge defectiveness remains nearly exponential. At strong loss, one ultrafast defect mode separates from an active slow sector governed by a cut-chain Zeno problem, giving $Δ_{\\mathcal L}\\simγ^{-1}$ up to a geometry-depende"
+   },
+   {
+    "id": "arXiv:2604.23672",
+    "title": "Graded hopping screens nonreciprocity and reorganizes Stark asymptotics in a non-Hermitian Stark chain",
+    "published": "2026",
+    "abstract": "We study a one-dimensional non-Hermitian Stark chain in which nonreciprocal hopping, a linear potential, and linearly graded hopping act simultaneously. The central question is how boundary pumping and field-induced confinement are reorganized when the hopping amplitude itself grows with position. We show that the graded term separates the two localization channels at the level of the large-position asymptotics. An exact diagonal similarity transformation removes the bond asymmetry and converts the usual exponential skin factor into an algebraic boundary accumulation with exponent $η=γ/F_2$. The transformed symmetric chain then reduces asymptotically to a constant-coefficient recurrence, giving the Stark threshold $|F_1|=2|F_2|$. The original right eigenstates acquire the unified envelope $ψ_j^R\\sim j^ηϕ_j$, with oscillatory, double-root, and exponentially localized branches across the threshold. This form also yields two finite-size scales, one measuring the logarithmic screening of nonreciprocity and the other balancing the algebraic skin factor against the exponential Stark tail. A joint localization map in the $(γ,F_1/F_2)$ plane verifies this structure. The edge polarization b"
+   }
+  ],
+  "arxiv:finite groupoid identity \"(y((zx)z))(yx)\"": [
+   {
+    "id": "arXiv:math/0701713",
+    "title": "Linear groupoids and the associated wreath products",
+    "published": "2007",
+    "abstract": "A groupoid identity is said to be linear of length $2k$ if the same $k$ variables appear on both sides of the identity exactly once. We classify and count all varieties of groupoids defined by a single linear identity. For $k=3$, there are 14 nontrivial varieties and they are in the most general position with respect to inclusion. Hentzel et. al. showed that the linear identity $(xy)z = y(zx)$ implies commutativity and associativity in all products of at least 5 factors. We complete their project by showing that no other linear identity of any length behaves this way, and by showing how the identity $(xy)z = y(zx)$ affects products of fewer than 5 factors; we include distinguishing examples produced by the finite model builder Mace4. The corresponding combinatorial results for labelled binary trees are given. We associate a certain wreath product with any linear identity. Questions about linear groupoids can therefore be transferred to groups and attacked by group-theoretical computational tools, e.g., GAP. Systematic notation and diagrams for linear identities are devised. A short equational basis for Boolean algebras involving the identity $(xy)z = y(zx)$ is presented, together w"
+   },
+   {
+    "id": "arXiv:1509.01707",
+    "title": "The finite basis problem for the monoid of 2 by 2 upper triangular tropical matrices",
+    "published": "2015",
+    "abstract": "For each positive $n$, let $u_n = v_n$ denote the identity obtained from the Adjan identity $(xy) (yx) (xy) (xy) (yx) = (xy) (yx) (yx) (xy) (yx)$ by substituting $(xy) \\rightarrow (x_1 x_2 \\dots x_n)$ and $(yx) \\rightarrow (x_n \\dots x_2 x_1)$. We show that every monoid which satisfies $u_n = v_n$ for each positive $n$ and generates the variety containing the bicyclic monoid is nonfinitely based. This implies that the monoid of 2 by 2 upper triangular tropical matrices over the tropical semiring is nonfinitely based. published in Bull. Aust. Math. Soc"
+   },
+   {
+    "id": "arXiv:1604.02865",
+    "title": "Spectrum and genus of commuting graphs of some classes of finite rings",
+    "published": "2016",
+    "abstract": "The commuting graph of a non-commutative ring $R$ with center $Z(R)$ is a simple undirected graph whose vertex set is $R\\setminus Z(R)$ and two vertices $x, y$ are adjacent if and only if $xy = yx$. In this paper, we compute the spectrum and genus of commuting graphs of some classes of finite rings."
+   },
+   {
+    "id": "arXiv:0708.2358",
+    "title": "Buchsteiner loops",
+    "published": "2007",
+    "abstract": "Buchsteiner loops are those which satisfy the identity $x\\backslash (xy \\cdot z) = (y \\cdot zx)/ x$. We show that a Buchsteiner loop modulo its nucleus is an abelian group of exponent four, and construct an example where the factor achieves this exponent. 33 pages"
+   },
+   {
+    "id": "arXiv:2012.01374",
+    "title": "$g$-noncommuting graph of a finite group relative to its subgroups",
+    "published": "2020",
+    "abstract": "Let $H$ be a subgroup of a finite non-abelian group $G$ and $g \\in G$. Let $Z(H, G) = \\{x \\in H : xy = yx, \\forall y \\in G\\}$. We introduce the graph $Δ_{H, G}^g$ whose vertex set is $G \\setminus Z(H, G)$ and two distinct vertices $x$ and $y$ are adjacent if $x \\in H$ or $y \\in H$ and $[x,y] \\neq g, g^{-1}$, where $[x,y] = x^{-1}y^{-1}xy$. In this paper, we determine whether $Δ_{H, G}^g$ is a tree among other results. We also discuss about its diameter and connectivity with special attention to the dihedral groups. 17 pages"
+   },
+   {
+    "id": "arXiv:1509.00796",
+    "title": "About spectrum of $T_2$-quasigroups",
+    "published": "2015",
+    "abstract": "We give information about some properties and spectrum of quasigroups with the following identity $x(y \\cdot yx) = y$. 7 pages"
+   },
+   {
+    "id": "arXiv:1809.07095",
+    "title": "Some properties of Neumann quasigroups",
+    "published": "2018",
+    "abstract": "Any Neumann quasigroup $(Q, \\cdot)$ (quasigroup with Neumann identity $ x \\cdot(yz \\cdot yx) = z$ is called Neumann quasigroup) can be presented in the form $x\\cdot y = x-y$, where $(Q, +)$ is an abelian group. Automorphism group of Neumann quasigroup coincides with the group $Aut(Q, +)$. Any Schweizer quasigroup (quasigroup with Schweizer identity $xy \\cdot xz = zy$ is called Schweizer quasigroup) is a Neumann quasigroup and vice versa. Any Neumann quasigroup is a GA-quasigroup. 7 pages"
+   },
+   {
+    "id": "arXiv:2012.14513",
+    "title": "From $A$ to $B$ to $Z$",
+    "published": "2020",
+    "abstract": "The variety generated by the Brandt semigroup ${\\bf B}_2$ can be defined within the variety generated by the semigroup ${\\bf A}_2$ by the single identity $x^2y^2\\approx y^2x^2$. Edmond Lee asked whether or not the same is true for the monoids ${\\bf B}_2^1$ and ${\\bf A}_2^1$. We employ an encoding of the homomorphism theory of hypergraphs to show that there is in fact a continuum of distinct subvarieties of ${\\bf A}_2^1$ that satisfy $x^2y^2\\approx y^2x^2$ and contain ${\\bf B}_2^1$. A further consequence is that the variety of ${\\bf B}_2^1$ cannot be defined within the variety of ${\\bf A}_2^1$ by any finite system of identities. Continuing downward, we then turn to subvarieties of ${\\bf B}_2^1$. We resolve part of a further question of Lee by showing that there is a continuum of distinct subvarieties all satisfying the stronger identity $x^2y\\approx yx^2$ and containing the monoid $M({\\bf z}_\\infty)$, where ${\\bf z}_\\infty$ denotes the infinite limit of the Zimin words ${\\bf z}_0=x_0$, ${\\bf z}_{n+1}={\\bf z}_n x_{n+1}{\\bf z}_n$."
+   },
+   {
+    "id": "arXiv:gr-qc/0311053",
+    "title": "Noncommutative Unification of General Relativity and Quantum Mechanics. A Finite Model",
+    "published": "2003",
+    "abstract": "We construct a model unifying general relativity and quantum mechanics in a broader structure of noncommutative geometry. The geometry in question is that of a transformation groupoid given by the action of a finite group G on a space E. We define the algebra of smooth complex valued functions on the groupoid, with convolution as multiplication, in terms of which the groupoid geometry is developed. Owing to the fact that the group G is finite the model can be computed in full details. We show that by suitable averaging of noncommutative geometric quantities one recovers the standard space-time geometry. The quantum sector of the model is explored in terms of the regular representation of the groupoid algebra, and its correspondence with the standard quantum mechanics is established. 20 LaTex pages, General Relativity and Gravitation, in press"
+   },
+   {
+    "id": "arXiv:1501.04331",
+    "title": "Commutative, idempotent groupoids and the constraint satisfaction problem",
+    "published": "2015",
+    "abstract": "A restatement of the Algebraic Dichotomy Conjecture, due to Maroti and McKenzie, postulates that if a finite algebra A possesses a weak near-unanimity term, then the corresponding constraint satisfaction problem is tractable. A binary operation is weak near-unanimity if and only if it is both commutative and idempotent. Thus if the dichotomy conjecture is true, any finite commutative, idempotent groupoid (CI groupoid) will be tractable. It is known that every semilattice (i.e., an associative CI groupoid) is tractable. A groupoid identity is of Bol-Moufang type if the same three variables appear on either side, one of the variables is repeated, the remaining two variables appear once, and the variables appear in the same order on either side (for example, $x(x(yz))\\approx(x(xy))z$). These identities can be thought of as generalizations of associativity. We show that there are exactly 8 varieties of CI groupoids defined by a single additional identity of Bol-Moufang type, derive some of their important structural properties, and use that structure theory to show that 7 of the varieties are tractable. We also characterize the finite members of the variety of CI groupoids satisfying t"
+   },
+   {
+    "id": "arXiv:math/0507477",
+    "title": "The quantum algebra $U_q(sl_2)$ and its equitable presentation",
+    "published": "2005",
+    "abstract": "We show that the quantum algebra $U_q(sl_2)$ has a presentation with generators $x,x^{-1},y,z$ and relations $x x^{-1}=1$, $x^{-1} x=1$, $\\frac{qxy-q^{-1}yx}{q-q^{-1}}=1$, $\\frac{qyz-q^{-1}zy}{q-q^{-1}}=1$, $\\frac{qzx-q^{-1}xz}{q-q^{-1}}=1$. We call this the equitable presentation. We investigate the action of $x,x^{-1},y,z$ on finite-dimensional $U_q(sl_2)$-modules. Accepted for publication in J. Algebra"
+   },
+   {
+    "id": "arXiv:1506.04378",
+    "title": "Rainbow connectivity of the non-commuting graph of a finite group",
+    "published": "2015",
+    "abstract": "Let $G$ be a finite non-abelian group. The non-commuting graph $Γ_G$ of $G$ has the vertex set $G\\setminus Z(G)$ and two distinct vertices $x$ and $y$ are adjacent if $xy\\ne yx$, where $Z(G)$ is the center of $G$. We prove that the rainbow $2$-connectivity of $Γ_G$ is $2$. In particular, the rainbow connection number of $Γ_G$ is $2$. Moreover, for any positive integer $k$, we prove that there exist infinitely many non-abelian groups $G$ such that the rainbow $k$-connectivity of $Γ_G$ is $2$. 8 pages"
+   },
+   {
+    "id": "arXiv:2601.03312",
+    "title": "Enumerating AG-monoids algebraically",
+    "published": "2026",
+    "abstract": "An AG-monoid is an AG-groupoid (a groupoid satisfying the identity called left invertive law $(xy)z=(zy)x$) and having a left identiy. In this paper we enumerate AG-monoids algebraically and then implement them in GAP to compute them computationally."
+   },
+   {
+    "id": "arXiv:1101.4305",
+    "title": "On the eigenvector algebra of the product of elements with commutator one in the first Weyl algebra",
+    "published": "2011",
+    "abstract": "Let $A_1=K &lt; X, Y | [Y,X]=1&gt;$ be the (first) Weyl algebra over a field $K$ of characteristic zero. It is known that the set of eigenvalues of the inner derivation $\\ad (YX)$ of $A_1$ is $\\Z$. Let $ A_1\\ra A_1$, $X\\mapsto x$, $Y\\mapsto y$, be a $K$-algebra homomorphism, i.e. $[y,x]=1$. It is proved that the set of eigenvalues of the inner derivation $\\ad (yx)$ of the Weyl algebra $A_1$ is $\\Z$ and the eigenvector algebra of $\\ad (yx)$ is $K&lt; x,y&gt; $ (this would be an easy corollary of the Problem/Conjecture of Dixmier of 1968 [still open]: {\\em is an algebra endomorphism of $A_1$ an automorphism?}). 16 pages"
+   },
+   {
+    "id": "arXiv:2606.28582",
+    "title": "Magnetic symmetry implications of the zero- and applied-field Hall effect of UNi$_4$B",
+    "published": "2026",
+    "abstract": "The zero-field and applied-field Hall effects in noncollinear antiferromagnets provide evidence for topological states of matter and are tied to materials' magnetic symmetry. For UNi$_4$B, the antiferromagnetic state with $T_\\mathrm{N}=20$ K at zero and low magnetic field is debated due to recent magnetoelectric measurements and theory work calling into question the proposed toroidal arrangement of magnetic dipole moments. For a magnetic field applied within the plane of uranium magnetic moments, the field-dependent Hall resistivity of UNi$_4$B shows a curved response for $ρ_{yz}$ ($H{\\parallel}x$, $I{\\parallel}z$) and $ρ_{zx}$ ($H{\\parallel}y$, $I{\\parallel}x$) up to $\\sim$8 T at 2 K, while an out-of-plane field results in linear behavior of $ρ_{yx}$ ($H{\\parallel}z$, $I{\\parallel}x$) up to 16 T. Analysis using conventional empirical relationships for the Hall effect indicate that an intrinsic effect from momentum-space Berry curvature contributes significantly to the curved transverse resistivity. Moreover, a finite zero-field Hall effect emerges at the onset of magnetic order for $ρ_{yz}$ and $ρ_{zx}$, further supporting an intrinsic origin of the Hall response. Symmetry argumen"
+   },
+   {
+    "id": "arXiv:1402.5296",
+    "title": "Left Transitive AG-groupoids",
+    "published": "2014",
+    "abstract": "An AG-groupoid is an algebraic structure that satisfies the left invertive law: (ab)c =(cb)a. We prove that the class of left transitive AG-groupoids (AG-groupoids satisfying the identity, ab.ac = bc) coincides with the class of T2-AG-groupoids. We also develop a simple procedure to test whether an arbitrary groupoid is left transitive AG-groupoid or not. Further we prove that, (i). Every left transitive AG-groupoid is transitively commutative AG-groupoid (ii) For left transitive AG-groupoid the properties of flexibility, right alternativity, AG*, right nuclear square, middle nuclear square and commutative semigroup are equivalent. This paper has been withdrawn by the author(s) due to crucial errors in the table on page 2"
+   },
+   {
+    "id": "arXiv:1706.07142",
+    "title": "Proof of a conjecture of Abdollahi-Akbari-Maimani concerning the non-commutative graph of finite groups",
+    "published": "2017",
+    "abstract": "The non--commuting graph $Γ(G)$ of a non--abelian group $G$ is defined as follows. The vertex set $V(Γ(G))$ of $Γ(G)$ is $G\\setminus Z(G)$ where $Z(G)$ denotes the center of $G$ and two vertices $x$ and $y$ are adjacent if and only if $xy\\neq yx$. For non--abelian finite groups $G$ and $H$ it is conjectured that if $Γ(G) \\cong Γ(H)$, then $|G|=|H|$. We prove the conjecture. The main result is false. It is an error"
+   },
+   {
+    "id": "arXiv:2212.14139",
+    "title": "The matrix equation $aX^m+bY^n=cI$ over $M_2(\\mathbb{Z})$",
+    "published": "2022",
+    "abstract": "Let $\\mathbb{N}$ be the set of all positive integers and let $a,\\, b,\\, c$ be nonzero integers such that $\\gcd\\left(a,\\, b,\\, c\\right)=1$. In this paper, we prove the following three results: (1) the solvability of the matrix equation $aX^m+bY^n=cI,\\,X,\\,Y\\in M_2(\\mathbb{Z}),\\, m,\\, n\\in\\mathbb{N}$ can be reduced to the solvability of the corresponding Diophantine equation if $XY\\neq YX$ and the solvability of the equation $ax^m+by^n=c,\\, m,\\, n\\in\\mathbb{N}$ in quadratic fields if $XY=YX$; (2) we determine all non-commutative solutions of the matrix equation $X^n+Y^n=c^nI,\\,X,\\,Y\\in M_2(\\mathbb{Z}),\\,n\\in\\mathbb{N},\\,n\\geq3$, and the solvability of this matrix equation can be reduced to the solvability of the equation $x^n+y^n=c^n,\\, n\\in\\mathbb{N},\\,n\\geq3$ in quadratic fields if $XY=YX$; (3) we determine all solutions of the matrix equation $aX^2+bY^2=cI,\\,X,\\,Y\\in M_2(\\mathbb{Z})$."
+   },
+   {
+    "id": "arXiv:1109.5007",
+    "title": "Commutativity pattern of finite non-abelian $p$-groups determine their orders",
+    "published": "2011",
+    "abstract": "Let $G$ be a non-abelian group and $Z(G)$ be the center of $G$. Associate a graph $Γ_G$ (called non-commuting graph of $G$) with $G$ as follows: take $G\\setminus Z(G)$ as the vertices of $Γ_G$ and join two distinct vertices $x$ and $y$, whenever $xy\\neq yx$. Here, we prove that \"the commutativity pattern of a finite non-abelian $p$-group determine its order among the class of groups\"; this means that if $P$ is a finite non-abelian $p$-group such that $Γ_P\\cong Γ_H$ for some group $H$, then $|P|=|H|$. to appear in Communications in Algebra"
+   },
+   {
+    "id": "arXiv:math/0310265",
+    "title": "Deformation of finite dimensional C*-quantum groupoids",
+    "published": "2003",
+    "abstract": "In this work we prove, in full details, that any finite dimensional $C^*$-quantum groupoid can be deformed in order that the square of the antipode is the identity on the base. We also prove that for any $C^*$-quantum groupoid with non abelian base, there is uncountably many $C^*$-quantum groupoids with the same underlying algebra structure but which are not isomorphic to it. In fact, the $C^*$-quantum groupoids are closed in an analog of the procedure presented by D.Nikshych ([N] 3.7) in a more general situation."
+   },
+   {
+    "id": "arXiv:2405.10896",
+    "title": "ZX-calculus is Complete for Finite-Dimensional Hilbert Spaces",
+    "published": "2024",
+    "abstract": "The ZX-calculus is a graphical language for reasoning about quantum computing and quantum information theory. As a complete graphical language, it incorporates a set of axioms rich enough to derive any equation of the underlying formalism. While completeness of the ZX-calculus has been established for qubits and the Clifford fragment of prime-dimensional qudits, universal completeness beyond two-level systems has remained unproven until now. In this paper, we present a proof establishing the completeness of finite-dimensional ZX-calculus, incorporating only the mixed-dimensional Z-spider and the qudit X-spider as generators. Our approach builds on the completeness of another graphical language, the finite-dimensional ZW-calculus, with direct translations between these two calculi. By proving its completeness, we lay a solid foundation for the ZX-calculus as a versatile tool not only for quantum computation but also for various fields within finite-dimensional quantum theory. In Proceedings QPL 2025, arXiv:2508.13619"
+   },
+   {
+    "id": "arXiv:1201.3943",
+    "title": "Semigroup Identities, Proofs, and Artificial Intelligence",
+    "published": "2012",
+    "abstract": "It is known that if every group satisfying an identity of the form yx ~ xU(x,y)y is abelian, so is every semigroup that satisfies that identity. Because a group has an identity element and the cancellation property, it is easier to show that a group is abelian than that a semigroup is. If we know that it is, then there must be a sequence of substitutions using xU(x,y)y ~ yx that transforms xy to yx. We examine such sequences and propose finding them as a challenge to proof by computer. Also, every model of y ~ xU(x,y)x is a group. This raises a similar challenge, which we explore in the special case y ~ x^my^px^n. In addition we determine the free model with two generators of some of these identities. In particular, we find that the free model for y ~ x^2yx^2 has order 32 and is the product of D4 (the symmetries of a square), C2, and C2, and point out relations between such identities and Burnside's Problem concerning models of x^n= e. 16 pages, one table Fixed typos and generalized Theorems 5.1 and 5.2"
+   },
+   {
+    "id": "arXiv:2310.18960",
+    "title": "Same average in every direction",
+    "published": "2023",
+    "abstract": "Given a polytope $P\\subset R^3$ and a non-zero vector $z \\in R^3$, the plane $\\{x\\in R^3:zx=t\\}$ intersects $P$ in convex polygon $P(z,t)$ for $t \\in [t^-,t^+]$ where $t^-=\\min \\{zx: x \\in P\\}$ and $t^+=\\max \\{zx: x\\in P\\}$, $zx$ is the scalar product of $z,x \\in R^3$. Let $A(P,z)$ denote the average number of vertices of $P(z,t)$ on the interval $[t^-,t^+]$. For what polytopes is $A(P,z)$ a constant independent of $z$?"
+   },
+   {
+    "id": "arXiv:1409.3711",
+    "title": "A construction of smooth travel groupoids on finite graphs",
+    "published": "2014",
+    "abstract": "A travel groupoid is an algebraic system related with graphs. In this paper, we give an algorithm to construct smooth travel groupoids for any finite graph. This algorithm gives an answer of L.~Nebesk$\\acute{\\mbox{y}}$'s question, \"Does there exists a connected graph $G$ such that $G$ has no smooth travel groupoid?\", in finite cases. 7 pages. We added the journal reference"
+   },
+   {
+    "id": "arXiv:2209.08013",
+    "title": "Subgroups of categorically closed semigroups",
+    "published": "2022",
+    "abstract": "Let $\\mathcal C$ be a class of topological semigroups. A semigroup $X$ is called (1) $\\mathcal C$-$closed$ if $X$ is closed in every topological semigroup $Y\\in\\mathcal C$ containing $X$ as a discrete subsemigroup, (2) $ideally$ $\\mathcal C$-$closed$ if for any ideal $I$ in $X$ the quotient semigroup $X/I$ is $\\mathcal C$-closed; (3) $absolutely$ $\\mathcal C$-$closed$ if for any homomorphism $h:X\\to Y$ to a topological semigroup $Y\\in\\mathcal C$, the image $h[X]$ is closed in $Y$, (4) $injectively$ $\\mathcal C$-$closed$ (resp. $\\mathcal C$-$discrete$) if for any injective homomorphism $h:X\\to Y$ to a topological semigroup $Y\\in\\mathcal C$, the image $h[X]$ is closed (resp. discrete) in $Y$. Let $\\mathsf{T_{\\!z}S}$ be the class of Tychonoff zero-dimensional topological semigroups. For a semigroup $X$ let $V\\!E(X)$ be the set of all viable idempotents of $X$, i.e., idempotents $e$ such that the complement $X\\setminus\\frac{H_e}e$ of the set $\\frac{H_e}e=\\{x\\in X:xe=ex\\in H_e\\}$ is an ideal in $X$. We prove the following results: (i) for any ideally $\\mathsf{T_{\\!z}S}$-closed semigroup $X$ each subgroup of the center $Z(X)=\\{z\\in X:\\forall x\\in X\\;\\;(xz=zx)\\}$ is bounded; (ii) for any "
+   }
+  ],
+  "arxiv:five-operation magma identities finite counterexamples": [
+   {
+    "id": "arXiv:math/0303165",
+    "title": "Engel-like Identities Characterizing Finite Solvable Groups",
+    "published": "2003",
+    "abstract": "In the paper we characterize the class of finite solvable groups by two-variable identities in a way similar to the characterization of finite nilpotent groups by Engel identities. More precisely, a sequence of words $u_1,...,u_n,... $ is called correct if $u_k\\equiv 1$ in a group $G$ implies $u_m\\equiv 1$ in a group $G$ for all $m&gt;k$. We are looking for an explicit correct sequence of words $u_1(x,y),...,u_n(x,y),...$ such that a group $G$ is solvable if and only if for some $n$ the word $u_n$ is an identity in $G$. Let $u_1=x^{-2}y\\min x$, and $u_{n+1} = [xu_nx\\min,yu_ny\\min]$. The main result states that a finite group $G$ is solvable if and only if for some $n$ the identity $u_n(x,y)\\equiv 1$ holds in $G$. In the language of profinite groups this result implies that the provariety of prosolvable groups is determined by a single explicit proidentity in two variables. The proof of the main theorem relies on reduction to J.Thompson's list of minimal non-solvable simple groups, on extensive use of arithmetic geometry (Lang - Weil bounds, Deligne's machinery, estimates of Betti numbers, etc.) and on computer algebra and geometry (SINGULAR, MAGMA) . 63 pages, LateX"
+   },
+   {
+    "id": "arXiv:math/9507206",
+    "title": "Disjunctive identities of finite groups and identities of regular representations",
+    "published": "1995",
+    "abstract": "In this paper we explicitly compute finite bases of disjunctive identities and finite bases of regular representations for a number of interesting finite groups. AMS-TeX, 30 pages, no figures"
+   },
+   {
+    "id": "arXiv:1901.01615",
+    "title": "Distributive laws in residuated binars",
+    "published": "2019",
+    "abstract": "In residuated binars there are six non-obvious distributivity identities of $\\cdot$,$/$,$\\backslash$ over $\\wedge, \\vee$. We show that in residuated binars with distributive lattice reducts there are some dependencies among these identities; specifically, there are six pairs of identities that imply another one of these identities, and we provide counterexamples to show that no other dependencies exist among these."
+   },
+   {
+    "id": "arXiv:2603.27007",
+    "title": "Pairwise Independence of Representation, Classification, and Composition in Finite Extensional Magmas",
+    "published": "2026",
+    "abstract": "Nontrivial combinatory algebras with S and K must be infinite. Associativity is incompatible with combining a classifier and a retraction pair in a finite extensional magma. These obstructions exclude several standard settings from the finite extensional framework studied here, most notably nontrivial finite S+K-style combinatory algebras and associative structures (semigroups, monoids, groups, rings) carrying both a classifier and a retraction pair. What algebraic structure exists in the remaining landscape: finite, non-associative, total? We identify three properties of finite extensional 2-pointed magmas: self-representation (R), the classifier dichotomy (D), and the Internal Composition Property (H). We prove they are pairwise independent. Lean-verified finite counterexamples at sizes 4 through 10 establish all six non-implications, four with provably tight bounds. The minimum coexistence witness has N = 5, which is optimal: ICP requires 3 pairwise distinct core elements, so N \\ge 5. The three-category decomposition induced by D is an isomorphism invariant, and the ICP is logically equivalent to the standard Compose+Inert axioms. All results are formalized in Lean 4 with zero s"
+   },
+   {
+    "id": "arXiv:1905.02167",
+    "title": "Counterexamples to Hedetniemi's conjecture",
+    "published": "2019",
+    "abstract": "The chromatic number of $G\\times H$ can be smaller than the minimum of the chromatic numbers of finite simple graphs $G$ and $H$. 3 pages, minor corrections, a version accepted for publication"
+   },
+   {
+    "id": "arXiv:2610.30583",
+    "title": "Explicit Measurable Counterexamples to Finite-Difference Operators",
+    "published": "2026",
+    "abstract": "Let \\[ D(f,h)=\\sum_{k=1}^n a_k f(b_kh) \\] be a finite-difference operator, where the coefficients may be complex and the nodes are real. We study the asymptotic implication \\[ D(f,h)=o(h)\\quad\\Longrightarrow\\quad f(h)=o(h) \\] for Lebesgue measurable functions. In 2017, Ash, Catoiu, and Csörnyei \\cite{ACC} showed that this implication holds for every measurable function precisely for operators belonging to a very restricted class of finite differences. To establish that every operator outside the exceptional class admits a counterexample, Ash, Catoiu, and Csörnyei analyze an infinite system of linear equations. Their argument is therefore existential in nature and does not provide an explicit description of the counterexamples. By contrast, we give a substantially simpler and elementary construction based on zeros of finite Laurent polynomials and multiplicative characters on finitely generated multiplicative subgroups. This provides a direct recipe for constructing measurable functions \\(f\\) such that \\[ D(f,h)=0\\qquad\\text{for every }h\\in\\mathbb C, \\] while, in fact, \\[ f(h)\\not=o(1)\\qquad\\text{as }h\\to0. \\]"
+   },
+   {
+    "id": "arXiv:2610.33615",
+    "title": "Counterexamples to congruences in finite p-groups",
+    "published": "2026",
+    "abstract": "Let $K$ be a conjugacy class of a finite $p$-group $G$. Héthelyi, Külshammer and the author asked whether the number of conjugacy classes contained in $KK^{-1}$ is always congruent to $1$ modulo $p-1$, and whether, dually, the number of irreducible constituents of $χ\\overlineχ$ is congruent to $1$ modulo $p-1$ for every $χ\\in\\mathrm{Irr}(G)$. We construct a group of order $7^7$ for which both congruences fail. 3 pages"
+   },
+   {
+    "id": "arXiv:2605.28195",
+    "title": "Counterexamples to Stanley's conjecture on dimer coverings",
+    "published": "2026",
+    "abstract": "Let $Q_k(x)$ be Stanley's explicit denominator for the dimer-covering generating function $F_k(x)=\\sum_{n\\ge0}A_{k,n}x^n$ of $k\\times n$ rectangles. Stanley conjectured in 1985 that $Q_k(x)$ has only simple roots; this longstanding conjecture was recently recorded in Lai's list of open problems on tilings (see [6, Problem 33]). We disprove the conjecture by proving that $Q_{14h-1}(x)$ and $Q_{30h-1}(x)$ have repeated roots for every $h\\ge1$; in particular, $k=13$ is the smallest counterexample. The construction comes from two exceptional multiplicative identities among trigonometric algebraic units. We further propose a conjecture concerning this class of trigonometric identities, which appears to be related to Robinson's problem on primitive Pell factors. 6 pages"
+   },
+   {
+    "id": "arXiv:math/0604407",
+    "title": "New Finite Rogers-Ramanujan Identities",
+    "published": "2006",
+    "abstract": "We present two general finite extensions for each of the two Rogers-Ramanujan identities. Of these one can be derived directly from Watson's transformation formula by specialization or through Bailey's method, the second similar formula can be proved either by using the first formula and the q-Gosper algorithm, or through the so-called Bailey lattice. 19 pages. to appear in Ramanujan J"
+   },
+   {
+    "id": "arXiv:1901.02435",
+    "title": "Finite Rogers--Ramanujan type identities",
+    "published": "2019",
+    "abstract": "Polynomial generalizations of all 130 of the identities in Slater's list of identities of the Rogers-Ramanujan type are presented. Furthermore, duality relationships among many of the identities are derived. Some of the these polynomial identities were previously known but many are new. The author has implemented much of the finitization process in a Maple package which is available for free download from the author's website. 122 pages. The research contained herein comprises a substantial portion of the author's doctoral dissertation, submitted in partial fulfillment of the requirements for the Ph.D. degree at the University of Kentucky. The doctoral dissertation was completed under the supervision of George E. Andrews, Evan Pugh Professor of Mathematics at the Pennsylvania State University"
+   },
+   {
+    "id": "arXiv:2009.02530",
+    "title": "2-graded polynomial identities for the Jordan algebra of the symmetric matrices of order two",
+    "published": "2020",
+    "abstract": "The Jordan algebra of the symmetric matrices of order two over a field $K$ has two natural gradings by $\\mathbb{Z}_2$, the cyclic group of order 2. We describe the graded polynomial identities for these two gradings when the base field is infinite and of characteristic different from 2. We exhibit bases for these identities in each of the two cases. In one of the cases we perform a series of computations in order to reduce the problem to dealing with associators while in the other case one employs methods and results from Invariant theory. Moreover we extend the latter grading to a $\\mathbb{Z}_2$-grading on $B_n$, the Jordan algebra of a symmetric bilinear form in a vector space of dimension $n$ ($n=1$, 2, \\dots, $\\infty$). We call this grading the \\textsl{scalar} one since its even part consists only of the scalars. As a by-product we obtain finite bases of the $\\mathbb{Z}_2$-graded identities for $B_n$. In fact the last result describes the weak Jordan polynomial identities for the pair $(B_n, V_n)$."
+   },
+   {
+    "id": "arXiv:2611.01980",
+    "title": "Finite-Regularity Counterexamples to Katok's Periodic-Point Conjecture",
+    "published": "2026",
+    "abstract": "For any $r&gt;1$ and any nonnegative sequence $ω(n)=o(n)$, we construct a $C^r$ sphere diffeomorphism $f$ with $h=h_{\\mathrm{top}}(f)&gt;0$ such that $\\displaystyle \\lim_{n\\to\\infty}\\frac{1}{n}\\log\\#\\operatorname{Fix}(f^n)=h$ and $\\displaystyle \\sum_{n\\geqslant 1}e^{-hn+ω(n)}\\#\\operatorname{Fix}(f^n) &lt; \\infty$. Every ergodic invariant probability measure is hyperbolic, and, apart from finitely many fixed points, all periodic points lie in a single topologically mixing homoclinic class of entropy $h$. This shows that the logarithmic periodic-point lower bound is optimal in finite regularity. In particular, we answer the finite-regularity case of Katok's periodic-point question in the negative.ative."
+   },
+   {
+    "id": "arXiv:2609.25084",
+    "title": "Finite-state counterexamples to Ross's second queueing conjecture",
+    "published": "2026",
+    "abstract": "We construct finite-state Markov arrival-rate processes for which faster modulation increases the mean stationary workload of a stable single-server queue, disproving the universal ordering in Leskelä's formulation of Ross's second conjecture. A 64-state example has positive transition rates between every pair of states, independent service times uniform on $[0.99,1.01]$, and an explicit positive workload gap. A 128-state example additionally has strictly positive arrival-rate autocovariance at every lag. More generally, finite-state examples can exhibit any prescribed finite number of separated workload rises and falls. The proofs use a second-order expansion with a nonnegative, speed-uniform remainder under only a finite second service moment. We characterize the service distributions for which the second-order workload coefficient is nonincreasing for every bounded stationary environment: the function $s\\mapsto\\mathbb{E}(1-\\cos(sB))/s^2$ must be nonincreasing. Mixtures of exponential service distributions satisfy this criterion. An exact Palm identity transfers the workload reversals to customer waiting times."
+   },
+   {
+    "id": "arXiv:2608.07818",
+    "title": "Counterexamples to the weak Hedetniemi Conjecture",
+    "published": "2026",
+    "abstract": "For any $n$, there exists finite simple graphs $G$ and $H$ such that $χ(G),χ(H) &gt; n$ and $χ(G \\times H) = 4$. 6 pages"
+   },
+   {
+    "id": "arXiv:1702.01556",
+    "title": "Some Brouwerian Counterexamples Regarding Nominal Sets in Constructive Set Theory",
+    "published": "2017",
+    "abstract": "The existence of least finite support is used throughout the subject of nominal sets. In this paper we give some Brouwerian counterexamples showing that constructively, least finite support does not always exist and in fact can be quite badly behaved. On this basis we reinforce the point that when working constructively with nominal sets the use of least finite support should be avoided. Moreover our examples suggest that this problem can't be fixed by requiring nominal sets to have least finite support by definition or by using the notion of subfinite instead of finite."
+   },
+   {
+    "id": "arXiv:2006.06655",
+    "title": "$τ$-Tilting Finite Algebras With Nonempty Left Or Right Parts Are Representation-Finite",
+    "published": "2020",
+    "abstract": "Let $Λ$ be a finite dimensional algebra such that $\\mathcal{L}_Λ$ or $\\mathcal{R}_Λ\\neq\\emptyset$. Then $Λ$ is $τ$-tilting finite if and only if $Λ$ is representation-finite. Main result is incorrect due to a misapplication of Proposition 2.7. Counterexamples have been found"
+   },
+   {
+    "id": "arXiv:math/9808146",
+    "title": "Counterexamples to a conjecture of Lemmermeyer",
+    "published": "1998",
+    "abstract": "We produce infinitely many finite 2-groups that do not embed with index 2 in any group generated by involutions. This disproves a conjecture of Lemmermeyer and restricts the possible Galois groups of unramified 2-extensions, Galois over the rationals, of quadratic number fields."
+   },
+   {
+    "id": "arXiv:2204.10514",
+    "title": "Semiring identities of finite inverse semigroups",
+    "published": "2022",
+    "abstract": "We study the Finite Basis Problem for finite additively idempotent semirings whose multiplicative reducts are inverse semigroups. In particular, we show that each additively idempotent semiring whose multiplicative reduct is a nontrivial rook monoid admits no finite identity basis, and so do almost all additively idempotent semirings whose multiplicative reducts are combinatorial inverse semigroups. 14 pages, 1 figure"
+   },
+   {
+    "id": "arXiv:1110.2945",
+    "title": "Highly arc-transitive digraphs -- counterexamples and structure",
+    "published": "2011",
+    "abstract": "We resolve two problems of [Cameron, Praeger, and Wormald -- Infinite highly arc transitive digraphs and universal covering digraphs, Combinatorica 1993]. First, we construct a locally finite highly arc-transitive digraph with universal reachability relation. Second, we provide constructions of 2-ended highly arc transitive digraphs where each `building block' is a finite bipartite graph that is not a disjoint union of complete bipartite graphs. This was conjectured impossible in the above paper. We also describe the structure of 2-ended highly arc transitive digraphs in more generality, although complete characterization remains elusive. 18 pages"
+   },
+   {
+    "id": "arXiv:1410.2233",
+    "title": "Finite basis problem for identities with involution",
+    "published": "2014",
+    "abstract": "We consider associative algebras with involution over a field of characteristic zero. We proved that any algebra with involution satisfies the same identities with involution as the Grassmann envelope of some finite dimensional $Z_4$-graded algebra with graded involution. As a consequence we obtain the positive solution of the Specht problem for identities with involution: any associative algebra with involution over a field of characteristic zero has a finite basis of identities with involution. These results are analogs of theorems of A.R.Kemer for ordinary identities."
+   },
+   {
+    "id": "arXiv:1501.02190",
+    "title": "Equational axioms associated with finite automata for fixed point operations in cartesian categories",
+    "published": "2015",
+    "abstract": "The axioms of iteration theories, or iteration categories, capture the equational properties of fixed point operations in several computationally significant categories. Iteration categories may be axiomatized by the Conway identities and identities associated with finite automata. We show that in conjunction with the Conway identities, each identity associated with a finite automaton implies the identity associated with any input extension of the automaton. We conclude that the Conway identities and the identities associated with the members of a subclass $\\cQ$ of finite automata is complete for iteration categories iff for every finite simple group $G$ there is an automaton $\\bQ \\in \\cQ$ such that $G$ is a quotient of a group in the monoid $M(\\bQ)$ of the automaton $\\bQ$. We also prove a stronger result that concerns identities associated with finite automata with a distinguished initial state. Accepted for publication in MSCS"
+   },
+   {
+    "id": "arXiv:1904.07419",
+    "title": "Generic identities for finite group actions",
+    "published": "2019",
+    "abstract": "Let $G$ be a finite group of order $n$, and $Z_G=\\mathbb{Z}\\langleζ_{i,g}\\mid g\\in G,\\ i=1,2,\\dots,n\\rangle$ be the free generic algebra, with canonical action of $G$ according to $(ζ_{i,g})^x=ζ_{i,x^{-1}g}$. It is proved that there exists a positive integer $\\upsilon(G)$ such that for any $g_1,g_2,\\dots, g_{n}\\in G$ $$ \\upsilon(G)\\cdot ζ_{1,g_1}ζ_{2,g_2}\\dotsζ_{n,g_{n}}=\\sum_{i=1}^N γ_i a_i\\mathbf{tr}_G(b_i)c_i, $$ where $γ_1,γ_2,\\dots,γ_N$ are integers, and $a_i, b_i, c_i$ are monomials in $ζ_{i,g}$ such that ${\\rm deg}(b_i)&gt;0$ and ${\\rm deg}(a_i)+{\\rm deg}(b_i)+{\\rm deg}(c_i)=n$. As a consequence, if $R$ is a ring (not necessarily unital) acted on by $G$, then the product $\\upsilon(G)\\cdot R^{n}$ is contained in the ideal $\\langle\\mathbf{tr}_G(R)\\rangle$ generated by all traces $\\mathbf{tr}_G(r)=\\sum\\limits_{g\\in G}r^g$, $r\\in R$. This gives the best possible nilpotence bound in Bergman-Isaacs theorem for finite group actions on non-commutative rings, which was a long standing problem. The main result was obtained by transferring the problem to certain family of Cayley graphs, and estimating their minimal eigenvalues by the clique numbers. It is proved that the clique number "
+   },
+   {
+    "id": "arXiv:1408.2636",
+    "title": "On the integral Tate conjecture for finite fields",
+    "published": "2014",
+    "abstract": "We give non-torsion counterexamples against the integral Tate conjecture for finite fields. We extend the result due to Pirutka and Yagita for prime numbers 2,3,5 to all prime numbers. 15 pages"
+   },
+   {
+    "id": "arXiv:1108.0217",
+    "title": "Counterexamples to the regularity of Mane projections and global attractors",
+    "published": "2011",
+    "abstract": "We study the global attractors of abstract semilinear parabolic equations and their projections to finite-dimensional planes. It is well-known that the attractor can be embedded into the finite-dimensional inertial manifold if the so-called spectral gap condition is satisfied. We show that in the case when the spectral gap condition is violated, it is possible to construct the nonlinearity in such way that the corresponding attractor cannot be embedded into any finite-dimensional Log-Lipschitz manifold and, therefore, does not possess any Mane projections with Log-Lipschitz inverse. In addition, we give an example of finitely smooth nonlinearity such that the attractor has finite Hausdorff but infinite fractal dimension."
+   },
+   {
+    "id": "arXiv:2104.01942",
+    "title": "Counterexamples to Dembowski and Ostrom conjecture on Planar function",
+    "published": "2021",
+    "abstract": "Let $F_{q}$ be a finite field of cardinality $q$. A polynomial over finite field $F_{q}$ of the form $\\sum_{i,j}a_{ij}x^{p^{i}+p^{j}}$ is called a Dembowski-Ostrom (DO) polynomial. The Dembowski-Ostrom conjecture says that a planar polynomial is necessarily a Dembowski-Ostrom polynomial. In this article, we construct certain classes of planar polynomials over any finite field of characteristic $p\\geq 3$ that are not of Dembowski-Ostrom type. There is some error. It gives some results but not disproving the conjecture"
+   }
+  ]
+ }
+}

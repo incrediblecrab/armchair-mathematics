@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search for a P6-free graph where two stationary cops leave exactly one unguarded hole, but neither cop can leave their post to help catch the robber.",
+    "why": "In a four-cop graph, deleting the closed neighborhoods of any two vertices must leave a component on which one cop loses. Otherwise two cops can stay put while the third wins in the robber's component. A chordless C4 or C5 is the smallest possible refuge of this kind. The question is whether it survives mobile guards.",
+    "compute": "Fix vertices u,v and a C4 or C5 anticomplete to both. Add eight neighbors of u only, eight of v only, and four common neighbors, giving 26 or 27 vertices. Leave uv and all unspecified edges free. Use a time-bounded SAT search: block each induced P6 by a clause requiring one of its 15 adjacencies to change. If every component outside N[x] is two-cop-win for some x, block the incidences of x and the internal adjacency pattern of its antineighborhood; no change elsewhere can rescue that model. Skip graphs with a dominating induced C6.",
+    "progress_signal": "Count connected P6-free models that pass the stationary-guard test for every singleton and pair. For a certificate, export the adjacency matrix and safe robber sets W(C) outside N[C] for every three-cop multiset C. Each W(C) must be nonempty, and for every r in W(C) and every legal cop move C to D, including passes, N[r] must meet W(D). A timed-out SAT run excludes only the patterns actually blocked."
+  },
+  {
+    "idea": "Target k=7 by switching cuts of the 50-vertex Hoffman–Singleton graph, starting with more robber escape routes than the four-cop test requires.",
+    "why": "The seed has degree seven and girth five. A cop not on the robber controls at most one of its seven neighbors, so four cops cannot close all exits. Complementing the edges across a cut can put chords into long induced paths. Cop number need not survive switching, so test it anew.",
+    "compute": "Over Z/5, use vertices x(i,j), y(k,l), with edges x(i,j) to x(i,j±1), y(k,l) to y(k,l±2), and x(i,j) to y(k,j+ik) for every k. The automorphism T sends x(i,j) to x(i+1,j) and y(k,l) to y(k,l+k). It has five fixed vertices and nine orbits of size five. Test all 8,192 orbit-union cuts up to complementation, then toggle one representative of each size-five orbit in each cut: at most 81,920 graphs. Reject disconnected graphs, induced P7 witnesses, and dominating quadruples before solving the four-cop game.",
+    "progress_signal": "Count P7-free switches without a dominating quadruple separately for invariant and perturbed cuts. A hit is an explicit cut, an exhaustive induced-path check finding zero P7s, and closed nonempty safe sets for every four-cop placement."
+  },
+  {
+    "idea": "Enumerate undirected Cayley graphs on two small nonabelian groups of odd order: UT3(F3) and C13 ⋊ C3, with the C3 generator acting by a ↦ a³.",
+    "why": "Noncommuting generators can give the robber different destinations for the two orders of a pair of moves. This tests that escape mechanism without imposing clique layers or a dominating cycle. Odd order keeps the entire connection-set search small enough to enumerate rather than sample.",
+    "compute": "Use the upper unitriangular 3-by-3 matrices for UT3(F3). Enumerate all unions S of nonidentity inverse pairs: 2^13 and 2^19 masks respectively. Join g to gs for s in S and discard nongenerating masks. By left translation, an exhaustive induced-P6 search need start only at the identity. Reject dominating triples and dominating induced C6s; run the exact three-cop safety fixed point on the remainder, identifying positions by simultaneous left translation.",
+    "progress_signal": "Report mask counts after each filter. A positive certificate is the group and connection mask, zero induced P6s rooted at the identity, and a robber invariant covering every initial placement orbit, including coincident cops. Exhausting both mask lists without a hit excludes these two families exactly."
+  }
+]

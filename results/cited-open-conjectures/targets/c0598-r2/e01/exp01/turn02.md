@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample.** For every \(t\ge7\), the graph on the two-element subsets of \([t]\), adjacent exactly when disjoint, has maximum induced path order \(L=5\) and cop number \(c=3\). Thus the family attains equality at \(k=6\), but never violates the conjecture.
+
+**Induced paths.** For each \(7\le t\le12\), exact enumeration counted \(60\binom t5\) induced \(P_5\)'s and zero induced \(P_6\)'s. Writing \(ab=\{a,b\}\), one witness is \(12,34,15,23,14\). The zero count at \(t=12\) rules out a \(P_6\) for every larger \(t\): six pairs use at most twelve labels, and relabeling preserves disjointness.
+
+**Cop number.** At \(t=7\), every two-cop placement left at least four safe robber starts, where *safe* means neither occupied nor adjacent to a cop. Fixing the robber at \(12\) by symmetry, the computation tested all 210 unordered pairs of cop destinations other than \(12\), including coincident cops. Every placement left a legal move to a safe vertex; the minimum was exactly one. From a safe position neither cop can land on the robber, so this certifies indefinite evasion, not just survival for one turn. The certificate lifts to every \(t\ge7\): the robber and two cop destinations use at most six labels, so the reply can be chosen within a seven-label subset containing them. The same restriction supplies a safe start. Conversely, cops at \(12,34,56\) dominate the graph because no pair meets all three. Hence \(L-c=2\) for the entire family.

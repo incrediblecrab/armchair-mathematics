@@ -1,0 +1,25 @@
+I know of no counterexample to the endpoint conjecture from these sources. **The Heisenberg sweep can be ruled out in full:** for every proposed \(p,a,b\), either \(c_3\) or \(c_4\) fails to be constant. The map and Lee-code constructions remain candidates, not evidence that the conjecture is false.
+
+**1. Chiral maps: use the dart group first, then the distance-regular graph tables.** Conder’s small-genus map census is the natural source of objects; Brouwer, Cohen and Neumaier’s *Distance-Regular Graphs* (1989) is a source of comparison arrays, not an exhaustive list. If \(G\) acts regularly on darts, \(H\) is the cyclic vertex stabilizer, and \(\ell\) reverses the base dart, the neighbors of \(H\) are the cosets \(h\ell H\) for \(h\in H\). Thus \(\ell\in H\) detects a loop, and \(H\cap\ell H\ell^{-1}\ne1\) detects repeated neighbors. These tests work directly on a census presentation or permutation representation. For survivors, one-root BFS is conclusive by vertex transitivity; **do not require the vertex rotation to be transitive on each layer**, which would discard valid candidates. The doubled Odd graphs—incidence by inclusion between the two middle levels of a Boolean lattice—provide known large-diameter control arrays without assuming they occur as chiral maps.
+
+**2. Quaternary Lee graphs: use shortened Preparata-type codes and their character spectra.** The relevant reference is Hammons, Kumar, Calderbank, Sloane and Solé, *The \(\mathbb Z_4\)-Linearity of Kerdock, Preparata, Goethals, and Related Codes* (1994). For odd \(m\), the full set of columns \((1,[x])\) is the quaternary Kerdock/Preparata-type construction. Restricting to \(U\) **shortens the kernel code**, rather than puncturing it: the component of zero is the image of the check map from \(\mathbb Z_4^{U}\), with its Lee generators. Distance-regularity does not automatically survive shortening.
+
+There is an exact shortcut for every nonempty \(U\). Form the quaternary words
+\[
+w_{s,t}=\bigl(s+\operatorname{Tr}_{R/\mathbb Z_4}(t[x])\bigr)_{x\in U},
+\qquad s\in\mathbb Z_4,\quad t\in R.
+\]
+An additive character with word \(w\) has adjacency eigenvalue \(2|U|-2\operatorname{wt}_L(w)\), by summing the character on each opposite pair of steps. Hence the minimum **nonzero** word weight gives \(\theta_1\) exactly, even if the steps generate only a proper subgroup. There is also an immediate exclusion: if the reductions \((1,x)\), \(x\in U\), are linearly independent over \(\mathbb F_2\), the check map is injective. The graph is then \(C_4^{\square |U|}=Q_{2|U|}\), for which \(S_i=i\) and \(T_i=i\). Its maximum is at \(d\).
+
+**3. Heisenberg graphs: count three-step paths before computing any spectrum.** Wenger’s finite-field incidence graphs are a useful classical comparison. The following exclusion is a direct calculation for the proposed connection sets, not a result I attribute to Wenger.
+
+Write a three-step path from the identity point as \(s_t s_u^{-1}s_v=(X,Y,Z)\). Put \(h=t-u,\ j=v-u,\ P=hj\). Then \(Y=X^2-2P\). For fixed \(X,P\ne0\) (with only \(P\) required to be nonzero), paths are indexed by \(h\in\mathbb F_p^\times\), with \(j=P/h\). Their endpoints cannot be at distance one. Since \(c_2=1\), the number of paths to each reached endpoint must equal the same \(c_3\) if the graph is distance-regular. Expanding the group law, two paths at fixed \(X,P\) have equal \(Z\) precisely when they have equal values of
+\[
+(3a+12bX)(h+j)-2h-j-4b(h^2+j^2).
+\]
+
+- **\(b\ne0\).** Fix a nonsquare \(P\) and one \(h\). Its partner \(j=P/h\ne h\) never collides with it: swapping \(h,j\) changes the displayed value by a nonzero amount. Each of the other \(p-3\) indices collides with \(h\) for **exactly one** \(X\), since it has a different sum \(h+j\) and hence a different slope in \(X\). Constancy of \(c_3\) would therefore give \(p(c_3-1)=p-3\), impossible.
+- **\(b=0\), \((3a-2)(3a-1)\ne0\).** Take \(P=(3a-2)/(3a-1)\). The displayed value becomes \((3a-2)(h+h^{-1})\). The fiber at \(h=1\) has size one, whereas any \(h\ne\pm1\) belongs to a fiber of size two. Again \(c_3\) is not constant.
+- **\(b=0\), \(a=1/3\) or \(2/3\).** Swapping the parts and applying \((x,y,z)\mapsto(-x,-y,z)\) identifies \(a\) with \(1-a\), so take \(a=1/3\). Here \(Z=X^3/3-Ph\). Consequently a line is at distance three from the identity exactly when **both** \(Y\ne X^2\) and \(Z\ne X^3/3\); it is at distance one when both equalities hold. The point \((0,1,1)\) has all \(p\) neighbors at distance three. For the point \((1,0,0)\), the two equalities occur respectively at \(t=-1/2\) and \(t=-1/3\), distinct for every proposed prime. It has no neighbor at distance one and exactly \(p-2\) at distance three. These are two distance-four points with different inward counts.
+
+Thus no parameter in the third hypothesis even reaches the distortion test. For a survivor of either other search, the decisive certificate would be its explicit identifier or field parameters, intersection array, isolated \(\theta_1\), and strictly positive signs of **both** endpoint margins for the same interior \(i\).

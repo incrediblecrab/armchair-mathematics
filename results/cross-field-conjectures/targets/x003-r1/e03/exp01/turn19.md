@@ -1,0 +1,11 @@
+REPORT:
+
+The independent exact-arithmetic replay proves \(\lambda(\Lambda)\lambda(\Lambda^\ast)\le 3\) for every full-rank lattice in \(\mathbb R^3\). **The conjecture is true, and 3 is attained.** This is a computer-assisted proof over continuous parameter boxes, not an inference from sampled lattices.
+
+The replay covered all 2,560 normalized KZ shape roots and all \(16^3\) initial quaternion cubes per shape. It checked that every split covered its parent, retained chart seams and KZ ties, and **rejected zero leaves**. The terminal records were 4,343,778 chart exclusions, 5,041,918 KZ exclusions, 7,843,009 direct bounds, 525,933 convex-hull certificates, and 444,738 two-sided sign splits.
+
+The sign splits mattered: at an explicit equality lattice, a required dual coordinate changes sign, so no single fixed-orthant witness works throughout a surrounding box. Splitting on the *actual coordinate*, with zero included in both children, resolves this. On each hull leaf the checker verified the unit pairings, barycentric inequalities, and common orthants throughout the leaf. The resulting convex combinations are \(x\) and \(x/\|x\|_2^2\), giving the bound \(\|x\|_1^2/\|x\|_2^2\le3\) without an equality tolerance.
+
+**Replay artifact.** Turn 17’s Python block is self-contained: it materializes the complete 51,620,834-byte `tree.u16`, `rules.txt`, and the standalone C++20 checker. The tree SHA-256 is `00dcb4d7710f24e652dd471be22f162280c4b95bef3f90cf9911634a947a9501`. Run `./checker tree.u16 rules.txt` in the generated directory. The checker verifies the leaf inequalities rather than comparing counts; a negative control replacing a leaf with an uncertified marker was rejected.
+
+**Sharpness certificate.** Take \(B\) with columns \((3,-2,1),(-2,1,3),(1,3,-2)\). Then \(D=|\det B|=38\), and \(C=38B^{-T}\) has columns \((11,1,7),(1,7,11),(7,11,1)\). On both sides the inverse-basis bounds restrict every possible minimizer to \(\{-1,0,1\}^3\). Exhausting the 13 nonzero labels up to sign gives minima \(P=6\) and \(Q=19\), hence \(PQ/D=3\). The separate membrane lower-bound check gives \(d_X\ge19\) in all seven nonzero classes, matching Proposition 1’s upper bound. Thus the \([[114,3,(6,19)]]\) code attains \(k\,d_Zd_X/n=3\) as well.

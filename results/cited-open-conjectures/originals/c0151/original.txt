@@ -1,0 +1,286 @@
+                                              Conjectured lower bound for the clique number of a
+                                                                   graph
+
+
+
+
+arXiv:1804.03752v2 [math.CO] 8 Aug 2018
+                                                                        Clive Elphick∗ Pawel Wocjan†
+                                                                                        April 10, 2018
+
+
+                                                                                              Abstract
+                                                    It is well known that n/(n − µ), where µ is the spectral radius of a graph with n
+                                                vertices, is a lower bound
+                                                                     √     for the clique number. We conjecture that µ can be replaced
+                                                in this bound with s+ , where s+ is the sum of the squares of the positive eigenvalues.
+                                                We prove this conjecture for various classes of graphs, including triangle-free graphs,
+                                                and for almost all graphs.
+
+
+                                                1     Introduction
+                                                Let G be a graph, with no isolated vertices, with n vertices, edge set E with |E| = m,
+                                                average degree d, chromatic number χ(G) and clique number ω(G). We also let A
+                                                denote the adjacency matrix of G and let µ = µ1 ≥ . . . ≥ µn denote the eigenvalues of
+                                                A. The inertia of A is the ordered triple (π, ν, γ) where π, ν and γ are the numbers
+                                                counting muliplicities of positive, negative and zero eigenvalues of A respectively. Let
+                                                                                  π
+                                                                                  X                       n
+                                                                                                          X
+                                                                          s+ =          µ2i   and s− =             µ2i .
+                                                                                  i=1                    i=n−ν+1
+                                                    Note that:
+                                                                            n
+                                                                            X
+                                                                                  µ2i = tr(A2 ) = 2m = s+ + s− .
+                                                                            i=1
+
+
+
+                                                2     Replacing µ2 with s+
+                                                Edwards and Elphick [5] proved that
+                                                                                           2m
+                                                                                                 ≤ χ(G)
+                                                                                         2m − µ2
+                                          ∗
+                                              clive.elphick@gmail.com, School of Mathematics, University of Birmingham, Birmingham, UK
+                                          †
+                                              wocjan@cs.ucf.edu, Department of Computer Science, University of Central Florida, Florida, USA
+
+                                                                                                 1
+    and Ando and Lin [1] proved a conjecture due to Wocjan and Elphick [15] that
+
+                                2m          s+
+                                      = 1 +    ≤ χ(G).
+                              2m − s+       s−
+    As another example of replacing µ2 with s+ , Hong [9] proved for graphs with no
+isolated vertices that µ2 ≤ 2m − n + 1, and Elphick et al [6] proved that for almost all
+connected graphs s+ ≤ 2m−n+1. Similarly Favaron et al [7] proved that ω(G) ≤ 2m/µ √
+and Wu and Elphick [16] proved the doubly stronger result that χ(G) ≤ 2m/ s+ .
+Finally Stanley [12] proved that
+                                       √
+                                         8m + 1 − 1
+                                  µ≤                ,
+                                            2
+    and Wu and Elphick [16] proved that
+                                         √
+                                 √        8m + 1 − 1
+                                   s+ ≤               .
+                                              2
+    So in all of these cases we can strengthen known bounds by replacing µ2 with s+ .
+The next section considers the same replacement for a well known lower bound for the
+clique number.
+
+
+3     Conjectured bound for the clique number
+The concise version of Turán’s theorem states that:
+                                      n
+                                         ≤ ω(G).                                    (1)
+                                     n−d
+    This bound was improved by Caro [4] and Wei [13] using degrees as follows:
+                                  n
+                                  X        1
+                                                ≤ ω(G);
+                                         n − di
+                                   i=1
+
+    and by Wilf [14] using the spectral radius as follows:
+                                      n
+                                         ≤ ω(G).                                    (2)
+                                     n−µ
+    Bound (2) was strengthened by Nikiforov [11] who proved the following conjecture
+of Edwards and Elphick [5].
+                                     2m
+                                           ≤ ω(G).                                  (3)
+                                   2m − µ2
+   Note that for regular graphs, all of these bounds equal n/(n − d). Wocjan and
+Elphick [15] noted that
+                                     2m
+                                           6≤ ω(G).
+                                   2m − s+
+
+
+                                             2
+    An alternative strengthening of Wilf’s bound is provided by the following conjec-
+ture, which we have tested against the thousands of named graphs with up to 40 vertices
+in the Wolfram Mathematica database, and found no counter-example. Aouchiche [2]
+has tested this conjecture using his powerful AGX software, and also found no counter-
+example. Conjecture 1 exceeds n/(n − d) for all regular graphs with more than one
+positive eigenvalue.
+
+Conjecture 1. For any graph G
+                                       n
+                                       √     ≤ ω(G).
+                                  n − s+
+This conjecture is exact, for example, for complete regular multipartite graphs.
+
+   We can prove this conjecture for the following classes of graphs.
+
+
+3.1    Proof for triangle-free graphs
+Proof. Let t denote the number of triangles in a graph. It is well known that:
+                                   n
+                                   X
+                                         µ3i = tr(A3 ) = 6t,
+                                   i=1
+
+   so for triangle-free graphs
+                                  π
+                                  X                  n
+                                                     X
+                                        µ3i = −              µ3i .
+                                  i=1             i=n−ν+1
+
+   Therefore, using that µ ≥ |µn |
+                          Pn             3        Pπ
+                                i=n−ν+1 µi
+                                                          3
+                                                     i=1 µi           µ3
+                       s ≥
+                        −
+                                             =                ≥            ≥ µ2 .
+                                  µn                 |µn |           |µn |
+   Therefore, using the lower bound on the largest eigenvalue µ ≥ 2m/n, the equality
+1 +
+2 (s + s ) = m combined with the arithmetic-geometric-mean       inequality, and the
+         −
+
+above lower bound on s− , we obtain
+                   √             n √ +   n √ −√ +  n 2m  n
+                       s+ ≤ µ       s ≤     s s ≤       = .
+                                2m      2m        2m 2   2
+
+
+
+3.2    Proof for weakly perfect graphs
+Proof. Weakly perfect graphs have ω(G) = χ(G). Therefore using the result due to
+Ando and Lin [1] discussed above and that µ ≥ 2m/n:
+                              n        2m
+                              √    ≤         ≤ χ(G) = ω(G).
+                            n− s +   2m − s+
+
+
+
+                                                 3
+3.3    Proof for some strongly regular graphs
+We do not know how to prove this conjecture for all strongly regular graphs. How-
+ever we can prove the conjecture for the subset of strongly regular graphs which are
+Kneser graphs. The Kneser graph KGp,k is the graph whose vertices correspond to
+the k−element subset of a set of p elements, and where two vertices are joined if and
+only if the corresponding sets are disjoint. The Kneser graphs with k = 2 are strongly
+regular, with only three distinct eigenvalues. For these graphs
+                                                 
+                     p         jpk           p p−2
+                n=      ,ω =       , 2m =               and p ≥ 2k = 4.
+                     2          2            2     2
+   The eigenvalues (see Godsil and Royle [8]) are:
+                                                   
+             i p−2−i                          p       p
+         (−1)              with multiplicity       −      , for i = 0, 1, 2.
+                  2−i                          i     i−1
+   We are seeking to prove that
+                             n   p − 1 jpk
+                             √ ≤      ≤    = ω(KGp,2 ),
+                          n − s+   2    2
+   which re-arranges to
+
+                                        n2 (p − 3)2   p2 (p − 3)2
+                      s+ = 2m − s− ≤                =             .
+                                         (p − 1)2          4
+   Inserting the negative eigenvalues this becomes
+
+                                        p − 3 2 p2 (p − 3)2
+                                        
+                     p p−2
+                             − (p − 1)         ≤            .
+                     2   2                1           4
+   Simple algebra reduces this to
+
+                                    2p2 − 9p + 6 ≥ 0
+   which is true for all p ≥ 4.
+
+
+3.4    Proof for almost all graphs
+Proof. We use the Erdos-Renyi random graph model Gn (p), which consists of all graphs
+with n vertices in which edges are chosen independently with probability p. Bollobás
+and Erdos [3] proved that the clique number is almost always x or x + 1 where
+
+                                    2 log n
+                              x=            + O(log log n).
+                                   log(1/p)
+   Since almost all graphs have all degrees very close to n/2 we let p = 0.5. Therefore
+                                                        n
+                              s+ ≤ s+ + s− = 2m ≈ n
+                                                        2
+   So for almost all graphs
+
+                                            4
+                      n        n           2 log n
+                      √ ≤        √ ≈ 3.4 <         ≈ ω(G).
+                    n− s + n − n/ 2         log 2
+
+
+
+
+4     Conclusion
+Lower bounds for the clique number are often proved using the Motzkin-Straus [10]
+inequality, which can be expressed as follows. For any adjacent vertices i and j such
+that
+Pn i < j we write i ∼ j. Then for any vector (p1 , . . . , pn ) with pi ≥ 0 for all i and
+  i=1 pi = 1:
+                                   X               ω−1
+                                         pi pj ≤       .
+                                                    2ω
+                                   i∼j
+
+  It is however not evident how to use this approach in the context of Conjecture 1,
+where the number of positive eigenvalues varies greatly between graphs with n vertices.
+
+
+Acknowledgements
+This research was supported in part by the National Science Foundation Award 1525943
+.
+
+
+References
+ [1] T. Ando and M. Lin, Proof of a conjectured lower bound on the chromatic number
+     of a graph, Lin. Algebra and Appl., 485, (2015), 480 - 484.
+ [2] M, Aouchiche, private correspondence, (2016).
+ [3] B. Bollobás and P. Erdos, Cliques in random graphs, Math. Proc. Camb. Phil.
+     Soc., 80, (1976), 419 - 427.
+ [4] Y. Caro, New results on the independence number Technical report, Tel Aviv
+     University, (1979).
+ [5] C. Edwards and C. Elphick, Lower bounds for the clique and the chromatic number
+     of a graph, Discrete Appl. Math, 5 (1983), 51 - 64.
+ [6] C. Elphick, M. Farber, F. Goldberg and P. Wocjan, Conjectured bounds for the
+     sum of squares of positive eigenvalues of a graph, Discrete Math., 339, (2016),
+     2215 - 2223.
+ [7] O. Favaron, M. Mahéo, J-F. Saclé, Some eigenvalue properties in graphs (conjec-
+     tures in Graffiti II), Discrete Math, 111, (1993), 197 - 220.
+ [8] C. Godsil and G. Royle, Algebraic Graph Theory, Springer-Verlag, New York,
+     2001.
+
+
+                                             5
+ [9] Y. Hong, Bounds on eigenvalues of graphs, Discrete Math, 123, (1993), 65 - 74.
+[10] T. Motzkin and E. Straus, Maxima for graphs and a new proof of a theorem of
+     Turán, Canad. J. Math., (1965), 533 - 540.
+[11] V. Nikiforov, Some inequalities for the largest eigenvalue of a graph. Combin.
+     Probab. Comput. 11 (2002), 179 - 189.
+[12] R. P. Stanley, A bound on the spectral radius of graphs with e edges, Linear Algebra
+     Appl., 87, (1987), 267 - 269.
+[13] V. K. Wei, A lower bound on the stability number of a simple graph, Technical
+     Report 81-11217-9, Bell Laboratories, (1981).
+[14] H. Wilf, Spectral bounds for the clique and independence numbers of graphs, J.
+     Combin. Theory Ser. B, 40, (1986), 113 - 117.
+[15] P. Wocjan and C. Elphick, New spectral bounds on the chromatic number encom-
+     passing all eigenvalues of the adjacency matrix, Elec. J. Combinatorics, 20(3),
+     (2013), P39.
+[16] B. Wu and C. Elphick, Upper bounds for the achromatic and coloring numbers of
+     a graph, Discrete Appl. Math, 217, (2017), 375 - 380.
+
+
+
+
+                                           6
+

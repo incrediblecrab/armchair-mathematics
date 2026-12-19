@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "There are no prior candidates. Use an exhaustive small-graph search for a baseline and a planted-colouring search to target graphs that are colourable but resist four colours.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "GP(7,2) already rejects four colours. Test whether deleting edges restores unrestricted feasibility before it restores four-colour feasibility. A gap on a partial graph can be turned into a cubic counterexample without losing the obstruction.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Test a K5 construction that guarantees a five-colour witness before searching for a four-colour obstruction. Its lower-bound test is exact even when no individual gadget forces its ports to be equal.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Test connected double covers of the 144 four-colour-rejected cubic seeds. This reaches order 36 and is exhaustive for double covers of simple cubic bases through order 18: a four-colouring of any other base pulls back because the covering map is bijective on each open neighbourhood.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The K5 search tested four-port gadgets in one wiring pattern with a prescribed five-colour witness. Joining two gadgets directly across four edges removes both restrictions. The existing census supplies every connected four-port gadget through order 16, so this search reaches order 32 without enumerating cubic graphs of that order.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Order 20 is the first unresolved order, and its complete census has only 510,489 graphs. Testing it directly covers graphs with no useful cut or gadget decomposition. If it yields no counterexample, the same search can continue at order 22.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The split-`FFqbG` inequality gadget is a triangular prism with one triangle edge deleted and an external port at each exposed vertex. That points to a search over repeated edge replacements: small gadgets can be assembled to arbitrary depth while retaining an exact test for failure at four colours.",
+  "confirmed": false,
+  "sandbox_runs": 53
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Search across three-edge cuts. The two-port closure and four-edge join results do not settle this case, and three ports have only 74 boundary equality types at four colours and 87 unrestricted. That makes it practical to test both direct joins and assemblies of unbounded order without enumerating their graphs individually.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The three-port closure settles triangle assemblies, but not simultaneous compatibility around a triangle-free core. GP(7,2) is a useful target: the bare core rejects every palette, so the search can ask which vertex replacements restore unrestricted feasibility without restoring four-colour feasibility.",
+  "confirmed": false,
+  "sandbox_runs": 82
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Order 24 is the first unresolved order. The order-22 census found an obstruction outside the dominant FFqbG family, so a complete census can reveal a mechanism that another gadget search would miss.",
+  "confirmed": false,
+  "sandbox_runs": 92
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The four-port census proves that every two-shore ring admits four colours. It does not settle a ring of three shores: each pair can match without the three matches being compatible. The existing catalogue reaches order 48 with just three shores.",
+  "confirmed": false,
+  "sandbox_runs": 104
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The two-port catalogue contains a concrete palette gap: mask 63 forbids four distinct boundary colours at four, while unrestricted mask 127 permits them. The direct three-port joins did not test what happens when two seams are independently decorated and the third is left open. This gives a targeted search for a context that exposes the gap.",
+  "confirmed": false,
+  "sandbox_runs": 110
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The census through order 24 favours an affirmative answer without proving it. Order 26 is the first unresolved order, and a complete census there is more informative than another search for a closure forcing 0123: no four-feasible shore with two distinct degree-two ports can force that pattern.",
+  "confirmed": false,
+  "sandbox_runs": 129
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence through order 24 favours an affirmative answer. The order-22 split-claw obstruction gives a targeted final test: it is a K4 with three rim edges replaced by inequality gadgets. Vary all edge gadgets together to see whether unrestricted feasibility can return before four-colour feasibility does.",
+  "confirmed": false,
+  "sandbox_runs": 130
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "A rank increase at a single integer value of q certifies a rank increase for formal q if the corresponding minor exceeds the exact classical rank. Column degrees modulo m are preserved by every operator, so one can search small blocks without losing a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The previous searches tested mixed rows and unequal residues separately. The block with both features is small enough for an exact rank comparison, and the earlier equal-residue results give a useful choice of degrees.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "A single classical rank calculation can cover infinitely many residue choices. With a small second-row degree, changing the residues often changes the deformation coefficients without changing the classical matrix. This tests whether the repeated residues in the completed searches concealed a rank jump.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The 1,320 four-distinct-residue tests all had b<m. At b=4 and m=3, a column with residue zero and k_j=1 has total degree 3, so it cannot carry all four second-row exponents. This tests a cutoff the large-m search did not reach.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A single middle-bidegree test per swap sign covers every two-row bidegree at the same total degree. This reaches the proposed b=7 cutoff and, at total degree 18, the stronger b=9 cutoff without recomputing known lifts.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The two-row certificates cannot detect a loss in a partition with three or four parts. Four original columns allow no longer partitions, so testing these shapes exhausts the missing row types in each chosen residue sector.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Adding a zero-residue column to the tested G(3,4) sector gives an S\u2083 symmetry on the three zero-residue columns. At total degrees 15 and 18, the four-column classical kernel has no partition of length at least three. Thus a classical harmonic of such a shape in the new sector cannot come from simply leaving one zero-residue column unused.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The standard S\u2083 sector is settled at N=15,18, but the sign and trivial sectors are not. A column-weight test can distinguish blocks where equality is automatic from those where a rank jump is still possible.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 9,
+  "action": "extremes",
+  "reason": "The five-column census tested excess degrees K=4,5. At the top one-row degree K=10, every ordered residue block has classical nullity exactly one. A single full-rank minor can therefore settle a candidate without computing any classical rank.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The one- and two-part shapes are the only untested shapes in the G(3,5) residue block at total degrees 15 and 18. One middle bidegree per total covers all of them. The promising obstruction is that kernels for fixed second-row exponents may lift separately but fail to satisfy the equations coupling them.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The earlier K=n+1 identity appears to extend to every input monomial, not just 1. Verifying that extension and its effect on classical syzygies could rule out every one-row counterexample at once, rather than sampling K\u2265n+2.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "There is an exact lift for every classical relation that cancels separately in each column, even when it mixes operator orders. Testing whether these and the known Koszul lifts exhaust the relations targets the remaining mixed-row gap directly.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The missing relations in the two-row blocks all lift, so they are not counterexamples. The same residue profile has untested shapes with three to five parts. These can be tested directly for a rank jump, prioritizing the swap sectors where the known relations did not span.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. The one-row argument proves equality for all m and n. For G(3,5) with ordered residues (0,0,1,1,2), exact ranks agree in every shape and swap sector at total degrees 16 and 19. Even the classical relations missed by the tagged and Koszul constructions lift at formal q. The evidence favors the conjecture, but the general mixed-row case remains open."
+ }
+]

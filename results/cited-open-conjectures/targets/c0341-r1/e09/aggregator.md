@@ -1,0 +1,62 @@
+[
+  {
+    "idea": "Search for a one-edge repair at k=3 in the 38-vertex bisected nonagonal bipyramid, with the three midpoints joined in each original face.",
+    "why": "This has the clearest payoff: a reported independence-16 seed would need just one edge common to all its 7-cycles. No such seed and edge are known.",
+    "compute": "Fix a host edge e up to symmetry. Search for a spanning edge selection F containing e, forbidding every triangle, pentagon and 7-cycle avoiding e, and also forbidding triangles and pentagons through e. Whenever an independent 17-set is found, require a selected edge inside it. Replace e by a private three-edge path. This preserves cycle parity, lengthens every 7-cycle, and increases the independence number by exactly one: taking both old endpoints forfeits the internal vertex that an independent set of F can otherwise gain.",
+    "progress_signal": "An explicit mask F and edge e with verified α(F)=16 give a 40-vertex planar graph of odd girth at least 9 and α=17. Unit weights then certify 3·40=120>119=7·17."
+  },
+  {
+    "idea": "At k=2, glue edge-deleted icosahedral and octahedral disks along their exposed unit squares. Try mixed pairs first, then two icosahedral disks, in every dihedral alignment.",
+    "why": "Four shared terminals escape the single-core exclusions, yet the entire fractional boundary condition has only two coordinates. Disk calculations can be reused across many gluings.",
+    "compute": "Start near the icosahedral assignment with (2,5) paths on the two antipodal neighborhood pentagons and (6,1) elsewhere; delete a marked edge, keep the rim unit, and perturb rim-incident edges or up to four assignments per disk. For rational terminal-subset masses totaling 5 with marginal 2, the types (2,5), (4,3), (6,1) require endpoint overlap respectively ≥1, ≤1, =0; single paths of lengths 2, 3, 1 impose the same conditions. Project each disk onto the overlaps of the two opposite rim pairs. These determine all seven rim membership masses, so aligned polygons intersect exactly when the disks glue fractionally.",
+    "progress_signal": "Find disjoint rational polygons for a pair whose full gluing passes the odd-girth-7 test, including seam-crossing cycles. Output both edge assignments, the alignment, and integer weights with 2w(V)>5α_w, verifying α_w by conditioning on core vertices and optimizing each private path."
+  },
+  {
+    "idea": "Run a minimum-cost odd-subdivision search on small triangle-free seeds. Start with C₅ expanded four times; then try 3r−1 vertex planar seeds with α=r and maximum degree four for r=6,7,8, and triangle-free selections of the 26-vertex bisected hexagonal bipyramid.",
+    "why": "One integer optimization covers pentagon repairs and longer odd-girth lifts. It prices a repair exactly before constructing the expanded graph. The four-expansion seed has only 17 vertices and independence number 6.",
+    "compute": "An expansion at degree-two v with neighbors x,y adds a second common neighbor v′ of x,y and a private three-edge v–v′ path inside the new square. For seed B, try terminal weights p_v∈{1,2}, compute A=α_p(B), and set c_uv=min(p_u,p_v). Minimize D=Σc_e s_e over integers s_e≥0 subject to |C|+2Σ_{e∈C}s_e≥2k+3 for every odd cycle C, starting at k=2 and also trying k=3 on the expansion seeds. Replace e by a path of length 1+2s_e with internal weights c_e. Exactly w(V)=p(V(B))+2D and α_w=A+D: each conflict between selected endpoints forfeits enough internal weight to delete its cheaper endpoint.",
+    "progress_signal": "The strict test is D<k·p(V(B))−(2k+1)A. At k=2 with unit weights, at most r−3 edges hitting all pentagons suffice on a 3r−1 seed; at most six suffice on a 26-vertex seed with α=9. Report the seed, stretch vector and exact A, not just the hitting-set size."
+  },
+  {
+    "idea": "At k=2, strengthen the bisected hexagonal bipyramid's independence-11 selections by restoring omitted edges as path constraints; test unrestricted weights rather than repeating the uniform search.",
+    "why": "The reported 26/11 result does not test nonuniform weights. A cheap first pass adds all safe length-3 paths simultaneously; paired restorations then test both directions of the overlap constraint.",
+    "compute": "Keep a triangle- and pentagon-free selection U unit. First restore each omitted edge whose ends have no common neighbor in U by a private three-edge path; no 3- or 5-cycle can result. Next try (2,5) or (4,3) pairs in omitted edge corridors, pruning on short odd cycles. Include the cut variant: in a triangle-free selection, keep cut edges unit and stretch every same-side edge to length 3. Use rational mass 5 on independent subsets of the unit graph, marginal 2 per vertex, and overlap ≥1 for (2,5) or ≤1 for (4,3) and length 3.",
+    "progress_signal": "An infeasible target LP identifies a candidate, including on an unaugmented seed. Record the mask and restorations, extract full-graph integer dual weights, and verify 2w(V)>5α_w by maximizing over independent terminal subsets with the exact internal optimum of each path added."
+  },
+  {
+    "idea": "At k=3, introduce short even faces into the icosahedron: test four perimeter-4 faces and sixteen perimeter-9 faces, then two adjacent perimeter-4 faces with octahedral disks inserted.",
+    "why": "This changes the facial parities held fixed in the reported k=3 search. The four-square case needs only one 12-terminal LP per length assignment and should precede the capped search.",
+    "compute": "Enumerate face choices up to symmetry and positive integer edge lengths with the prescribed face sums. Explicit seeds shorten two, or respectively one, of the antipodal construction's ten length-7 edges to length 2. Check global odd girth by parity-double-cover distances. Use rational mass 7 on the 4096 core subsets with marginal 3. Endpoint overlap t extends along length L exactly when 2(3−t)≤L for even L or 1+2t≤L for odd L. For the two-square variant, put (e,9−e) paths on the nine nonboundary edges of each octahedral disk, e∈{2,4,6,8}, and match all eight corner-triple masses to one center solution.",
+    "progress_signal": "An eligible infeasible instance supplies 30 center lengths and, if used, two cap assignments. Verify integer weights with 3w(V)>7α_w by terminal enumeration and path dynamic programming on the full gluing."
+  },
+  {
+    "idea": "Attach shifted octahedral disks to the four 9-faces of H₃, the unit square with opposite pairs joined by private length-7 paths on opposite sides.",
+    "why": "This directly couples the closest exact near miss. Marking diagonal interiors makes one coloring of H₃ serve several caps; it is not the previously tested tree of octahedra attached at their original facial corners.",
+    "compute": "On each rim choose three marks with cyclic gaps (3,3,3) or (2,3,4), including rotations and reflections. Enumerate the 4⁹ complementary-path assignments on a disk's nine nonboundary edges and reuse the eligible disks' boundary constraints. Give independent subsets of H₃ total rational mass 7 and vertex marginal 3. Give each disk its own six-terminal masses with the path-overlap inequalities, and match all eight membership masses of its marked triple to the center. Check odd girth on surviving full gluings.",
+    "progress_signal": "The useful incompatibility is that no single fractional center solution serves the specified caps, even if each attachment works alone. Record all marks and path types and verify 3w(V)>7α_w with integer weights by conditioning first on H₃."
+  },
+  {
+    "idea": "Test binary-label deformations of the capped heptagonal antiprism at k=3; one target-feasibility sweep also screens the proposed family for every k>3.",
+    "why": "There are only 2¹⁶ labelings before symmetry. Unlike increasing k on the excluded antipodal maximizer, this construction shortens diagonals enough to constrain endpoint overlaps.",
+    "compute": "On ring indices modulo 14 join j to j+1 and j+2, and join the two poles to the even and odd rings respectively. Keep unlike-label edges as the unit graph U. On a like-label edge set s=0,1,2 according as its U-distance is 2, 4, or at least 6, including infinity; replace it by a path of length 2k+1−2s. Test mass 7 on independent subsets of U, marginal 3, with overlap ≤3−s on each replacement. A feasible k=3 solution lifts to every larger k: add k−3 units of palette mass on each label class. Each like-label overlap and its allowable upper bound increase by the same amount.",
+    "progress_signal": "Only a labeling infeasible at k=3 needs witness extraction. Give its mask, verify odd girth at least 9, and compute integer weights with 3w(V)>7α_w using the 16 terminal decisions and conditional path optima."
+  },
+  {
+    "idea": "At k=3, interleave two punctured pentagonal caps on a decagonal rim rather than identifying their five ports.",
+    "why": "This keeps the coupled-cap search to 4⁷ length choices and 12 palette terminals. Ruling out constant port colors is only a heuristic; the reduced LP tests every fractional coloring.",
+    "compute": "Use rim order a₀,b₀,…,a₄,b₄. On each side give each consecutive pair of its five ports and its pole a common neighbor; join successive such neighbors by length-7 paths. Set rim lengths a₀b₀=1, b₁a₂=b₃a₄=2, and choose each other length from {1,3,5,7}. Reject odd girth below 9. Put rational mass 7 on subsets of the ten ports and two poles, with marginal 3. Require each pole and consecutive port pair to have union mass ≤4, exactly enough to color their common neighbor. The length-7 paths extend freely; enforce the even- or odd-length overlap inequality on each rim arc.",
+    "progress_signal": "An eligible infeasible length vector is a candidate. Supply the seven free lengths and full-graph integer weights, with an independent exact computation of α_w establishing 3w(V)>7α_w."
+  },
+  {
+    "idea": "At k=2, glue two vertex-deleted icosahedra along their exposed pentagons and replace each distinct core edge by one complementary path pair.",
+    "why": "A five-terminal seam retains correlations invisible to pairwise overlaps. It is more expensive than the square seam, but the reported single-icosahedron coverage does not decide it.",
+    "compute": "Use types (x,7−x), x∈{2,4,6}. Start within three type changes per disk of x=2 on the two polar neighborhood pentagons and x=6 elsewhere; also try seam signature (6,6,6,6,4). Match seam types under the chosen dihedral map. Reject short odd cycles on the whole graph. In each disk use masses on its 11-terminal subsets totaling 5, marginal 2, with edge overlaps in [1,2], [0,1], or {0} for x=2,4,6. Equate masses for all 32 exact seam subsets, including the empty subset; this permits palette alignment after clearing denominators.",
+    "progress_signal": "Require an infeasible joint rational LP, not merely incompatible (5:2)-colorings. Record the 17-terminal core's edge types and verify integer weights with 2w(V)>5α_w by terminal-mask enumeration and independent path optimization."
+  },
+  {
+    "idea": "Test one length-3 opposite-pair path per octagonal hole in two bipartite plane skeletons: the 4-by-4 grid of port squares first, then the icosahedral incidence quadrangulation.",
+    "why": "These are bounded searches with no seam eligibility bottleneck. Opposite ports have skeleton distance four: an odd cycle using one new path has length at least seven, and one using three already has length at least nine. The larger pattern counts put them behind the smaller terminal searches.",
+    "compute": "For the grid join facing ports of adjacent squares and test the 4⁹ choices. For the quadrangulation join each icosahedron edge-center to its endpoints and incident face-centers, delete the ten edge-centers on the two antipodal neighborhood pentagons, and test the 4¹⁰ choices up to symmetry. On independent skeleton sets use rational mass 5, marginal 2 and overlap ≤1 on each chosen pair. For a separating certificate put weight x_v on skeleton vertices and equal weight p_e on the two interiors of each new path. With P=Σp_e, compute D=max_S(x(S)−Σ_{e⊆S}p_e) over independent skeleton sets; then α_w=P+D exactly.",
+    "progress_signal": "A pattern and nonnegative integer weights satisfying 2Σx_v−P>5D certify a violation. Verify D with row-wise square masks for the grid, or by conditioning on the 20 surviving edge-centers for the quadrangulation."
+  }
+]

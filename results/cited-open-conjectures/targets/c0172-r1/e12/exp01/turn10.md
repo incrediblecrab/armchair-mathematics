@@ -1,0 +1,11 @@
+REPORT:
+
+No counterexample was found. The two sides can impose incompatible requirements on the core for **prescribed terminal colors**, but no tested pair of fillings forced that incompatibility for every coloring. The evidence favors Conjecture 1.4 on these families; it does not settle the general case.
+
+The initial search tested **10,398 assemblies** on 180 rim-meeting unicyclic core geometries of orders 8–10. Of 34,971 pairs of terminal patterns up to color relabeling, 28,012 extended. In 22 rejected pairs, each pattern extended with a different partner. Nevertheless, every assembly admitted at least one pair after allowing all relative color permutations and counting colors on the actual neighborhoods in \(U\).
+
+One conflict explains the distinction. In a ten-vertex core, the inner terminal word `01201` makes degree-three leaves at each of two hubs forbid colors 0, 1, and 2 at their parent. The hubs must therefore have **equal** colors. The outer word `0123` makes a leaf at one hub forbid the first two colors and a leaf at the other forbid the last two. The hubs must then have **different** colors. No relative permutation repairs this pair, but the fillings admit other words.
+
+The stronger result was **135,847 geometry records certified for arbitrary planar disk fillings at their designated interfaces**, not just the concrete fillings enumerated. These included 3,821 leaf-only records, 130,736 triangle-cycle records with deeper branches, and 1,290 records with multiple rim contacts or polygon blocks. These are parameter records, not isomorphism classes. The certificate is a product of auxiliary-cap terminal tables in which **every** tuple extends on \(U\). Gluing each actual filling to its auxiliary cap and applying the Four Color Theorem supplies a tuple in that product. Each centered face then has rainbow corners, and assigning its center the missing fourth color satisfies both the center and its corners. No properness is required on \(U\).
+
+Of the 130,736 triangle-cycle records, 32 escaped the first certificate test. All 32 were resolved using two auxiliary interior vertices in total across the two caps. Thus none of those apparent exceptions remains a counterexample candidate.

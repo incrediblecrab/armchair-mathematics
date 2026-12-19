@@ -1,0 +1,14 @@
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+<stdin>: In function ‘void leaf()’:
+<stdin>:70:5: error: reference to ‘rank’ is ambiguous
+In file included from /usr/include/c++/15/bits/cpp_type_traits.h:42,
+                 from /usr/include/c++/15/bits/stl_algobase.h:61,
+                 from /usr/include/c++/15/algorithm:62,
+                 from <stdin>:2:
+/usr/include/c++/15/type_traits:1491:12: note: candidates are: ‘template<class _Tp> struct std::rank’
+ 1491 |     struct rank
+      |            ^~~~
+<stdin>:27:5: note:                 ‘int rank(const std::vector<int>&, std::vector<int>&)’
+
+[exit 0]

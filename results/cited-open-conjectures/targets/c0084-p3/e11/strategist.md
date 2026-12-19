@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test the parabolic floor x=w_J in E₈ with node 1 omitted in the paper’s numbering, so W_J=D₇. Across all 2,160 possible tops, only two reflections can ever be eligible detectors at x.",
+    "why": "The endpoint tw_J is maximal and above x exactly when t is a nonidentity minimal coset representative. Realize the quotient as the orbit of ω₁=2e₈. The positive roots outside D₇ form two D₇-orbits, with eighth coordinate 1/2 or 1. Only the J-antidominant root in each orbit gives a minimal reflection. One is the simple reflection s₁; the other can be excluded by the top.",
+    "compute": "For each minimal h, set w=h w_J and build A_h={vω₁:v≤h} by reduced-word subword recursion. Compute d_w(v) by counting all 120 reflections t with (tv)ω₁ in A_h; the target degree is 42+ℓ(h). Test x and both eligible labels that lie below w. If they all tie, scan the maximal lifts of A_h for a strict excess. Every such lift is above x, and degree is constant on its coset.",
+    "progress_signal": "A nonpalindromic quotient rank polynomial with zero defect at both x and s₁x leaves at most one possible rescue. Record that reflection’s endpoint and degree; if it is absent or zero, output a positive maximal lift as the witness. A negative sweep settles every floor start in this quotient."
+  },
+  {
+    "idea": "Transfer short-reflection near misses from Bₙ to Dₙ: look for an even signed start whose positive eligible Bₙ-neighbors all change one sign, then test whether an even positive witness survives in Dₙ.",
+    "why": "Passing to Dₙ removes every single-sign detector but need not remove a witness reached by long reflections. The degree correction is exact: for v≤ᴰw, qᴰ_w(v)−qᴮ_w(v)=neg(w)−S(v)−L(v), where S counts sign-flip neighbors in Iᴮ_w and L counts long-reflection neighbors in Iᴮ_w outside Iᴰ_w. This accounts for the change of Bruhat order, not just the missing labels.",
+    "compute": "Use sign-first generators. Screen all even tops in B₅, then the 32 tops w=w₀ᴰc in D₆ for distinct Coxeter elements c. Keep even x≤ᴰw maximal for the respective descent sets in both groups, with qᴮ_w(x)=0 and a nonempty, short-only B detector list. Build Iᴰ_w independently. Test qᴰ_w(x), search all of [x,w]ᴰ for a positive witness, and check eligibility using Dₙ right descents and all n(n−1) long reflections.",
+    "progress_signal": "Count starts where the B detectors disappear, the D start stays zero, and a D witness remains. At such a start every D rescue must be either newly eligible or newly positive; an empty rescue list with the witness and exact degrees is a certificate."
+  },
+  {
+    "idea": "In affine B₃ at the special vertex 0, seek a positive reflection step between two lattice points in the same open finite Weyl chamber. Use nonspherical tops so the reflected point in the opposite direction need not be admitted.",
+    "why": "Write Xₚ for the maximal representative over p. For regular p in a fixed chamber, Xₚ has the same finite linear part throughout that chamber. An affine reflection changes that linear part. Thus if tx lies over a different point in the same chamber as x=Xₚ, it is necessarily ineligible, regardless of its length gain. This gives a specific way to retain a witness while blocking its direct lift.",
+    "compute": "Take J to be the finite B₃ nodes and w=Xᵥ for signed permutations v of (5,4,3) and (6,4,2), omitting double-coset maxima. Build A={u(0):u≤w} by subword recursion. At p the full degree is 9 plus the number of distinct p′≠p in A differing from p by an integral multiple of a coroot. For each zero Xₚ, find a positive same-chamber p′ on such a line and verify that its unique reflection t gives ℓ(tXₚ)>ℓ(Xₚ). Then enumerate every admitted upward reflection and test maximality of its actual endpoint.",
+    "progress_signal": "Track cases where the same-chamber step is positive but the finite reflection of p′ across the parallel wall through 0 is absent from A. Count detectors on all lines, not just the witness line. Zero detectors gives a certificate with z=tXₚ; a surviving detector identifies exactly which other line restores lookup."
+  }
+]

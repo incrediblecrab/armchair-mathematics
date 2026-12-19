@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. For μ=(14,11,5) and λ=(3¹⁰), the normalized Schur coefficient vanishes for k=1,…,4; for every k≥5 it is positive in exactly the degrees 43≤d≤51k+83 and zero elsewhere. The evidence favors Haglund’s conjecture but does not prove it for all partitions.","hypothesis":null}

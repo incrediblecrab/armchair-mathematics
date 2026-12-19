@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "The smallest possible failure is a P5-free graph on which two cops lose. First check whether that case is already settled, then target the smallest unresolved k with both structural and computational searches.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "A necessary building block for a P\u2086-free four-cop graph can be tested with only two cops. Fix one cop at v. Some component K of G\u2212N[v] must still let the robber evade two mobile cops indefinitely: otherwise the cops identify the robber\u2019s component and move to its winning opening while v prevents escape. By connectivity, some neighbor x of v touches K. No induced P\u2085 in G[K\u222a{x}] can start at x, since prepending v would give an induced P\u2086.",
+  "confirmed": false,
+  "sandbox_runs": 74
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The rooted obstruction must work at every vertex of a four-cop witness, not just at the added root. In a minimum-order witness this gives a sharper search constraint: for every v, G\u2212N[v] must be connected and must let the robber evade two mobile cops even when they can travel through all of G.",
+  "confirmed": false,
+  "sandbox_runs": 76
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Search at k=6 without prescribing a core or bank. Two stationary cops give a structural constraint that can generate candidates before an expensive three-cop game test.",
+  "confirmed": false,
+  "sandbox_runs": 95
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Target the smallest possible connected dominating set in a counterexample: four vertices. Unlike the earlier four-clique searches, this branch allows every connected four-vertex core and arbitrary edges outside it. A three-cop maneuver gives a necessary condition before any full game computation.",
+  "confirmed": false,
+  "sandbox_runs": 114
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The connected dominating four-set exclusion makes the Camby\u2013Schaudt theorem useful at k=6: a connected P\u2086-free graph has a connected dominating set D inducing either P\u2084 or a P\u2084-free graph. The first case is excluded. In the second, the connected cograph G[D] is a join A\u2228B. Two cops can therefore change from any pair (a,b) in A\u00d7B to any other such pair in one move by crossing sides, without ever letting the robber enter D safely.",
+  "confirmed": false,
+  "sandbox_runs": 133
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Test connected domination number five, the first case not excluded at k=6. It admits a compact three-cop search without committing to a particular join split: on a dominating five-set, three cops leave only two vacancies.",
+  "confirmed": false,
+  "sandbox_runs": 152
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "At k=6, target dominating cliques of size six or more. Private neighbors give an exact restriction on this branch before any game search, without assuming symmetry or bounding the number of outside vertices.",
+  "confirmed": false,
+  "sandbox_runs": 171
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Target the case where an induced P5 misses exactly two vertices a,b. Earlier exclusions force them to be nonadjacent. No outside vertex can see just one endpoint of the path and nothing else on it: that would extend it to a P6. Thus either some vertex sees exactly the two endpoints, completing an induced C6, or the middle three path vertices dominate everything except a,b. In the latter case, adding one neighbor of each gives a connected dominating set of size at most five, already excluded.",
+  "confirmed": false,
+  "sandbox_runs": 188
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At k=6, connected domination number six is the first unresolved size, and the six-clique case is already excluded. The nonclique case has only 111 connected six-vertex cores up to isomorphism. An induced P4 gives a structural split before any game search.",
+  "confirmed": false,
+  "sandbox_runs": 197
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "A three-cop chase rules out the entire C\u2086-free branch at k=6 and gives a stronger search target than an arbitrary induced C\u2086: every vertex of a counterexample must lie on an induced C\u2086 reached in a specific robber-winning state.",
+  "confirmed": false,
+  "sandbox_runs": 216
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The earlier pair filter requires a hole somewhere outside two cops\u2019 closed neighborhoods. A winning state requires one in the component containing the actual robber. This stronger condition has a bounded witness even when graph order is unrestricted.",
+  "confirmed": false,
+  "sandbox_runs": 218
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The last constructions passed the hole tests but lost even to one cop. Test both residual cores with two guards fixed and the third cop moving. The forced state (1,2,3;5) gives a specific robber component and a forced class of replies, rather than another hole to search for.",
+  "confirmed": false,
+  "sandbox_runs": 237
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The fixed-guard examples show that parking cops at 1 and 2 can fail indefinitely, yet both graphs lose to two cops. The sharper test is whether one robber reply survives a subsequent choice of which guards to release.",
+  "confirmed": false,
+  "sandbox_runs": 239
+ }
+]

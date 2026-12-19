@@ -168,5 +168,37 @@ def phase2():
     print(time.strftime("%H:%M"), "phase2 queued", " ".join(add) or "nothing", flush=True)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1] in ("make", "phase2"):
     {"make": lambda a: print(make(a[0])), "phase2": lambda a: phase2()}[sys.argv[1]](sys.argv[2:])
+
+
+def make_rank(cid, k):
+    """Sixth amendment: the paired replicate -p<k> uses the k-th ranked arXiv paper of the same p1 retrieval (same queries, candidates and ranking; nothing is re-asked)."""
+    base, p1, pk = HERE / "targets" / cid, HERE / "targets" / f"{cid}-p1", HERE / "targets" / f"{cid}-p{k}"
+    if (pk / "paper.txt").exists():
+        return pk
+    rd = p1 / "retrieval"
+    if not (rd / "corpus.json").exists() or not (rd / "ranking.md").exists():
+        return None
+    corpus = json.loads((rd / "corpus.json").read_text())
+    rank = first_json((rd / "ranking.md").read_text(), "{") or {}
+    onarxiv = {e["id"] for e in corpus if e["arxiv"]}
+    ranked = [a for a in rank.get("ranking", []) if a in onarxiv]
+    if len(ranked) < k:
+        return None
+    pick = ranked[k - 1]
+    meta = next(e for e in corpus if e["id"] == pick)
+    pk.mkdir(parents=True, exist_ok=True)
+    second = fetch_text(pick.removeprefix("arXiv:"), pk / "second.txt")
+    shutil.copy(base / "target.json", pk / "target.json")
+    shutil.copy(p1 / "statement.md", pk / "statement.md")
+    citing = (base / "paper.txt").read_text(errors="replace")[:CITING_CAP]
+    (pk / "paper.txt").write_text(citing + f"\n\n===== SECOND PAPER: {pick}, \"{meta['title']}\". Retrieved automatically as the paper ranked {k} for finding a counterexample; it is not the source of the statement. =====\n\n" + second[:SECOND_CAP])
+    (pk / "second.txt").unlink()
+    (pk / "chosen.json").write_text(json.dumps({"arxiv_id": pick, "rank": k, "title": meta["title"], "published": meta["published"]}, indent=1, ensure_ascii=False))
+    return pk
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "rank":
+    for c in sys.argv[3:]:
+        print(c, make_rank(c, int(sys.argv[2])))

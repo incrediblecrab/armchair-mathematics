@@ -1,0 +1,6 @@
+REPORT:
+**The rotation-orbit deletion hypothesis is ruled out.** Of all 131,072 masks, exactly 94 give nonempty connected \(P_7\)-free graphs. Their largest minimum degree is **2**, and their largest cop number is also **2**: 34 masks have \(c(G)=1\) and 60 have \(c(G)=2\). None permits evasion against four cops.
+
+The host contains 4,723,920 induced seven-vertex paths counted up to reversal, with 26,515 distinct orbit supports. Excluding every mask containing one of those supports leaves 2,074 \(P_7\)-free masks, including the empty mask. The minimum-degree maximum is attained, for example, by retaining \(0\) and all ten cosets \(\pm e_i\): these induce five triangles sharing only \(0\).
+
+For every connected survivor, the full-game calculation started with cop–robber collisions and iterated the capture set: some simultaneous legal cop move must either capture immediately or leave **every** legal robber reply in the preceding set. Passes and repeated cop positions were included. With four cops, every state entered the capture set within four cop turns; from an optimal initial placement, at most two turns sufficed. This excludes the entire proposed orbit family at \(k=7\), not arbitrary vertex deletions or a counterexample elsewhere.

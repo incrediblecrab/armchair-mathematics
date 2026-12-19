@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A member containing exactly two distinct translates rules out a strict counterexample, even if arbitrarily many witnesses are needed for the other pairs. This raises the minimum witness count to three and strengthens the unrestricted cutoff from L≤1/2 to L≤2/3.",
+  "hypothesis": {
+    "idea": "Search unrestricted families at n=25,27,29 only after filtering by the exact distribution of the number of witnesses in a random star member.",
+    "why": "Suppose a member contains exactly the translates A and C. Every family member contains A or C, and U=A∪C contains no third translate. Match the sets containing A but not C bijectively to those containing C but not A: map their proper subsets of C∖A to proper subsets of A∖C by a coordinate bijection, and complement all bits outside U. Each matched intersection lies in U and contains neither A nor C, so at most one endpoint is allowed. Adding the sets containing both gives at most one star. A one-witness member also forces a star.",
+    "compute": "For each unresolved mask and its complement separately, let N count the other distinct translates in a uniform superset of B. If the minimum witness count is r≥3, every member contains one of the r witnesses of a minimum member and at least r−1 others. Thus the family-to-star ratio is at most r·Pr(N≥r−1), and hence at most 3E[N]/2. Discard masks with E[N]≤2/3 first. For survivors compute the exact tails by enumerating star members containing at least two additional translates, deduplicating them. Retain only r with r·Pr(N≥r−1)>1. For each surviving minimum-member signature R, restrict the weighted clique search to signatures of size at least r meeting R, with R forced. Verify any strict gain by maximal omissions, pair-covering shifts, and an exact downset count."
+  }
+}

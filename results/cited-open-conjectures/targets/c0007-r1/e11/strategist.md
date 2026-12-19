@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Downward at (5,6): the two ends of a 25-vertex colouring may jointly require more slack than either remaining blue-edge budget allows.",
+    "why": "For an ordered end block H, let D(H) be the maximum of e(H')−e(H)−4t over blue-AP₆-free extensions by t=0,1,2 vertices at its outward end. Left and right extensions can be made simultaneously, colouring all other new edges red: an AP₆ uses the edge between its least and greatest vertices, so any copy touching a new vertex would lie wholly in its end block extension. The peeling cap therefore gives D(left)+D(right)≤90−e_B. At 89 edges, even two separate one-edge gains are incompatible.",
+    "compute": "Tabulate both directional gains for every ordered six-vertex blue mask. Start with the unresolved a=19 branch: vertex 25 is blue to all of 19,…,24, so the final seven-vertex block also has only 15 free bits. Tabulate its right gain and impose the joint gain inequality on the first six and last seven vertices before solving the 89- and 90-edge cases. For two-vertex extensions, enumerate the first new neighbourhood and maximize the second over its at most 256 masks.",
+    "progress_signal": "Report how many of the 91 unresolved a=19 patterns lose every compatible pair of end masks, separately at 89 and 90. A checked exclusion closes only that branch; a downward refutation requires checked exclusions covering both budgets without fixing a."
+  },
+  {
+    "idea": "Upward at (3,10), (3,13), or (3,17): split the classes of a triangle-free eight-label graph across two differently ordered passes.",
+    "why": "On residues modulo 8, colour a pair red exactly when its labels differ by ±1 or 4. This graph is triangle-free and has independence number 3: the only independent four-sets of the underlying 8-cycle are its parity classes, and both contain opposite pairs. With t copies per label, the largest blue clique is thus exactly 3t, below the target path lengths. Splitting each class between passes changes possible ordered paths without changing that clique bound.",
+    "compute": "For t=3,4,5, enumerate the 2,520 first-pass permutations π up to dihedral relabelling. In alternating slots use 1 and t−1 copies of the label. Visit the slots again in order (aj+b) mod 8, for a=1,3,5,7 and b=0,…,7, using each label's remaining copies. For each word compute the longest blue AP by interval DP: on a blue edge store both traversal directions, extending from the current endpoint only to a vertex strictly inside the edge. Take the maximum starting left-to-right, not the maximum over both orientations.",
+    "progress_signal": "A word on 24, 32, or 40 vertices with longest blue AP at most 9, 12, or 16 respectively is a counterexample: the corresponding conjectured orders are 23, 30, and 40. Publish the word and exact DP maximum; if none qualifies, report the minimum maximum for each t."
+  },
+  {
+    "idea": "Upward for ℓ=4: search periodic blue graphs with edges across period boundaries rather than red-joining isolated seven-vertex blocks.",
+    "why": "Give each vertex i one short forward edge of length 1, 2, or 3, and each vertex j one incoming long edge from j−5 or j−6. Every short edge is first in its row; every long edge is first in its column. A blue AP₄ on a<b<c<d would require bd to be neither, because bc and ad are blue. Thus AP₄ avoidance is automatic, leaving only the independence number to optimize.",
+    "compute": "Enumerate all 6^p pairs of periodic length rules for p=6,7. Restrict each graph to [n], dropping edges outside the interval. In one scan through n=84, compute the exact blue independence number α(n) for every prefix by recording the selected subset of the last six vertices. Test 2n>7α(n), which is exactly n≥F(α(n)+1,4).",
+    "progress_signal": "A positive value of 2n−7α(n) gives an explicit certificate: the two period arrays, n, and the independence DP optimum, with k=α(n)+1. A maximum of zero for 15≤n≤84 would show that this family matches the seven-vertex block ratio but never beats it in the tested range."
+  }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with exact searches in both directions. A single avoiding colouring on the conjectured number of vertices disproves the formula; an exhaustive impossibility certificate on one fewer vertex also disproves it.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The (3,10) case is settled: on 23 vertices each red neighbourhood is a blue clique, so avoiding both targets forces red degree at most 9 and at most 103 red edges. The density obstruction requires 105. The logged 22-vertex witness therefore proves equality. The balanced C5 blow-up is a better counterexample target.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The (5,6) search on 25 vertices has a forced smaller case: the density cut gives at least 210 red edges, so some vertex has at least 17 red neighbours. Those neighbours must avoid both a red K4 and a blue AP6. Solving (4,6) first can therefore either refute the conjecture directly or narrow the timed-out search.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The maximum-red-degree-17 branch at (5,6) has a forced structure that the unrestricted search did not exploit: four disjoint blue cliques, at least two of size five, anchored at a red K4.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "On 25 vertices, the 210-edge cases attain the AP\u2086 density bound exactly, and the 211-edge cases miss it by just one. That forces ordered edges at almost every peeling step, a constraint not captured by the root-mask profiles.",
+  "confirmed": false,
+  "sandbox_runs": 68
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At (5,6), excluding a 25-vertex avoider would prove R=25 rather than the conjectured 26. Splitting AP\u2086 at its middle edge gives an exact four-threshold encoding for the remaining degree-18 search, without enumerating six-subsets.",
+  "confirmed": false,
+  "sandbox_runs": 94
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The candidate counterexample is (k,\u2113)=(5,6): the formula gives 26, but the claimed exclusions would give 25. The main unresolved verification is whether the degree-17 branches cover every avoider, not whether another unrestricted SAT run times out.",
+  "confirmed": false,
+  "sandbox_runs": 120
+ }
+]

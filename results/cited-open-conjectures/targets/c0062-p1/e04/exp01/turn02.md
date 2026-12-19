@@ -1,0 +1,7 @@
+REPORT:
+
+The proposed pair \(\lambda=(6,4,2)\), \(\mu=(4,3,3,2)\) cannot give a counterexample. Its normalized Hall–Littlewood \(P_\mu(t)\) coefficient is nonnegative in every degree for every integer \(k\ge1\), including the entire deficit range \(r\ge2k\). This rules out the hypothesis for this pair, not for other shapes.
+
+Four-variable triangular elimination, starting with the integral-form hook product and then converting to the Hall–Littlewood \(P\) basis, gave \(A(q,t)=[P_\mu(t)]J_\lambda(q,t)\) of bidegree \((22,27)\). Of its 278 nonzero coefficients, 133 are negative. Nevertheless, for \(1\le k\le27\), exact division of \(A(t^k,t)\) by \((1-t)^{12}\) gave **7,614 strictly positive coefficients** on the intervals \([3k,22k+15]\), with no gaps and zero elsewhere. Of these, 6,858 lie in the proposed band. At its boundary \(k=27,\ r=54\), the exact binomial sum gives \([t^{555}]=1{,}251{,}525{,}484\).
+
+For \(k>27\), write \(d=hk+s\), \(0\le s<k\). In the binomial sum, a term \(a_{ij}\) contributes exactly when \(i<h\), or \(i=h\) and \(j\le s\). For each \(0\le h\le22\), fix \(s<27\) and set \(k=28+x\); for \(s\ge27\), set \(s=27+x,\ k=28+x+y\). In each case the contributing terms are fixed, so the sum is a polynomial of total degree at most 11. Exact forward differences at the origin gave **4,559 positive, 4,687 zero, and no negative Newton coefficients**. Since the binomial-basis functions are nonnegative for \(x,y\ge0\), this certifies all remaining \(k\), rather than extrapolating from the finite sweep.

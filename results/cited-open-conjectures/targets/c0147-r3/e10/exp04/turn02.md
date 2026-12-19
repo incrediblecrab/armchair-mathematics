@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample occurs in the specified range. For \(\mu=(N,4,3,1)\), I tested every \(\lambda=(N-2,\sigma)\) with \(\sigma\vdash10\) and \(\sigma_1\le N-2\), for \(8\le N\le24\) and \(2\le k\le8\). Of the **4,900 Schur coefficient polynomials**, 1,143 vanished identically and 3,757 were strictly positive at every degree between their first and last nonzero coefficients. Across the full degree bounds, there were **1,127,236 positive coefficients, 369,833 zeros, and no negatives**.
+
+The computation combined all three branching layers **before** testing signs: eight size-ten tails with sign \(+\), four size-nine tails with sign \(-\), and the single size-eight tail \((4,3,1)\) with sign \(+\). I used the Macdonald horizontal-strip weights, converted the tail monomial coefficients to Schur coefficients by Kostka inversion, and applied vertical-strip Schur Pieri. Balanced-radix integer evaluation used a radix larger than twice the coefficient bound, so the recovered coefficients are exact.
+
+For the proposed tail \(\sigma=(3,2,2,2,1)\), the first nonzero degree was **4 in all 119 cases**. At the largest parameters, \(\mu=(24,4,3,1)\), \(\lambda=(22,3,2,2,2,1)\), \(k=8\), the support was exactly \(4\) through \(609\); the coefficients at degrees \(4,5,6,7\) were \(2,73,1364,17394\). Increasing the first row produced neither a delayed onset for this tail nor a negative coefficient for any tested tail. This rules out the proposed range as a source of counterexamples, not the possibility of one elsewhere.

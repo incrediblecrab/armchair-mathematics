@@ -1,0 +1,224 @@
+{
+ "sid": "2610.37187#0",
+ "paper": "2610.37187v1",
+ "title": "Removing Trace Preservation from a Universal Spectral Bound for 2-Positive Maps",
+ "field": "Mathematical physics",
+ "primary": "math-ph",
+ "tier": 1,
+ "label": "Unnumbered question, Section 9",
+ "extracted_statement": "Do 2-positive and completely positive maps have the same attainable spectra in the trace-preserving setting? That is, for every integer d ≥ 1 and every complex-linear, 2-positive, trace-preserving map Φ on the space M_d(C) of complex d × d matrices, is there a completely positive, trace-preserving map Ψ on the same space with the same d² eigenvalues, counted with algebraic multiplicity? A map T is k-positive if id_k ⊗ T sends positive semidefinite matrices to positive semidefinite matrices, where id_k is the identity map on M_k(C). Complete positivity means k-positivity for every k ≥ 1; trace preservation means tr(T(X)) = tr(X) for every X, with tr the ordinary matrix trace.",
+ "statement_quote": "whether complete positivity can be spectrally\ndistinguished from 2-positivity",
+ "page_hint": "Section 9, final paragraph, p. 8.",
+ "statement_pdf_page": 8,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Throughout, d is a positive integer and all maps are complex-linear. Let Md = Md (C)",
+  "We write tr for the trace of a d × d matrix",
+  "eigenvalues counted according to algebraic multiplicity. The spectrum of A is σ(A)",
+  "For matrices, X ≥ 0 means positive semidefinite",
+  "A linear map Φ : Md → Md is positive if Φ(X) ≥ 0 whenever X ≥ 0. It is\nk-positive if idMk ⊗Φ is positive on Mk ⊗ Md , and completely positive if it is k-positive for\nevery k. It is trace-preserving if tr Φ(X) = tr X for all X."
+ ],
+ "definition_pdf_pages": [
+  3,
+  3,
+  3,
+  3,
+  3
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "One 9×9 rational superoperator: Φ(X) = (2 tr(X) I₃ − X)/5. Dimension 3 is minimal because 2-positivity implies complete positivity for d ≤ 2.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "Attributed in Section 9 to F. vom Ende, D. Chruściński, G. Kimura and P. Muratore-Ginanneschi [13], arXiv:2506.02145.",
+  "status": "disproved",
+  "status_note": "The trace-preserving Φ fixes I₃ and acts by −1/5 on the eight-dimensional traceless subspace, so Tr Φ = −3/5, whereas every completely positive Ψ with Kraus matrices Kⱼ has Tr Ψ = Σⱼ |tr Kⱼ|² ≥ 0.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "A negative Choi eigenvalue alone would only rule out complete positivity of Φ itself. The negative superoperator trace rules out every isospectral completely positive map.",
+  "where_to_look": "Certify 2-positivity by testing the Choi form on vec(A) for rank(A) ≤ 2: its value is (2‖A‖²_F − |tr A|²)/5 ≥ 0 by Hilbert–Schmidt Cauchy–Schwarz against the orthogonal projection onto the image of A.",
+  "promise": 10
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.1005.4545",
+    "kind": "related",
+    "why": "It reports common peripheral eigenstructure for Schwarz maps and changed constraints beyond complete positivity, but does not say that a 2-positive map realizes a spectrum forbidden to quantum channels."
+   },
+   {
+    "id": "10.5281/zenodo.23225994",
+    "kind": "related",
+    "why": "It removes trace preservation from one spectral bound for 2-positive maps, but a bound shared with completely positive maps does not determine whether their attainable spectra coincide."
+   },
+   {
+    "id": "10.5281/zenodo.23225993",
+    "kind": "related",
+    "why": "This record describes the same extension of a single spectral bound, not a comparison of the full sets of attainable spectra."
+   },
+   {
+    "id": "10.5281/zenodo.23226133",
+    "kind": "related",
+    "why": "The package supplies symbolic and numerical checks for the spectral bound, not a spectrum separating the two classes."
+   },
+   {
+    "id": "10.5281/zenodo.23226132",
+    "kind": "related",
+    "why": "This second package record supports the same bound and states no further result comparing spectra."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/Reg/D5/S3/Quantum/QuantumChannels/TwoPositiveTransitionTrace.lean",
+    "kind": "related",
+    "why": "The filename identifies a transition-trace topic for 2-positive maps, but no theorem statement is shown."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/Blueprint/D5/S3/Quantum/QuantumChannels/TwoPositiveTransitionTrace.md",
+    "kind": "related",
+    "why": "The blueprint filename names the same transition-trace topic without stating a spectral comparison."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/Problems/vom-ende-chruscinski-kimura-muratore-ginanneschi-2025-conditional-two-positive-bound.md",
+    "kind": "related",
+    "why": "The filename identifies a conditional bound involving 2-positivity, but gives neither its statement nor a conclusion about spectral distinguishability."
+   },
+   {
+    "id": "10.71483/jlta.2025.1217080",
+    "kind": "related",
+    "why": "It constructs 2-positive maps from 3-by-3 to 4-by-4 matrices that are not completely positive, but the associated Choi witnesses do not give spectra of maps acting from a space to itself."
+   },
+   {
+    "id": "10.48550/arxiv.0711.1936",
+    "kind": "related",
+    "why": "Its eigenvector and signature restrictions concern entanglement witnesses associated with k-positive maps, not the eigenvalues of the maps themselves."
+   },
+   {
+    "id": "10.48550/arxiv.1708.05901",
+    "kind": "related",
+    "why": "The inverse eigenvalue problem solved for two qubits concerns witness matrices, not spectra of 2-positive versus completely positive maps."
+   },
+   {
+    "id": "10.48550/arxiv.2104.14058",
+    "kind": "related",
+    "why": "It characterizes k-positivity using a Ky Fan norm of a matrix built from Kraus operators, not the eigenvalues of the original map."
+   },
+   {
+    "id": "10.48550/arxiv.2508.21348",
+    "kind": "related",
+    "why": "Its k-positivity test involves the spectral norm of an auxiliary tensor rather than the map's eigenvalue spectrum."
+   },
+   {
+    "id": "10.48550/arxiv.2203.03433",
+    "kind": "related",
+    "why": "It discusses an operator inequality characterizing 2-positivity and a weaker tracial inequality, neither of which tests the map's eigenvalues alone."
+   },
+   {
+    "id": "arXiv:1009.5809",
+    "kind": "related",
+    "why": "It gives criteria for k-positivity using a representation involving a completely positive map, without claiming a criterion from the original map's spectrum."
+   },
+   {
+    "id": "arXiv:1605.02219",
+    "kind": "related",
+    "why": "It gives conditions for both 2-positivity and complete positivity of merged maps, but does not state that their spectra distinguish the conditions."
+   },
+   {
+    "id": "10.48550/arxiv.quant-ph/0603110",
+    "kind": "related",
+    "why": "It extends a norm identity from completely positive maps to 2-positive maps, which compares norms rather than eigenvalues."
+   },
+   {
+    "id": "arXiv:quant-ph/0603110",
+    "kind": "related",
+    "why": "This arXiv record likewise shows that 2-positivity suffices for a Schatten-norm identity, not that the two classes have the same spectra."
+   },
+   {
+    "id": "arXiv:1908.03466",
+    "kind": "related",
+    "why": "It shows that 2-positivity can replace complete positivity in the definition of decomposition rank, not in a characterization of attainable spectra."
+   },
+   {
+    "id": "10.48550/arxiv.1909.07722",
+    "kind": "related",
+    "why": "It uses Pauli-map eigenvalues to study the regions of positive maps and quantum channels, but the comparison is with positivity rather than 2-positivity."
+   },
+   {
+    "id": "arXiv:1909.07722",
+    "kind": "related",
+    "why": "This arXiv record uses eigenvalue coordinates for positive and completely positive Pauli maps without identifying a spectrum specific to 2-positive maps."
+   },
+   {
+    "id": "10.48550/arxiv.2010.01128",
+    "kind": "related",
+    "why": "It locates complete-positivity regions within restricted Pauli families but does not compare them with spectra attainable under 2-positivity."
+   },
+   {
+    "id": "arXiv:2010.01128",
+    "kind": "related",
+    "why": "This arXiv record likewise compares positivity with complete positivity for Pauli families rather than comparing the two spectral classes in question."
+   },
+   {
+    "id": "10.48550/arxiv.2304.01748",
+    "kind": "related",
+    "why": "It gives relaxation-rate criteria for positivity and complete positivity in a two-level system, not a spectral comparison with 2-positivity."
+   },
+   {
+    "id": "arXiv:2304.01748",
+    "kind": "related",
+    "why": "This arXiv record distinguishes positivity conditions using time-dependent rates without asserting a distinction between the requested map spectra."
+   },
+   {
+    "id": "10.48550/arxiv.2403.19643",
+    "kind": "related",
+    "why": "Density of maps with simple eigenvalues in several classes does not say which particular eigenvalue lists those classes can realize."
+   },
+   {
+    "id": "arXiv:2403.19643",
+    "kind": "related",
+    "why": "This arXiv record establishes generic simplicity of spectra, not equality or separation of the attainable spectra."
+   },
+   {
+    "id": "10.48550/arxiv.1905.09895",
+    "kind": "related",
+    "why": "It analyzes spectral radii and maximal spectra of completely positive maps without a corresponding comparison for 2-positive maps."
+   },
+   {
+    "id": "arXiv:1905.09895",
+    "kind": "related",
+    "why": "This arXiv record likewise studies spectral behavior under the assumption of complete positivity alone."
+   },
+   {
+    "id": "arXiv:1711.02354",
+    "kind": "related",
+    "why": "It relates the peripheral spectrum of a quantum channel to its Kraus algebra without comparing that spectrum with those of merely 2-positive maps."
+   },
+   {
+    "id": "arXiv:quant-ph/0211001",
+    "kind": "related",
+    "why": "It constructs a completely positive qubit channel with unequal damping eigenvalues but states no contrasting result for 2-positive maps."
+   },
+   {
+    "id": "10.5281/zenodo.24767661",
+    "kind": "related",
+    "why": "Its finite-ancilla spectral-radius formula assumes complete positivity throughout, so choosing ancilla dimension two is not a test of 2-positivity versus complete positivity."
+   },
+   {
+    "id": "10.5281/zenodo.24767660",
+    "kind": "related",
+    "why": "This record gives the same radius formula for completely positive maps and no comparison with maps that are only 2-positive."
+   },
+   {
+    "id": "10.48550/arxiv.1406.1277",
+    "kind": "related",
+    "why": "Its spectral criteria use the eigenvalues of a bipartite input state to test positivity after reduction, not the eigenvalues of the reduction map itself."
+   }
+  ],
+  "note": "No supplied hit exhibits a spectrum attainable by a 2-positive map but by no completely positive map of the same dimension, or proves that every 2-positive spectrum is attainable by a completely positive map."
+ },
+ "prior_hits_file": "prior/2610.37187-0/hits.json",
+ "pdf": "papers/pdf/2610.37187.pdf"
+}

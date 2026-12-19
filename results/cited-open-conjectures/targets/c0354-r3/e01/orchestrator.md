@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The exact product benchmark is available from the cube diameter theorem, so all three searches can target a strict integer improvement. The most promising structural test is to let the product split depend on set size: each layer can favor a different split, and compatibility between layers is exactly checkable.",
+  "hypothesis": {
+    "idea": "Test three candidates in parallel: unrestricted families on small cubes, families with a different prefix threshold on each cardinality layer, and families obtained by replacing part of an optimal product.",
+    "why": "On layer k, the two conditions reduce to the single intersection threshold max(p,2k-n+q). Across layers k and l, the required intersection is max(p,k+l-n+q). Thus a layer-dependent construction can exploit different thresholds without guessing whether its cross-layer pairs are valid.",
+    "compute": "Use the product cardinality benchmark M=max_{p<=m<=n-q} D(m,p)D(n-m,q), where r=floor((m-t)/2), s=t+2r, and D(m,t)=2^(m-s) sum_{i=0}^r binom(s,i). This is exact: a t-intersecting family has Hamming diameter at most m-t, and a top Hamming ball on s coordinates with m-s free coordinates attains the diameter bound. Lane 1: search the exact compatibility graph for a clique of size M+1, using p<=q by complement symmetry. Lane 2: on each layer k consider templates {F: |F|=k, |F intersect [s_k]|>=h_k}, including the option to omit a layer; maximize total cardinality over pairwise compatible templates by computing the minimum intersection for each pair. Lane 3: start with an optimal product P and search for a compatible collection S of outside permutation orbits whose total size exceeds the number of members of P incompatible with S. For any hit, report the explicit family, its cardinality, its minimum pair intersection, its maximum pair union, and M."
+  }
+}

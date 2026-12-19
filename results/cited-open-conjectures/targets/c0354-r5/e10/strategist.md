@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (n,p,q)=(16,2,3), keep the condition that every set takes at least four of the first six coordinates, but let three exceptional fibres correspond to the omitted pairs {1,2}, {2,3}, {1,3}.",
+    "why": "The benchmark is 5720=22·260: there are 22 possible omitted core sets, each with a tail fibre of size 260. Two triangle edges already supply one common omission, so their fibres need only two common tail omissions. All three can therefore grow past 260 without sharing a single omitted core coordinate. Allowing partial tail levels tests more than cardinality thresholds.",
+    "compute": "On the ten tail bits let I_a be the first a sets in simplicial order and H_d(a)=1024−|N_{d−1}(I_a)|. By (2.21), I_a and I_b have d common omissions across every pair exactly when b≤H_d(a). Tabulate H_d and enumerate 512≥a₁≥a₂≥a₃≥261 for the three edges E_i; 512 is the one-omission self bound. Require a_j≤H₂(a_i) for i<j. For each of the other 19 omitted core sets C, take fibre size min(260,min_i H_{3−|C∩E_i|}(a_i)). These remaining fibres are mutually safe because I_260 is 3-omitting. This takes fewer than 2.8 million triples.",
+    "progress_signal": "A sum of the 22 fibre sizes ≥5721 gives an explicit witness. Otherwise the exact maximum excludes the entire triangle pattern: each other C misses some triangle edge, so its fibre cannot also exceed 260 after simplicial compression."
+  },
+  {
+    "idea": "At (15,2,2), search for a family invariant under complementation followed by swapping two six-coordinate blocks. This symmetry exchanges the two tied optimal product orientations rather than choosing one.",
+    "why": "The optimal products use constrained blocks of sizes 6 and 8, with one free bit. A symmetric competitor could use the three middle bits differently at different outer block counts. No threshold, nested-fibre rule, or union of two products is imposed.",
+    "compute": "Write a type as (a,W,b), the two outer counts and the exact middle mask. Fuse it with (6−b,π([3]∖W),6−a), testing π equal to the identity or a transposition. For two types the minimum intersection is (a+a′−6)_+ + |W∩W′| + (b+b′−6)_+, where x_+=max(x,0). Test this and the same formula on complementary types for common omissions, including all within-orbit pairs. Find a maximum-weight compatible clique on at most 196 fused vertices; sum binom(6,a)binom(6,b) over the types in each vertex.",
+    "progress_signal": "Output the orbit list and integer weight. Since the involution has no fixed sets, 4094 is the first possible win over 4092. The same test with outer blocks of size 8 has only 324 fused vertices at (19,2,2), where the first possible win is 71798."
+  },
+  {
+    "idea": "At (17,3,3), test two oppositely ordered integer-weight voting rules whose shared coordinates have unequal weights. Look for a gain from gaps in attainable subset sums.",
+    "why": "For a weight vector w, the exact safe threshold need not be the rounded half-total plus a fixed margin: it depends on how evenly the residual weights can be partitioned. Unequal weights can also distinguish shared masks of the same cardinality, which a shared-block count cannot.",
+    "compute": "Enumerate nonincreasing w and nondecreasing v with entries in {0,1,4,9}, using each positive weight at least once: 680 profiles per side. For each profile let H be the sum of its two largest weights, R the remaining total, and d the largest attainable residual subset sum ≤R/2. Set T=H+d+1. The largest possible smaller score of two sets sharing at most two bits is exactly H+d: move the two heaviest bits into the common part, then partition the rest as evenly as possible. Precompute bitsets for w(F)≥T_w and v([17]∖F)≥T_v; intersect and popcount for each profile pair.",
+    "progress_signal": "The product benchmark is 7540=2·29·130. A count ≥7541, together with the two weight vectors, residual subset-sum tables, and thresholds, certifies a counterexample. Otherwise the largest exact count measures the deficit for this score family."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "idea": "Search antipodal hypercube path unions first: their radius is known, and all subdivision lengths can be optimized exactly without a length cutoff.",
+    "why": "This family has a demonstrated improvement in the target quantity. For d=5, π=(1 2)(4 5), and two path orders, changing L₃ from 1 to 2 changes R−rad+1 by 4/√6−2/3−1<0. That example still has positive margin.",
+    "compute": "Take the coordinate-flip paths in orders πʲ(1),…,πʲ(d) for 0≤j<s and their complements; deduplicate edges. Put D=ΣLᵢ. Complementary vertices are at Hamming distance D in the subdivided cube embedding, and routing through one of the two poles gives distance at most D, so rad=D. For each coordinate independently, compare lengths 1 and 2: an edge of endpoint degrees a,b contributes 1/√(ab) or 1/√(2a)+1/√(2b), respectively. Beyond length 2 the margin has slope mᵢ/2−1≥0, since the mᵢ edges of that coordinate occur in complementary pairs.",
+    "progress_signal": "Prioritize orders with several coordinates having negative first-subdivision increments. Report d, π, s, the minimizing binary length choices, and the exact sign of 1+R−D; only a negative sign is a counterexample."
+  },
+  {
+    "idea": "Apply a spanning-tree leaf screen before any corridor-length search. It eliminates the bundled cycles and book necklaces, clique subdivisions including the two-block and bundled K₄ cases, and bundled circular ladders.",
+    "why": "Write S=Σedges(1/√dᵤ−1/√dᵥ)²=n−2R. A spanning tree with ℓ leaves has diameter at most n−ℓ+1, so rad≤(n−ℓ+2)/2. Thus ℓ≥S certifies R≥rad−1 without computing a single eccentricity.",
+    "compute": "On a d-regular core with m subdivided links, S=2m(1/√2−1/√d)². Every subdivided link omitted by a core spanning tree supplies a distinct internal leaf: attach its interior from just one end. On K_q a uniformly chosen star omits each link with probability 1−2/q. On a circular ladder, mix equally two trees: all rungs plus a path spanning one randomly chosen rail, or paths spanning both rails plus one random rung. Each link is omitted with probability at least 1/4. In both cores the expected leaf count from omitted links alone is at least S.",
+    "progress_signal": "The exclusion survives added parallel paths of length L≥2. Each supplies a new internal leaf while increasing S by less than 1: at an old endpoint of degree d the loss in old R-weights is at most d(1/√d−1/√(d+1))<1/(2√(d+1)), less than its new endpoint-edge weight. The L−2 internal edges each contribute 1/2. For necklaces and bundled cycles, start from the cycle of shortest corridors, where S=0, and apply the same certificate."
+  },
+  {
+    "idea": "Use one marked-gap search for staggered multi-hub rim fans, interleaved two-hub fans, and bounded-span Gray-code chords; include the alternating two-hub path as an open-rim variant.",
+    "why": "The cheap optimization is to hold the chord pattern, unit gaps, and total order fixed. Redistributing length among gaps of length at least two then leaves S and R unchanged. Only the radius needs maximizing. For the two-hub templates with T distinct tips, a spoke forest can be connected and unused gap interiors hung as paths while retaining at least T−2 leaves, giving an additional early rejection.",
+    "compute": "Count unit-edge square differences for S; a longer gap contributes only its two endpoint differences against 1/√2. Compute weighted distances D between marks. For a center at integer offset t on gap uv of length L, set p(w)=min(t+D(u,w),L−t+D(v,w)). Split that gap at the center, assigning it distance zero. On each resulting segment ab of length h the farthest distance is floor((h+p(a)+p(b))/2). Test all segments, including spokes in the open-rim case. Between switches of the minima, the trial-radius constraints are linear integer inequalities in t.",
+    "progress_signal": "Skip S≤2 immediately. For survivors, try to make every center infeasible at r=floor(R)+1. An explicit marked order, chord list, and gap vector with all center intervals empty is an exact certificate; a decrease in R alone is not."
+  },
+  {
+    "idea": "Search independent-set blow-ups of cycles with pendant paths, combining sparse unequal bags and periodic bag sizes.",
+    "why": "Bag sizes change R without changing the radius. The cheapest starting case is C₆ₛ with three length-t tails at 0, 2s, 4s and t≥s+2: its radius is exactly 2s+t. Each junction attains that eccentricity, and every possible center is at least that far from some tip.",
+    "compute": "For underlying graph Q and positive bag sizes bₓ, put Dₓ=Σ_{y~x}bᵧ. Then R=Σ_{xy∈E(Q)}bₓbᵧ/√(DₓDᵧ), counting each edge once. Distinct bags retain their Q-distances, and same-bag distance two cannot dominate the eccentricity here. For irregular tails compute rad on Q, not on the blow-up. For periodic bags on the symmetric template, sum one period on each arc or tail and count junction and end terms separately.",
+    "progress_signal": "On fixed residue classes the periodic margin is affine in the repeat counts. A negative slope along an admissible unbounded parameter direction yields a finite parameter to check exactly; report that parameter and radical sum rather than an extrapolation."
+  },
+  {
+    "idea": "Reserve partially contracted tetrahedral port networks for the higher-cost search; cap each corridor multiplicity at two.",
+    "why": "Partial contractions leave corridor ends attached to several surviving ports, unlike the excluded plain K₄ subdivisions. A third identical copy cannot change the radius: a center distinguishes at most its own copy and one other. It strictly increases R: each affected old port loses less than 1/(2√(d+1)) in old edge weights, while its new neighbor has degree at most four and pays at least that amount.",
+    "compute": "Enumerate a partition of the three ports at each junction, with at least one contraction. For each junction pair choose one or two copies and a corridor length L≥0. Merge duplicate port incidences before counting degrees. Sum attachment and surviving triangle edges directly; for L≥2 add (L−2)/2 per copy for interior-to-interior edges. Keep zero-length corridors as single vertices. Compress degree-two interiors and apply the split-segment radius test to every center-edge type.",
+    "progress_signal": "Prioritize partitions that pass the leaf screen and the necessary test S>2. A hit must specify the four partitions, six multiplicities and lengths, exact edge-degree sum, and infeasibility of every center at floor(R)+1."
+  }
+]

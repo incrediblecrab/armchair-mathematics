@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Search for a negative multiplicity rather than a pole. Every positive-dimensional face of P_g comes from a g-stable face of P and contains a fixed lattice point. A nonintegral vertex of P_g can only be the midpoint of a reversed edge. Thus the Ehrhart period bounds allow only a period-two constant term, and a reversed edge supplies the determinant factor 1+t that cancels its pole.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The Klein-four search reached zero multiplicities in all three tested middle degrees. Changing the lattice while keeping the hull fixed preserves every fixed-vertex face witness, so this tests whether a zero can become negative without reopening the face search.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "Make the Klein-four trace target exact in every degree: take the distinguished involution to be \u2212I. Its only fixed lattice point in every dilate is 0, so its numerator is (1+t)^d. The standard crosspolytope has that same numerator at the identity. It therefore starts at D\u2212y=0, and a small deformation can be tested for whether it separates the other two traces faster than it increases D\u2212y.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Move to dimension four. In dimension three the face hypothesis gives an invariant lattice triangulation: cone from a fixed lattice point of P over the facets not containing it. In each such facet, cone from a stabilizer-fixed lattice point over primitive boundary segments on edges not containing that point. The resulting triangles can be refined to use every boundary lattice point: if a stabilizer swaps the ends of a primitive base, the other two sides have equal lattice length dividing the base length, so both are already primitive. Otherwise refine orbitwise. The facet triangulations thus agree on shared edges. Effectivity follows, ruling out all rank-three layer deformations.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "For the Klein four group containing \u2212I, shrinking P while preserving its two involution slices preserves every nonidentity trace. Stanley\u2019s h*-monotonicity then says shrinking can only decrease each irreducible multiplicity. This gives a search reduction with a guaranteed direction of improvement, unlike adding vertices to repair a failed face.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The six-dimensional hulls already have an exact multiplicity of \u22121. Changing the lattice preserves their faces and stabilizers, so we can test every half-lattice repair without guessing which midpoint to add. Importantly, a larger repair can change the multiplicity again; testing only minimal repairs would miss that possibility.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The six-dimensional near misses have a second obstruction: the face maximizing s=u\u2084+u\u2085 has s=1 and dimension at least two, but a g-fixed lattice point has u\u2084=u\u2085 and hence even s. A single two-point cap orbit can remove both this face and the known odd-r rectangle without changing the lattice.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Return to the dihedral matching example: its reflection-sign multiplicity is already \u22121. Changing its binary vertex orbits, rather than adding graph edges, can remove the obstructing square. For five coordinates the entire proposed family has only 256 candidates.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The five-coordinate dihedral search found a sign multiplicity of \u22121, but only with two fixed apices and one variable layer. Two independently chosen binary layers introduce a new term, the lattice points of their Minkowski sum. The entire family has at most 32,640 unordered layer pairs, and its degree-two failure threshold is exact.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Revisit the four-dimensional parity cube. Its known multiplicity is \u22121, and the offending square is a product of the axial interval with a reversed edge. Widening only the middle slice can replace that square by a single fixed vertex while leaving both end slices unchanged. At axial height one, the change in the failing multiplicity has an exact four-term formula.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test two independent order-three rotations sharing a fixed lattice segment. Unlike the parity-cube repairs, every deformation in this family preserves the whole-stabilizer hypothesis. The target multiplicity is exactly zero when either rotating factor is minimally sized, so varying both factors tests a new interaction rather than trying to overcome a positive baseline.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 13,
+  "action": "synth",
+  "reason": "The last round\u2019s triangle-orbit argument and the earlier fixed-slice shrinking argument appear to rule out every C\u2083\u00d7C\u2083 action, not just the axial family. The same proof would narrow the Klein-four search to cases with a nonintegral fixed-slice vertex.",
+  "confirmed": false,
+  "sandbox_runs": 64
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "Target C4 with a nonintegral involution slice. Write D, Y, X for the numerator traces at 1, g\u00b2, g. If H = P_{g\u00b2} is integral, it inherits the face hypothesis. For the four-cycle action below, Y = (1+t)\u00b2 h*(H) and X = (1+t\u00b2) \u03c6_H(g). Clarke\u2019s order-two theorem on H gives Y_i \u2265 |X_i|; applied to g\u00b2 on P it gives D_i \u2265 |Y_i|. Thus a counterexample in this family requires a fractional vertex of H.",
+  "confirmed": false,
+  "sandbox_runs": 65
+ }
+]

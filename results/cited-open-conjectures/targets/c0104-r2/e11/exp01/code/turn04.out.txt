@@ -1,0 +1,14 @@
+probe s=2 L=640 primes=3 elapsed=0.0298203
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  too few primes
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 242, in <module>
+    for s in (2,24,48):job(s,1)
+                       ^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 238, in job
+    return subprocess.run([str(d/"t"),str(s),"1",str(s-1),str(probe)],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/tmpe_cp3ihr/t', '24', '1', '23', '1']' died with <Signals.SIGABRT: 6>.
+[exit 1]

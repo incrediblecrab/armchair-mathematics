@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The fixed-slack search has an exact pruning rule: at even slack, a single identifiable member of a shifted family can force the entire family inside one product. Removing all such profiles loses no counterexample and makes the search finite in p and q for each fixed slack.",
+  "hypothesis": {
+    "idea": "Search the unrestricted shifted-family graph at H=n−p−q=2s after deleting its product-forcing profiles. Start at H=8, then H=10, prioritizing parameters where two product splits nearly tie.",
+    "why": "Encode a set by a omissions in the first p positions, a middle word u of length H, and b additions in the last q positions. Self-compatibility requires a+b≤s. Equality forces u=1^(2a)0^(2b): the intersection and union witnesses leave no room for a misplaced middle bit. Against this profile, the pair's prefix-intersection bound is maximized at m=p+2a. Compatibility there forces the other set to have at least p+a ones in the first m positions and at least q+b zeros after m. Thus any shifted family containing this profile lies inside that split product.",
+    "compute": "Delete all equality profiles. With M=max(p,q), the remaining total weight is at most 2^H Σ_{d=0}^{s−1} binom(2M,d), whereas P≥binom(M+2s,s) by assigning all slack to the larger block. Use this polynomial comparison to certify a finite cutoff in M, then discard parameter pairs whose exact remaining weight is ≤P. On survivors solve maximum-weight clique with profile weight binom(p,a)binom(q,b). For ranks k,l, allow a pair exactly when max_t(|F∩[t]|+|G∩[t]|−t)≥max(p,k+l−n+q); only p≤t≤n−q can witness this, so the profiles determine it exactly. For any strict win, return the occupied profiles, exact cardinality and P, and the minimum intersection and common-zero certificates including self-pairs."
+  }
+}

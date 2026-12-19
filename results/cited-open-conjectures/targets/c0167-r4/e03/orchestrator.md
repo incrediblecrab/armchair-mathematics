@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence supports the conjecture. The spectral argument and the separate two-clique bound cover all cases in the research log. The only exceptions to the auxiliary lemma, P₃ and K₄−e, both have λ₂=0 and R>1, so neither is a counterexample. Two equal cliques joined by one edge approach equality from above.","hypothesis":null}

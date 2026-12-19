@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample.** For every \(m\ge4\), every sequence in the proposed simplex-code family has \(N_{3n}(S)>0\). Here \(G\cong C_2^{\,2n-m}\oplus C_n\), so \(D(G)=3n-m\), the conjectured threshold is \(k=3\), and the tested length is exactly \(3n+D(G)-1\). This rules out the construction at that threshold; it does not settle the conjecture.
+
+At \(m=4\), all **4,495** capacity tuples contain a 24-term zero sum. After testing core weights \(j=0,1,2,3,4\) in order, the numbers of tuples still uncovered were **606, 50, 12, 5, 0**. The minimum indexed count was exactly \(N_{24}=1\), attained only at \((A,B,C,E)=(0,3,1,24),(1,3,0,24),(3,1,0,24)\). In each, the unique witness takes all 24 copies of \(E\) and nothing else.
+
+The all-\(m\) result comes from exact integer-set subtraction, not extrapolation. For \(8\mid n\), the cyclic condition is equivalent to \(j=t-z+h(n/2)\) with \(h\equiv z\pmod 2\). The length bounds give \(-6\le h\le6\) for the empty core and \(-4\le h\le5\) otherwise. For each \(h\), the computation removed precisely those capacities admitting bounded counts with this relation, \(y+t\) even, and the required length. **All 16 capacity parity classes had empty remainder**, even with the arithmetic domain widened to every multiple of eight \(n\) and every \(4\le m\le n/2\), which includes all proposed parameters.

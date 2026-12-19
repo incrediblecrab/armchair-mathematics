@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "At k=1 the claim follows from Kostka\u2013Foulkes positivity and the normalized hook factors. Start at k=2 and test three regimes in parallel rather than assuming a small-degree search will expose a failure.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The first round varied k extensively but tested few shapes. A shape-by-shape sweep at k=2,3 can find a failure that every tested family misses, and one matrix calculation covers all source\u2013target pairs of a given size.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The exhaustive scan varies shape but stops at k=3; the all-k scan covers only 13 selected pairs. Test every dominance pair through size 9 for all k. This targets a failure that first appears when adjacent q-layers separate, without guessing which shapes or k to sample.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Rectangular complementation can turn the certified entries through size 12 into exact tests through size 132 without building another Macdonald matrix. It targets a specific failure mechanism: division by a positive hook factor can expose a negative coefficient that multiplication had masked.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Size 13 is the first unresolved size. An all-k sweep there tests for a smallest counterexample without guessing its shape. Equal-length pairs need no new computation: deleting a common first column preserves the monic transition coefficient in that many variables, and restoring it multiplies the normalized coefficient by the t-integers of the deleted cells.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Size 14 is the first open size. A factorization at any shared dominance-prefix sum would rule out a whole class of smallest counterexamples in every size and focus the size-14 search on the remaining pairs.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Use the dual arrow to test entire families beyond size 14 without building another full transition matrix. For a rectangular source, the dual coefficient is a constant term in just three or four variables, regardless of the rectangle\u2019s height.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Size 15 is the first possible failure. Exhausting it for every k tests all remaining shapes, including failures that appear only at large k and would escape another fixed-k sweep.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "Size 16 is the first possible failure. Test it exhaustively, but also test two families where the size can grow without building a larger transition matrix. This distinguishes evidence about small size from evidence about shape.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Size 16 is the first unresolved size. The evidence favors positivity, but the last round did not complete that sweep. A target-dependent cancellation makes the exact all-k test cheaper without changing any coefficient being tested.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "The reported all-k certificates rule out every size through 16. Test size 17 for a smallest failure, and use bounded length and bounded width to reach larger sizes without constructing full partition matrices. The evidence favors positivity but does not settle these ranges.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The evidence favors positivity: every size through 16 reportedly passes for all k. Size 17 is the first unresolved size, and the near-column calculation suggests a way to make its exhaustive test cheaper.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The reported exact checks favor positivity for every k through size 17. Size 18 is the first unresolved size, and an exhaustive sweep there is more informative than another sample of shapes or slopes.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. The reported exact certificates establish nonnegativity for every partition pair of size at most 18 and every integer k\u22651. This favors Conjecture 1.5 but does not prove it: any counterexample must have size at least 19 and k\u22652."
+ }
+]

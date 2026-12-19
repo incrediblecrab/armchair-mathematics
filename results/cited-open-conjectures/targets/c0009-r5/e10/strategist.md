@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (a,b)=(4,12), test whether three red chords of unrestricted length suffice to repair an explicit K34 coloring with exactly one blue monotone 12-cycle.",
+    "why": "Start with ij red exactly when j−i≤2 for i<j. Both red path orientations require an outer edge of span at least 3. A blue 12-cycle needs eleven increasing gaps of at least 3, exhausting the available span 33. Its vertices are therefore exactly 0,3,…,33. This gives a forced first move without imposing the circular-distance cutoff from the log.",
+    "compute": "Allow at most three red edges of span greater than 2 and arbitrarily many deletions of short red edges. On a red path in either orientation, branch on deleting one of its still-red short edges; reject if there is none. Otherwise, on a blue 12-cycle, branch on adding one of its long edges to the permanent red set; reject if the budget is exhausted. These branches are exhaustive because any completion must hit the displayed obstruction. Detect blue cycles by exact-length increasing-path DP with a blue closing edge.",
+    "progress_signal": "The root has exactly 12 chord choices. A surviving leaf gives an explicit K34; independently count both red orientations and the blue cycles, requiring (0,0,0) to prove R≥35. Exhaustion instead proves that every witness at this parameter needs at least four red edges of span greater than 2."
+  },
+  {
+    "idea": "At (10,3), order a weighted Mycielski graph on 22 vertices rather than a circulant or a ternary word.",
+    "why": "Use three copies of each x_i, one of each y_i (i modulo 5), and two copies of z. Make exactly x_i–x_(i±1), y_i–x_(i±1), and z–y_i blue, including all edges between the indicated types. Blue is triangle-free. The largest red clique has order 8: two nonadjacent primary types contribute six vertices and permit either two shadows or two apices; one primary type permits at most three shadows. This leaves room below the forbidden order 10 before optimizing the order.",
+    "compute": "Make five packets, each containing three x_i and one y_σ(i). Enumerate the 12 packet orders modulo pentagon symmetry, all 120 permutations σ, and the four choices of a common shadow position within each packet. Insert the apices at any two of the 22 final ranks. This gives 1,330,560 orders. For each red ordered pair (u,v), compute the longest path starting there by extending to (v,w) only when w is strictly between u and v; process by increasing span and test both starting directions.",
+    "progress_signal": "Record the minimum longest red path and an attaining word. A value at most 9 gives a K22 certificate after independently checking both orientations on every ten-subset and blue on every triple, proving R≥23. A minimum of 10 or more excludes precisely these packet orders."
+  },
+  {
+    "idea": "At (6,6), splice two independently chosen ordered cores of sizes 13 and 14, solving the entire interface rather than inserting a vertex into a fixed K26.",
+    "why": "Every monotone cycle meeting both sides of a consecutive cut uses exactly two crossing edges: one on its increasing chain and one closing edge. Once both interiors are fixed, every surviving blue-cycle constraint is binary, yet all 182 crossing edges can change together.",
+    "compute": "Take a published Table 8 avoiding K26 seed S. For the left core use its even or odd labels; for the right use a disjoint copy of its first or last 14 labels, preserving the inherited orders. Run the four joins separately. Enumerate the 296,010 six-subsets of K27. For blue, discard cycles already broken inside a core and forbid the two crossing edges from both being blue on each remaining mixed cycle. For each red orientation not already broken, require at least one of its crossing edges to be blue.",
+    "progress_signal": "A SAT model supplies the complete K27 coloring; an independent six-subset scan with counts (forward red, reflected red, blue)=(0,0,0) proves R≥28. Checked UNSAT results exclude only the specified joins, not other core choices."
+  }
+]

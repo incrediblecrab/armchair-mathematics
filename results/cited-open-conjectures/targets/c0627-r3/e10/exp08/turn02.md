@@ -1,0 +1,6 @@
+REPORT:
+**The proposed family is ruled out.** All \(\binom{57}{3}\binom{54}{4}=9{,}253{,}504{,}260\) labelled parity configurations passed the halved-capacity test: every mod-four lift contains a 24-term zero sum. Doubling its site counts gives a 48-term zero sum in **every** corresponding 90-term sequence over \(C_8^6\). No lift required the 663,552-vector enumeration.
+
+The search covered all 49 heavy-triple orbits under permutations of the seven frame sites. With zero through four light sites added, the exact numbers of labelled partial configurations not yet excluded were respectively **29,050; 1,163,610; 5,084,100; 182,280; 0**.
+
+The certificate uses halved capacities \(3\) at heavy sites and \(2\) at light sites. Choose a set \(A\) of sites to use once, with even size and parity XOR zero. To reach length 24, use \(t=12-|A|/2\) distinct sites twice more; only the light sites in \(A\) are ineligible. The search certified either twelve distinct sites with XOR zero (take \(A=\varnothing\)), or an \(A\) for which the XORs of eligible \(t\)-subsets exhaust \(C_2^6\). In the latter case one such subset cancels the carry \(-\sum_{a\in A}g_a/2\bmod 2\), whatever the mod-four lift. Thus \(N_{48}>0\) throughout this family. This excludes the hypothesis as a source of counterexamples, not a counterexample elsewhere in Conjecture 1.1.

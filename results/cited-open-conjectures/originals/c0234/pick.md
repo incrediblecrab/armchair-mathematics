@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"The attribution identifies Füredi et al.’s 1995 paper “Graphs of Prescribed Girth and Bi-degree” (reference [5]) as the original; it is not among the listed papers."}

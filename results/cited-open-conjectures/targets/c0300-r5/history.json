@@ -1,0 +1,70 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "At equality in the independence bound, a fractional coloring with q = 8/3 has no slack: on any eight-vertex subgraph with independence number three, it must select exactly three vertices almost surely and give each vertex marginal exactly 3/8. This makes tight subgraphs a promising place to test the fractional extension.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The chain certificates handle two adjacent ports, whose joint law is fixed by their marginals. Nonadjacent ports have a free parameter: how often both are selected. An attachment that forces this overlap outside its feasible range could refute the fractional extension even when the independence bound holds.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The path tests found a common feasible boundary law. A degree-three vertex tests a different condition: its three neighbors must be absent simultaneously with probability at least 3/8. Pairwise overlap intervals do not decide this.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A four-edge cut tests a joint constraint that the path and tripod experiments did not settle. It also permits an exact search without enumerating independent sets of the entire glued graph.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Every tested pair of four-port patches admits an 8/3-coloring, but those witnesses need not agree around a cycle. An odd number of repeated interfaces tests this gap while preserving enough symmetry for an exact weighted search.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The previous joins kept patches vertex-disjoint. Overlapping tight subgraphs impose a stronger constraint: the same independent set must attain equality on every copy. If no row does, the overlap itself supplies exact counterexample weights.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The cyclic tests gave each patch only two neighbors. A planar K\u2084 with two opposite edges doubled gives each four-port patch three neighbors, so it tests whether several individually feasible boundary laws can hold simultaneously.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The evidence supports the independence bound and has not refuted the fractional conjecture. A three-edge cut offers a new exact test: if a patch must select a majority of its three ports more than half the time, two mirrored copies cannot both meet the required marginals. A violation would refute the conjecture, not its attribution to HT06.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The evidence favors the bound. One sharp test remains: expose three ports by deleting edges without raising the independence number, rather than by subdividing edges. The resulting patch stays tight, so only its maximum independent sets can occur in an 8/3-coloring.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 10,
+  "action": "stop",
+  "reason": "No counterexample was found. The eight-vertex tile attains equality: its independence number is 3, and sampling uniformly from its eight certified independent sets gives every vertex inclusion probability exactly 3/8. The evidence supports the independence bound and is consistent with the fractional conjecture, but does not prove it. The quoted statement attributes that conjecture to HT06; even a fractional counterexample would not refute the attribution, which was not independently checked here."
+ }
+]

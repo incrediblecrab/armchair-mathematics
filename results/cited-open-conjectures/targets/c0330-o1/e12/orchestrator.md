@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors equality. No explicit counterexample emerged, and the cover census and repair-exchange bounds exclude every case left by the recorded reductions. Those reductions have not been independently verified end to end, so this is evidence for the conjecture, not a proof.","hypothesis":null}

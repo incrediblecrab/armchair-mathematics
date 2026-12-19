@@ -1,0 +1,19 @@
+I have no counterexample. Two parts of the proposed search can be ruled out without enumeration: **all the transposed three-row seeds in hypothesis 2**, and **all four-letter Kostka fibers in hypothesis 3**. The Pieri additions and five-letter Kostka fibers remain candidates.
+
+**1. Transposed seeds: a quadratic upper bound suffices.** Use the triple-flag quiver construction of Derksen and Weyman (*Semi-invariants of quivers and saturation for Littlewood-Richardson coefficients*, 2000). Transposing back after stretching repeats each original row \(M\) times. Thus the relevant flags have steps \(M,2M\) in dimension \(3M\): the quiver dimension vector is \(M\delta\), where \(\delta\) has arms \(1\to2\) and center \(3\). The semi-invariant weight stays fixed because the differences between successive blocks of parts stay fixed.
+
+A generic triple of these flags is a direct sum of \(M\) triples of three-dimensional flags. Indeed, the three \(M\)-planes generically split the ambient space; modulo its own \(M\)-plane, each \(2M\)-plane is the graph of an isomorphism between the other two summands. Choose bases making two isomorphisms identities and diagonalize the remaining one generically.
+
+Consequently, restriction to direct sums injects the stretched semi-invariant space into \(\operatorname{Sym}^M(W)\), where \(W\) is the unit-scale space. Injectivity follows from density; the restriction is symmetric because permuting equal blocks has trivial weight character (\(\sigma\cdot\delta=0\)). Since \(\dim W=3\), the stretched count \(f(M)\) is at most \(\binom{M+2}{2}\). Now use LR stretching polynomiality (Derksen–Weyman, *On the Littlewood-Richardson polynomials*, 2002). The bound forces degree at most two, and the hive count gives \(f(0)=1\). Hence
+\[
+f(M)=1+2M+k\binom M2,\qquad k=f(2)-5\in\mathbb Z.
+\]
+Nonnegativity for large \(M\) forces \(k\ge0\); the upper bound forces \(k\le1\). These are exactly the two conjectured branches.
+
+**2. Kostka fibers: target fractional vertices.** An integral polytope with exactly three lattice points is either a lattice segment of length two or an empty lattice triangle. The triangle is unimodular in its affine lattice by Pick’s theorem. Thus either polytope gives one of the proposed formulas at every stretch.
+
+For four letters, the fixed-content Gelfand–Tsetlin polytope is integral. At a vertex, group entries joined by tight interlacing equalities. Groups touching the top or bottom row are fixed integers. Each remaining group occurs at most once in each of rows two and three: a repetition forces equality with an intervening fixed bottom or top entry, respectively. The two row-sum equations therefore have a \(0\)-\(1\) coefficient matrix on the free groups. At a vertex it has full column rank, and every nonzero maximal minor is \(\pm1\).
+
+For **five** letters this gives a narrower target: look for a fractional vertex with a free equality group repeated in **row three**. Without such a repetition, every free-group column has consecutive ones in the row-sum matrix, which is then totally unimodular. A fractional vertex is a search filter, not itself a counterexample.
+
+**3. Pieri additions: test containment before guessing a stretch.** In the Knutson–Tao hive model, let \(P_T\) be the seed polytope and \(h\) the sum of the added integral Pieri hives. Once the new base count is confirmed to be three, test whether \(P_{T+B}=P_T+h\). The forward search only needs rational linear programming: minimize each rhombus slack of \(x-h\) over \(x\in P_{T+B}\). If all minima are nonnegative, the addition is ruled out **at every stretch**. If one is negative, a rational witness of denominator \(d\) yields an extra integral hive at stretch \(d\), beyond the seed’s \(\binom{d+2}{2}\). For the required **exact** count at that \(d\), Jacobi–Trudi and Pieri give a signed sum of horizontal-strip chain counts with at most \(4!\) terms, since the augmented \(\mu\) has at most four rows.

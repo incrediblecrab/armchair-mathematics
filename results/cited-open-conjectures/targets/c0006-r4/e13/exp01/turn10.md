@@ -1,0 +1,7 @@
+REPORT:
+
+**All 19 anchor-pair branches were checked UNSAT.** Every red/blue colouring of the ordered \(K_{38}\) contains a red \(\mathrm{MC}_8\) or a blue \(\mathrm{AP}_6\). Thus \(R_{\mathrm{ord}}(\mathrm{MC}_8,\mathrm{AP}_6)\le 38\): an upward counterexample at \((8,6)\) is ruled out. This is consistent with the conjecture, but equality would require an avoiding colouring on 37 vertices, which this experiment did not test.
+
+The branches are exhaustive. Each red neighbourhood splits into at most six increasing-path ranks, each a blue clique of size at most five, so every vertex has blue degree at least seven. Blue \(\mathrm{AP}_6\) avoidance permits at most \(37+36+35+34=142\) blue edges. The total blue-degree excess above seven is therefore at most \(2(142)-38(7)=18\). At least 20 vertices have red degree exactly 30, so one of the 19 disjoint consecutive pairs has two such endpoints. Branch \(s\) selected the **first** such pair, imposed six ranks of five at both endpoints, and left their joining edge free.
+
+The initial rank encoding timed out on every branch. Adding necessary constraints from the rank orders and blue-path exclusions made all 19 tractable. Each final refutation was independently replayed to the empty clause: **18,112,323 checked RUP additions** and **289,550,330 unit/conflict hints** in total. The generators and checkers are in turns 8–9; the combined proof-manifest SHA-256 is `6122e02ed08f344bf410f83c5a09d4175db56f27e1c22f560a1ced0fd520fa00`.

@@ -1,0 +1,6 @@
+REPORT:
+No counterexample occurs in the prescribed Vámos-mask search. Of 178,866 labeled parameter tuples with gap at least three, 150,775 had \(V>0\), and 591 of those had \(Q<0\). **Every one of the 591 failed a line-to-\(E\) nefness inequality**, by an integer deficit of 1 to 4. No further interval LPs were needed. A separate computation of \(D^3\) and the LLPP Euler characteristic on each final flat lattice confirmed the counts.
+
+Multiple tightenings did produce the predicted sign change in 17 cases where neither the base nor any single tightening qualified. For example, take \(a=11\), \((u,v,w)=(2,2,3)\), common extra \(1\), and tighten exactly \(U_{0000}\) and \(U_{0011}\). The base gives \((V,Q)=(232,38)\), either tightening alone gives \((130,18)\), and both give **\((28,-2)\)**.
+
+The exact obstruction is at their common pair \(L=\{1^0,2^0\}\), of height \(3\). The three planes through \(L\) have heights \(3,8,8\), and their complements of \(L\) within those planes partition \(E\setminus L\). Summing the interval inequalities therefore requires mass at least \(0+5+5=10\) on \(E\setminus L\), but its prescribed total is \(11-3=8\). The combined move crosses \(Q=0\), but not inside the nef cone. This excludes the tested family and parameter range, not the conjecture.

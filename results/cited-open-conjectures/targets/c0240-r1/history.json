@@ -40,5 +40,61 @@
   "reason": "The seven-point search can be narrowed: a strict winner requires a nonzero shift h with |D \u2229 (D+h)| \u2265 4. Thus it suffices to classify hosts with at most three partial runs along h, rather than all hosts containing a sum of two triples.",
   "confirmed": false,
   "sandbox_runs": 43
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "For d=8, the one-host benchmark is 256. The overlap bound already excludes maximum overlap at most 4, leaving aperiodic hosts with overlap 5\u20137. Choosing a largest omission as anchor can shrink the remaining searches without excluding a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Search for a local family that beats the star only after amplification across cosets. This can produce a counterexample with arbitrarily large complement from a small cyclic group, even when the exact maximum in that group is already known.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Target nine-point complements with overlap 6\u20138. The results through order 24 can rule out hosts at much larger orders: a map to a small cyclic group need only preserve the additive equalities used by compatibility, not the ambient group order.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 10,
+  "action": "synth",
+  "reason": "Combine agreement compression with the quotient argument. This can rule out every even order as the *smallest* counterexample, without assuming the pattern is periodic, and isolate specific odd-order cases for exact search.",
+  "confirmed": false,
+  "sandbox_runs": 83
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Order 25 is the first order not covered by the reported binary certificates. Its 3,833 overlap-heavy ten-point complements are a finite target where the sparse-trace tests left unrestricted families unresolved.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 12,
+  "action": "synth",
+  "reason": "Order 26 needs no search: binary certificates at order 13 lift through a two-point kernel. Combine that lift with triple-sum transfer to isolate the odd-order relations a counterexample actually needs, starting at orders 27, 29 and 31.",
+  "confirmed": false,
+  "sandbox_runs": 93
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Order 27 is the first unresolved order for ten-point complements. Its order-three subgroup lets one binary rank search certify all 27 translates with just nine rank tests per candidate.",
+  "confirmed": false,
+  "sandbox_runs": 95
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favors the formula, but order 29 is the first unresolved order for ten-point complements. One final search can target exactly the remaining cases: overlap at least six and a family of at least 1,025 distinct omissions.",
+  "confirmed": false,
+  "sandbox_runs": 96
  }
 ]

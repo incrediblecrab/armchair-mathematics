@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Both (5,8) and (4,10) have conjectured value 32. At each pair, peeling forces two maximum-red-degree vertices close together in the linear order. This gives two exhaustive searches to run alongside a direct attempt to repair the (5,8) seed.",
+  "hypothesis": {
+    "idea": "Search for a 32-vertex avoider using two nearby saturated vertices, without assuming the edge between them is red or imposing a template on the remaining vertices.",
+    "why": "At (5,8), peeling gives at most 171 blue edges, so the red degree sum is at least 650. The degree cap is 21; since 32·20=640, at least ten vertices have degree 21, two at distance at most 3. At (4,10), the sum is at least 552 and the cap is 18, forcing at least eight degree-18 vertices, two at distance at most 4. In cyclic order after a saturated vertex, longest-red-path levels partition its red neighbours into three blue sevens or two blue nines, respectively. Consecutive levels admit a forward red perfect matching by Hall: a deficient subset and its non-neighbours would form a blue clique of size ℓ.",
+    "compute": "1. At (5,8,32), encode both saturated neighbourhoods for every anchor pair at distance 1–3. Enforce the level sizes and forward-edge constraints; do not fix a particular matching. 2. Independently run the two-level search at (4,10,32) for distances 1–4. 3. At (5,8,32), start from blue iff j−i≤7 and use exact forbidden-copy constraints with all edges changeable. The seed has 196 blue edges, so every repair needs a net removal of at least 25; do not use a smaller edit budget. For any witness, emit its adjacency rows and independently count red cycles and left-starting blue alternating paths. For UNSAT, retain branch coverage and checked proofs; impossibility at 32 alone is not a refutation."
+  }
+}

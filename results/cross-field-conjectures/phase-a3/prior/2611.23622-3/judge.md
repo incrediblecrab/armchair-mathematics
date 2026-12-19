@@ -1,0 +1,30 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id": "10.48550/arxiv.2611.23622", "kind": "same or special case", "why": "Section 3 of the source paper proposes the exact degree-two assertion as a sufficient condition, not as a theorem."},
+    {"id": "10.5281/zenodo.24657386", "kind": "related", "why": "The record claims that the minimum for ℂ^c over ℝ is 3c for every c, but does not state what degrees occur in circuits attaining that minimum."},
+    {"id": "10.5281/zenodo.24604176", "kind": "related", "why": "The claimed lower bound rules out circuits with fewer than 3c product gates, not circuits with exactly 3c gates and a higher-degree product."},
+    {"id": "10.5281/zenodo.24604175", "kind": "related", "why": "This record reports the same exact gate count for ℂ^c without claiming that every optimal circuit uses only degree-two products."},
+    {"id": "10.5281/zenodo.24625929", "kind": "related", "why": "The seven-gate result is for 2×2 matrix multiplication, and the companion result cited for ℂ^c concerns its gate count."},
+    {"id": "10.5281/zenodo.24625928", "kind": "related", "why": "This record gives an exact count for matrix multiplication and cites no gate-degree conclusion for ℂ^c."},
+    {"id": "10.5281/zenodo.24657434", "kind": "related", "why": "The classification reported here is of hyperplanes for the matrix multiplication problem, not of product gates in optimal ℂ^c circuits."},
+    {"id": "10.4230/lipics.stacs.2023.12", "kind": "related", "why": "For two-fold multiplication in ℂ^c over ℝ, the stated Alder–Strassen bound gives 2(2c) − c = 3c in the bilinear model, where products of linear forms are assumed rather than forced."},
+    {"id": "10.48550/arxiv.2611.30275", "kind": "related", "why": "The 3M identity illustrates how three real products suffice for scalar complex multiplication, not why every three-product circuit must use degree-two gates."},
+    {"id": "arXiv:2611.30275", "kind": "related", "why": "This arXiv hit analyzes parallel execution of the same three-product construction rather than all circuits attaining its gate count."},
+    {"id": "10.5281/zenodo.10114237", "kind": "related", "why": "The record mentions complex-number multiplication in a study of bilinear complexity, but gives no degree restriction for unrestricted circuits."},
+    {"id": "10.5281/zenodo.10114238", "kind": "related", "why": "This record likewise discusses complex-number multiplication in the bilinear model without classifying optimal unbounded-fan-in circuits."},
+    {"id": "10.5281/zenodo.24525441", "kind": "related", "why": "The six-versus-seven separation concerns a particular quadratic map over F₂, not multiplication in ℂ^c over ℝ."},
+    {"id": "10.5281/zenodo.24525504", "kind": "related", "why": "The displayed counterexample to quadratic-circuit optimality uses XOR–AND circuits for a different map and field."},
+    {"id": "10.5281/zenodo.24560526", "kind": "related", "why": "The record separates quadratic and unrestricted AND-gate counts for bilinear maps over F₂, not for the specified real multiplication map."},
+    {"id": "10.5281/zenodo.24560513", "kind": "related", "why": "The gap is stated for almost all bilinear maps over F₂ and supplies no counterexample for ℂ^c."},
+    {"id": "10.5281/zenodo.24560511", "kind": "related", "why": "This record compares quadratic and depth-two XOR–AND constructions over F₂ rather than product degrees in real circuits for ℂ^c."},
+    {"id": "10.5281/zenodo.24781429", "kind": "related", "why": "The collection's 3c+1 count concerns the matrix multiplication tensor ⟨2,2,c⟩ over F₂, not the degrees of gates computing ℂ^c."},
+    {"id": "10.5281/zenodo.24781430", "kind": "related", "why": "The exact counts and comparisons with bilinear rank concern finite-field maps and do not state the ℂ^c assertion."},
+    {"id": "10.5281/zenodo.24781452", "kind": "related", "why": "The listed finite-field multiplication and quadratic-form results do not give a gate-degree theorem for ℂ^c."},
+    {"id": "10.5281/zenodo.24783207", "kind": "related", "why": "This record repeats the finite-field complexity results, including the 3c+1 count for a different multiplication map."},
+    {"id": "10.5281/zenodo.24809619", "kind": "related", "why": "The record distinguishes unrestricted-degree from quadratic circuits but bounds the AND-gate count for matrix multiplication over F₂."},
+    {"id": "10.5281/zenodo.24809596", "kind": "related", "why": "Its lower bound applies to fan-in-two XOR–AND circuits for binary matrices, not to degrees at the 3c threshold for ℂ^c."},
+    {"id": "10.5281/zenodo.24809595", "kind": "related", "why": "This record reports the same binary matrix multiplication bound without classifying product degrees in optimal circuits."}
+  ],
+  "note": "Knowing that 3c is the minimum does not exclude higher-degree terms that cancel in a 3c-gate circuit for ℂ^c, and no supplied hit exhibits such a circuit or rules it out."
+}

@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "It suffices to test J empty. For maximal w, [e,w] is a union of right W_J-cosets, so ty \u2264 w iff tyj \u2264 w for every j in W_J. Thus defect is constant on each coset. Every full upward neighbor of maximal x leaves its coset, and its coset maximum has the same defect. A counterexample for any J would therefore already be a counterexample in the full Bruhat graph.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "Search by codimension rather than top length. A failing start must have codimension at least 5: every point of codimension at most 2 has zero defect by Bruhat thinness, and a positive point only one rank above the start would already be a reflection neighbor. This gives a sharp starting depth without restricting the length of the top.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "At corank five, a failure has a precise signature: a positive point two ranks above a zero start, but no positive cover of that start. All longer upward reflection edges land at corank at most two, where defect is zero. This makes two new corank-five searches cheap enough to run alongside the affine G\u2082 corank-six search.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "The affine G\u2082 corank-six search only tested starts obtained by descending from selected corank-five near misses. Remove that restriction, while testing two new diagrams at corank five, where a failure has an exact signature: a zero start with only zero covers and a positive point two ranks above it.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test ordinary affine G\u2082 at corank six for all top lengths. The 293 zero starts needing detection through length 40 all had detectors; an exact finite reduction can decide whether that persists without assuming the depth-five cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "The all-length affine G\u2082 result rules out corank six there. At corank seven, a positive corank-three point can sit four ranks above the start, invisible to a direct reflection by parity. Test that case alongside two searches that remove restrictions from earlier experiments.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The last round did not test ordinary affine G\u2082 at corank seven. The 1,267 reported corank-six classes give an exhaustive filter: in any corank-seven failure, the first cover on a saturated chain from the start to a positive point must have zero defect, since a positive cover would itself detect the failure.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test ordinary affine G\u2082 at corank eight for all top lengths. At corank seven, 25 zero-defect starts had no positive cover but were detected three ranks up. Corank eight is the first depth where a neighbor five ranks up can have positive defect.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "No counterexample is known. A ninth corank in affine G\u2082 is within reach, but two independent searches can test what that calculation cannot: starts excluded by the affine C\u2082 descent filter, and interactions between two affine G\u2082 parabolics.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Target affine C\u2082 at all coranks. Earlier searches there filtered starts by descent or by the presence of an old detector. The affine permutation rank criterion gives a way to remove both filters without imposing a top-length cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test ordinary affine G\u2082 at all lengths and coranks. At coranks seven and eight, some zero-defect starts had only zero-defect covers but were detected by longer reflections. An exact lower-ideal test targets that distinction without another depth cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "In type (3,4,\u221e), every start two covers below a positive corank-three point was itself positive through top length 12. The group is an amalgam of two finite dihedral groups over \u27e8b\u27e9, which makes an all-length test possible at corank five, the first corank where lookup can fail.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "No counterexample is known. In type (3,4,\u221e), the all-length corank-five exclusion makes corank six an exact test: a failure is equivalent to a zero-defect start below a positive corank-four point with no positive cover anywhere in the interval.",
+  "confirmed": false,
+  "sandbox_runs": 53
+ },
+ {
+  "epoch": 14,
+  "action": "stop-claim-verified",
+  "reason": "No verified counterexample was found. The proposed F\u2084 witness has an upward coset neighbor whose maximal representative has defect 1, so lookup succeeds there. Since defect is constant on each right coset below a maximal top, any corrected parabolic failure would also be an ordinary failure. The finite Weyl result, the reported all-length exclusions in affine C\u2082 and G\u2082, and the exclusion through corank seven in type (3,4,\u221e) favor the statement, but do not prove it for all Kac\u2013Moody Weyl groups.",
+  "confirmed": false,
+  "sandbox_runs": 53
+ }
+]

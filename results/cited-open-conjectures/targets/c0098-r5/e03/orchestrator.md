@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A counting and interpolation argument appears to eliminate the entire no-three-collinear branch for every prime. That would leave only the collinear-triple seed for the exact search at p=11,13,17.",
+  "hypothesis": {
+    "idea": "Every nonplanar counterexample contains a collinear triple. Suppose otherwise. Each direction pairs at most (p−1)/2 disjoint pairs of points. Covering all p(p−1)/2 pairs with at most p directions forces exactly p directions, each leaving exactly one point unmatched.",
+    "why": "Let U be the 2-space spanned by two determined directions, and let k count the determined directions in U. Nonplanarity gives 2≤k<p. At most k points are unmatched in any of those k directions combined, so some point sees all k. Its translate of U contains exactly n=k+1 points: one neighbor per direction. Every point in that slice therefore sees the same k directions. Choose planar coordinates with a missing direction vertical and interpolate the slice as (x_i,f(x_i)), with d=deg f<n. At every i the sum of the slopes to the other points is constant. But for d≥2, summing the divided differences (f(x_j)−f(x_i))/(x_j−x_i) over j≠i gives a polynomial in x_i of degree d−1 with leading coefficient (n−d)lc(f). This is nonzero since d<n≤p, so the polynomial cannot be constant at all n abscissae. Thus the slice is collinear, contradicting the assumption.",
+    "compute": "Verify the divided-difference identity symbolically, then extend only the seeds {0,e₁,te₁,e₂,e₃}. Use one t representative per orbit under permuting the collinear triple and renormalizing its first two coordinates to 0 and 1. Prune when the normalized direction count exceeds p. Record branch and completion counts per seed for p=11,13 before advancing to 17; certify any survivor with its coordinates, frame determinant, and complete normalized direction list."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The earlier quartic sieve tested 14 divisors in one index family. Cyclotomic resultants give a finite search over *all* unequal-degree pairs for each nonreciprocal quartic unit divisor, with no arbitrary index cutoff.",
+  "hypothesis": {
+    "idea": "Search exhaustively for an unequal-degree sum with a monic nonreciprocal irreducible quartic factor f of constant ±1. Such a factor certifies failure: the monic residual has constant ±2, so its complementary factor cannot be constant.",
+    "why": "Put R_j=|Res(f,Φ_j)|. If f divides the sum, then R_n=R_m and R_n divides |Res(Φ_n,Φ_m)|. Thus R_n=R_m=1 unless one index is a prime-power multiple of the other. Also |log R_j−φ(j)log M(f)|≤E, where E=Σ_{f(α)=0} ρ_α/(1−ρ_α)² and ρ_α=min(|α|,1/|α|). This follows from the Möbius product for Φ_j; no ρ_α equals 1 because f is irreducible and nonreciprocal. In the exceptional prime-power-ratio case the larger totient is an integer multiple of the smaller, hence at least twice as large. Equality of the resultants then gives max(φ(n),φ(m))≤4E/log M(f); in the ordinary case E/log M(f) suffices.",
+    "compute": "First enumerate the quartics without a guessed coefficient cutoff. For |z|=r≥4, the same Möbius bound gives |log|Φ_j(z)|−φ(j)log r|≤r/(r−1)². Since log r>2r/(r−1)², unequal-totient values cannot cancel there. Thus every root of f has modulus <4, giving finite coefficient bounds by Vieta. Filter for irreducibility, nonreciprocity and constant ±1. Use certified root intervals to round each totient cutoff outward, enumerate its inverse totients, and hash exact residues Φ_j mod f against their negatives, applying the tighter ordinary cutoff first. For a collision, report n,m, the exact cyclotomic gcd with x^|φ(n)−φ(m)|−1, and the residual factorization. If none survives, report the all-index quartic exclusion, not a proof of the conjecture."
+  }
+}

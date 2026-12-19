@@ -1,0 +1,30 @@
+{
+  "verdict": "possibly settled",
+  "flags": [
+    {"id":"https://github.com/the-omega-institute/trureturing/pull/27867","kind":"settles","why":"The PR marks as answered the exact question of whether Proposition 5.22 gives the item-8 two-contrast Young envelope in every positive even dimension."},
+    {"id":"https://github.com/the-omega-institute/trureturing/issues/22727","kind":"same or special case","why":"The issue states item 8 in full and explicitly says it was preregistered before any Lean proof of the claim or its negation."},
+    {"id":"10.48550/arxiv.2610.34388","kind":"same or special case","why":"This is the source of the quoted conjecture; the two-contrast formula proved in the displayed abstract concerns Gardner's inequality, not the item-8 Young envelope."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Problems/ann2610i8.md","kind":"related","why":"The filename points to the item-8 problem, but no text from the file is shown."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovTwoContrastYoung.lean","kind":"related","why":"The Lean filename names the authors and the two-contrast Young problem, but no theorem declaration or proof is visible."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovTwoContrastYoung.md","kind":"related","why":"The blueprint filename matches the two-contrast Young problem, but the hit shows no mathematical statement."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovTwoContrastYoung.scribe.cs","kind":"related","why":"The Scribe filename matches the two-contrast Young problem, but it does not identify a proved result."},
+    {"id":"https://github.com/the-omega-institute/trureturing/pull/31201","kind":"related","why":"The reported Lean verification covers item 6's faithful-qubit spectral-mean envelope, not item 8 even in dimension two."},
+    {"id":"https://github.com/the-omega-institute/trureturing/issues/22896","kind":"related","why":"This preregistration asks about the spectral-mean envelope of item 6 rather than the Young envelope of item 8."},
+    {"id":"https://github.com/the-omega-institute/trureturing/issues/22658","kind":"related","why":"The issue explicitly concerns only item 9, the projection-violation envelope."},
+    {"id":"https://github.com/the-omega-institute/trureturing/issues/22774","kind":"related","why":"This issue concerns density-independent Alhasan–Fawwaz boundedness in §11.2(5) of the same paper."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Problems/ann-item-six.md","kind":"related","why":"The filename identifies item 6 rather than item 8."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovItemSix.md","kind":"related","why":"The blueprint names item 6, whose spectral-mean envelope is distinct from the Young envelope."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovItemSix.scribe.cs","kind":"related","why":"The Scribe filename identifies item 6 and shows no statement about item 8."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Library/QuadraticForms/abednikolaevanovikov2026traces.md","kind":"related","why":"The filename identifies the authors' work on traces but does not single out the Young envelope."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Problems/abed-nikolaeva-novikov-2026-af-density-bound.md","kind":"related","why":"The filename identifies the separate AF density-bound problem."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.md","kind":"related","why":"This blueprint names the AF density bound rather than Proposition 5.22's Young envelope."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.lean","kind":"related","why":"The Lean module is named for the AF density bound, not item 8."},
+    {"id":"https://github.com/the-omega-institute/trureturing/blob/002d3c654aa8ebef6d69b71be8d5079788d167fc/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.scribe.cs","kind":"related","why":"The Scribe filename likewise identifies the separate AF density bound."},
+    {"id":"10.5281/zenodo.7344612","kind":"related","why":"The abstract gives matrix and operator Young inequalities by quadratic interpolation but states no sharp envelope at two prescribed contrasts."},
+    {"id":"10.5281/zenodo.7344611","kind":"related","why":"This record has the same Young-interpolation abstract and makes no claim about the even-dimensional envelope."},
+    {"id":"10.48550/arxiv.1805.10529","kind":"related","why":"The paper uses Young inequalities to derive reverses of Ando's and Hölder–McCarthy's inequalities, not to determine the item-8 envelope."},
+    {"id":"10.48550/arxiv.2605.18888","kind":"related","why":"The abstract characterizes traces through spectral-geometric-mean inequalities rather than quantifying the two-contrast Young violation."},
+    {"id":"10.48550/arxiv.1204.6665","kind":"related","why":"The abstract characterizes tracial functionals using a generalized Powers–Størmer inequality, a different inequality from item 8."}
+  ],
+  "note":"PR #27867 is the only hit that claims to answer the full question, but its excerpt shows neither a proof nor a counterexample, and the matching Lean filename alone cannot confirm the result."
+}

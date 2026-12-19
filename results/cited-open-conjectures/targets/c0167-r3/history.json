@@ -1,0 +1,63 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "The proposed shortcut R<k is impossible for any graph containing an induced 2K_k. Interlacing gives \u03bb\u2082\u2265k\u22121 and at least 2(k\u22121) eigenvalues \u2264\u22121, so 2m\u2265\u03bb\u2081\u00b2+k\u00b2\u22121. If R<k, then m<k\u03bb\u2081 by the R\u2265m/\u03bb\u2081 bound, forcing (\u03bb\u2081\u2212k)\u00b2<1. Thus fewer than 2k edges lie outside the two cliques, and every auxiliary vertex has degree D<2k. Put s=k\u22121. At a core vertex of degree d, the loss from the original clique-edge sum is at most 1\u2212\u221a(s/d), summed over core vertices, by 1\u2212ab\u2264(1\u2212a)+(1\u2212b). Its d\u2212s auxiliary edges repay that loss: each contributes at least 1/[\u221ad(\u221ad+\u221as)], since D<2k\u22644s. Hence R\u2265k after all. A counterexample in this regime must exploit \u03bb\u2082 strictly above the interlacing floor.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The unrestricted two-auxiliary family has an exact search reduction: at fixed neighborhood sizes, the spectrum depends only on the sum of the two clique overlaps. We can minimize R over the overlap split without losing any counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Test a bound that applies to every graph, not just prescribed clique families. If it holds, it proves the conjecture; if it fails, the failing partitions identify asymmetric graphs worth testing exactly.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A compression bound excludes every graph with minimum degree \u03b4 \u2265 n/\u221b16. Let H=I\u2212J/n, D=n/2\u2212R and V=Var(d). Interlacing gives \u03bb\u2082+1 \u2264 \u2016H(A+I)H\u2016_F, whose square is n\u00b2/4\u2212(mean(d)+1\u2212n/2)\u00b2\u22122V. The edge-difference identity gives D \u2264 \u03a3_edges(d_u\u2212d_v)\u00b2/(8\u03b4\u00b3) \u2264 n\u00b2V/(8\u03b4\u00b3). Thus nD \u2264 2V in this regime, so R\u00b2 \u2265 n\u00b2/4\u22122V \u2265 (\u03bb\u2082+1)\u00b2. A counterexample must have a genuinely low-degree vertex.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The low-degree obstruction can be attacked by deleting a minimum-degree vertex. Combined with the trace screen, this gives a route to an effective upper bound on the order of a smallest counterexample, without assuming any clique structure.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The decisive gap is whether the reported exclusions cover every possible smallest counterexample; the box and graph counts alone do not certify that.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The finite residue was independently exhausted; the remaining question is whether every possible smallest counterexample outside it reaches a valid rejecting leaf.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 9,
+  "action": "stop",
+  "reason": "The evidence supports the conjecture; no counterexample was found. The exact census covers the small-order residue, and the independent interval run reports no unresolved cases through \u03bb\u2081 = 1800, overlapping the analytic exclusion for \u03bb\u2081 \u2265 1568."
+ }
+]

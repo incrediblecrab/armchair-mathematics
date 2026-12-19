@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample in the opened-\(B\) family.** One explicit coloring works for every tested protection pattern, both with and without the tip. The 2,048 rim-mask triples give 567 distinct marked-face sets (\(9\times9\times7\)) per tip choice.
+
+In the paper’s local order \(v_0,\ldots,v_{13}\), color copies 1, 2, and 3 by `02302031102100`, `20302013102100`, and `03203021103100`, respectively. These agree at every identified vertex and give \((a,z_1,b)=(0,1,2)\). If present, give \(x\) color 0. Give each stellation center the unique color missing from its face. Direct open-neighborhood checks passed on all \(2\times567\) constructions. With the baseline 31 faces stellated, exactly 57 vertices see three colors and 11 see four with the tip; without it, 56 see three and 11 see four.
+
+The baseline was also the **unique minimum** in both exact joined counts. It admits **552,440,168,448** labeled extendable core maps with the tip and **1,341,640,409,088** without it. These counts include \(x\) when present but do not multiply by alternative center colors. The untipped count includes both \(a=b\) and \(a\ne b\); neither was imposed. Thus the proposed obstruction fails throughout this family, without settling Conjecture 1.4 in general.

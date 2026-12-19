@@ -1,0 +1,200 @@
+{
+ "sid": "2610.37187#1",
+ "paper": "2610.37187v1",
+ "title": "Removing Trace Preservation from a Universal Spectral Bound for 2-Positive Maps",
+ "field": "Mathematical physics",
+ "primary": "math-ph",
+ "tier": 1,
+ "label": "Unnumbered question, Section 9, concerning inequality (1.2)",
+ "extracted_statement": "For every integer d ≥ 3, does every complex-linear, positive, trace-preserving map Φ on the space M_d(C) of complex d × d matrices satisfy Tr Φ ≤ d m(Φ) + d² − d? Positivity means Φ(X) is positive semidefinite whenever X is; trace preservation means tr(Φ(X)) = tr(X) for every X, with tr the ordinary matrix trace. Tr Φ is the trace of Φ as an operator on the d²-dimensional space M_d(C), and m(Φ) is the smallest real part among its eigenvalues.",
+ "statement_quote": "whether positive trace-preserving maps in dimension\nd ≥ 3 can violate (1.2).",
+ "page_hint": "Section 9, final paragraph, p. 8; inequality (1.2) is in Section 1, p. 2.",
+ "statement_pdf_page": 8,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Throughout, d is a positive integer and all maps are complex-linear. Let Md = Md (C)",
+  "We write tr for the trace of a d × d matrix",
+  "Tr A\nfor the trace of A as an operator on the d2 -dimensional space Md .",
+  "For matrices, X ≥ 0 means positive semidefinite",
+  "A linear map Φ : Md → Md is positive if Φ(X) ≥ 0 whenever X ≥ 0.",
+  "It is trace-preserving if tr Φ(X) = tr X for all X.",
+  "Here m(Φ) is the smallest real part of an eigenvalue of Φ.",
+  "Tr Φ ≤ d m(Φ) + d2 − d."
+ ],
+ "definition_pdf_pages": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  1,
+  1
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "One 9×9 rational superoperator in the smallest allowed dimension: Φ(X) = D X D + (3/4) P Xᵀ P, with D = diag(1/2, 1/2, 1) and P = diag(1, 1, 0).",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "Attributed in Section 9 to F. vom Ende, D. Chruściński, G. Kimura and P. Muratore-Ginanneschi [13], arXiv:2506.02145.",
+  "status": "disproved",
+  "status_note": "The universal inequality fails: Tr Φ = (tr D)² + (3/4) tr P = 11/2, and E₁₂ − E₂₁ has eigenvalue −1/2, giving 3m(Φ) + 6 ≤ 9/2 < 11/2.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "Ordinary transposition in dimension 3 only attains equality: its superoperator trace is 3 and its least eigenvalue is −1.",
+  "where_to_look": "Check positivity term by term, since transpose and congruence preserve positive semidefiniteness; trace preservation follows from D² + (3/4)P = I₃ because P is a diagonal projection.",
+  "promise": 10
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2506.02145",
+    "kind": "same or special case",
+    "why": "It proves the trace bound for 2-positive trace-preserving maps and says 2-positivity is necessary in general, but gives no dimension for the failure."
+   },
+   {
+    "id": "arXiv:2506.02145",
+    "kind": "same or special case",
+    "why": "This is the same theorem, whose necessity claim does not say whether a violation occurs in d ≥ 3."
+   },
+   {
+    "id": "10.48550/arxiv.2606.19765",
+    "kind": "related",
+    "why": "It compares positive trace-preserving qutrit maps with a 2-positive eigenvalue bound, but does not say that any map in the family violates it."
+   },
+   {
+    "id": "arXiv:2606.19765",
+    "kind": "related",
+    "why": "This qutrit study has the right dimension and map class, but a gap between positivity and 2-positivity does not itself imply a violation of (1.2)."
+   },
+   {
+    "id": "arXiv:2605.14644",
+    "kind": "related",
+    "why": "It describes a search method applicable to eigenvalue bounds for 2-positive trace-preserving maps, without reporting a counterexample to (1.2)."
+   },
+   {
+    "id": "10.48550/arxiv.2610.37187",
+    "kind": "same or special case",
+    "why": "Section 9 is the stated source of the question, while the conjecture the abstract says is proved retains conditional 2-positivity."
+   },
+   {
+    "id": "10.5281/zenodo.23225994",
+    "kind": "same or special case",
+    "why": "This is a manuscript record for the source paper, whose advertised result removes trace preservation rather than 2-positivity."
+   },
+   {
+    "id": "10.5281/zenodo.23225993",
+    "kind": "same or special case",
+    "why": "This record identifies the same source manuscript and does not announce a separate answer to its Section 9 question."
+   },
+   {
+    "id": "10.5281/zenodo.23226132",
+    "kind": "related",
+    "why": "The package archives the source manuscript and computational checks, but its description reports no violation in d ≥ 3."
+   },
+   {
+    "id": "10.5281/zenodo.23226133",
+    "kind": "related",
+    "why": "This record describes the same reproducibility package without stating that its checks found or excluded a counterexample."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/Blueprint/D5/S3/Quantum/QuantumChannels/TwoPositiveTransitionTrace.md",
+    "kind": "related",
+    "why": "The filename refers to a 2-positive transition trace, but no theorem or counterexample is shown."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/D5/S3/Quantum/QuantumChannels/TwoPositiveTransitionTrace.lean",
+    "kind": "related",
+    "why": "Only the Lean filename is supplied, so no claim about merely positive maps can be established from the hit."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/D5/S3/Quantum/QuantumChannels/ConditionalTwoPositiveSpectralBound.lean",
+    "kind": "related",
+    "why": "The filename names a conditional 2-positive spectral bound but shows no statement about a positive trace-preserving counterexample."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/Blueprint/D5/S3/Quantum/QuantumChannels/TwoPositiveTransitionTrace.scribe.cs",
+    "kind": "related",
+    "why": "The path names the 2-positive transition-trace topic, but no mathematical statement from the file is supplied."
+   },
+   {
+    "id": "10.17169/refubium-49973",
+    "kind": "related",
+    "why": "Its necessity claim concerns a relaxation-rate constraint for semigroup generators and does not identify a map violating (1.2) in d ≥ 3."
+   },
+   {
+    "id": "10.48550/arxiv.2505.24467",
+    "kind": "related",
+    "why": "The arXiv record likewise distinguishes 2-positive and Schwarz semigroups for a generator bound, not a stated violation of (1.2)."
+   },
+   {
+    "id": "10.17169/refubium-53422",
+    "kind": "related",
+    "why": "It bounds decay rates of quantum master equations with a prefactor depending on the positivity class, without reporting a violation of (1.2)."
+   },
+   {
+    "id": "10.48550/arxiv.2409.00436",
+    "kind": "related",
+    "why": "It proves the companion relaxation-rate constraint for quantum Markovian dynamics rather than testing (1.2) on merely positive maps."
+   },
+   {
+    "id": "10.48550/arxiv.2401.05051",
+    "kind": "related",
+    "why": "It treats modified spectral and relaxation-rate constraints for qubit Schwarz maps, outside the requested dimension range."
+   },
+   {
+    "id": "10.48550/arxiv.2608.15464",
+    "kind": "related",
+    "why": "Its explicit qutrit channel violates a proposed identity for metric contraction coefficients, not inequality (1.2)."
+   },
+   {
+    "id": "arXiv:2608.15464",
+    "kind": "related",
+    "why": "The counterexample is three-dimensional, but the quantities compared are Riemannian and Hilbert–Schmidt contractions rather than the trace bound."
+   },
+   {
+    "id": "10.48550/arxiv.1511.02110",
+    "kind": "related",
+    "why": "It puts extremal positive qutrit maps into trace-preserving form but does not compare their spectra with (1.2)."
+   },
+   {
+    "id": "arXiv:1511.02110",
+    "kind": "related",
+    "why": "The qutrit examples have the relevant positivity and normalization, but the reported result concerns their geometry rather than the inequality."
+   },
+   {
+    "id": "10.48550/arxiv.1412.7469",
+    "kind": "related",
+    "why": "It classifies extremal positive trace-preserving unital maps on 3-by-3 matrices by stable subspace, without claiming that one violates (1.2)."
+   },
+   {
+    "id": "10.48550/arxiv.quant-ph/0307132",
+    "kind": "related",
+    "why": "It constructs a class of positive trace-preserving maps on matrix algebras but states no trace-versus-eigenvalue result for them."
+   },
+   {
+    "id": "arXiv:quant-ph/0307132",
+    "kind": "related",
+    "why": "The construction supplies maps of the relevant type without reporting an evaluation of (1.2)."
+   },
+   {
+    "id": "10.48550/arxiv.math-ph/0601063",
+    "kind": "related",
+    "why": "It identifies failures of norm contractivity for positive trace-preserving qutrit maps, which are not failures of the spectral trace bound."
+   },
+   {
+    "id": "arXiv:math-ph/0601063",
+    "kind": "related",
+    "why": "The dimension-dependent result concerns induced norms on traceless Hermitian matrices rather than inequality (1.2)."
+   }
+  ],
+  "note": "One positive trace-preserving map violating (1.2) in any dimension d ≥ 3 would suffice, but the supplied descriptions neither identify one nor prove that none exists."
+ },
+ "prior_hits_file": "prior/2610.37187-1/hits.json",
+ "pdf": "papers/pdf/2610.37187.pdf"
+}

@@ -1,0 +1,30 @@
+{
+  "reduction": "No counterexample found. Failure requires three supported bins in one row, not a single permutation or tableau shape. Thus n≥3 is structurally necessary; the verified rows raise this to n≥51, and Theorem 1.2 requires n<10^(10^65). The first remaining row is not a known failing row. Lemma 3.5 requires n<k^6 and also excludes k=2 for n≥51 by its sharper sufficient test (4/3)^n>2 binom(n+3,3). For an exact three-statistic test, put r=n−k, A_k=(n!)²/(k!²r!), H_k=P[n,k]/A_k, and E=H_{k−1}H_{k+1}/H_k². Failure is equivalent to E>T, where T=(1+1/k)²(1+1/r). In particular, even a very small positive log(T/E) is evidence for the conjecture, not against it.",
+  "extreme_profiles": "The suggested slope near 0.586 can be resolved asymptotically for the actual counts. Write x=k/n and C=log(T/E). Uniformly on compact subintervals of 0<x<1, C=c(x)/n+d(x)/n²+O(n^−3), where c(x)=2/x+1/(1−x) and d(x)=4/x³−1/x²−1/[2(1−x)²]. Thus failure would need log E to exceed a positive term of order 1/n; in fact log E=−4/(x³n²)+O(n^−3), of the opposite sign. To see why second differences are controlled, (3.15) gives U_r/A_k as the finite sum S(k)=Σ_{i=0}^r (−1)^i binom(2k+2i−1,i) [r!/(r−i)!][k!/(k+i)!]². The absolute summands are bounded by M^i/i! on each such compact interval. Expanding their products for i≤log n gives a smooth expansion to any fixed order: each remainder is bounded by the next power of 1/n times a polynomial in i times M^i/i!, and the omitted tail is smaller than every inverse power. The leading sum is exp(−2r/k). The two-row hook bound in Lemma 3.8 gives 0≤(U_r−P[n,k])/A_k≤4n^(k+2)/[(k+1)^4(k!)²], also smaller than every inverse power. Taking second differences of the expansion, rather than differentiating a pointwise error estimate, gives the stated C. The unique minimizing slope is x*=2−√2. Using the paper's regional bounds, this is also the whole-row asymptotic minimum: nC tends to infinity for k=O(√n) by the five regional margins (the word bound handles bounded k), and for √(15n)+1≤k=o(n) by (3.18) and its overcount bound. At the other end, r=o(n), retaining the factor 1+1/r in the Charlier ratio in Lemma 3.8 gives exp C≥(1+1/r)/(1+1/k). Consequently min C=(3+2√2)/n+(7+5√2)/n²+O(n^−3). A minimizing integer is within 1/2+O(1/n) of x*n+(3+√2)/2, where the constant shift is −d′(x*)/c″(x*).",
+  "families": [
+    {
+      "idea": "Test the two closest competing widths using Pell numbers. Write p+q√2=(1+√2)^j, j≥10, and take n=(p+1)/2 with centers k=2n+1−q and k+1. For j=12 these are n=9801 and centers 5743, 5744.",
+      "why": "Since p²−2q²=±1, the midpoint between these centers differs from the shifted optimum by O(1/n). Their curvatures differ by only O(n^−4), although each curvature is positive of order 1/n. This distinguishes a near tie for the minimum from a near sign reversal.",
+      "compute": "For each of the four required widths a, n<2a+2, so P[n,a]=A_a S(a) exactly, with S the finite sum above. Compare the two rational ratios by integer cross-multiplication; no partition enumeration or logarithms are needed.",
+      "progress_signal": "Both n²(C−(3+2√2)/n) tend to 7+5√2. This is a calibration family, not a counterexample search: Lemma 3.8 already certifies its sign."
+    },
+    {
+      "idea": "Exclude a larger finite right-tail region: h=k−1≥1024 and n≤h²/10. Its outer ray is k=10m+1, n=10m², m≥103, beyond the paper's h²/15 cutoff.",
+      "why": "The Charlier recurrence leaves enough margin to prove exp C>(100k−1)²/[10000k(k−1)]>1 throughout this region, including parameters far below the paper's global threshold.",
+      "compute": "Use g_j=C_j(n)/C_{j−1}(n), B_j=C_j(n)²/j!, and L_j=U_j/B_j. Through j=r+1, (3.14) gives g_j≥5(n−j)/6 by induction and 1<g_{j−1}−g_j≤2 for j≥2. Hence t_j=j/g_j²≤1/6 and 0≤t_j−t_{j−1}≤36/(25h²)+4(6/5)³n/h³<1/h, with t_0=0. Telescoping the products in (3.16) gives 0≤L_{j+1}−L_j≤(1/(2h))Σ_{i≥2}i(1/6)^(i−1)=11/(50h)<1/(h+1). As B_r²/(B_{r−1}B_{r+1})>1+2/h, the U ratio exceeds k/(k−1). For Q=U_r−P[n,k]>0, the two-row hook sum is at most 4(n!)²/[((k+1)!)⁴(n−2k−2)!]. Meanwhile g_j≥(n−j)(1−u_j), u_j=6j/[5(n−j)²]≤3/25, and Σ_{j≤r}u_j≤6n/(5h). Multiplying these lower bounds for B_r and using (k+1)!≥((k+1)/e)^(k+1) gives Q/U_r≤(k²/250)(exp(25/11)/10)^k<(k²/250)exp(−k/40)<1/(100k). Equation (3.17) now gives the claimed strict rational bound; Q=0 needs no subtraction.",
+      "progress_signal": "The entire ray is certified positive, starting at (106090,1031). A search at comparable sizes must move below k−1=√(10n) to escape this exclusion."
+    },
+    {
+      "idea": "Probe the remaining right tail at n=m², k=3m, starting with m=32.",
+      "why": "This lies outside the new exclusion. The right-tail action predicts C of order 2/(√5 m), much larger than the macroscopic minimum, but that prediction alone does not certify any finite parameter.",
+      "compute": "Compute F_0=1 and F_1=Σ z^i/(i!)², then use the exact radial Toda identity F_{a+1}F_{a−1}=F_a(F_a′+zF_a″)−z(F_a′)². Seed through degree n+k+2 to allow one lost degree per iteration. For a=k−1,k,k+1 take P[n,a]=(n!)²[z^n](F_a−F_{a−1}) and form the integer gap D. Seeding through degree 2n instead gives the complete row in the same pass.",
+      "progress_signal": "Compare mC with 2/√5 and locate the complete-row minimum by rational comparisons. Only D<0 certifies failure."
+    },
+    {
+      "idea": "Isolate a lattice jump at the soft edge: n=m^6−1 and m^6, k=floor(2√n)+3m, m≥4.",
+      "why": "The floor jumps by one between the paired sizes, but the scaled coordinate s tends to 3 on both sides. The compact-edge estimate gives C∼κ(3)/m² with the same strictly positive coefficient on both sides.",
+      "compute": "Use the same exact coefficient recurrence at both sizes, retaining the four cumulative widths k−2 through k+1. Subtract cumulative counts before comparing products.",
+      "progress_signal": "Both m²C should approach κ(3) from (2.19). A discrepancy between the two finite-size margins measures the lattice effect; it is not a counterexample unless one exact gap is negative."
+    }
+  ]
+}

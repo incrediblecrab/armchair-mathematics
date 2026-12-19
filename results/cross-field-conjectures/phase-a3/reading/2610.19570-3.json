@@ -1,0 +1,407 @@
+{
+ "sid": "2610.19570#3",
+ "paper": "2610.19570v1",
+ "title": "Geometric Kernel Diversity: An Axiomatic Diversity Measure in Euclidean Space",
+ "field": "Computer science (theory)",
+ "primary": "cs.CG",
+ "tier": 1,
+ "label": "Equal-radius Kneser–Poulsen conjecture (unnumbered, Appendix A.5)",
+ "extracted_statement": "For every integer d≥3, every integer n≥1, every two labeled tuples X=(x_1,…,x_n) and Y=(y_1,…,y_n) in ℝ^d satisfying ‖x_i−x_j‖₂≤‖y_i−y_j‖₂ for all i,j, and every radius r≥0, is vol_d(⋃ᵢ B(x_i,r))≤vol_d(⋃ᵢ B(y_i,r))? Here B(a,r)={z∈ℝ^d:‖z−a‖₂≤r}, ‖·‖₂ is Euclidean norm, and vol_d is d-dimensional Lebesgue measure. Only the endpoint distances are constrained; no continuous expansive motion is assumed.",
+ "statement_quote": "The equal-radius Kneser-Poulsen conjecture asserts that an expansive rearrangement of the centers of congruent\nEuclidean balls cannot decrease the volume of their union; in our notation,\n\n                                    X ⪯ Y =⇒ UX (r) ≤ UY (r) for every r ≥ 0.\n\nThis is elementary in dimension d = 1 and follows in dimension d = 2 from the planar Kneser-Poulsen theorem\nof Bezdek and Connelly (2002). It remains open in general for d ≥ 3.",
+ "page_hint": "Appendix A.5, Kneser-Poulsen Connection, immediately before Lemma A.4.",
+ "statement_pdf_page": 19,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Throughout the paper, ∥ · ∥ denotes the Euclidean norm, Bd (x, r) the Euclidean ball of radius r centered at x, and Volk the k-dimensional Lebesgue measure.",
+  "For a tuple X = (x1 , . . . , xn ), possibly containing duplicate points, define supp(X) to be the set of distinct points appearing in X.",
+  "For labeled configurations X = (x1 , . . . , xn ) and Y = (y1 , . . . , yn ) in (Rd )n , write X ⪯ Y if\n\n          ∥xi − xj ∥ ≤ ∥yi − yj ∥   for all i, j,",
+  "For a nonempty finite configuration X, define its equal-radius union-volume function by\n                                                                   \n                                                     [\n                                 UX (r) := Vold           Bd (x, r) , r ≥ 0.\n                                                          x∈supp(X)"
+ ],
+ "definition_pdf_pages": [
+  3,
+  3,
+  4,
+  18
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "In dimension 3, two labeled tuples of at least 7 centers each, radius 1, and a finite dyadic box subdivision. The required mesh size depends on the volume gap.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "E. T. Poulsen (Mathematica Scandinavica, 1954) and M. Kneser (Archiv der Mathematik, 1955), independently.",
+  "status": "open",
+  "status_note": "The general endpoint conjecture is open, but a strict reversal could be certified without an exact formula for either volume: in a common bounding box, the total volume of grid boxes wholly inside individual X-balls need only exceed that of all grid boxes meeting any Y-ball.",
+  "famous": 3,
+  "one_object": true,
+  "decidable_check": 1,
+  "near_misses": "The conjecture holds for at most d+3 balls and in the plane. Gorbovickis proves the strict inequality in the conjectured direction for sufficiently large radii for each noncongruent expansion.",
+  "where_to_look": "Search rational centers at unit radius: after dropping labels coincident in both tuples, slightly dilating Y makes the off-diagonal distance comparisons strict, and continuity preserves any strict volume reversal under sufficiently small rational perturbations.",
+  "promise": 2
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "https://github.com/1337isnot1337/solved-conjectures/issues/599",
+    "kind": "same or special case",
+    "why": "The issue states the congruent-ball union conjecture explicitly and reports that its search found only partial results."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/pull/5679",
+    "kind": "same or special case",
+    "why": "It states the unit-ball inequality, equivalent by scaling to every positive common radius, but does not claim a proof."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/pull/1753",
+    "kind": "related",
+    "why": "The PR links the named problem and reports a local check without saying what mathematical claim was checked."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/pull/1027",
+    "kind": "related",
+    "why": "The PR identifies the conjecture but gives neither a theorem statement nor a proof claim."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/pull/129422",
+    "kind": "related",
+    "why": "The revision names the problem and reports a local check without identifying a proved result."
+   },
+   {
+    "id": "arXiv:math/0108098",
+    "kind": "same or special case",
+    "why": "It proves that expanding the centers of finitely many planar disks cannot decrease their union area, settling the stated two-dimensional case."
+   },
+   {
+    "id": "10.48550/arxiv.2611.41086",
+    "kind": "same or special case",
+    "why": "It proves the union inequality for at most d+5 balls or under an intermediate-configuration condition; its unrestricted-count uniform-contraction result concerns intersections."
+   },
+   {
+    "id": "arXiv:2611.41086",
+    "kind": "same or special case",
+    "why": "The union theorem requires at most d+5 balls or an intermediate configuration whose boundary spheres share a point, neither of which the conjecture assumes."
+   },
+   {
+    "id": "10.5281/zenodo.24623358",
+    "kind": "same or special case",
+    "why": "It proves the union inequality for arbitrary fixed radii in d ≥ 3 but limits the number of balls to d+4."
+   },
+   {
+    "id": "arXiv:2612.00056",
+    "kind": "same or special case",
+    "why": "The open problem this paper answers has a d+4 cardinality bound, so its theorem includes congruent balls only within that bound."
+   },
+   {
+    "id": "10.5281/zenodo.24623357",
+    "kind": "same or special case",
+    "why": "It covers at most d+4 balls and also arbitrary finite families when each initial pairwise intersection meets at most d+2 other balls."
+   },
+   {
+    "id": "10.5281/zenodo.24788523",
+    "kind": "same or special case",
+    "why": "Its union results require either at most d+4 balls or a bound of d+2 on the number of other balls meeting each initial pairwise intersection."
+   },
+   {
+    "id": "10.5281/zenodo.24622074",
+    "kind": "same or special case",
+    "why": "Reversing the stated contraction gives the desired expansion inequality for seven congruent balls in three dimensions."
+   },
+   {
+    "id": "10.5281/zenodo.24622075",
+    "kind": "same or special case",
+    "why": "Its union theorem allows unequal radii but is restricted to seven balls in three dimensions."
+   },
+   {
+    "id": "10.5281/zenodo.24659890",
+    "kind": "same or special case",
+    "why": "It formalizes the union inequality for at most seven balls in three dimensions and excludes a restricted class of candidate counterexamples."
+   },
+   {
+    "id": "10.5281/zenodo.24660172",
+    "kind": "same or special case",
+    "why": "It reports an endpoint union inequality for at most seven balls in three dimensions and explicitly leaves the unrestricted case open."
+   },
+   {
+    "id": "10.11575/cdm.v9i1.62082",
+    "kind": "same or special case",
+    "why": "It proves the union inequality when each initial pairwise intersection meets at most d+1 other balls."
+   },
+   {
+    "id": "10.11575/cdm.v9i1.62082.g46716",
+    "kind": "same or special case",
+    "why": "The theorem requires that no initial pairwise intersection meet more than d+1 other balls."
+   },
+   {
+    "id": "10.48550/arxiv.1006.0529",
+    "kind": "same or special case",
+    "why": "It proves expansion monotonicity subject to a d+1 bound on the number of other balls meeting each initial pairwise intersection."
+   },
+   {
+    "id": "arXiv:1006.0529",
+    "kind": "same or special case",
+    "why": "Its union comparison applies under a local overlap bound that arbitrary congruent-ball configurations need not satisfy."
+   },
+   {
+    "id": "10.48550/arxiv.1701.05074",
+    "kind": "same or special case",
+    "why": "It states the unit-ball conjecture and reports union results for uniform contractions and for contractions in each coordinate."
+   },
+   {
+    "id": "arXiv:1701.05074",
+    "kind": "same or special case",
+    "why": "Its union results concern uniform or coordinatewise contractions rather than arbitrary pairwise contractions."
+   },
+   {
+    "id": "10.14288/1.0357996",
+    "kind": "same or special case",
+    "why": "The description states the unit-ball union conjecture, although the theorem it announces concerns intersections under uniform contractions."
+   },
+   {
+    "id": "10.48550/arxiv.1903.03106",
+    "kind": "same or special case",
+    "why": "Its union theorem includes Euclidean balls but assumes a uniform contraction and at least 2^d balls."
+   },
+   {
+    "id": "arXiv:1903.03106",
+    "kind": "same or special case",
+    "why": "It gives the Euclidean union inequality as a case of a normed-space theorem for uniform contractions with N ≥ 2^d."
+   },
+   {
+    "id": "10.48550/arxiv.2602.15352",
+    "kind": "same or special case",
+    "why": "It reports partial union results for congruent balls under uniform contractions, a stricter condition than pairwise contraction."
+   },
+   {
+    "id": "arXiv:2602.15352",
+    "kind": "same or special case",
+    "why": "The reported improvements for unions apply to uniform contractions rather than all contractions."
+   },
+   {
+    "id": "10.48550/arxiv.1006.0531",
+    "kind": "same or special case",
+    "why": "It claims a result above a rearrangement-dependent radius, but its before-and-after wording reverses the union inequality and fails literally for two overlapping balls moved farther apart."
+   },
+   {
+    "id": "arXiv:1006.0531",
+    "kind": "same or special case",
+    "why": "It identifies its result as the large-radius case, but the stated sign contradicts even the two-ball case and is not evidence of a counterexample."
+   },
+   {
+    "id": "10.48550/arxiv.2609.07041",
+    "kind": "same or special case",
+    "why": "The Gaussian-convolution argument is said to recover known cases of the geometric conjecture, not the unrestricted inequality."
+   },
+   {
+    "id": "arXiv:2609.07041",
+    "kind": "same or special case",
+    "why": "It derives known Kneser–Poulsen cases from heat flow and describes only partial preservation of its comparison order in higher dimensions."
+   },
+   {
+    "id": "10.48550/arxiv.0903.4846",
+    "kind": "same or special case",
+    "why": "This survey states the Euclidean union conjecture in contraction form without claiming a general proof."
+   },
+   {
+    "id": "arXiv:0903.4846",
+    "kind": "same or special case",
+    "why": "It states and surveys the conjecture that contracting the centers cannot increase the union volume."
+   },
+   {
+    "id": "10.48550/arxiv.2411.10302",
+    "kind": "same or special case",
+    "why": "The survey explicitly states the union comparison for pairwise expansion as a conjecture."
+   },
+   {
+    "id": "arXiv:2411.10302",
+    "kind": "same or special case",
+    "why": "It presents the union inequality as a topic of its survey, not as a newly proved theorem."
+   },
+   {
+    "id": "arXiv:2202.09863",
+    "kind": "same or special case",
+    "why": "It identifies union monotonicity under contraction of ball centers as one of the four problems surveyed."
+   },
+   {
+    "id": "10.14288/1.0357997",
+    "kind": "same or special case",
+    "why": "It states the Euclidean union conjecture even for unequal radii, while its new results concern the sphere and hyperbolic plane."
+   },
+   {
+    "id": "10.48550/arxiv.1511.08134",
+    "kind": "same or special case",
+    "why": "It states the Euclidean union inequality as a conjecture but announces proofs of special cases in two non-Euclidean spaces."
+   },
+   {
+    "id": "arXiv:1511.08134",
+    "kind": "same or special case",
+    "why": "The introductory conjecture includes Euclidean balls, whereas the new comparisons are spherical and hyperbolic."
+   },
+   {
+    "id": "10.48550/arxiv.2409.03664",
+    "kind": "same or special case",
+    "why": "It explicitly states the geometric union conjecture, but the result it proves is the entropy counterpart."
+   },
+   {
+    "id": "arXiv:2409.03664",
+    "kind": "same or special case",
+    "why": "The abstract distinguishes the Euclidean union inequality it states from the Rényi entropy comparison it proves."
+   },
+   {
+    "id": "10.5281/zenodo.24682386",
+    "kind": "related",
+    "why": "It gives a necessary second-order condition for a local maximum of the three-dimensional volume gap, not an endpoint union inequality."
+   },
+   {
+    "id": "10.5281/zenodo.24682385",
+    "kind": "related",
+    "why": "The variational reduction restricts possible local maxima under graph and stress hypotheses but does not rule out a positive union-volume gap."
+   },
+   {
+    "id": "10.5281/zenodo.24693441",
+    "kind": "related",
+    "why": "Its second-variation formula concerns a corrected union volume at external tangencies, not the change in union volume between arbitrary endpoints."
+   },
+   {
+    "id": "10.5281/zenodo.24693442",
+    "kind": "related",
+    "why": "It obtains a local second-order inequality at tangencies rather than a global comparison for expansions."
+   },
+   {
+    "id": "10.5281/zenodo.24789091",
+    "kind": "related",
+    "why": "It proves an expansion inequality for the surface measure of unions of at most d+4 spherical caps, not for Euclidean ball volume."
+   },
+   {
+    "id": "10.5281/zenodo.24765496",
+    "kind": "related",
+    "why": "The objects compared are geodesic balls on a sphere, and the theorem also imposes a d+4 cardinality bound."
+   },
+   {
+    "id": "10.5281/zenodo.24578404",
+    "kind": "related",
+    "why": "It identifies a regular-simplex maximizer for cap coverage and a corresponding Euclidean volume theorem, rather than comparing arbitrary pairs of configurations."
+   },
+   {
+    "id": "10.5281/zenodo.24578403",
+    "kind": "related",
+    "why": "Its extremal comparison is with a regular simplex, not between any two configurations ordered by pairwise distances."
+   },
+   {
+    "id": "arXiv:1711.03352",
+    "kind": "related",
+    "why": "Its contraction inequalities concern convex-hull perimeter and hyperbolic intersection area, not Euclidean union volume."
+   },
+   {
+    "id": "10.14288/1.0357995",
+    "kind": "related",
+    "why": "The conjecture and uniform-contraction theorem described here concern common intersection volume rather than union volume."
+   },
+   {
+    "id": "10.48550/arxiv.1704.08290",
+    "kind": "related",
+    "why": "It compares volumes of intersections of congruent balls under uniform contractions for sufficiently large N."
+   },
+   {
+    "id": "arXiv:1704.08290",
+    "kind": "related",
+    "why": "Its contraction result is for the common intersection, with no union comparison stated."
+   },
+   {
+    "id": "10.48550/arxiv.1810.11886",
+    "kind": "related",
+    "why": "It studies intrinsic volumes of common intersections and their behavior under contraction, not the union inequality."
+   },
+   {
+    "id": "arXiv:1810.11886",
+    "kind": "related",
+    "why": "The contraction problem described for congruent balls is whether their intersection volume can decrease."
+   },
+   {
+    "id": "10.48550/arxiv.2210.12842",
+    "kind": "related",
+    "why": "It develops an information-theoretic approach and proves entropy comparisons without stating an endpoint union-volume result."
+   },
+   {
+    "id": "arXiv:2210.12842",
+    "kind": "related",
+    "why": "Its affirmative results concern Rényi entropy under contraction, not the volume of a Euclidean ball union."
+   },
+   {
+    "id": "10.48550/arxiv.2601.21867",
+    "kind": "related",
+    "why": "It uses the known planar theorem to prove straight-line escape optimality rather than extending the union theorem to higher dimensions."
+   },
+   {
+    "id": "arXiv:2601.21867",
+    "kind": "related",
+    "why": "The planar Kneser–Poulsen result is an input to an escape-time proof, not the result being proved."
+   },
+   {
+    "id": "10.48550/arxiv.1712.07892",
+    "kind": "related",
+    "why": "It studies large-radius asymptotic coefficients for volumes of Boolean combinations of balls rather than comparing union volumes at every radius."
+   },
+   {
+    "id": "arXiv:1712.07892",
+    "kind": "related",
+    "why": "The stated contraction monotonicity concerns analogues of mean width arising in large-radius expansions, not the full union volume."
+   },
+   {
+    "id": "10.48550/arxiv.1912.05118",
+    "kind": "related",
+    "why": "It bounds intrinsic volumes of intersections of congruent balls in terms of inradius or circumradius, not pairwise center movement."
+   },
+   {
+    "id": "arXiv:1912.05118",
+    "kind": "related",
+    "why": "Its extremal bounds concern ball intersections and do not compare unions before and after an expansion."
+   },
+   {
+    "id": "10.6084/m9.figshare.35185600.v1",
+    "kind": "related",
+    "why": "It studies intrinsic-volume extrema of congruent-ball intersections at prescribed volume rather than unions under rearrangement."
+   },
+   {
+    "id": "10.6084/m9.figshare.35185600",
+    "kind": "related",
+    "why": "Its endpoints refer to prescribed intersection volumes near zero or full volume, not to the endpoints of a center expansion."
+   },
+   {
+    "id": "10.48550/arxiv.2601.11756",
+    "kind": "related",
+    "why": "It computes volumes of particular three-dimensional ball intersections from their edges without comparing rearranged unions."
+   },
+   {
+    "id": "arXiv:2601.11756",
+    "kind": "related",
+    "why": "Its volume formula applies to Reuleaux polyhedra, a class of intersections of congruent balls, not to unions under expansion."
+   },
+   {
+    "id": "10.5281/zenodo.23266221",
+    "kind": "related",
+    "why": "It maximizes the density of a union of slightly enlarged lattice balls rather than comparing finite unions under pairwise expansion."
+   },
+   {
+    "id": "10.5281/zenodo.23266220",
+    "kind": "related",
+    "why": "Its comparison concerns optimal lattices for small increases in ball radius, not expansive rearrangements at fixed radius."
+   },
+   {
+    "id": "arXiv:2608.09744",
+    "kind": "related",
+    "why": "It compares the volume of a finite union of congruent balls with that of a disjoint subcollection, without moving the centers."
+   },
+   {
+    "id": "10.48550/arxiv.1601.04100",
+    "kind": "related",
+    "why": "It compares neighborhood volumes of sets of fixed volume with those of a ball, not neighborhoods of two finite center sets under expansion."
+   }
+  ],
+  "note": "No supplied hit proves the union inequality for arbitrary finite configurations in every dimension d ≥ 3 at every common radius, or gives a counterexample to it."
+ },
+ "prior_hits_file": "prior/2610.19570-3/hits.json",
+ "pdf": "papers/pdf/2610.19570.pdf"
+}

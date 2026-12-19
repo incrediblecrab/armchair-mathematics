@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At k=6, connected domination number six is the first unresolved size, and the six-clique case is already excluded. The nonclique case has only 111 connected six-vertex cores up to isomorphism. An induced P4 gives a structural split before any game search.",
+  "hypothesis": {
+    "idea": "Every connected P6-free graph with a minimum connected dominating set D of six vertices inducing a nonclique is three-cop-win.",
+    "why": "For an induced path a-b-c-d in D, each endpoint has a witness seeing only that endpoint on the path. For a non-cut endpoint use an outside private neighbor; for a cut endpoint use a neighbor in a component of D minus that endpoint disjoint from the rest of the path. Nonadjacent witnesses give an induced P6, and a cut-endpoint witness cannot see the opposite witness. Thus both endpoints are non-cut and every pair of opposite private witnesses is adjacent, forming an induced C6. Any vertex missed by that cycle must be dominated by one of the two remaining vertices of D. Cores with no induced P4 are cographs and can be tested separately without assuming a cycle.",
+    "compute": "Enumerate the 111 cores and pin one private neighbor per non-cut vertex. Enforce the forced witness edges and reject induced P6s. For each surviving core, let three cops move on pins against every admissible outside robber type, allowing passes and unbounded multiplicity. An empty opening excludes all extensions of that branch. When needed, branch on witnesses required by minimum domination or by a forced C6 missing at least three vertices in a minimum-order counterexample. Do not treat a surviving type game as a counterexample: require an explicit finite realization, zero induced P6s, and unrestricted three-cop evasion covering every opening."
+  }
+}

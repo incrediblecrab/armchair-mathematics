@@ -1,0 +1,8 @@
+REPORT:
+**No 23-vertex avoiding colouring exists.** The proof-checked search gives \(R_{\mathrm{ord}}(\mathrm{MC}_5,\mathrm{AP}_6)=23=\lceil(5-\tfrac12)(6-1)\rceil\). This verifies Conjecture 4.13 at \((5,6)\), not in general.
+
+At 22 vertices, direct enumeration of the supplied witness found **0 red cycles among 26,334 five-tuples** and **0 blue paths among 74,613 six-tuples**. At 23 vertices, the witness supplied solver phase hints only; no edge was fixed. The 11,713-variable, 82,242-clause encoding was UNSAT. An independent RUP check reached a root contradiction after **622,702 verified clause additions**. The proof log’s SHA-256 was `e4cd56460a716f22975ed304905e038f09d853e1cffd630b58ba1aeb5d3e8ce4`.
+
+The constraints that made the proof tractable hold for every avoiding colouring. Orient each red edge in a cyclic direction in which it lacks a red two-edge detour, choosing either if both lack one; leave it unoriented if both detours exist. At each vertex, the outgoing, incoming and unoriented neighbours each form a blue clique: a red edge within either directed class supplies a missing detour, and one within the unoriented class closes a red \(\mathrm{MC}_5\). Each class therefore has size at most five, forcing at least 81 blue edges.
+
+For the other bound, peel the topmost blue edge in each column of the upper-triangular edge array, then the rightmost in each row, and repeat once. The four rounds remove at most \(22+21+20+19=82\) edges. Any surviving \(cd\) traces back through removed blue edges \(ce,be,bf,af\), with \(a<b<c<d<e<f\), giving exactly the paper’s \(\mathrm{AP}_6\). Thus the search covered both possible blue-edge totals, 81 and 82, without assuming any symmetry or extension of the witness.

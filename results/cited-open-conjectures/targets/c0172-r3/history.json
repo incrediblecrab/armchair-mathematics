@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Two obstructions are worth separating: degree-2 and degree-3 vertices can directly force unequal colors, while higher-degree vertices can rule out assignments that satisfy every forced inequality. Both admit exact tests without assuming the coloring is proper.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The transfer searches rule out many repeated patches but do not test arbitrary interactions among different patches. A size-ordered census covers every disk with a simple outer cycle: coning that cycle produces a simple plane triangulation.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Two disks that each admit a coloring may still be incompatible along a shared boundary path: the same seam colors must work at every vertex at once. Gluing disks of at most 11 vertices along paths of 3\u20135 vertices reaches orders 16\u201319 without repeating the census or restricting the patches to a strip family.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A successful two-disk join need not extend around a cycle: the coloring chosen for one sector must work on both of its spokes, and all sectors must jointly supply three colors at the hub. Arbitrary disk sectors test this compatibility beyond the wheel families already checked.",
+  "confirmed": false,
+  "sandbox_runs": 62
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The cube\u2019s vertex\u2013face incidence graph gives 12 quadrilateral interfaces that do not all share a hub. They cannot all be rainbow: adjacent cube faces would need distinct colors, so at least two opposite face pairs would be monochromatic. Along an edge joining either such pair, both endpoints see the same three face colors and are forced to use the same fourth color, contradicting a rainbow quadrilateral. This identifies a global conflict to test, not a rainbow condition to impose.",
+  "confirmed": false,
+  "sandbox_runs": 71
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "A single small disk can represent many untested disks above order 15 by inserting degree-three vertices in different faces. Unlike a prescribed rainbow interface, a rainbow condition at a guarded face follows exactly from the new vertex\u2019s open neighborhood.",
+  "confirmed": false,
+  "sandbox_runs": 75
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The face-insertion certificates can cover fillings of unbounded depth if a triangular disk can replace a degree-three vertex without losing its contribution at the three corners. This gives a concrete closure test rather than another order cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The Four Color Theorem gives a certificate for every Hamiltonian sphere triangulation. On an even Hamilton cycle, select alternate edges. On an odd one, select two consecutive edges that do not share a face, then match the remaining path. Such a turn exists: otherwise the chords joining each vertex\u2019s two cycle neighbors would have to alternate inside and outside an odd cycle. In both cases the selected edges cover every vertex and no two share a face.",
+  "confirmed": false,
+  "sandbox_runs": 87
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A flip cover is only one way to certify a disk by the Four Color Theorem. The 15-rim wheel has no flip cover, yet its forced rim inequalities form a planar wheel in step-two order. Choosing three consecutive vertices in that order as witnesses for the hub adds just one chord, drawable outside the rim.",
+  "confirmed": false,
+  "sandbox_runs": 105
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Peeling the rim gives a reduction that does not require planar witness cliques. In a chordless disk with nonempty interior, choose an interior neighbor of each rim vertex i and call its color a_i. It suffices to color i\u22121 and i+1 distinctly, both avoiding a_i. These pairs form step-two cycles. Each vertex has a list of at least two colors after excluding its incident edge labels. A cycle with such lists is colorable unless it is odd and all lists are the same two-element set. That exception is impossible: the edge labels would have to alternate between the other two colors around an odd cycle. Thus any fixed interior coloring can meet every rim demand. In a smallest chordless counterexample, the peeled core must therefore contain a vertex of core degree at most two.",
+  "confirmed": false,
+  "sandbox_runs": 117
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The first case beyond the outerplane-core result is a peeled core with exactly one vertex off its outer face. A bare wheel is not the critical test: its vertices already have core degree at least three. Outerplane attachments to the wheel introduce degree-two ears, and several ears can depend on the same rim vertex.",
+  "confirmed": false,
+  "sandbox_runs": 122
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The one-hub result already handles two adjacent hidden hubs in a bare irreducible disk. Contract their edge; its two facial opposite vertices are its only common neighbors. Give the merged hub color 3 and prescribe 0 and 1 at those two neighbors, using any third neighbor for 2. On splitting, both hubs see 0, 1 and 3. Every other vertex sees the same color set as before, and the two common neighbors still had degree at least three after contraction. This leaves nonadjacent hubs as the next case.",
+  "confirmed": false,
+  "sandbox_runs": 134
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The two-hub result leaves a specific compatibility question: can three or more independently colorable faces impose conflicting demands across different chords? A weak-dual tree search can test arbitrarily many hubs without pinning their palettes or enumerating disks by order.",
+  "confirmed": false,
+  "sandbox_runs": 147
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "Every graph through order 18 passed, and the dissection tables handle arbitrarily many independent hubs. The next test is not a lone adjacent pair, which contraction already handles, but whether a pair remains compatible with other hub cells without prescribing their colors.",
+  "confirmed": false,
+  "sandbox_runs": 166
+ }
+]

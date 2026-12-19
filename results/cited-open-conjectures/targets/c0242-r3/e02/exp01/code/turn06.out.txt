@@ -1,0 +1,29 @@
+native {'z3': 'libz3.so.4', 'gmp': 'libgmp.so.10', 'gmpxx': 'libgmpxx.so.4', 'mpfr': 'libmpfr.so.6', 'glpk': None, 'cbc': None, 'Cbc': None, 'scip': None, 'highs': None, 'lapack': None, 'cddgmp': None} {'g++': '/usr/bin/g++', 'clang++': '/usr/bin/clang++', 'gcc': '/usr/bin/gcc', 'z3': None, 'scip': None, 'cbc': None, 'glpsol': None}
+folded 8205 167 [8017] dim 22 binary ('excluded', 220, 0.034)
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 144, in <module>
+    enumerate_box(n,a,ps,d),flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 92, in enumerate_box
+    B=[list(map(int,b)) for b in sp.Matrix(B).lll(delta=Fraction(4,5)).tolist()]
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/repmatrix.py", line 502, in lll
+    basis = dM.lll(delta=delta)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/domainmatrix.py", line 3930, in lll
+    return DomainMatrix.from_rep(A.rep.lll(delta=delta))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/sdm.py", line 1391, in lll
+    return A.to_dfm_or_ddm().lll(delta=delta).to_sdm()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/ddm.py", line 1169, in lll
+    return ddm_lll(A, delta=delta)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/lll.py", line 90, in ddm_lll
+    return _ddm_lll(x, delta=delta, return_transform=False)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/lll.py", line 85, in _ddm_lll
+    assert all(mu_small(i, j) for i in range(m) for j in range(i))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit 1]

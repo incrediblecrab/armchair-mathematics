@@ -1,0 +1,13 @@
+REPORT:
+
+**No counterexample was found on \(M_n=\operatorname{Tr}_4(PG(3,2)\oplus U_{n,n})\).** The search produced negative signed Euler characteristics, but every candidate with positive cubic degree failed an exact necessary nefness test. The hypothesis looks unpromising in the tested weight ranges; this does not settle the conjecture, even for this family.
+
+The strongest sweep generated 309,825 seed configurations and retained 32,494 distinct fixed height profiles. For each profile I isolated **all integers \(n\ge3\)** with \(V=\deg(D^3)>0\) and \(Q=-\chi_M([L_D^{-1}])<0\), before solving flag LPs. Only 83 profiles passed both signs. Although 50 had an infinite sign-passing tail, the incident-point and incident-line inequalities left just **15 pairs, all at \(n=3\)**. All 15 failed the empty flag. A separate asymmetric sparse sweep left six candidates after the two-plane test: five failed the empty flag; the sixth passed it but needed \(a\ge23/2\) at a core-point flag and had \(a=9\).
+
+**An explicit near miss** illustrates the obstruction. Write \(D=a\alpha-\sum_L c_Lx_L-\sum_H b_Hx_H\), and take \(a=9\). Label the core by the nonzero vectors of \(\mathbb F_2^4\). Give the four coordinate hyperplanes height \(5\), their six pairwise intersection lines height \(1\), every other rank-three flat containing one of those lines height \(1\), and every entirely new rank-three flat height \(6\). All other heights are zero. The exact polynomials are
+\[
+V(n)=235-216\binom n3,\qquad Q(n)=16-20\binom n3.
+\]
+Thus **only \(n=3\)** passes both signs, with \((V,Q)=(19,-4)\). But the empty flag requires nonnegative element masses totaling \(9\), with mass at least \(b_H\) on each \(H\), by the Chow linear relations. The four coordinate hyperplanes demand total mass \(20\), counting each core element at most three times. The three new elements independently demand mass \(6\). Hence the required mass is at least \(20/3+6=38/3>9\). This bound is exact: put \(5/3\) on each coordinate axis and \(2\) on each new element.
+
+**Zero is attained by a genuinely big and nef class.** At \(n=3\), let \(H\) be one coordinate hyperplane and \(T\) the flat of all three new elements. For \(D=3\alpha-2x_H-x_T\), the point-blowup contributions give \(V=27-8-1=18\) and \(Q=\binom{2}{3}-\binom{2}{3}-\binom{1}{3}=0\). Nefness has a direct all-flag certificate: for any hyperplane \(K\) and any flag, choose \(e\in K\) outside every flag member other than \(K\). Then \(\alpha-x_K=\sum_{F\ni e}x_F-x_K\) has nonnegative coefficients and vanishes on the flag. Applying this to \(D=2(\alpha-x_H)+(\alpha-x_T)\) certifies the boundary case exactly.

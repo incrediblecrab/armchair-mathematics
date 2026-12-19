@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "No counterexample is certified. At (ν,k)=(24,6), a degree contradiction appears to eliminate every 3+9 bad half when every 11-set has a 5-matching. That leaves one bad-half configuration to test exactly, without assuming the complementary pair is unique.",
+  "hypothesis": {
+    "idea": "If δ≥14, every 11-set has a 5-matching, and some 12-set is unmatchable, then an edge between the smaller shores of complementary bad halves is removable.",
+    "why": "Each bad half splits into two odd factor-critical shores. The complement H cannot contain a biclique (P,T) on 13 vertices with |P| odd and |T| even: writing R outside the biclique, every R+x for x∈T is bad by complementary-half closure. Removing x leaves the same unique odd component O of G[R], so O has no G-edges to T or R\\O. Thus δ(G)≤|P|+|O|−1, while Δ(H)≥|P|+|O|, impossible. Now let A,B be 3+9 shores and c lie in the smaller opposite shore. For a∈A, a forcing witness for ac with empty maximal Tutte barrier gives exactly such a biclique: take A plus the companions of a against the companions of c. With barrier size h>0, the other h odd components lie in B∩N_H(c), of size at most two. Parity makes them singletons. Each singleton needs 11−h complement neighbors off the barrier plus the other two vertices of A, exceeding Δ(H)≤9.",
+    "compute": "Verify this reduction, then root two complementary 5+7 splits in H. Jointly require a forcing witness for every present G-edge between the two five-shores; each small-shore vertex has only two complement incidences left. Reject forbidden 13-vertex bicliques immediately. For survivors, check every half and every edge by exact matching DP; retain a counterexample only with a matchable opposite half and a forced-edge equality for each deletion."
+  }
+}

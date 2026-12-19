@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "For three agents with two nonzero magnitudes per row, a rounding argument reduces the arbitrary-length search to one forbidden state per row. This covers zeros, arbitrary common-sign column orders, and row-specific magnitude ratios rather than one fixed alphabet of six columns.",
+  "hypothesis": {
+    "idea": "Every such word admits a map that rounds each tier’s favorable count to its floor or ceiling at every prefix without rounding both tiers down when both fractional parts are 2/3.",
+    "why": "A favorable outcome is receiving a good or avoiding a chore. Each column has k=1 or 2 favorable recipients, respectively. Within each row and tier, let d be the sum of k over its arrivals minus three times its favorable count. Integral flow from columns into row-tier prefix chains gives simultaneous floor/ceiling rounding, hence -2≤d≤2. For tier weights L<H, the tripled deficit is Ld_L+Hd_H. If a high item was missed, repair is H; otherwise d_H≤0 and the low tier alone cannot cause failure. Thus H≥2L is already safe. For L<H<2L, a rounded row fails exactly when d_L=d_H=2.",
+    "compute": "Search reachable frontiers of the six integer discrepancies over all 52 nonzero signed columns with entries from {0,L,H} in magnitude. Try each recipient and discard states outside [-2,2] or containing a forbidden pair. Each fixed word has at most 64 states because it fixes all six residues modulo three. Use agent symmetry and frontier inclusion to seek closure or an empty frontier. Closure proves the hypothesis. An empty frontier refutes only the rounding restriction: recover its word and run the unrestricted disjoint-mask test, varying each H/L over the rational cells cut out by its prefix inequalities. Report a counterexample only if the full mask is unreachable for an explicit matrix."
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (q,r,k)=(9,4,4), test quadratic lifts of a 20-point cap with maximum triple packing exactly 10. In F₃⁴ take the nonzero solutions of x₁²+x₂²+x₃²−x₄²=0. Give multiplicity 8 to h=(1,1,1,0), its three individual sign flips in coordinates 1–3, and t=(1,0,0,1). Give −h and −t multiplicity 1, and the other 13 points multiplicity 2.",
+    "why": "The length is 68. The cap has no residue-zero triple on distinct points, so only the five heavy carriers supply triples, two apiece. This reaches the smallest packing left open in the log. The five heavy residues are also an affine basis, making their contribution to a completion uniquely computable.",
+    "compute": "Write [x] for the coordinate lift with digits −1,0,1. Test g(x)=[x]+3[(x₁+x₄)²u+(x₂+x₃+x₄)²v] modulo 9 for u in F₃⁴ and v in span(e₃,e₄): 729 actual sequences. Let M have columns (1,g(x)) at the five heavy carriers. For a light selection of length j and sum y, the least residues c=−M⁻¹(j,y) modulo 9 are the unique available heavy multiplicities completing it to augmented sum zero. Screen light selections of up to three indices for j+Σcᵢ equal to 9 or 36; run the full indexed DP for N₃₆ on survivors.",
+    "progress_signal": "Report how many lifts survive the small-selection screen. A nine-term hit rejects a lift by the log’s reduction; a screen miss proves nothing. A counterexample certificate is a specific (u,v) with exact N₃₆=0."
+  },
+  {
+    "idea": "At (3,5,5), test signed columns of the ternary Golay code rather than two parabola slices. Let f be the lexicographically first monic irreducible factor of 1+X+⋯+X¹⁰ over F₃, and α=X mod f. Use the eleven directions ±αⁱ, i=0,…,10, in the power basis of F₃⁵. In directions 0,1,2 use signed multiplicities (2,1) or (1,2); in each other direction use (2,0), (1,1), or (0,2).",
+    "why": "These length-25 sequences have at least 14 distinct points, outside the logged 13-point census. The relation code Σcᵢαⁱ=0 has minimum Hamming weight five, checkable on its 729 words. Thus cancellation within an opposite pair is possible, but any relation with nonzero signed imbalance must involve at least five directions.",
+    "compute": "Exhaust all 2³·3⁸=52,488 profiles by branching one direction at a time and sharing the indexed DP for each common prefix. Keep only lengths through 10 on the 243 group elements. At each leaf read the length-10 count at the total sequence sum: by complementation this is exactly N₁₅, including all indexed choices.",
+    "progress_signal": "Report the exact minimum N₁₅ and an attaining signed profile. Zero certifies a counterexample directly; a positive minimum excludes the entire family, including every allowed split into opposite pairs."
+  },
+  {
+    "idea": "At (8,5,5), look for a directed graph with no 40-edge modular circulation. On vertices 0,…,5 take the path 0→1→⋯→5 and six of the ten remaining forward arcs. An arc i→j represents eⱼ−eᵢ in C₈⁵, with e₀=0. Start with seven copies per arc and remove two copies in every possible way, giving length 75.",
+    "why": "Acyclicity rules out ordinary nonempty circulations. An eight-edge modular circulation would need net outflow eight at one vertex and net inflow eight at another, forcing eight copies of the same arc. None exists. The open question for this family is whether several imbalances divisible by eight can combine at exactly 40 edges.",
+    "compute": "For each of 210 graphs, enumerate the 8⁶ multiplicities on its six nonpath arcs. Flow conservation uniquely fixes the five path multiplicities modulo 8; take residues 0,…,7. Retain vectors d of integer sum 40 and reuse them across all 66 capacity profiles m. The exact indexed count is N₄₀=Σ_d ∏ₑ binom(mₑ,dₑ), taking an over-capacity factor as zero. This requires only 55,050,240 flow assignments before capacity filtering.",
+    "progress_signal": "First identify graphs lacking a ten-arc even-degree subgraph: four copies of each such arc already give a 40-term witness for every capacity profile. For the remaining graphs, report the minimum exact N₄₀ and its graph and deleted copies; zero is the required certificate."
+  }
+]

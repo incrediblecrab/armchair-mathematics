@@ -1,0 +1,26 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id": "10.48550/arxiv.2610.34388", "kind": "same or special case", "why": "This is the source of the quoted question, and its abstract does not identify t_p as the sharp matrix constant needed to obtain the proposed equality by transfer."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Library/QuadraticForms/abednikolaevanovikov2026traces.md", "kind": "related", "why": "The filename identifies the authors’ paper on traces, but no file text is shown that states or answers item 12."},
+    {"id": "https://github.com/the-omega-institute/trureturing/issues/22896", "kind": "related", "why": "This preregisters item 6, the spectral-mean envelope for faithful qubit densities, without identifying it as a case of item 12."},
+    {"id": "https://github.com/the-omega-institute/trureturing/pull/31201", "kind": "related", "why": "The reported proof establishes the faithful-qubit envelope of item 6, not a stated formula for c_{T_p}."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Problems/ann-item-six.md", "kind": "related", "why": "The problem filename points to item 6 rather than item 12."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovItemSix.md", "kind": "related", "why": "The blueprint is named for item 6, and no statement about item 12 is shown."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovItemSix.scribe.cs", "kind": "related", "why": "The Scribe filename identifies item 6 rather than the equality in item 12."},
+    {"id": "https://github.com/the-omega-institute/trureturing/issues/22727", "kind": "related", "why": "The preregistration expressly nominates only item 8, the two-contrast Young envelope in even dimensions."},
+    {"id": "https://github.com/the-omega-institute/trureturing/pull/27867", "kind": "related", "why": "The PR identifies its question as the exactness of Proposition 5.22 for item 8, not the equality asked after Theorem 5.40."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Problems/ann2610i8.md", "kind": "related", "why": "The filename points to item 8, with no text showing a connection to item 12 beyond the common source."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovTwoContrastYoung.md", "kind": "related", "why": "The filename matches the two-contrast Young problem identified in the item 8 records."},
+    {"id": "https://github.com/the-omega-institute/trureturing/issues/22658", "kind": "related", "why": "The issue explicitly limits its scope to item 9, the projection-violation envelope."},
+    {"id": "https://github.com/the-omega-institute/trureturing/issues/22774", "kind": "related", "why": "The issue concerns density-independent Alhasan–Fawwaz boundedness in §11.2(5), whereas the quoted equality is §11.2(4)."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Problems/abed-nikolaeva-novikov-2026-af-density-bound.md", "kind": "related", "why": "The problem filename identifies the AF density bound rather than the proposed exact value of c_{T_p}."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.md", "kind": "related", "why": "The blueprint filename matches the separate AF boundedness question in §11.2(5)."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.lean", "kind": "related", "why": "The Lean module is named for the AF density bound, and no theorem declaration about c_{T_p} is shown."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/02b59f7294deccc16262b9af50fd662827d3bb3e/Blueprint/D5/S3/Quantum/Matrix/AbedNikolaevaNovikovAFDensityBound.scribe.cs", "kind": "related", "why": "The Scribe filename identifies the AF density bound rather than §11.2(4)."},
+    {"id": "10.48550/arxiv.2004.07103", "kind": "related", "why": "The abstract treats subadditivity for concave matrix functions but gives no sharp constant in terms of κ_Z."},
+    {"id": "10.48550/arxiv.1012.2254", "kind": "related", "why": "The abstract discusses norm subadditivity for concave matrix functions, not the proposed equality for c_{T_p}."},
+    {"id": "10.48550/arxiv.1109.3057", "kind": "related", "why": "The stated special cases are trace inequalities for power functions, with no identification of their constants with t_p(κ_Z)."}
+  ],
+  "note": "The source poses c_{T_p} = t_p(κ_Z) as a question, and none of the supplied hits gives a proof, a counterexample, or an independently identified special case of that equality."
+}

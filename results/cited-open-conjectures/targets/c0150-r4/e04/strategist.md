@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Look for a three-edge-cut difference that vanishes under stable specialization. At order 21, target cut partitions (8,7,3,3), (7,6,4,4), and (8,6,4,3) with count differences proportional to (1,1,−2).",
+    "why": "Write h_j=1/(1−q^j) and H(λ)=∏h_j over the parts of λ. Since h_a h_b/h_{a+b}=h_a+h_b−1, the three target H-values satisfy H(8,7,3,3)+H(7,6,4,4)=2H(8,6,4,3). Thus different cut counts can give exactly the same rational function, not merely a long matching prefix.",
+    "compute": "Start with every unlabelled tree having only degrees 1 and 3 and exactly 10 leaves; distribute three subdivision vertices among its edges. Group by identical one- and two-edge-cut histograms, then look for the target difference in the three-edge-cut histogram, zero elsewhere. Repeat at orders 24 and 27 using (leaf count, subdivisions)=(12,2),(13,3). The general target partitions are (a,a,2b,a+b), (b,b,2a,a+b), (a,b,2a,2b), where 0<a<b and 3(a+b)=n.",
+    "progress_signal": "A nonzero multiple of the target difference certifies cancellation through three cuts. For this and the following searches, screen the full stable P by the rooted recurrence at q=3 and 9 modulo 998244353. Accept a counterexample only with distinct unrooted canonical codes and an identically zero integer polynomial (P_T−P_T′)∏_{j=1}^n(1−q^j)."
+  },
+  {
+    "idea": "Search trees with the same perfect-matching contraction but different assignments of edges to the matched endpoints.",
+    "why": "Every spanning forest whose components all have even order must retain the entire perfect matching: after contracting the components, the omitted matching edges would otherwise form a nonempty forest with every degree even. Consequently every all-even cut partition is obtained by doubling the component sizes of a cut in the contracted tree. This whole part of inclusion–exclusion agrees before specialization.",
+    "compute": "Take each unlabelled tree S with only degrees 1 and 3 and 8, 9, or 10 leaves. Split every vertex into an adjacent pair. At each trivalent vertex choose one incident edge for one endpoint and put the other two on the other endpoint; at a leaf there is no choice up to isomorphism. This gives fewer than 90,000 assignments before deduplication, at tree orders 28, 32, and 36. Compare full stable residues within each fixed S.",
+    "progress_signal": "A two-point tie between distinct codes means the contribution from forests with odd components also agrees at both evaluations; check the cleared polynomial. If every pair separates, that excludes all assignments in these three batches, not just selected local switches."
+  },
+  {
+    "idea": "Search bipartite trees whose stable coloring sums agree whenever a designated side uses at most two distinct colors, with no palette restriction on the other side.",
+    "why": "For a side C and A⊂C, let f(A) count outside vertices whose entire neighborhood lies in A. If A uses color i and C−A uses color j, each outside vertex forbids just i, just j, or both. The multiplicities of these three cases are determined by f(A), f(C−A), and the outside order. Thus matching the multiset of triples (|A|,f(A),f(C−A)) cancels this entire two-color-on-C contribution exactly. The one-color-on-C contribution depends only on the two side sizes.",
+    "compute": "Enumerate bipartite tree skeletons with |C|=7 or 8 and 3–5 vertices on the other side, each of degree at least two. Attach independently two or three new leaves to each vertex of C. After unrooted deduplication, bucket by order, |C|, and the triple multiset over all nonempty proper A, counting the new leaves in f. This needs at most 254 subset records per tree. Apply the full stable test within each bucket.",
+    "progress_signal": "A bucket containing distinct trees certifies that only colorings using at least three colors on C can distinguish them. A nonzero full residue difference rules out the pair; a zero cleared difference certifies it. An empty set of nonsingleton buckets rules out this particular cancellation mechanism in the stated family."
+  }
+]

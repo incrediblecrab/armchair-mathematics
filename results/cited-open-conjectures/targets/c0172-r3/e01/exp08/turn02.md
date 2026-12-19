@@ -1,0 +1,8 @@
+REPORT:
+No counterexample exists in the tested stacked-strip family. The exact computation closed after **76 reachable frontier profiles**: every profile passed the final neighborhood test, and all **380 one-step transitions** stayed within those 76. This covers arbitrary stack heights, turns, guard choices, and repetitions—not just words up to a length cutoff.
+
+The family starts with triangle \(abc\), with outer edge \(ab\) marked. Each step inserts \(x\) in the active face \(abc\), adjacent to all three corners. A stack step continues in \(abx\), retaining the mark. A left turn deletes \(ab\), marks \(ax\), and continues in \(axc\); an optional guard is inserted in the discarded face \(bcx\), adjacent to its three corners. A right turn interchanges \(a\) and \(b\).
+
+The computation tracked each active vertex’s color, neighbor-color mask, and degree capped at three. The marked edge contributed nothing until termination, so deleting it never left a spurious neighbor color. Each forgotten vertex was tested against \(\min\{\deg(v),3\}\). After restoring the final mark, at least one state in every reachable profile passed at all three remaining vertices.
+
+The proper-coloring obstruction is real but not decisive. For one stack step followed by an unguarded left turn, direct enumeration gave **96 valid labeled 4-colorings, none proper**. One witness, in insertion order starting with \(a,b,c\), is \((0,1,0,2,3)\); every vertex sees three colors. Thus this family is exhausted as a counterexample source, while the conjecture for other near-triangulations remains unresolved by this computation.

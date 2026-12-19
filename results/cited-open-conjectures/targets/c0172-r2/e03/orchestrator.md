@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The sleeve near miss showed that a few colorings can certify every marking of a fixed disk. Use that observation to search all markings exactly on disks with branching separators, rather than sampling more ring patterns.",
+  "hypothesis": {
+    "idea": "A counterexample may arise when marked triangles force incompatible color choices around several adjacent unmarked boundary vertices. Search disks obtained by deleting one vertex from a simple plane triangulation, inserting one degree-three guard in each selected bounded face.",
+    "why": "For a core coloring c, let B be the vertices that fail the paper’s test on the unmodified disk. Then c extends for a marking M if and only if every marked triangle is rainbow and every vertex in B touches a marked triangle. Necessity follows from the guard’s own test and the unchanged neighborhoods of untouched vertices. For sufficiency, give each guard its triangle’s missing color: each corner then sees the other two corner colors and the guard color. No edge inequality is needed on an unmarked face.",
+    "compute": "Budget 30 runs. Enumerate nonisomorphic vertex-deleted disks by increasing core order; for larger orders prioritize branching separators and adjacent degree-three boundary vertices. For each disk, have a Boolean solver propose a marking M not yet covered. Test M exactly. For each extending core coloring c, block every marking it covers using the equivalence above, not just M. If the marking solver exhausts its choices, every marking of that disk passes; report the exhaustively completed orders. If a proposed M has no extension, output the disk’s rotation system and marked faces, then independently produce a checkable UNSAT proof on the expanded graph using only the paper’s open-neighborhood clauses and one color per vertex."
+  }
+}

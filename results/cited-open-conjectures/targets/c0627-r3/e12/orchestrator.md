@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At q=3, k=7 and r=6,7, every counterexample must contain two disjoint zero-sum nines. Marking those blocks gives one search covering all remaining singleton profiles, rather than testing five singletons separately.",
+  "hypothesis": {
+    "idea": "Two marked zero-sum nines in a triple-free sequence of length L=21+2r force a zero-sum 21. Test this by counting witnesses separately according to how many terms they use from each nine.",
+    "why": "Write N_j for indexed zero-sum counts. Marking lengths in C₉ gives D=2r+9. The alternating group-ring congruence on the full sequence is 1−N₉+N₁₈−N₂₇≡0 mod 3. Summing it over all nine-term deletions gives −2N₉+N₁₈≡0: the four binomial multipliers are 0,2,1,0 mod 3 for both L=33 and 35. Thus if N₉=0, a zero 27 exists. Marking any 2r+9 terms inside it gives a zero 9 or 18, and the complement of the 18 is a zero 9. Remove a first zero nine. Its remainder has no zero 12 under target avoidance, and no zero triple by the earlier reduction. C₉ marking gives a zero 9 or 18 there. Inside an 18, C₃ length marking on 2r+3≤17 terms gives a proper zero block of length divisible by three. Lengths 3,6,12,15 are excluded directly or by complementation inside the 18, leaving a second zero nine.",
+    "compute": "Partition into blocks of sizes 9,9,L−18. Enumerate joint functional profiles, requiring the three fibre counts within each marked nine to be congruent mod 3 because its sum is zero. Apply the three-block complete MacWilliams transform with nonnegative dual coefficients. Set every indexed subset count of split degree (i,j,h) with i+j+h=21 to zero individually, likewise for total degree three. Seek exact rational infeasibility multipliers at each rank. If profiles survive, target those profiles for realization; nominate only an explicit length-L sequence whose unrestricted integer N₂₁ is zero."
+  }
+}

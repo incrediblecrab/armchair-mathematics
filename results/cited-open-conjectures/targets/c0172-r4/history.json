@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with three complementary tests: look for a small obstruction without assuming its shape, test a mechanism that could force one, and search for incompatible patches beyond the small-graph range.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The polygon search stopped at size 10, but gluing along an edge admits an exact finite-state test independent of polygon size. Saturation could rule out the entire partially stellated polygon family; a failing state would yield an explicit graph.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The polygon closure rules out every marking on those cores, but the deletion search tested only unmarked disks. On a disk with interior vertices, one exact coloring witness can rule out many face markings at once, making this a promising next search.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A failing face marking can be recovered from its untouched vertices alone. This reduces the search from one bit per bounded face to one bit per core vertex and gives a structural pruning rule for the first untested core sizes.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A four-vertex boundary is the smallest cycle separator beyond the certified triangular interfaces. Exact profile closure can test arbitrarily long sequences of such separators, rather than increasing the parent order by one.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The quadrilateral closure tested one fan attachment at a time; it did not test joining two independently constrained patches. The 558,850 known profiles make that test possible without starting a larger graph enumeration.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The 14-profile basis makes it cheap to test a different separator operation: surrounding a disk with a triangulated annulus. Repeated annuli can couple all four boundary colors across arbitrarily many layers; closure under two-edge path joins does not establish closure under this operation.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 8,
+  "action": "synth",
+  "reason": "The sharp disk\u2019s restriction survives gluing: degree-three stellation centers force consecutive rim colors to differ and force vertex 3 to avoid all four rim colors. The rim therefore uses at most three colors regardless of outside neighbors. Several such restrictions can interact on a grid in ways the quadrilateral join and annulus closures did not test.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The two-neighbors-in-U filter is the only stated gap in the standalone search through parent order 18. Test the cases it skipped before moving to larger parents: each coloring witness gives a single clause that can rule out many skipped cases at once.",
+  "confirmed": false,
+  "sandbox_runs": 89
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The standalone search is complete through parent order 18, but the triangular-patch test stops at 15. Closing that gap would cover arbitrarily large assemblies of the tested pieces, not just one more parent order.",
+  "confirmed": false,
+  "sandbox_runs": 93
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The 515 rooted polygon profiles and the marked deletion disks were tested separately. Attaching a polygon along each of several rim edges couples those profiles at shared vertices. Even a single triangular ear forces its rim endpoints to differ, so a standalone disk witness need not extend.",
+  "confirmed": false,
+  "sandbox_runs": 96
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "A rim-proper witness is too strong even for an unmarked wheel: each degree-three rim vertex forces its two rim neighbors and the hub to have distinct colors. Requiring consecutive rim colors to differ as well makes the rim coloring 3-periodic, impossible when 3 does not divide the rim length. Test actual attachments rather than this proxy.",
+  "confirmed": false,
+  "sandbox_runs": 102
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the single-edge attachment result does not cover two independently marked disks joined along four consecutive edges. This seam exposes five vertices, beyond the quadrilateral closure, yet has only 51 equality patterns up to color permutation.",
+  "confirmed": false,
+  "sandbox_runs": 109
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "The evidence favors the conjecture. All 18,249,574 tested deletions passed every bounded-face marking and independent rim-polygon choice. The explicit 65-vertex seam candidate has disjoint standalone masks, yet it has 587,638,493,006,815,921,944,513,871,872 valid labeled colorings when open neighborhoods are evaluated after gluing. The search found no zero-count certificate and does not prove the conjecture in general."
+ }
+]

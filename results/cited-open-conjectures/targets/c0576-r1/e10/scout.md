@@ -1,0 +1,16 @@
+**I don’t have a certified counterexample.** The Fano seed gives equality, not a violation, and a negative relaxation defect need not make the final Euler score negative. The strongest simplification I find is for \(\mathrm{AG}(3,2)\): **the seven residual-sum inequalities already imply feasibility of the point LP.**
+
+1. **Fano 2-sum — use the simplicial degree rule as an exact Euler oracle.** Backman–Eur–Simpson’s *Simplicial generation of Chow rings of matroids* and the LLPP K-ring formula give complementary parts of the calculation. For \(D=\sum n_FY_F\), expand \(\prod_F(1-Y_F)^{n_F}\) through degree \(d\), using generalized binomial coefficients even when \(n_F<0\). A term with multiplicities \(m_F\), padded to degree \(d\) by \(\alpha\), has degree one exactly when
+   \[
+   \sum_{F\in S}m_F\le \operatorname{rk}\!\left(\bigcup_{F\in S}F\right)-1
+   \quad\text{for every nonempty }S\subseteq\operatorname{supp}(m);
+   \]
+   otherwise it has degree zero. Thus one table of zeros and ones suffices for every perturbation. The binary realization is **not** a characteristic-zero control: contracting \(b\in B\) and retaining \(A\cup\{b+p\}\) recovers a Fano minor, since \(b+p\) becomes \(p\) in the quotient.
+
+2. **Pappus relaxation — use a generic lift for an independent geometric control.** Start with rational columns \(u_1,\ldots,u_9\) realizing the Pappus configuration with exactly its nine collinear triples. Take columns \((u_i,t_i)\) and column \(0=(0,0,0,1)\), with the \(t_i\) algebraically independent. A quadruple through \(0\) is dependent exactly for a Pappus triple. Every other four-column determinant has a nonzero coefficient of some \(t_i\), since no four original points are collinear. This realizes **exactly the comparator** in characteristic zero. On its De Concini–Procesi wonderful model, blow up the plane-flat points of \(\mathbf P^3\), then the strict transforms of the line-flat lines. A line through \(k_L\) blown-up points has normal bundle \(\mathcal O(1-k_L)^{\oplus2}\); exceptional-divisor exact sequences therefore give a check on the \(k_L\)-dependent Euler terms independent of the simplicial expansion. This check applies to the comparator, not its non-Pappus relaxation.
+
+3. **Affine binary geometry — eliminate the point LP by fractional packing duality.** Let \(B_{vW}=1_{v\in W}\) be the Fano incidence matrix and \(K=\{x\ge0:Bx\le\mathbf1\}\). For \(Q>0\), the residual-sum tests say \(x=t/Q\in K\). The minimum total point weight covering \(x\) is, by LP duality, \(\max_{y\in K}x\cdot y\). It is at most one because **every \(y\in K\) has \(\|y\|_2\le1\)**. To see this, put \(s=\sum y_W\) and \(M=\max y_W\). If \(M\ge1/2\), the other six planes form three pairs according to where they meet a maximizing plane; each pair has sum at most \(1-M\). Hence \(\|y\|_2^2\le M^2+3(1-M)^2\le1\). If \(M<1/2\) and \(s\le2\), use \(\|y\|_2^2\le Ms\). Finally, for \(s\ge2\), Fano incidence gives
+   \[
+   2\|y\|_2^2+s^2=\|By\|_2^2\le\mathbf1^\top By=3s,
+   \]
+   again giving \(\|y\|_2^2\le1\). Cauchy–Schwarz now proves the claim. A rational cover can be padded to total \(Q\); for \(Q=0\), \(t=0\). Thus the scan can omit this LP entirely and recover rational witnesses only for a sign hit. The other interval inequalities and the exact volume and Euler tests are still required.

@@ -1,0 +1,11 @@
+REPORT:
+\(R_{\mathrm{ord}}(\mathrm{MC}_9,\mathrm{AP}_5)=34\), exactly as Conjecture 4.13 predicts. The insertion hypothesis is false: no avoiding colouring exists on 34 vertices, regardless of how many old edges are recoloured. This settles \((9,5)\), not the general conjecture.
+
+**Lower bound.** On \([33]\), initially colour \(ij\) blue exactly when \(1\le j-i\le3\). Change \((3,5),(3,6),(30,33)\) to red and \((1,33),(2,6),(3,33)\) to blue. For the strictly upper-triangular red adjacency matrix \(A\), the exact counts were \(\sum_{i,j}(A^8)_{ij}=16\) and \(\sum_{i,j}A_{ij}(A^8)_{ij}=0\): none of the 16 increasing red paths closes. Of all 237,336 increasing five-tuples \(a<b<c<d<e\), zero had \(ae,be,bd,cd\) all blue.
+
+**Upper bound.** All 34 insertion ranks were UNSAT with the old edges fixed, and all remained UNSAT with up to 10 old-edge edits. The unrestricted proof used no fixed seed edges. It relied on two necessary conditions for an avoiding colouring on \([34]\):
+
+- Every vertex has blue degree at least 5. Scan its red neighbours in cyclic order starting just after it. A red path on eight vertices in that scan would form a red monotone 9-cycle with the vertex. Otherwise, grouping the neighbours by longest red path ending there gives at most seven blue cliques, each of size at most four. Thus there are at most 28 red neighbours.
+- There are at most 96 blue edges. List each vertex’s blue predecessors in increasing order. The first and last entries account for at most \(2(34)-3=65\) edges. A label \(b\) cannot be interior to two lists \(d<e\): a predecessor \(a<b\) in list \(e\) and a predecessor \(c>b\) in list \(d\) would give the blue path \(a,e,b,d,c\). Only labels \(2,\ldots,32\) can be interior, accounting for at most 31 further edges.
+
+Consequently, if \(t\) vertices have blue degree 5, then \(204-t\le 2|E_{\rm blue}|\le192\), so **at least 12 distinct vertices must have blue degree 5**. Glucose4 proved UNSAT for a degree-5 vertex at each of the 23 ranks \(2,\ldots,22,33,34\), with all edge colours unrestricted. Minisat22 independently checked the proofs by reverse unit propagation, validating 926,851 clause additions across those branches. Only 11 possible ranks remain for the required 12 vertices. This rules out every 34-vertex colouring, not just extensions of the witness.

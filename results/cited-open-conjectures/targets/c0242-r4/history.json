@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Deficit at least 4 is equivalent to four exact integer moment equations. Reflection cancels two of them in useful families, but an unrestricted search is needed to avoid missing asymmetric profiles.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "Five occupied weights are the minimum possible, but the earlier five-weight exclusion assumed reflection and a central weight. At this minimum, the four moment equations determine the signed binomial weights up to scale. This makes an unrestricted search possible without imposing a dimension cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Six occupied weights are the smallest unresolved support. Fixing their gaps leaves only two unknown margins, so a bounded-span search can test arbitrarily large dimensions without assuming reflection.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Search by number of transitions rather than occupied weights. Five transitions are the minimum possible for a counterexample, yet they can describe a dense profile. The previous five-weight search tested odd gaps; five transitions require even gaps.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Two adjacent even-row binomial bisections determine their entire overlap from their reflected pair sums. This makes it possible to test dense profiles without bounding their support or number of cuts.",
+  "confirmed": false,
+  "sandbox_runs": 60
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Search unrestricted profiles starting at n=214. Primes above n/2 give four modular constraints involving only the two ends of the profile. Processing those primes in descending order lets each new constraint prune partial profiles before any middle weights are assigned.",
+  "confirmed": false,
+  "sandbox_runs": 61
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Six cuts are the smallest unresolved transition count. For each fixed gap pattern, the four moment equations rule out solutions escaping to infinite dimension. This gives an exact way to finish cases that survive a modular sieve without choosing an arbitrary cutoff on n.",
+  "confirmed": false,
+  "sandbox_runs": 69
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The unrestricted search through n=512 has not been independently reproduced. An exact integer-lattice sieve can check that range and extend it without assuming reflection, sparse support, or few cuts. It retains every earlier prime constraint once the remaining columns are divisible by that prime.",
+  "confirmed": false,
+  "sandbox_runs": 76
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The periodic searches restricted the number or arrangement of occupied residues. Four consecutive zero differences give a way to test every Boolean mask of a fixed period and to bound the dimensions that need computation.",
+  "confirmed": false,
+  "sandbox_runs": 85
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Test odd-dimensional reflection-invariant profiles with six occupied weights or six cuts at every span. Reflection supplies a fifth zero moment, turning the affine six-node condition into an exact ratio and making a global search feasible.",
+  "confirmed": false,
+  "sandbox_runs": 87
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Two large primes localize four nodes of any six-node hit; three localize five nodes of any seven-node hit. The four moment equations then recover the last two nodes exactly. This gives an all-span search beyond the paper\u2019s cutoff without assuming reflection symmetry.",
+  "confirmed": false,
+  "sandbox_runs": 91
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The n=1353 join has a large family that need not be enumerated: all 27 endpoint pairs can agree, independently, and contribute zero modulo 1327. Searching their signed differences keeps that entire family as one case without losing any profiles.",
+  "confirmed": false,
+  "sandbox_runs": 103
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Skip directly to n=8194. At n=8193, a deficit-four profile would have degree at most 8189. Its 8190th difference therefore vanishes on each window of 8191 weights. Since 8191 is prime, (\u22121)^k C(8190,k) \u2261 1 mod 8191, so the number of ones in each window is either 0 or 8191. The windows overlap, forcing the whole profile to be constant.",
+  "confirmed": false,
+  "sandbox_runs": 108
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. The evidence favors \u0394(n) \u2264 3, but does not prove it for all n. The apparent gap at n=8193 is closed: deficit at least 4 would imply degree at most 8189, so every 8190th forward difference vanishes. Since 8191 is prime, (\u22121)^k C(8190,k) \u2261 1 mod 8191. Thus the number of ones in each window of 8191 entries is either 0 or 8191. The four windows overlap and cover the profile, forcing it to be constant. Together with the reported checks, this excludes every n \u2264 8194. The bound is attained at n=15: support {5,6,9,10} has exact moments (0,0,0,480480), hence deficit exactly 3."
+ }
+]

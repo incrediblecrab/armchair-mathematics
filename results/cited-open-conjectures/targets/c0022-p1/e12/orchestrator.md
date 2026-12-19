@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "The last round bounded binary Cayley graphs by ambient rank. A different extremal parameter, excess valency k−2d, can be tested without a rank cutoff: at excess 0 or 1 there is a Fourier rigidity argument, and at excess 2 there is a root-system constraint.",
+  "hypothesis": {
+    "idea": "Classify distance-regular binary cube quotients Q_k/C with k−2d≤2, then test the survivors for an interior winner. First separate the cube: a zero coordinate of the relation code C gives a Cartesian K₂ factor, and distance-regularity then forces a cube.",
+    "why": "For full-support C, choose a coset x+C at distance d. Its mean weight is k/2, so e=k−2d≥0. Write f(c)=k−2wt(x+c); then f≤e and has mean zero. If the generator-matrix columns of C are distinct, the nonzero Fourier coefficients of f are ±1. Thus e=0 is impossible. At e=1, the probability density 1−f has only 0 or ±1 Fourier coefficients; the characters of absolute expectation 1 form a subgroup. Since the columns span, they must be all nonzero vectors, forcing a simplex code. At e=2, the signed Cayley matrix A on the column space, with steps given by the columns and signs (−1)^{x_j}, has spectrum f(c). Hence 2I−A is an integral positive semidefinite Gram matrix with diagonal 2, giving an ADE root-system restriction.",
+    "compute": "Handle repeated columns first. For minimum distance δ≥4, verify from shell uniformity that minimum-word supports form a 2-design; two inseparable coordinates then force the repetition code. For δ=3, a repeated pair lies in exactly one minimum triple by edge uniformity and uniqueness of its third coordinate; uniformity then partitions the coordinates into triples, giving d≤k/3. For distinct columns at e=2, use the ADE restriction to narrow column sets before testing coset-shell uniformity. For each realized survivor compute θ₁=k−2 minwt(C⊥\\{0}) and the exact cosine scores; count only a strict win over both endpoints."
+  }
+}

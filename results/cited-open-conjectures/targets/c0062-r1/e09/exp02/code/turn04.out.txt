@@ -1,0 +1,23 @@
+F 302 (0, 0, 0) (16, 32, 18)
+base 0 0 negative jet [] nonzero jet [((0, 0, 7), 2040), ((0, 1, 6), 25648), ((0, 2, 5), 137676), ((0, 3, 4), 408920), ((0, 4, 3), 725600), ((0, 5, 2), 768960), ((0, 6, 1), 450496), ((0, 7, 0), 112512), ((1, 0, 6), 8290), ((1, 1, 5), 88272), ((1, 2, 4), 389640), ((1, 3, 3), 912200), ((1, 4, 2), 1194000), ((1, 5, 1), 828000), ((1, 6, 0), 237504), ((2, 0, 5), 13350), ((2, 1, 4), 116536), ((2, 2, 3), 403868), ((2, 3, 2), 693944), ((2, 4, 1), 590512), ((2, 5, 0), 198816), ((3, 0, 4), 10650), ((3, 1, 3), 72648), ((3, 2, 2), 183528), ((3, 3, 1), 203016), ((3, 4, 0), 82704), ((4, 0, 3), 4210), ((4, 1, 2), 20776), ((4, 2, 1), 33304), ((4, 3, 0), 17184), ((5, 0, 2), 660), ((5, 1, 1), 2040), ((5, 2, 0), 1440)]
+LP 406 7 126
+solver 2 The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)
+base 1 0 negative jet [] nonzero jet [((0, 0, 7), 2040), ((0, 1, 6), 33938), ((0, 2, 5), 239298), ((0, 3, 4), 925746), ((0, 4, 3), 2118526), ((0, 5, 2), 2861868), ((0, 6, 1), 2107368), ((0, 7, 0), 650160), ((1, 0, 6), 8290), ((1, 1, 5), 114972), ((1, 2, 4), 654662), ((1, 3, 3), 1954720), ((1, 4, 2), 3218876), ((1, 5, 1), 2761488), ((1, 6, 0), 959184), ((2, 0, 5), 13350), ((2, 1, 4), 148486), ((2, 2, 3), 647072), ((2, 3, 2), 1375784), ((2, 4, 1), 1419784), ((2, 5, 0), 564432), ((3, 0, 4), 10650), ((3, 1, 3), 89488), ((3, 2, 2), 273232), ((3, 3, 1), 356632), ((3, 4, 0), 165840), ((4, 0, 3), 4210), ((4, 1, 2), 24076), ((4, 2, 1), 43504), ((4, 3, 0), 24384), ((5, 0, 2), 660), ((5, 1, 1), 2040), ((5, 2, 0), 1440)]
+LP 406 0 0
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 163, in <module>
+    if attempt(k0,x0):
+       ^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 135, in attempt
+    sol=linprog(cost,A_eq=M,b_eq=rhs,method="highs",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_linprog.py", line 649, in linprog
+    lp, solver_options = _parse_linprog(lp, options, meth)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_linprog_util.py", line 1026, in _parse_linprog
+    lp = _clean_inputs(lp._replace(A_ub=A_ub, A_eq=A_eq))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_linprog_util.py", line 302, in _clean_inputs
+    raise ValueError(
+ValueError: Invalid input for linprog: c must be a 1-D array and must not have more than one non-singleton dimension
+[exit 1]

@@ -1,0 +1,162 @@
+{
+ "sid": "2610.20681#0",
+ "paper": "2610.20681v1",
+ "title": "IneqAgent: Agentic Inequality Proving in Lean with Symbolic Computation",
+ "field": "Computer science (AI and learning)",
+ "primary": "cs.AI",
+ "tier": 1,
+ "label": "Dittert’s conjecture (Eq. 36; Conjecture 28 in Cheon & Wanless, 2005)",
+ "extracted_statement": "For every integer n ≥ 1 and every n × n real matrix A = (aᵢⱼ) with nonnegative entries totaling n, let rᵢ = ∑ⱼ aᵢⱼ and cⱼ = ∑ᵢ aᵢⱼ be its row and column sums. Define per(A) = ∑σ ∏ᵢ aᵢ,σ(i), where σ ranges over all permutations of {1,…,n} and all row and column indices range from 1 to n. Then Φₙ(A) := ∏ᵢ rᵢ + ∏ⱼ cⱼ − per(A) ≤ 2 − n!/nⁿ, with equality if and only if every entry of A equals 1/n.",
+ "statement_quote": "Dittert’s conjecture, recorded in Minc’s 1983 survey and restated as Conjecture 28 in the survey of\nCheon and Wanless (Minc, 1983; Cheon & Wanless, 2005), asserts\n                                n            n\n                                Y            Y                               n!\n                    Φn (A) :=         ri +         cj − per(A) ≤ 2 −                  (A ∈ Kn ),              (36)\n                                i=1          j=1\n                                                                             nn\n\nwith equality exactly at Jn .",
+ "page_hint": "Appendix E.1, Eq. (36), p. 24; also §4.5, p. 9.",
+ "statement_pdf_page": 24,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Let Kn = {A ∈ Rn×n\n                             P\n                      ≥0   :    i,j aij = n}, and let ri and cj be the row and column sums of A.",
+  "For a nonnegative n × n matrix A = (aij ) with i,j aij = n, let ri =\nP                  P                                                           P       Qn\n  j aij and cj = Q i aij denote  its row and column sums. Writing per(A) = σ∈Sn i=1 ai,σ(i) ,\ndefine Φn (A) = i ri + j cj − per(A).",
+  "Let Sn denote the permutations of {1, . . . , n}.",
+  "where every entry of Jn equals 1/n."
+ ],
+ "definition_pdf_pages": [
+  24,
+  9,
+  19,
+  9
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "algebraic numbers",
+  "definitions": "quoted",
+  "witness_size": "6×6 is the first size left open by the cited results. Rational entries suffice for a strict violation by density in the simplex; density does not guarantee a rational nonuniform tie, but real closed field transfer guarantees an algebraic witness if such a tie exists.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "E. Dittert, recorded by Henryk Minc in Theory of permanents 1978–1981 (1983); Cheon and Wanless restated it as Conjecture 28 in 2005.",
+  "status": "open",
+  "status_note": "The cases through n=5 are settled according to the paper, and Pang reports a proof for n≥17, leaving n=6 through 16 unresolved in this account.",
+  "famous": 2,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "Adding [[t,−t],[−t,t]] to a 2×2 block of Jn, with 0<|t|≤1/n, preserves all row and column sums. The gap below the proposed bound is exactly 2t²(n−2)!/n^(n−2): it can be arbitrarily small without giving a second equality case.",
+  "where_to_look": "Start at n=6 on fully indecomposable boundary supports whose zeros do not form a single rectangular block, and allow row or column sums to differ from one.",
+  "promise": 4
+ },
+ "prior_judge": {
+  "verdict": "settled",
+  "flags": [
+   {
+    "id": "arXiv:2610.10545",
+    "kind": "settles",
+    "why": "The abstract claims that for every n ≥ 2 the maximum of the stated functional on K_n is exactly 2 − n!/n^n and that only the matrix with every entry 1/n attains it."
+   },
+   {
+    "id": "10.48550/arxiv.2610.10545",
+    "kind": "settles",
+    "why": "This is the DataCite record for the same preprint claiming both the sharp bound and the unique equality case for every n ≥ 2."
+   },
+   {
+    "id": "arXiv:2606.01531",
+    "kind": "same or special case",
+    "why": "It claims the sharp bound and unique uniform maximizer for every n ≥ 17, leaving smaller dimensions outside its result."
+   },
+   {
+    "id": "10.48550/arxiv.2606.01531",
+    "kind": "same or special case",
+    "why": "This records the same proof restricted to dimensions n ≥ 17."
+   },
+   {
+    "id": "arXiv:2607.29191",
+    "kind": "same or special case",
+    "why": "For n = 4 it bounds 61/32 − Φ(A) below by a positive multiple of the squared distance to the uniform matrix, giving both the bound and uniqueness in that dimension."
+   },
+   {
+    "id": "10.48550/arxiv.2607.29191",
+    "kind": "same or special case",
+    "why": "This records the same quantitative proof for n = 4 only."
+   },
+   {
+    "id": "arXiv:2312.00464",
+    "kind": "same or special case",
+    "why": "It states Dittert’s conjecture, reports earlier proofs for n = 2 and 3, and claims a proof for n = 4; its n = 6 result concerns Lih–Wang instead."
+   },
+   {
+    "id": "10.48550/arxiv.2312.00464",
+    "kind": "same or special case",
+    "why": "This records the same paper stating the full conjecture and claiming the Dittert result in dimension four."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/pull/3053",
+    "kind": "same or special case",
+    "why": "It formalizes the inequality and uniqueness for every positive order but explicitly says the main proof is a Lean `sorry`."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/pull/16024",
+    "kind": "same or special case",
+    "why": "It links the same Dittert problem as PR 3053, but the local-check notice does not say that a proof was supplied."
+   },
+   {
+    "id": "10.5281/zenodo.21902861",
+    "kind": "related",
+    "why": "The claimed Cheon–Hwang proof covers 2 ≤ k < n, while the record identifies Dittert as the separate k = n case without claiming a proof of that case."
+   },
+   {
+    "id": "10.5281/zenodo.21902860",
+    "kind": "related",
+    "why": "This reproduction-kit record likewise distinguishes the proved range k < n from the Dittert case k = n."
+   },
+   {
+    "id": "10.5281/zenodo.24135749",
+    "kind": "related",
+    "why": "It gives numerical witnesses and upper bounds on the quadratic stability constant for Φ, not a lower bound proving that Φ(A) is strictly smaller away from the uniform matrix."
+   },
+   {
+    "id": "10.5281/zenodo.24135750",
+    "kind": "related",
+    "why": "This records the same stability study, whose stated bounds do not establish or refute the unique maximum."
+   },
+   {
+    "id": "10.48550/arxiv.1808.00016",
+    "kind": "related",
+    "why": "It uses the same products of row and column sums but conjectures an upper bound on the permanent of singular matrices, a different inequality."
+   },
+   {
+    "id": "10.5281/zenodo.24221250",
+    "kind": "related",
+    "why": "This records the bounded-rank permanent conjectures rather than a bound on Dittert’s functional."
+   },
+   {
+    "id": "10.5281/zenodo.24221251",
+    "kind": "related",
+    "why": "This likewise compares the permanent with products of row and column sums under a rank restriction, not through the stated functional."
+   },
+   {
+    "id": "https://github.com/1337isnot1337/solved-conjectures/issues/145",
+    "kind": "related",
+    "why": "The proposed proof concerns Malek’s subpermanent inequality under Conjecture 3 in the same survey, not Dittert’s Conjecture 28."
+   },
+   {
+    "id": "10.5281/zenodo.22927880",
+    "kind": "related",
+    "why": "It compares the permanent of a doubly stochastic matrix with that of its Marcus–Minc transform, not the value of Φ on K_n."
+   },
+   {
+    "id": "10.5281/zenodo.22927879",
+    "kind": "related",
+    "why": "This records the same transform inequality on doubly stochastic matrices rather than Dittert’s maximization result."
+   },
+   {
+    "id": "arXiv:2608.13025",
+    "kind": "related",
+    "why": "Its counterexample concerns tie points for permanent minimizers on doubly stochastic faces, not a violation of the Dittert bound or its equality condition."
+   },
+   {
+    "id": "https://github.com/1337isnot1337/solved-conjectures/issues/139",
+    "kind": "related",
+    "why": "It coordinates research on Minc’s list but neither identifies a result for Conjecture 28 nor claims a solution."
+   }
+  ],
+  "note": "The verdict reflects one preprint’s explicit full-proof claim, not independent verification; for n = 1 the statement holds directly because [1] is the only admissible matrix."
+ },
+ "prior_hits_file": "prior/2610.20681-0/hits.json",
+ "pdf": "papers/pdf/2610.20681.pdf"
+}

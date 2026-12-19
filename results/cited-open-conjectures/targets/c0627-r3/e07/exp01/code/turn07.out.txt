@@ -1,0 +1,51 @@
+m 8 affine pair root (1, 6, 6, False) A (0, 1, 2, 4, 8, 16, 32, 15) direction caps ((5, 63),) violated cut (subspace order,capacity,required) (64, 315, 325) nodes 32719 sec 0.3
+m 8 affine pair root (1, 6, 8, False) A (0, 1, 2, 4, 8, 16, 32, 63) direction caps ((5, 63),) violated cut (subspace order,capacity,required) (64, 315, 325) nodes 43331 sec 0.4
+m 8 affine pair root (2, 5, 6, False) A (0, 1, 2, 4, 8, 16, 15, 16) direction caps ((5, 63),) violated cut (subspace order,capacity,required) (64, 315, 325) nodes 390715 sec 1.5
+m 8 affine pair root (2, 5, 6, True) A (0, 1, 2, 4, 8, 16, 15, 0) direction caps ((5, 63),) violated cut (subspace order,capacity,required) (64, 315, 325) nodes 568404 sec 2.2
+m 8 affine pair root (2, 6, 0, False) A (0, 1, 2, 4, 8, 16, 32, 0) direction caps ((5, 63),) violated cut (subspace order,capacity,required) (64, 315, 325) nodes 751544 sec 2.9
+m 8 affine pair root (3, 4, 6, True) A (0, 1, 2, 4, 8, 15, 0, 0) direction caps ((4, 15), (9, 48)) violated cut (subspace order,capacity,required) (16, 60, 72) nodes 1527684 sec 5.6
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 198, in <module>
+    if not feasible(A,d,h,u,G.stabilizer(d)):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 153, in feasible
+    return rec((),G)
+           ^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 151, in rec
+    return any(rec(C+(c,),H.stabilizer(c) if len(C)+1<u else H)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 151, in <genexpr>
+    return any(rec(C+(c,),H.stabilizer(c) if len(C)+1<u else H)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 151, in rec
+    return any(rec(C+(c,),H.stabilizer(c) if len(C)+1<u else H)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 151, in <genexpr>
+    return any(rec(C+(c,),H.stabilizer(c) if len(C)+1<u else H)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 151, in rec
+    return any(rec(C+(c,),H.stabilizer(c) if len(C)+1<u else H)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 151, in <genexpr>
+    return any(rec(C+(c,),H.stabilizer(c) if len(C)+1<u else H)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 151, in rec
+    return any(rec(C+(c,),H.stabilizer(c) if len(C)+1<u else H)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 151, in <genexpr>
+    return any(rec(C+(c,),H.stabilizer(c) if len(C)+1<u else H)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 146, in rec
+    if not possible(tuple(sorted(C))): return False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 143, in possible
+    return can_match(A,C,d,h)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 136, in can_match
+    if h-rep+1<=9 and search(L,ALL^1,h-rep):
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 116, in search
+    candidates &= L[1]
+                  ~^^^
+IndexError: list index out of range
+[exit 1]

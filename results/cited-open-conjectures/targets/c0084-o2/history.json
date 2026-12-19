@@ -1,0 +1,91 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "It suffices to search with empty J. For maximal w, [e,w] is a union of right W_J-cosets, and right multiplication by W_J preserves the undirected left-reflection graph on it. Thus defect is constant on each coset. Every upward reflection neighbor of maximal x lies outside its coset and has the same defect as its coset maximum. Consequently any corrected parabolic counterexample is already a full-flag counterexample with the same x,w,z.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "A failure can always be witnessed two upward edges from a positive vertex, with the first edge a cover. This gives an exact search that removes the affine C\u2082 displacement restriction and uses the rejected F\u2084 witness as a control.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The C\u2082 search excluded most displacements, and the G\u2082 search sampled selected tops. Both gaps can be closed through a common length bound: affine rank-two balls grow quadratically. A third search should test whether the escaping neighbor in F\u2084 can be removed without also removing every positive vertex above x.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "extremes",
+  "reason": "The affine G\u2082 near miss has \u2113(w)\u2212\u2113(x)=6. Search by this gap rather than by \u2113(w): at fixed gap, the corrected lookup test depends only on the top few ranks, even when w has arbitrarily large translation.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The nonspecial affine C\u2082 search missed most displacements. Folding into affine A\u2083 offers a way to test all displacements and all lengths: along each reflection family, the offsets contributing to the degree form one integer interval.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Affine G\u2082 has exact two-detector examples, but the tail certificate controls only colengths five and six. An exact Bruhat-order test for this type can search all colengths and trims at once, without assuming the affine C\u2082 folding formula extends.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "Search unrestricted affine B\u2083 tops, extend the indefinite (2,4,6) triangle beyond length 14, and test full-flag affine C\u2083 with diagram 4\u20133\u20134. The first two already have zeros below positives; C\u2083 tests whether two double bonds can produce a failure outside the spherical intervals previously searched.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Earlier top extensions sometimes erased every detector but also erased every positive above the source. A vertex of defect at least two cannot lose all its defect when the top rises by one cover. This gives a way to search for detector loss while guaranteeing that a positive survives.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "The top-cover search did not test sources whose detectors disappear together with a defect-one witness while a different positive survives. A direct search removes that assumption. In parallel, affine C\u2083 offers a way to test unbounded top lengths rather than extending another length cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "In (4,6,2), one top cover erased two of four detectors while leaving a positive above the source. The length-31 search used a seed filter, so it did not decide whether some other zero in those same tops lost its last detector. Test those tops directly, starting with the known near miss as a control.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The affine B\u2083 search through length 41 tested only selected sources and top extensions. It could miss a zero whose last detector disappears while a different positive survives. The unfiltered search in (4,6,2) already closed that gap through length 31.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 12,
+  "action": "synth",
+  "reason": "The searches favor the assertion, but even detector counts do not explain why the last two cannot disappear. A local rule for passing a detector across a zero-to-zero cover would suffice, and the existing interval data can test it directly.",
+  "confirmed": false,
+  "sandbox_runs": 68
+ },
+ {
+  "epoch": 13,
+  "action": "stop",
+  "reason": "The evidence favors the corrected assertion. Exhaustive searches in affine B\u2083 through top length 41 and in (4,6,2) through length 31 found 3,432,012 source\u2013top pairs with zero defect at the source and positive defect somewhere above it. Every one had at least two positive upward reflection neighbors. The proposed F\u2084 witness also has a coset neighbor of defect 1. No counterexample was found; this is evidence, not a general proof."
+ }
+]

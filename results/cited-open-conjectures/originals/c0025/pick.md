@@ -1,0 +1,1 @@
+{"id":"arXiv:2409.01043","confidence":"medium","why":"Harper cites Burness and Fusari’s Remark 1.3(c) for Burness’s proposed minimum of 89/325. Boston et al. suggested 2/7, and Harper does not explicitly establish priority for 89/325."}

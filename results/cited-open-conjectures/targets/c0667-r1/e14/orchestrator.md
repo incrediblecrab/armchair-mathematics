@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The reported exact checks rule out a counterexample for every order from 21 through 85. Targeted searches through order 199 also found no tree with a certified gap below every same-order balanced double comet. The evidence favors the conjecture, but does not prove it for all orders.","hypothesis":null}

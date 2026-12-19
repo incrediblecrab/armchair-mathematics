@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search for a 40-vertex collision between different degree sequences: 28 leaves in both trees, with internal degrees A = {2, 4×9, 6×2} versus B = {3×5, 5×7}, where × denotes multiplicity.",
+    "why": "The difference of the degree-count polynomials is x²(x−1)³(2x−1). The triple root at 1 matches the order, degree sum and W; the root at 1/2 matches another necessary invariant. Indeed, R_T(q) = (−1)^n q^(−n) S_T(1/q)/2^(n−1) is the unsigned average over edge subsets, so [q]R_T = Σ_v 2^(−deg v).",
+    "compute": "Enumerate all 551 unlabelled 12-vertex internal trees H. Assign either degree multiset and attach d_v−deg_H(v) leaves at v, rejecting negative counts. This exhausts both profiles in at most 551(660+792) = 800052 assignments. Before evaluating S, bucket by E(T) = Σ_{uv in edges} 2^(−d_u−d_v): equality requires E(A)−E(B) = 9/4096, since at fixed [q]R the second coefficient varies as 3E(T)−(Σ_v 4^(−d_v))/2. Screen surviving buckets at M and N.",
+    "progress_signal": "The 9/4096 condition already forces the two degree-6 vertices in A to be adjacent. Count cross-profile pairs surviving that exact condition. For a two-modulus survivor, publish the edge lists and common integer polynomial D_40 S; the different maximum degrees certify nonisomorphism."
+  },
+  {
+    "idea": "Look for two trees whose marked edges contract to the same weighted tree, but whose deletion forests have different component orders: 10+14 versus 11+13 or 12+12.",
+    "why": "Joining a vertex of A to a vertex of B gives S_T = S_A S_B minus the contribution in which the two marked vertices have equal color. That contribution depends only on the contracted tree with the merged vertex weighted 2. Thus a nontrivial forest-product identity can produce a tree collision without exchanging identical branches. Moreover, the order-14 factor has a pole at a primitive 14th root, while the competing product is regular there: the order-10 factor must cancel that pole.",
+    "compute": "First test Φ_14 divisibility of D_10 S_A for all 106 order-10 trees. Only for hits, multiply by each order-14 tree's fingerprint at M and N and look up matches among the 11+13 and 12+12 products. Even without the divisibility filter there are fewer than 800000 unordered forest candidates. For matches, try all choices of marked vertices and compare the contracted trees by canonical codes preserving the weight-2 vertex.",
+    "progress_signal": "A Φ_14 zero is a necessary, exact cancellation; no zero excludes this entire construction at order 24. A certificate consists of the two edge lists, different unrooted canonical codes, the common marked contraction, and equal D_24-cleared forest products over the integers."
+  },
+  {
+    "idea": "Search 24-vertex trees with overlapping partitions into connected triples and connected quartets, with no cut edge common to the two partitions.",
+    "why": "A partition into connected d-vertex blocks, if it exists, is unique: its cut edges are exactly those splitting the tree into sides divisible by d. Consequently (1−q^d)^(24/d) S_T at a primitive dth root equals (−1)^(24−24/d). These trees agree at the highest pole coefficient for both d=3 and d=4, without being assembled from common 12-vertex halves.",
+    "compute": "Use eight triple rows and six quartet columns. List each row's nonempty cells as column:size: {1:3}; {2:2,5:1}; {2:2,3:1}; {3:3}; {4:3}; {1:1,4:1,5:1}; {5:2,6:1}; {6:3}. Replace every size-w cell by a path on w vertices. Within each row and each column, independently choose a tree on its occupied cells and choose the attachment vertex in each cell for every link. The row-column incidence graph is a tree, so every result is a tree. There are at most 93312 labelled wiring choices. Deduplicate by unrooted canonical code, discard trees with fewer than five leaves, and hash S at M and N.",
+    "progress_signal": "Measure how many nonisomorphic pairs also match the first subleading Laurent coefficient at both roots, beyond the two forced agreements. Only a pair with distinct canonical codes, explicit edge lists and identical D_24 S coefficient vectors counts as a counterexample."
+  }
+]

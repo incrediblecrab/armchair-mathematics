@@ -1,0 +1,21 @@
+/tmp/tmp5sx8kgvp/test.cc: In constructor ‘Cover::Cover(Cone&)’:
+/tmp/tmp5sx8kgvp/test.cc:177:40: error: invalid initialization of reference of type ‘const V&’ {aka ‘const std::array<int, 9>&’} from expression of type ‘int [9]’
+  177 |   for(V&r:c.ray){int m=8/gcd(8LL,dot(r,weight));
+      |                                        ^~~~~~
+/tmp/tmp5sx8kgvp/test.cc:24:26: note: in passing argument 2 of ‘ll dot(const V&, const V&)’
+   24 | ll dot(const V&a,const V&b){ll s=0;for(int j=0;j<K;j++)s+=ll(a[j])*b[j];return s;}
+      |                  ~~~~~~~~^
+/tmp/tmp5sx8kgvp/test.cc: In lambda function:
+/tmp/tmp5sx8kgvp/test.cc:210:13: error: invalid initialization of reference of type ‘const V&’ {aka ‘const std::array<int, 9>&’} from expression of type ‘int [9]’
+  210 |    if(dot(v,weight)%8)return false;point(v);return true;};
+      |             ^~~~~~
+/tmp/tmp5sx8kgvp/test.cc:24:26: note: in passing argument 2 of ‘ll dot(const V&, const V&)’
+   24 | ll dot(const V&a,const V&b){ll s=0;for(int j=0;j<K;j++)s+=ll(a[j])*b[j];return s;}
+      |                  ~~~~~~~~^
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 282, in <module>
+    subprocess.run(["c++","-O3","-std=c++17",f"-DK={k}",str(p),"-o",exe],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['c++', '-O3', '-std=c++17', '-DK=9', '/tmp/tmp5sx8kgvp/test.cc', '-o', '/tmp/tmp5sx8kgvp/test9']' returned non-zero exit status 1.
+[exit 1]

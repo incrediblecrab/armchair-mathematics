@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors the conjecture. Exact scans verified every coefficient for 1 ≤ n ≤ 100, and targeted tests through n = 1024 found no violation. The zero at (n,k) = (1,7) is allowed. No counterexample was found; the scans do not prove the conjecture for all n.","hypothesis":null}

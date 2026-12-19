@@ -1,0 +1,9 @@
+REPORT:
+
+**Three cops suffice in the stated subclass, and the bound is sharp.** The exact computation excludes every finite, simple, connected \(P_6\)-free graph in which an induced \(C_6\) misses exactly two nonadjacent vertices. There was no graph-order cutoff. This does not settle Conjecture 1.1 outside the subclass.
+
+Up to cycle symmetry and exchanging the two missed vertices, there were **126 disjoint-neighborhood cores** and **8 common-neighbor cores**. The cops had a winning opening directly in 112 cores. Pinning the initial robber closed 16 more. In the last six cores, the selected openings had 28 possible initial robber types in total; all 28 were eliminated.
+
+The game abstraction favored the robber: cops moved only on pinned vertices, while the robber could use every admissible outside type, with passes allowed and no multiplicity bound. An outside-to-outside move was excluded only when that edge forced an induced \(P_6\) with four pinned vertices. In the final cases, if pinning a vertex of some type destroyed the required evading state or gave the cops a winning opening, that type could not occur in a counterexample realizing the state. Independently, branching on vertices missed by candidate connected dominating five-sets showed that **every graph in the subclass has such a set**, after at most two additional pins.
+
+**Sharp example:** Take the cycle \(0,1,\ldots,5,0\). For \(i=0,1,2\), join vertex \(6+i\) to \(i\) and \(i+3\). Join each of vertices 9 and 10 to all of \(6,7,8\). Add no other edges. The cycle misses precisely 9 and 10. The graph has **90 induced \(P_5\) vertex sets and zero induced \(P_6\)**. In the unrestricted two-cop game, the evasion fixed point retained **273 states covering all 66 openings**. Three cops win immediately from the dominating triple \((0,2,7)\). Thus \(c(G)=3\), not 4.

@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample at \(k=3\) exists among the \(24^{25}\) affine-line orientations.** For any two distinct nonvertical slopes chosen in advance, three rows of the first slope have directed Hamilton paths that three distinct connectors of the second slope join into a cycle. The cycle visits every vertex of those three disjoint rows, hence exactly three vertices of each vertical partite class.
+
+The ten-line computation found that each of the 24 labeled regular tournaments on five vertices admits a Hamilton path for exactly 15 of the 20 ordered endpoint pairs. It then forbade all \(20\times60=1{,}200\) ways to join three row paths. Independent relabelings of rows and connectors, each fixing index 0, allow row 0 and connector 0 both to be fixed in canonical orientation without losing any case. The resulting CNF had **390 variables and 7,572 clauses** and was **UNSAT**. Independent unit-propagation replay verified **1,287 proof additions through the empty clause**. The CNF and proof are `grid.cnf` and `grid.drat` in `/tmp/fivepartite-grid-8a__mpkm/`.
+
+The other 15 lines cannot destroy the certified cycle, so no full-instance search is needed. This rules out the entire line-reversal subfamily as well, but does not settle Conjecture 1.2 for arbitrary regular multipartite tournaments.

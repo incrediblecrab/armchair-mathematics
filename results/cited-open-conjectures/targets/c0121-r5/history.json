@@ -1,0 +1,79 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Every cluster monomial is a single Laurent term in a seed containing it, so it is both log-concave and unimodal there. One failing coordinate slice in any other seed disproves independence for the failed property.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "Close the A4 coverage gap, test A5 where distinct terms can collapse onto the same exponent, and probe high powers without expanding them. A binomial power alone is log-concave; the sharper test is whether it amplifies a valley in a compatible mixed product.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Two compatible powered flips allow two independent binomial weights. Their limiting ratios can be varied separately, so a search over two positive rationals can expose a failing slice without expanding high powers. A strict limiting failure guarantees a finite counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Two independently powered non-binomial factors remain largely untested: the overlap search stopped at total degree 6, and the all-power certificate applies to flips. A coefficient computation along the shared crossing path can test large, unequal powers without expanding the product.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "The two-factor searches leave two distinct possibilities open: a low-degree failure involving more factors in A5, or a failure caused by several powered factors interacting across adjacent triangles. Test both while also probing large powers without full expansion.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The all-seed A5 search remains incomplete. It tests a mechanism the two-factor results do not settle: three or more compatible diagonals can contribute different terms to the same Laurent coefficient.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The exhaustive A5 result and the higher-rank two-factor searches leave a specific case open: three powered factors whose crossing paths overlap pairwise on three different arms. In odd rank, different crossing-count vectors can also contribute to the same Laurent coefficient. Their sum need not be log-concave even if each contribution is.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The exhaustive A5 baseline tests boundary edges at 1. Varying one boundary weight tests whether that specialization hides a failing slice. Any strict failure at a positive rational weight lifts to an ordinary coefficient-free A7 counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The tilted A5 scan tested evaluation at s>0, not extraction at a fixed separator exponent. A quadrilateral glue realizes that extraction in coefficient-free A7, and all flip powers can be tested using two integer parameters rather than repeated Laurent expansions.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Test A6 using an ear of the initial triangulation. This closes the missing all-seed baseline and targets a mechanism the glue tests excluded: several compatible factors crossing the separator can contribute to the same coefficient through different Ptolemy resolutions.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test a powered diagonal crossing a separator, rather than another product confined to its two sides. Gluing two heptagons gives an A9 family where many Ptolemy resolutions can contribute to one coefficient, yet each contribution requires only two A4 coefficient extractions. The previous glue certificates do not control this sum.",
+  "confirmed": true,
+  "sandbox_runs": 54
+ }
+]

@@ -1,0 +1,9 @@
+REPORT:
+
+No counterexample was found. All **1,536** sampled truthful profiles had acyclic reachable graphs, even when allowing every in-window swap that increased the mover’s count in *some* true top-\(h\) set. This includes every strictly profitable in-window swap: its utility gain is the sum of those count changes weighted by positive true utility gaps.
+
+At \(m=12\), I used 256 distinct permutations of items \(0,\ldots,10\) (Python seed `31512`), testing both truthful placements of \(x=11\) in each window \((1,2),(3,4),(5,6)\). Counted separately by truth, the graphs contained **20,137 bid pairs and 29,436 edges**, with longest path 31. Sixteen truths admitted a down-then-up prefix with strictly positive gains under fixed rational utilities. **None admitted one under best responses**: every such prefix contained a move strictly dominated in true top-\(h\) counts by another admissible cut.
+
+The shortest near miss shows why cuts leaving the window matter. Take agent 1’s truth to be \(0,\ldots,11\), agent 2’s truth to be \((3,4,11,8,6,9,7,1,5,10,2,0)\), and give both agents utilities \(11,10,\ldots,0\) in true order. The moves `(agent, one-based cut)` are `(2,4), (1,6), (2,3), (1,8), (2,3)`. The first four are best responses, gaining \(1,3,1,1\). The fifth moves \(x\) back from slot 4 to slot 3 and raises agent 2’s payoff from 45 to 46. But cut 4 moves \(x\) to slot 5 and scores **47**: compared with cut 3, it gives her item 6 instead of item 9, with everything else unchanged. She truly prefers 6 to 9, so **no consistent utility can rescue that step**.
+
+Expanding around the 16 near misses by up to two transpositions of ordinary items yielded **22,016 upper-slot truths**. After full-menu dominance pruning, there were **15,602 downward edges and zero reachable upward edges**. The proposed mechanism is ruled out for those tests. This favors Conjecture 3.15 but does not establish convergence outside the tested truths and windows.

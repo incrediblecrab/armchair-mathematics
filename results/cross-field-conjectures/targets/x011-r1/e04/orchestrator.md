@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target all even n ≥ 100 at once. A fixed smoothing radius turns the large-n problem into four scalar inequalities and leaves only a finite, one-variable check below 100. This is more decisive than another certificate for n = 10 alone.",
+  "hypothesis": {
+    "idea": "In the log's smoothing bound, set b = β_n²/n, x = ℓ/n, h = n−ℓ, D = n(1−x²), and τ = (1+1/√b)D/(2β_n). Conjecture that E f_τ(X) ≤ β_n throughout the unresolved region for every even n ≥ 10.",
+    "why": "Jensen leaves only x > b and u < 1/b−1: the squared-norm bound is (1−q)n+(2q−1)Σa_j², with Σa_j² ≤ ℓ. The chosen τ then gives uD/(2τ) ≤ β_n(√(1+u)−1), exactly the available slack. For h ≥ 3, round ℓ up to the smallest odd K ≥ ℓ. Coordinatewise convexity gives E f_τ(X) ≤ E f_τ(R_K). Writing p_j = P(R_j=0) for even j, the smoothing excess over β_K is at most p_{K+1}τ²/6: bound each positive odd atom by p_{K+1} and use the midpoint integral bound for (τ−z)_+². Meanwhile β_n−β_K ≥ (n−K−1)p_n/2.",
+    "compute": "First certify the tail. For even n ≥ 100 verify b ≥ 5/8 by the central-binomial recurrence, hence τ ≤ (23/16)(1+x)h/√n and p_{K+1}/p_n ≤ 1/√x. With m=n−K−1 ≥ max(2,h−3), it suffices to prove (23/16)²(1+x)²(1−x)h ≤ 3√x m. Check h in [3,6], [6,12], [12,24], and [24,∞) using respectively x ≥ 0.94, 0.88, 0.76, and 5/8; (1+x)²(1−x)/√x is decreasing. For 1 ≤ h < 3 round to K=n−1 and use τ ≤ 1; for 0 < h < 1 use τ ≤ h ≤ min|X|, so smoothing costs nothing. Handle h=0 directly. Then test even n=10,…,98 without odd rounding: on each ℓ=k+r interval, split at τ=|2j−k±r| and certify 2τ(β_n−E f_τ(X)) ≥ 0 by exact univariate polynomial signs. If a cell fails, retain it for the optimized-τ test; it is not a protocol. Replay the small-size certificates before claiming an all-n theorem."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The census through order 24 favours an affirmative answer without proving it. Order 26 is the first unresolved order, and a complete census there is more informative than another search for a closure forcing 0123: no four-feasible shore with two distinct degree-two ports can force that pattern.",
+  "hypothesis": {
+    "idea": "Test whether every order-26 cubic graph rejected at four colours is impossible at every palette. Prioritise graphs without an FFqbG bridge side, but account for the full census.",
+    "why": "The (63,127) gap gives an exact reduction. Fix a proper four-colouring of the opposite shore satisfying its cubic vertices. At each degree-two port, the missing neighbour has exactly two choices: the two internal neighbour colours if distinct, or the two colours other than the port colour and the repeated colour otherwise. The ports choose independently. If their own colours differ, either a list contains the other port's colour, or both lists consist of the same two remaining colours and the missing neighbours can agree. Thus some boundary assignment is not 0123. Across such a cut, replacing the gap gadget by the six-vertex (127,127) gadget preserves both four-colour and unrestricted feasibility.",
+    "compute": "Shard the 2,094,480,864 connected simple cubic graphs of order 26 and reconcile shard totals. Discharge certified FFqbG occurrences immediately; apply the gap reduction where both opposite ports are distinct and the replacement falls in the existing census. On the remainder, find and check a four-colouring or test unrestricted feasibility exactly. For any unrestrictedly feasible four-rejection, return graph6, a checked colour vector, and a checkable four-colour UNSAT certificate encoding properness and exactly two colours on every open neighbourhood. If all shards exclude a gap, report the new lower bound of 28, not a proof of the statement."
+  }
+}

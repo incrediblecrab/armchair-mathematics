@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence supports the conjecture; no counterexample was found. The exact census covers the small-order residue, and the independent interval run reports no unresolved cases through λ₁ = 1800, overlapping the analytic exclusion for λ₁ ≥ 1568.","hypothesis":null}

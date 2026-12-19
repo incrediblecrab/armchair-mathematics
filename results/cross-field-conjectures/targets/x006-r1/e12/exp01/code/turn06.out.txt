@@ -1,0 +1,43 @@
+/tmp/tmp928wi314/bridge.cpp: In function ‘int main(int, char**)’:
+/tmp/tmp928wi314/bridge.cpp:94:27: error: invalid use of void expression
+   94 |   edges[i][j]=find(advance(lib[i],j));if(edges[i][j]<0)return 4;
+      |                    ~~~~~~~^~~~~~~~~~
+/tmp/tmp928wi314/bridge.cpp:101:62: error: invalid use of void expression
+  101 |   for(int k=0;k<32;k++){int j=(k+16)%32;row[j]=insert(advance(lib[i],j));}
+      |                                                       ~~~~~~~^~~~~~~~~~
+In file included from /usr/include/c++/15/bits/stl_algobase.h:66,
+                 from /usr/include/c++/15/algorithm:62,
+                 from /tmp/tmp928wi314/bridge.cpp:2:
+/usr/include/c++/15/bits/stl_iterator_base_funcs.h: In instantiation of ‘constexpr void std::advance(_InputIterator&, _Distance) [with _InputIterator = R; _Distance = int]’:
+/tmp/tmp928wi314/bridge.cpp:94:27:   required from here
+   94 |   edges[i][j]=find(advance(lib[i],j));if(edges[i][j]<0)return 4;
+      |                    ~~~~~~~^~~~~~~~~~
+/usr/include/c++/15/bits/stl_iterator_base_funcs.h:225:65: error: no type named ‘difference_type’ in ‘struct std::iterator_traits<R>’
+  225 |       typename iterator_traits<_InputIterator>::difference_type __d = __n;
+      |                                                                 ^~~
+/usr/include/c++/15/bits/stl_iterator_base_funcs.h:226:56: error: no matching function for call to ‘__iterator_category(R&)’
+  226 |       std::__advance(__i, __d, std::__iterator_category(__i));
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/usr/include/c++/15/bits/stl_iterator_base_funcs.h:226:56: note: there is 1 candidate
+In file included from /usr/include/c++/15/bits/stl_algobase.h:65:
+/usr/include/c++/15/bits/stl_iterator_base_types.h:241:5: note: candidate 1: ‘template<class _Iter> constexpr typename std::iterator_traits<_Iterator>::iterator_category std::__iterator_category(const _Iter&)’
+  241 |     __iterator_category(const _Iter&)
+      |     ^~~~~~~~~~~~~~~~~~~
+/usr/include/c++/15/bits/stl_iterator_base_types.h:241:5: note: template argument deduction/substitution failed:
+/usr/include/c++/15/bits/stl_iterator_base_types.h: In substitution of ‘template<class _Iter> constexpr typename std::iterator_traits<_Iterator>::iterator_category std::__iterator_category(const _Iter&) [with _Iter = R]’:
+/usr/include/c++/15/bits/stl_iterator_base_funcs.h:226:56:   required from ‘constexpr void std::advance(_InputIterator&, _Distance) [with _InputIterator = R; _Distance = int]’
+  226 |       std::__advance(__i, __d, std::__iterator_category(__i));
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/tmp/tmp928wi314/bridge.cpp:94:27:   required from here
+   94 |   edges[i][j]=find(advance(lib[i],j));if(edges[i][j]<0)return 4;
+      |                    ~~~~~~~^~~~~~~~~~
+/usr/include/c++/15/bits/stl_iterator_base_types.h:241:5: error: no type named ‘iterator_category’ in ‘struct std::iterator_traits<R>’
+  241 |     __iterator_category(const _Iter&)
+      |     ^~~~~~~~~~~~~~~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 125, in <module>
+    subprocess.run([shutil.which("c++") or "g++","-O3","-std=c++17",
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/c++', '-O3', '-std=c++17', '/tmp/tmp928wi314/bridge.cpp', '-o', '/tmp/tmp928wi314/bridge']' returned non-zero exit status 1.
+[exit 1]

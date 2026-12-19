@@ -1,0 +1,12 @@
+REPORT:
+No counterexample found. At \((54,3)\), the 11-site quotient gives exactly 3,168 blue edges and zero blue triangles on \(K_{132}\). The best order found had longest red alternating paths of **60 vertices in both orientations**; a counterexample needs both maxima at most 53.
+
+**The uniform two-run proposal is ruled out for the three-packet order** \(\{0,1,2,3\}\mid\{4,5,6\}\mid\{7,8,9,10\}\). For every uniform split of 12 except \(5+7\), a block argument works in *every* run order: retain equal-sized blocks, force a red path in the compressed order, then inflate its vertices back to blocks. For \(5+7\), all \((8!)^2 6!=1{,}170{,}505{,}728{,}000\) packet layouts were excluded. Only 20 of the 40,320 first-packet orders survived the prefix test: if a prefix of length \(h\) contains \(g\) vertices with \(c\) common red neighbors in later packets, alternating between them and then using the remaining clique gives \(48-h+2\min(g,c)\) vertices. All 20 remaining orders failed even when each later packet was restricted to a selected clique retaining only common red adjacencies, independently of its internal order.
+
+Outside packet orders, every tested phase and direction of the two natural cyclic lists was exhausted: 705,432 shuffles per symmetry representative. Every shuffle had a red quotient path on at least 12 run positions, so weights of at least five force a red path on at least 60 vertices. For arbitrary orders and heterogeneous splits, the order-independent block tests excluded 2,804,323 of \(6^{11}=362{,}797{,}056\) labeled split assignments; the remainder are **not** certified avoiders.
+
+The arbitrary-order search improved the best maximum from 65 with equal weights to 60 with unequal weights. The latter order is reproducible from these `(residue, weight)` runs:
+`(6,7) (4,5) (3,1) (7,9) (4,7) (6,5) (5,1) (8,1) (5,11) (7,3) (9,10) (3,11) (8,11) (9,2) (1,9) (10,2) (1,3) (0,6) (2,6) (10,10) (2,6) (0,6)`.
+The two maxima were independently recomputed on the expanded word by endpoint DP: after a red outer edge, keep the second endpoint and optimize over strictly inner choices for the next vertex.
+
+On the balanced \(a=22s+1\) ray, \(s=1,2\) each fall 11 blue edges short of the necessary peeling bound, regardless of order. At \(s=3\) the bound is met exactly, but all 336 three-run prefixes of the outer packet failed for the \(7+8\) split. The packet hypothesis looks unpromising; unrestricted orders of this quotient and Conjecture 4.7 itself remain unresolved.

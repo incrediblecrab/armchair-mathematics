@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"Neither of Mader’s cited papers (1996 and 2002) is listed. The attribution credits the 2002 paper with the k = 2 theorem but does not identify where the k ≥ 3 question was first posed."}

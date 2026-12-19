@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample among the 27 spherical affine \(G_2\) tops with \(1\le a+b\le6\).** Across 3,555 coset vertices counted interval by interval, 799 had zero defect and 2,756 had positive defect. **None of the 799 zero-defect vertices could reach a positive-defect vertex by an upward path.** Thus the proposed minimum number of positive upward neighbors is undefined: no vertex qualified, even without requiring \(\eta\) to be regular.
+
+With \(\alpha_1\) short, the maximal top was \(w=t_{-\lambda}w_0\), of length \(10a+6b+6\). I enumerated each interval by reduced-word subwords, counted neighbors on all six coroot lines, and tested reachability with edges oriented by minimal coset length. At every maximal lift, a separate count of left reflections \(t\) with \(tx\le w\) in the full interval gave the same defect. Defect is constant on each right coset by Lemma 6.1, so a nonmaximal lift cannot hide a positive successor.
+
+Positive defect occurred in 26 of the 27 intervals; only \(\lambda=\omega_2^\vee\) had none. The hypothesis is therefore ruled out in the specified range: these tops satisfy the **stronger** implication that zero defect at \(x\) alone forces zero defect throughout \([x,w]\). This does not settle the statement for other tops.

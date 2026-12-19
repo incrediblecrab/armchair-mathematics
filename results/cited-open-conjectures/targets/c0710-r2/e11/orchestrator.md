@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A rank bound on the nine sign coordinates reduces the smallest weight t from the fallback cap 4H³ to at most 25 for H=56 and 21 for H=69. This makes the nine-prime divisor search worth running without assuming the disproved coloring lemma.",
+  "hypothesis": {
+    "idea": "Use all pairwise root distances at once. Set d_ij to the sum of log(w) over coordinates where roots i and j have opposite signs. Write u=min d_ij and L=max d_ij−u over distinct pairs. Difference and sum divisibility give L≤log(2H/κ) and log P≤2u+log(H/κ): the largest required difference divisor is bP exp(−u), the largest sum divisor is b exp(u+L), and their product is at most 2Hq.",
+    "why": "Let μ and σ² be the mean and variance of the off-diagonal distances. The d_ij are squared Euclidean distances up to scale, using sign coordinates weighted by √log(w). For k roots, double-center the distance matrix with J=I−11ᵀ/k. The resulting matrix has rank at most nine; its squared Frobenius norm is at least (k−1)²μ²/9 by its trace, and at most (k−1)μ²+k(k−1)σ² by centering the off-diagonal residuals d_ij−μ. Thus μ²≤Cσ² for C=9k/(k−10). Writing y=μ−u gives σ²≤y(L−y), hence 2u≤(√(1+C)−1)L. This bounds P itself, not just one coordinate.",
+    "compute": "Use exact integer caps: P³≤56³·112¹⁶ for k=13 and P⁴≤69⁴·138¹⁹ for k=14, rounding the respective exponents √40−1 and √32.5−1 upward. Since t⁹≤P, enumerate only prime-power weights t≤25 or t≤21, including unit weight when applicable. Run the dropped-coordinate divisor sieve with κmnw₁≤2Ht and discard splits exceeding the product cap. For every surviving seed, reconstruct the roots and count squares by integer square root in every containing window. Report an explicit (N,q,a) and all winning indices if found; otherwise report the nine-prime exclusion only for these two lengths."
+  }
+}

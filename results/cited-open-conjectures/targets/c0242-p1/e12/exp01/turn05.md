@@ -1,0 +1,6 @@
+REPORT:
+**The sieve excludes a counterexample at \(n=8197\).** Only the two constant profiles have degree at most \(8193\), so \(\Delta(8197)\le 3\). No reflection symmetry was assumed. This supports the conjecture at this size, not for all \(n\).
+
+With \(F(0)=0\), both aligned tails were \(0t0t0t0\), and the six central bits were \(ababab\). Each order-8196 stride admitted 46 masks modulo 683. For \(t=0\), only \(a=b=0\) was possible, with 17 masks at each shift. For \(t=1\), all four choices of \((a,b)\) remained, with three masks at each shift. The order-8197 stride admitted exactly the 16 eight-bit palindromes modulo 1171; that restriction applied only to the stride.
+
+The \(X,Y\) join covered all 464 primes from 8191 down to 4099, retaining both orientations of unequal reflected pairs. The \(t=1\) branch died at \(p=7507\). With one-prime lookahead on large gaps, the frontier peaked at 77 prefixes at \(p=4831\). At \(p=4111\), only the prefix with both tails zero through depth 4086 remained, leaving 24 central bits. At \(p=4099\), its only completion was the all-zero profile. It satisfied \(\sum_kY_k=0\) exactly and had integer window sums \((S_0,S_1,S_2,S_3)=(0,0,0,0)\). Undoing normalization adds only the all-one profile.

@@ -1,0 +1,40 @@
+main.cpp: In function ‘bool enumerate4(int)’:
+main.cpp:168:21: error: reference to ‘fixed’ is ambiguous
+  168 |         Row& r=rows[fixed];for(int j=0;j<4;j++)r[j]|=products[m][j];return r==full[fixed];
+      |                     ^~~~~
+In file included from /usr/include/c++/15/ios:46,
+                 from /usr/include/c++/15/istream:42,
+                 from /usr/include/c++/15/fstream:42,
+                 from main.cpp:6:
+/usr/include/c++/15/bits/ios_base.h:1119:3: note: candidates are: ‘std::ios_base& std::fixed(ios_base&)’
+ 1119 |   fixed(ios_base& __base)
+      |   ^~~~~
+main.cpp:118:58: note:                 ‘int fixed’
+  118 | int port[4],pn[4][2],ord[16],pos[16],col[16],earlier[16],fixed;
+      |                                                          ^~~~~
+main.cpp:168:84: error: reference to ‘fixed’ is ambiguous
+  168 |         Row& r=rows[fixed];for(int j=0;j<4;j++)r[j]|=products[m][j];return r==full[fixed];
+      |                                                                                    ^~~~~
+/usr/include/c++/15/bits/ios_base.h:1119:3: note: candidates are: ‘std::ios_base& std::fixed(ios_base&)’
+ 1119 |   fixed(ios_base& __base)
+      |   ^~~~~
+main.cpp:118:58: note:                 ‘int fixed’
+  118 | int port[4],pn[4][2],ord[16],pos[16],col[16],earlier[16],fixed;
+      |                                                          ^~~~~
+main.cpp: In function ‘Mask four(const G&)’:
+main.cpp:203:9: error: reference to ‘fixed’ is ambiguous
+  203 |         fixed=w;auto a=unpack(w);for(int j=0;j<4;j++)col[port[j]]=1<<a[j];
+      |         ^~~~~
+/usr/include/c++/15/bits/ios_base.h:1119:3: note: candidates are: ‘std::ios_base& std::fixed(ios_base&)’
+ 1119 |   fixed(ios_base& __base)
+      |   ^~~~~
+main.cpp:118:58: note:                 ‘int fixed’
+  118 | int port[4],pn[4][2],ord[16],pos[16],col[16],earlier[16],fixed;
+      |                                                          ^~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 281, in <module>
+    subprocess.run([cc,"-std=c++17","-O3","main.cpp","-o","main"],cwd=w,check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++17', '-O3', 'main.cpp', '-o', 'main']' returned non-zero exit status 1.
+[exit 1]

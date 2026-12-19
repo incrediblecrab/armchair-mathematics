@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The moment and interpolation argument rules out even d ≤ p+1: that assumption forces U to be proportional to X, contradicting the nonzero determinant M_rG. Thus every nonplanar p-point set determines at least p+2 directions, and the three-axis construction attains this bound for p ≡ 1 mod 3.","hypothesis":null}

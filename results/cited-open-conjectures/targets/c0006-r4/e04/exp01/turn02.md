@@ -1,0 +1,6 @@
+REPORT:
+**\(R_{\mathrm{ord}}(\mathrm{MC}_9,\mathrm{AP}_4)=26\), exactly as conjectured.** The unrestricted 26-vertex SAT instance was UNSAT. An independent checker verified 30,754 reverse-unit-propagation additions through the empty clause. The 25-vertex colouring supplied only branching hints; no edge was fixed.
+
+The encoding had 1,656 variables and 26,195 clauses. For each \(a<b<c<d\), one clause required at least one of \(ad,bd,bc\) to be red, excluding precisely the blue traversal \(a,d,b,c\). Every increasing red path on eight vertices forced a flag for its endpoints \(i,h\); for every \(j>h\), a closure clause then forbade \(ij\) and \(hj\) from both being red. Conversely, setting only flags for actual paths satisfies all path constraints in any avoiding colouring. Thus UNSAT rules out every avoiding colouring on 26 vertices.
+
+For the matching lower bound, index the edges of \(K_{25}^{<}\) lexicographically from bit 0, least significant bit first, with 1 meaning red. The mask `0x3b3dc7df8feffdfc3ff7ff5fff7ff0fffdfffc7fffbffffbfffd3ffffbffffc1fffffbffff8` gave **0 red cycles among 2,042,975 nine-subsets and 0 blue alternating paths among 12,650 four-subsets** by direct enumeration. A counterexample at \((9,4)\) is therefore ruled out; the general conjecture remains open.

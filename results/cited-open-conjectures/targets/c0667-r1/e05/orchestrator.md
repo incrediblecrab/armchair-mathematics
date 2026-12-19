@@ -1,0 +1,9 @@
+{
+  "action": "synth",
+  "reason": "The existing searches are close to settling every tree of orders 21–34, not just selected families. The unequal-radius search already generated the limb lists needed for equal-radius edges, and the equal-order vertex case needs only two new branch orders.",
+  "hypothesis": {
+    "idea": "Every tree of order 21–34 has gap at least G_n. Use a deletion argument to prove that the edge and vertex searches together exhaust all trees.",
+    "why": "At each vertex, point toward a component of its deletion with radius greater than λ₂, if one exists. Interlacing makes that direction unique. A finite tree has either a mutually pointing edge or a vertex with no outgoing arrow. At a mutual edge both limb radii exceed λ₂, so the existing leaf tests apply. At a vertex with no arrow, the largest branch radius equals λ₂ and at least two branches attain it: a unique maximizing branch would have a simple Perron root with nonzero attachment coordinate, so that root could not also be an eigenvalue of the whole tree. Keeping just two maximizing branches and the vertex preserves λ₂ by interlacing and cannot increase λ₁.",
+    "compute": "Reuse the one-leaf survivor lists for n=21–34, grouping by exactly equal Perron root r. For each such pair, normalized limb Perron vectors u,v give g(T)>u_a v_b by restricting the Rayleigh quotient to their span; isolate the top two roots of P_H P_J−D_a D_b for pairs not excluded. For vertex cuts, complete the doubled-branch tests at orders 15 and 16 and combine with the unequal-order results. Before discarding extra branches, certify G_m≥G_n for every reduced order m<n used and verify coverage at m<21. Report the first uncovered case if any; promote a strict winner only with an exact comparison against every same-order comet."
+  }
+}

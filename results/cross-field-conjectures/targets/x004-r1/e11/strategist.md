@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "A twelfth item inserted into nearly closed 11-item paths changes who picks at the one step blocking the return.",
+    "why": "Delete one item from an RR pick trace. Its pick turn determines where the alternating sequence on the other items changes parity. If two adjacent report profiles take the inserted item at different turns, their projected picking sequences differ throughout the intervening interval. This can change the sign of a closing swap, not merely its utility margin.",
+    "compute": "Sample 2,048 normalized 11-item truths and build their truth-reachable top-count graphs from the log. Among paths of length at least nine, rank endpoint pairs by the sum of their two Kendall distances, preferring distance one with different allocations. Take the best eight distinct truths and insert item 12 at all 144 pairs of positions. Build each lifted graph from truth with every cut allowed, including cuts moving item 12. For any nontrivial strongly connected component, solve a truthful prefix and simple loop jointly for rational gaps against every menu.",
+    "progress_signal": "The formerly blocked return becomes ordinally profitable while the outward path remains reachable. A reachable component with more than one vertex is stronger; only a joint utility solution and exact replay through the repeated labeled profile count as a counterexample."
+  },
+  {
+    "idea": "A long cycle uses only two reports for one agent, but switches between them at four or more distinct reports of the opponent.",
+    "why": "With one agent's report fixed, the opponent's strictly profitable moves form a DAG for fixed utilities. Two such DAGs can nevertheless support a cycle: a path in one permits a switch, and a path in the other leads to a different switch back. Searching these paths by reachability avoids guessing a ten-move schedule or requiring a return after just two switches.",
+    "compute": "At m=12 and 13, sample 128 relative truths with at least two ascents per size. Fix agent 2's utilities to Borda or squared Borda. After truthful prefixes of at most three moves, try holding agent 1 to the current report and one adjacent alternative. In each row follow all of agent 2's strictly improving full-menu maximizers. At each proposed row switch impose agent 1's strict gain and weak superiority to every cut, including cuts leaving the two rows. Carry one exact gap system for agent 1 through the prefix and all switches; cap each search at 2,000 distinct opponent reports.",
+    "progress_signal": "One feasible path switches the same labeled pair four times at four different opponent reports. A return must match both reports, not merely the row; retain the intervening opponent moves for exact replay."
+  },
+  {
+    "idea": "A cycle exists only on a utility face where the same agent needs two independent bundle-score ties.",
+    "why": "A tie at one menu need not matter: a perturbation may favor the chosen cut everywhere. But if two menus require opposite choices for the same bundle difference, that difference must have value zero. Requiring this for two independent differences targets behavior a single adjustable top-rank bonus need not expose.",
+    "compute": "Use m=13 and 15. For m=2k+1, independently give each agent's middle-ranked item value C and ranks j and m+1−j values C+a_j and C−a_j, where a_1>...>a_k>0 are sampled without replacement from 1,...,3k and C=a_1. Every complementary rank pair has the same total, while the gaps need not resemble Borda. For 1,024 seeded truths per size, explore the exact integer best-response graph from truth, branching on both movers and all tied maximizers. Record chosen-minus-alternative bundle vectors for distinct tied bundles.",
+    "progress_signal": "On one reachable path, the same mover encounters both d and −d, and both e and −e, for linearly independent d and e. That certifies two necessary ties for that path. A repeated labeled profile on such a path, with every chosen score strictly above staying, supplies the counterexample."
+  }
+]

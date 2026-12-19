@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "No counterexample is certified. The unequal-totient octic search can test all coefficient heights at once: a root-product bound forces the larger totient below 3020. This is stronger than testing the height-3 shell.",
+  "hypothesis": {
+    "idea": "Search exhaustively for a monic irreducible nonreciprocal octic unit factor F of an unequal-totient sum. One hit suffices: after removing F and every cyclotomic factor, the complement is still monic with constant term 2, hence nonconstant.",
+    "why": "Write D=φ(t) for the larger totient, h=2^(ω(t)−1), M for the Mahler measure of F, and ρ_i=min(|α_i|,1/|α_i|) for its roots. The integer T=∏_{i<j}(1−α_iα_j) is nonzero by nonreciprocity. Isolate the four complex-conjugate pairs and bound the other 24 terms by 2·max(1,|α_i|)·max(1,|α_j|). Squaring gives ∏(1−ρ_i²)≥2^(−48)M^(−14), hence ∏(1−ρ_i)≥2^(−56)M^(−14). The Möbius product for Φ_t has h numerator and h denominator terms, so |Res(F,Φ_t)|≥2^(−64h)M^(D−14h). The logged upper bound c^8 and Smyth's M>2^(2/5) give D≤174h+20log₂(c). If ω(t)≥6, then D≥5760, D/h≥180, and c≤1+D/480, since any exceptional prime c divides t and the other five primes contribute at least 480 to D. This contradicts D/30>20log₂(1+D/480). Thus h≤16; using c≤D+1 gives D<3020.",
+    "compute": "Enumerate all unequal-totient pairs with larger totient below 3020; indices through 18120 suffice since each has at most five distinct primes and t/φ(t)≤6. Apply the pair-specific bound first. Sieve modulo 2 and 3 by matching opposite cyclotomic residues modulo every monic octic with constant 1, including reducible octics so no rational factor is missed. Factor surviving sums exactly over Q and strip cyclotomic factors with multiplicity. Return an explicit verified split if found; otherwise report an all-height octic exclusion, not a proof of the conjecture."
+  }
+}

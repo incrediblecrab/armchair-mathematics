@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. The reported exact certificates establish nonnegativity for every partition pair of size at most 18 and every integer k≥1. This favors Conjecture 1.5 but does not prove it: any counterexample must have size at least 19 and k≥2.","hypothesis":null}

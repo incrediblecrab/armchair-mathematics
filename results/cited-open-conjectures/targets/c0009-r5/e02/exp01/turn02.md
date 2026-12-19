@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample was found.** All 28 insertion gaps were UNSAT with the old edges fixed. Allowing arbitrary recoloring of all 26 old edges incident to one chosen old vertex still gave **756 UNSAT cases out of 756**: every gap and every choice of vertex. This rules out direct insertion and every single-star repair of this witness, but not repairs with changed edges spread across several vertices.
+
+The supplied 351 bits contain 199 blue edges. Exact enumeration of all 4,686,825 nine-subsets found **0 red alternating paths in each orientation**; all 17,550 four-subsets gave **0 blue monotone cycles**. Thus the 27-vertex witness certifies \(R_{\mathrm{ref}}(P_9^{\mathrm{alt}},C_4^{\mathrm{mon}})\ge 28\), matching the conjectured value from below.
+
+In 20 of the 28 direct-insertion gaps, two forced blue edges already complete a blue cycle. For example, insert vertex \(0\) first and shift each old label up by one. The paths \((0,12,1,7,2,6,3,5,4)\) and \((0,26,2,23,16,20,17,19,18)\) are red on every edge after their first, forcing \(0\!-\!12\) and \(0\!-\!26\) blue. Since \(12\!-\!16\) and \(16\!-\!26\) are already blue, \((0,12,16,26,0)\) is a blue monotone cycle. The restricted searches are therefore consistent with Conjecture 4.7, but give no unrestricted upper bound.

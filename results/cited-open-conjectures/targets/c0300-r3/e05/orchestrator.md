@@ -1,0 +1,9 @@
+{
+  "action": "synth",
+  "reason": "The two-terminal and tight-core results suggest a short way to settle the order-24 triple test without enumerating claw extensions. The same argument would prune the fractional search at every order.",
+  "hypothesis": {
+    "idea": "Let B be the tight eight-vertex graph C₈ with chords 04 and 37. It is K₄ with two opposite edges subdivided twice each. Every face therefore contains at most two degree-two vertices of B, and when there are two, they are adjacent. Any connected exterior piece attaches to B through a clique of size at most two.",
+    "why": "The unique 21-edge tight 16-vertex core is a candidate for two copies of B joined by a bridge; the disconnected residual is a candidate for two disjoint copies. In either case, each claw needs three distinct residual neighbors, so it must touch both copies: it can reach at most two vertices of either copy through one face. Removing either copy then leaves a connected exterior containing both claws and the other copy. Thus both claws together can use at most two attachment vertices per copy, four total. They need six attachment edges, and each available vertex has only one spare degree. This rules out the pair obstruction if the residual classification checks out.",
+    "compute": "Enumerate connected tight graphs on eight vertices to verify the disconnected case, and check the bridge construction against the unique 21-edge core by isomorphism. Then exclude proper copies of B from the search for a smallest fractional counterexample: exact 3/8-marginal distributions glue across a vertex or edge because their joint law there is fixed. On the remaining tight cores, test the full maximum-set balance LP, not just triples; certify any failure with integer weights satisfying 8α_w < 3w(V)."
+  }
+}

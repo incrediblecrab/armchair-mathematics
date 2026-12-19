@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test whether two outsiders can alternate as centers at (k,s,m,d)=(6,5,13,9), rather than requiring the same outsider to participate in every repair.",
+    "why": "In F=Ḡ, a vertex of degree 7 can be a center without being an endpoint of the repaired edge; one of degree 9 cannot be a center even after repair. Concentrating the degree shortfall on two vertices therefore gives a concrete alternative to the audited (1,1,1) defect example.",
+    "compute": "Fix 11 vertices T inducing (K5 ∨ P6) minus one required edge in G. On the seven outsiders A, put a three-edge matching in F. Give two outsiders F-degree 7 and the other five degree 9; impose Δ(F)=9. This leaves 77 binary incidences between A and T, with at most 21 symmetry cases: seven positions for the removed edge and three placements of the two degree-7 vertices relative to the matching. Enumerate the two potential centers’ neighborhoods first. For each remaining outsider, discard a neighborhood if any incident missing cross-edge cannot obtain five centers from T and those two outsiders after addition. Check surviving completions for actual paths, not just cliques.",
+    "progress_signal": "Every completion has exactly 67 complement edges: 11 inside T, three inside A, and 53 across. A successful certificate is therefore an 86-edge host against the conjectured 87, with no original copy and a center set and ordered path for each of the 67 repairs. Exhaustion excludes this defect family only."
+  },
+  {
+    "idea": "Look for a P5 counterexample that is a complete join of two noncomplete eight-vertex graphs, neither containing a universal vertex, at s=6 and n=16.",
+    "why": "Every missing edge is internal to one factor, but its repair can draw centers and path segments from both. This tests a different construction from a clique joined to a path-saturated core, and the full path condition is cheap enough to enforce from the outset.",
+    "compute": "Enumerate unordered pairs X,Y from the 12,346 unlabeled eight-vertex graphs. The 64 cross edges are fixed, so keep e(X)+e(Y)≤18. Cache for each factor Z a bit table indexed by (i,M): whether Z contains i centers joined to the subgraph of P5 on the position mask M. A joined host contains the target exactly when X accepts (i,M) and Y accepts (6−i,complement(M)) for some entry. Use the same tables after every single missing-edge addition in either factor.",
+    "progress_signal": "An originally negative pair that becomes positive on every addition gives an explicit host with at most 82 edges versus 83, since sat(10,P5)=8. A completed negative enumeration rules out every balanced join of this form, not just a chosen pair of factors."
+  },
+  {
+    "idea": "Test the final exchange exclusion at (k,s,m,d)=(6,5,16,11) using complements on three seven-vertex layers with simultaneous dihedral symmetry.",
+    "why": "This symmetry allows different degrees and center roles in different layers while making a direct test feasible. It does not impose any restriction on how many outsiders two repairs exchange. The log favors equality; this is an independent test of that conclusion rather than another chord-bound calculation.",
+    "compute": "Label each layer by Z/7. Within a layer choose any of the three nonzero unsigned cyclic distances; between each pair of layers choose any of the four unsigned distances, including zero. Enumerate the 2^21 masks. A violation needs at least 106 complement edges; orbit sizes make the count divisible by seven, and Δ(F)=11 caps it at 115. Thus keep only D=112, forcing layer degrees (10,11,11) up to permutation. For each mask test the original host and one addition per missing-edge orbit by enumerating eligible five-cliques and searching their common neighborhoods for an ordered six-vertex path.",
+    "progress_signal": "A passing mask specifies the entire 21-vertex graph with 98 edges versus the conjectured 105. Orbit representatives with explicit repair witnesses certify all 112 missing edges by symmetry; no passing mask excludes precisely this family without using either exchange contradiction."
+  }
+]

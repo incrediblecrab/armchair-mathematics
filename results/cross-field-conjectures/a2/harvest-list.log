@@ -1,0 +1,42 @@
+  math.OC: 500 of 2212
+  math.OC: 1000 of 2212
+  math.OC: 1500 of 2212
+  math.OC: 2000 of 2212
+  math.OC: 2212 of 2212
+  cs.DS: 500 of 1243
+  cs.DS: 1000 of 1243
+  cs.DS: 1243 of 1243
+  econ.GN: 249 of 249
+  eess.SY: 500 of 1955
+  eess.SY: 1000 of 1955
+  eess.SY: 1500 of 1955
+  retry 0 HTTP Error 429: Unknown Error
+  retry 1 HTTP Error 429: Unknown Error
+  retry 2 HTTP Error 429: Unknown Error
+  retry 3 HTTP Error 429: Unknown Error
+  retry 4 HTTP Error 429: Unknown Error
+Traceback (most recent call last):
+  File "a2.py", line 113, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "a2.py", line 109, in main
+    {"harvest": harvest, "extract": extract, "triage": triage, "prior": prior}[cmd].main(rest)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "harvest.py", line 140, in main
+    f.write_text(json.dumps(listing(cat), indent=1, ensure_ascii=False))
+                            ~~~~~~~^^^^^
+  File "harvest.py", line 60, in listing
+    root = ET.fromstring(get(url))
+                         ~~~^^^^^
+  File "harvest.py", line 51, in get
+    raise RuntimeError(f"failed: {url}")
+RuntimeError: failed: https://export.arxiv.org/api/query?search_query=cat%3Aeess.SY+AND+submittedDate%3A%5B202610010000+TO+202611302359%5D&start=1500&max_results=500&sortBy=submittedDate&sortOrder=ascending
+  eess.SY: 500 of 1955
+  eess.SY: 1000 of 1955
+  eess.SY: 1500 of 1955
+  retry 0 HTTP Error 429: Unknown Error
+  retry 1 HTTP Error 429: Unknown Error
+  retry 2 HTTP Error 429: Unknown Error
+  retry 3 HTTP Error 429: Unknown Error
+  eess.SY: 1955 of 1955
+1177 cs.DS-only papers are not screened yet: run `a2.py screen` first

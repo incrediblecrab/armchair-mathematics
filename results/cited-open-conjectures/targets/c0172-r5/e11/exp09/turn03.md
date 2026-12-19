@@ -1,0 +1,6 @@
+REPORT:
+No counterexample. **All \(3^{18}=387{,}420{,}489\) labeled tile geometries admit both skipping fans simultaneously**, with either equal or unequal apex colors. Every geometry has a proper coloring that works for every subset of marked grid faces. This rules out the hypothesis for all \(24^{18}=6{,}979{,}147{,}079{,}584{,}381{,}377{,}970{,}176\) labeled marked arrays, but does not settle Conjecture 1.4 in general.
+
+The repeated-column test passed all 27 geometries and 13,824 repeated marking choices. For mixed columns, I enumerated all 729 two-column slabs and joined three slabs at a time. Each seam state tracked both apex colors, the four seam colors, and the colors still needed in the **open neighborhoods** of the two nonretained seam vertices. The two demands were matched jointly. None of the \(729^3\) slab triples failed for either apex relation.
+
+The marking-independent certificate is stronger than the conjecture requires: every nonretained grid vertex already sees three colors before tipping, and each retained path is proper and avoids its own apex color. Giving each fan tip the fourth color of its triangle puts every retained vertex and each apex in a rainbow \(K_4\). The same fourth-color assignment extends the witness to any selected grid tips without losing a neighborhood color.

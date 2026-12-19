@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The near-tight graph H gives a starting certificate, but isolated additions can copy old colors. A tripod inside a facial 13-cycle couples three boundary vertices while preserving odd girth exactly. Different faces can therefore be strengthened simultaneously without a girth-repair search.",
+  "hypothesis": {
+    "idea": "In a planar embedding of H, choose three vertices A,B,C in cyclic order on a facial 13-cycle. If the boundary gaps AB, BC, CA have lengths p,q,r, join a new hub to A,B,C by internally disjoint paths of lengths q,r,p, respectively. Test whether tripods on several faces impose incompatible boundary-color distributions at 11/5.",
+    "why": "The new A-to-B route has length q+r, exactly the length of the complementary boundary arc; the same holds for the other pairs. Replacing each traversal through a hub by its equal-length boundary walk takes any odd cycle to an odd closed walk in H of the same length. Thus simultaneous insertions preserve odd girth 13. Each new face also has length 13, so the construction can be iterated.",
+    "compute": "Recover the facial cycles of H and enumerate anchor triples on its 13-faces up to symmetry. For each tripod, project its 11/5 fractional-coloring constraints onto the distribution of independent masks on the boundary. First test for one global distribution on H whose face marginals extend to every tripod choice: feasibility excludes the entire one-layer family by conditional gluing. If this universal test fails, search for an actually incompatible selection with at most one tripod per face; failure of the universal test alone is not a counterexample. For an infeasible selection, output the explicit anchors and integer weights, compute exact maximum independent-set weight A, and require 5W>11A."
+  }
+}

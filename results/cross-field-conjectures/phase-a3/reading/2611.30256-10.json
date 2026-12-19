@@ -1,0 +1,179 @@
+{
+ "sid": "2611.30256#10",
+ "paper": "2611.30256v1",
+ "title": "How long must an honest confidence interval be after causal discovery? Benign and malignant weak edges",
+ "field": "Statistics",
+ "primary": "math.ST",
+ "tier": 2,
+ "label": "Section 6, “Limitations”; Theorem 11 converse; Appendix C.1, “Required edges”",
+ "extracted_statement": "Unproved converse without the chain-graph assumption: take a known skeleton S containing X–Y, an outcome sink Y, arbitrary consistent required arrows, an allowed acyclic orientation G, a marked edge e={u,v}, and H=G−e. Two graphs are equivalent if they have the same skeleton and unshielded colliders. Assume e is admissible: every allowed graph equivalent to H admits an allowed acyclic restoration of e. For a family of orientations let its common-orientation graph direct an edge exactly when every member directs it the same way. Let MP(H) be this graph for the allowed equivalents of H. A bad path is a simple path X=V₀,…,Vₗ=Y whose first edge is undirected and with no arrow Vⱼ→Vᵢ for any i<j, including chords. Assume MP(H) has no bad path. Partition the allowed completions D with D−e equivalent to H by Markov equivalence into classes C. For a representative D₁ of C, form P_C as the common-orientation graph of all allowed equivalents of D₁ that retain every arrow of MP(H) and both arrows u→c←v for every common child c of u,v in D₁. Suppose that, in every C, all members give the same effect for every covariance in their common linear Gaussian model; the effect is the X-coefficient in the regression of Y on X and that member's parents of X. Must every P_C have no bad path, even if MP(H) contains a partially directed cycle? Only the converse in this non-chain case is at issue.",
+ "statement_quote": "With required\nedges other than a time order, the classification assumes admissibility and, for one converse, that\nMP(H) is a chain graph; the criterion held without the chain assumption in every case we examined\n(Appendix C.1).",
+ "page_hint": "§6, Limitations, p. 27; Theorem 11; Appendix C.1, Required edges",
+ "statement_pdf_page": 27,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Two DAGs are Markov equivalent, D ≃ D′ , if they have the same skeleton and the same unshielded\ncolliders; Markov equivalent DAGs define the same model.",
+  "The weak edge e is required\nto be admissible: every D ∈ [H]Y becomes a member of G when e is added, with the orientation\nrequired by R if e ∈ R.",
+  "the MPDAG whose directed edges are\nexactly the orientations common to all DAGs in the class that satisfy the background knowledge.",
+  "A chain graph has no partially directed cycle; its chain components are the connected components\nof its undirected part.",
+  "a path ⟨X = V0 , . . . , Vk = Y ⟩ on\nwhich X occurs only once, the first edge is undirected, and there is no edge Vi ← Vj with i < j",
+  "Partition\nXeq into the classes Sc = {G′ ∈ Xeq : G′ ≃ G1 } of Markov equivalent members.",
+  "the coefficient of X in the population regression of Y on A (Maathuis et al., 2009).",
+  "if θD = θH on MH for every D ∈ [H]Y .",
+  "for every class Sc and all G1 , G2 ∈ Sc :",
+  "For a class Sc with representative G1 , let MP ′′ (Sc ) be the MPDAG of [G1 ]Y with the background\nknowledge\n                  {u → x, v → x : x ∈ CCG1 } ∪ {directed edges of MP(H)}."
+ ],
+ "definition_pdf_pages": [
+  5,
+  11,
+  50,
+  50,
+  11,
+  12,
+  6,
+  12,
+  12,
+  12
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Z",
+  "definitions": "quoted",
+  "witness_size": "One marked DAG with non-tier required arrows; roughly 5–8 vertices is a search scale, not a known minimum.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "The implication from (K1′) to absence of bad paths in every enlarged class MPDAG is proved under the chain assumption, not in general.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "In the five-node general experiment, 14 of 692 classes with a bad path failed the intermediate equality Ext′′=Sc; the six-node sample found 68 such classes. These are failures of a proof step, not counterexamples to the converse, and equal effects at two random rational points do not certify (K1′).",
+  "where_to_look": "Filter for admissibility, no reduced bad path and an enlarged-class bad path, then certify (K1′) in every actual class by substituting one representative's symbolic DAG covariance into the regression formulas and checking that all cross-multiplied integer polynomials vanish identically.",
+  "promise": 8
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.30256",
+    "kind": "same or special case",
+    "why": "This is the source paper: Theorem 11 assumes that MP(H) is a chain graph for the converse, and Appendix C.1 reports that the criterion held without that assumption in the cases examined."
+   },
+   {
+    "id": "10.48550/arxiv.2207.05067",
+    "kind": "related",
+    "why": "It characterizes how required or forbidden causal edges and paths constrain an MPDAG, not when a weak edge in that setting is benign."
+   },
+   {
+    "id": "arXiv:2207.05067",
+    "kind": "related",
+    "why": "The arXiv record gives completeness for representing background knowledge, not for the weak-edge criterion."
+   },
+   {
+    "id": "10.48550/arxiv.2506.15561",
+    "kind": "related",
+    "why": "It gives a sufficient condition for effect identification across candidate Markov classes with background knowledge, not the converse for weak-edge classification."
+   },
+   {
+    "id": "10.48550/arxiv.2010.08611",
+    "kind": "related",
+    "why": "It characterizes which additional edge orientations identify a total effect in an MPDAG, not what happens to the weak-edge classification when the chain assumption is dropped."
+   },
+   {
+    "id": "arXiv:2010.08611",
+    "kind": "related",
+    "why": "The arXiv record enumerates distinct total-effect functionals across subclasses but states no converse about weak edges."
+   },
+   {
+    "id": "10.48550/arxiv.2502.06232",
+    "kind": "related",
+    "why": "Its guarantee concerns learning an MPDAG from temporal tiers, whereas the question concerns required edges other than a time order."
+   },
+   {
+    "id": "arXiv:2502.06232",
+    "kind": "related",
+    "why": "The arXiv record establishes a property of the graph returned by temporal search, not a special case of the weak-edge converse."
+   },
+   {
+    "id": "10.48550/arxiv.1104.2808",
+    "kind": "related",
+    "why": "It shows that an interventional Markov equivalence class has a chain-graph representative, not that the converse holds when MP(H) is not a chain graph."
+   },
+   {
+    "id": "10.48550/arxiv.2507.15842",
+    "kind": "related",
+    "why": "Its complete algorithm decides conditional-effect identification in an MPDAG, not the weak-edge classification that uses identifiability after edge deletion."
+   },
+   {
+    "id": "arXiv:2507.15842",
+    "kind": "related",
+    "why": "The arXiv record claims completeness for identifying conditional effects, not for deciding whether a weak edge is benign."
+   },
+   {
+    "id": "10.48550/arxiv.2311.06458",
+    "kind": "related",
+    "why": "Its necessary and sufficient criterion concerns valid covariate adjustment sets in an MPDAG or PAG, not benign weak edges."
+   },
+   {
+    "id": "arXiv:2311.06458",
+    "kind": "related",
+    "why": "The arXiv record characterizes conditional adjustment rather than the required-edge converse."
+   },
+   {
+    "id": "10.48550/arxiv.2008.03481",
+    "kind": "related",
+    "why": "It establishes efficient estimation of an already identified total effect in a linear MPDAG model, not the cost of uncertainty about a weak edge."
+   },
+   {
+    "id": "arXiv:2008.03481",
+    "kind": "related",
+    "why": "The arXiv record compares estimators for identified effects and does not state when the weak-edge criterion survives removal of the chain assumption."
+   },
+   {
+    "id": "10.48550/arxiv.2107.01333",
+    "kind": "related",
+    "why": "It studies uniform effect estimation under generalized k-triangle faithfulness rather than the required-edge classification under that type of faithfulness assumption."
+   },
+   {
+    "id": "arXiv:1704.01864",
+    "kind": "related",
+    "why": "It models weak interactions through a prior and studies posterior causal-effect estimates, rather than proving a graphical criterion for honest intervals."
+   },
+   {
+    "id": "10.48550/arxiv.0810.4214",
+    "kind": "related",
+    "why": "It estimates the collection of intervention effects across a Markov equivalence class, not how a required-edge constraint affects the converse after edge deletion."
+   },
+   {
+    "id": "10.48550/arxiv.2502.17030",
+    "kind": "related",
+    "why": "It bounds causal queries over graphs compatible with imperfect prior knowledge, but gives no weak-edge classification in the supplied description."
+   },
+   {
+    "id": "10.48550/arxiv.2208.04627",
+    "kind": "related",
+    "why": "It seeks the most plausible subgraph in which an effect is identifiable when edges have uncertain presence, a different criterion from benignity of a weak edge."
+   },
+   {
+    "id": "arXiv:2208.04627",
+    "kind": "related",
+    "why": "The arXiv record optimizes subgraph plausibility subject to identifiability rather than testing the required-edge converse."
+   },
+   {
+    "id": "10.48550/arxiv.2611.25376",
+    "kind": "related",
+    "why": "It controls false discoveries of adjacencies and orientations under weak faithfulness in linear Gaussian models, not interval length after causal discovery."
+   },
+   {
+    "id": "arXiv:2611.25376",
+    "kind": "related",
+    "why": "The arXiv record gives an error guarantee for graph discovery rather than a converse for weak-edge classification."
+   }
+  ],
+  "note": "For admissible required edges beyond a time order, no supplied hit proves the converse without the chain-graph assumption or gives a counterexample with non-chain MP(H)."
+ },
+ "prior_hits_file": "prior/2611.30256-10/hits.json",
+ "pdf": "papers/pdf/2611.30256.pdf"
+}

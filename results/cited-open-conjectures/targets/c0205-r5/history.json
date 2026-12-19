@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Test the two claims separately: a counterexample at k=2 would refute the theorem as quoted; one at k\u22653 would answer the analogous existence question negatively, not refute the k=2 theorem.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "At k=3, order 9 is the first unresolved order. Its two degree partitions admit different reductions, so test both without symmetry restrictions and use the third search on order 10.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "Split the first unresolved order, k=3 and n=10, into three exhaustive searches. Fixing the forward arcs up to relabeling preserves completeness; encoding a private cut for each heavy arc targets the obstruction that defeated earlier searches.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "At k=3, exactly three degree profiles remain at order 11 up to reversal. All require a heavy tree, but their private-cut restrictions differ. Assign one profile to each search.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "Two counting arguments leave only (x,y,p;q,h)=(5,6,0;4,10) at k=3,n=11. For (4,7), saturation forces every heavy witness to have P\u2286Y: a pure Q\u2286X needs at least three vertices, which leaves no room for the two internal successors of any X vertex in P. Fix a 3-fan from each y to distinct vertices of X, truncating at first entry into X. If y\u2208P, one fan path avoids S and must end with the private arc. Thus each y can belong to witnesses for at most three heavy arcs. Each witness needs at least three Y vertices, so 10 heavy arcs would require 30 incidences but only 21 are available. For the gateway profile, a witness with P\u2286Y\u222a{z} and b\u2208Q\u2229Y pins P to the three missing predecessors of matched head b in (Y\u222a{z})\u2212{b}. This fixed triple sends at least six arcs to at most three outside heads, so at most one head receives a unique arc. The two matched heads therefore certify at most two heavy arcs this way; dually the matched tails certify at most two. All remaining witnesses have P\u2229X=Q\u2229Y=\u2205. Fix three vertex-disjoint Y-to-X paths, shortened so only z can be internal. One avoids each witness separator, so its private arc belongs to this fixed packing of at most four arcs. That accounts for at most eight of the required eleven.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "A linkage count excludes the last k=3, n=11 profile: at most nine of its ten heavy arcs can be critical. This advances the small-order bound, not a counterexample to the higher-k analogue. At n=12 the surviving profiles split naturally into three parallel searches.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 7,
+  "action": "extremes",
+  "reason": "Vary k at fixed excess n\u22122k. A packing bound distinguishes two nearby regimes: at n=2k+4 it can exclude a whole family uniformly in k, while at n=2k+6 a mixed cut has twice the available capacity. The latter is a better counterexample target.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The two-cap construction suggests a specific heavy tree, but simply joining the caps cannot work. There is an exact obstruction even after permuting the forward matching. Keep the tree and search the light arcs without that matching restriction.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test a shared cap at k=3, but first narrow selected interbag matchings from three arcs to two. This makes the cap necessary for connectivity across those boundaries. Each remaining boundary arc then has a private cut regardless of the cap attachments: delete the cap and an endpoint of the other crossing arc.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The one-cap exclusion does not rule out a three-arc interface between two unrestricted halves. At k=3, both connectivity and arc minimality can be tested exactly on one half, making this a targeted search at orders 12\u201322 without fixing a heavy tree.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The order-10 example with 28 of 35 arcs critical gives a concrete test at higher k: can unequal vertex multiplicities make its seven dispensable arcs critical without creating a (k,k) vertex? This family can be decided for all k and multiplicities at once.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "A two-sheet lift preserves the ten-vertex template\u2019s degrees, so no vertex can become (3,3). Unlike a blow-up, it can send an alternative path to the wrong copy of its destination. This gives a new way to make the seven dispensable arcs critical.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The two-sheet exclusion fixes one ten-vertex template. Instead, test every order-12 digraph with a fixed-point-free involution at k=3, without assuming its six-vertex quotient is simple or strongly 3-connected. The degree and forest bounds reduce this entire class to one profile.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The last search excluded symmetric completions, not the entire 12-vertex degree profile. One exact search can remove the symmetry assumption without enumerating light-arc completions individually.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ }
+]

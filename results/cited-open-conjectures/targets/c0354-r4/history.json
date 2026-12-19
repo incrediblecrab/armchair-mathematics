@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with three complementary searches against the exact product maximum. This lets a candidate certify a counterexample without having to prove that the candidate itself is optimal.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The matching certificate rules out mixing two tied products, but not a coordinated exchange across three or more products. Search for that gain directly, with an independent search that does not assume product structure.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "At slack n\u2212p\u2212q=4 there is an infinite near-tie: for p=2k and q=k, the two best even splits differ by exactly two sets, independently of k. This regime also permits an exact search over all families, rather than another test restricted to block types.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At (n,p,q)=(39,3,6), the three outsider pools were tested separately. Their losses do not rule out a gain when outsiders from different pools force the same deletions. The four-block partition has only 10,976 types before filtering, so the full search is a concrete next test.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Conditioning on one coordinate makes the remaining conflicts bipartite. This permits an exact search over arbitrary subsets of two large pools, rather than another search restricted to whole types of the previous partition.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At slack s=n\u2212p\u2212q=4, shifting reduces the unrestricted problem to 16 middle traces, independently of n. This can test the entire near-tie ray (p,q)=(2k,k), rather than another fixed partition at one parameter.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The four-bit trace reduction can settle the entire slack-four case with only 276 finite parameter checks. The key is that any trace contributing a quadratic weight forces the whole family into a single product; only affine scores need searching.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Slack five can be tested for every parameter without enumerating all quadratic trace scores. A saturated row confines every possible conflict to one boundary layer; without such a row, only 45 parameter pairs need an exact search.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test slack six exhaustively. Convexity in q and scaling along three residue classes reduce the search from 3,081 parameter pairs to at most four per p for p \u2264 20, without restricting the families tested.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Target slack seven. The saturated boundary can be bounded by two neighboring products, leaving only 73 parameter checks for unsaturated families. This tests all shifted families at this slack, not just selected block constructions.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "At slack eight, every positive-order finite difference of an unsaturated table score is the size of a family at an already studied smaller slack. This gives a cheap exact upper bound before any eight-bit clique search and avoids assuming the slack-seven endpoint argument still works.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test slack nine. The saturated case reduces to four one-variable inequalities, and the doubled slack-eight coefficient filter leaves at most 486 parameter pairs for the unsaturated search. Neither step assumes the nine-bit optimum doubles.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Test slack ten. The reported coefficient budgets already exclude every p\u2265171 when p\u2265q, leaving only 14,535 parameter pairs before filtering. The degree-four terms admit a joint bound on just 60 labeled traces.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence through slack ten favors the conjecture. For the final round, test a large-slack regime where the odd-boundary upper bound leaves explicit room above both neighboring products. That gap is not itself a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ }
+]

@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "For a fixed finite odd girth g, the strongest test is k=(g-3)/2, since the claimed bound decreases with k. Gr\u00f6tzsch\u2019s theorem rules out k=1, so g=7 is the first target. Search with nonuniform vertex weights: |V|/\u03b1(G) can miss a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At k=5 the 68/31 double misses 11/5 by only 1/155. Re-pairing the old caps is exhausted, but changing path lengths can shrink their feasible seam polygons. Searching for disjoint polygons tests the exact obstruction, not just failure of one coloring.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The control\u2019s weight-1 vertices induce a 68-vertex planar graph H with odd girth at least 13 and \u03b1(H)=31. Adding one vertex without increasing \u03b1 would give \u03c7_f\u226569/31>11/5. Deleting the zero-weight vertices preserves the certificate while opening faces for new edges; this changes topology rather than revisiting the excluded path-length edits.",
+  "confirmed": false,
+  "sandbox_runs": 57
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The near-tight graph H gives a starting certificate, but isolated additions can copy old colors. A tripod inside a facial 13-cycle couples three boundary vertices while preserving odd girth exactly. Different faces can therefore be strengthened simultaneously without a girth-repair search.",
+  "confirmed": false,
+  "sandbox_runs": 59
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Glue copies of H along a full facial 13-cycle. Unlike a tripod, a second copy constrains all 13 boundary vertices at once. At the target ratio, an independent set drawn from a fractional coloring meets the seam in 65/11 vertices on average, just 1/11 below the maximum of 6.",
+  "confirmed": false,
+  "sandbox_runs": 60
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "A complementary tripod adds exactly 11 vertices. Starting from a 123-vertex double with \u03b1=56, any number of tripod insertions can therefore preserve the one-unit slack 11\u03b1\u22125|V|=1. Saving just one independent vertex across the whole construction would give a counterexample. Nested insertions are not covered by the one-layer coloring result.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The 123-vertex doubles have just one unit of slack: 11\u00b756\u22125\u00b7123=1. Replacing a path shared by two faces can break their common coloring without changing the vertex count. A drop in \u03b1 from 56 to 55 would suffice.",
+  "confirmed": false,
+  "sandbox_runs": 67
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The proposed three-vertex extension of H has a structural obstruction: each connected new component lies in one 13-face, and any two of its rim attachments are joined through it by a path of length at most four. Odd girth therefore puts all attachments on a single four-edge rim arc. The patch maps back to that arc: its attachment coordinates respect distance and parity, so they extend by the usual distance formula followed by folding. Instead, vary all path lengths of H jointly and test fractional coloring directly.",
+  "confirmed": false,
+  "sandbox_runs": 68
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The all-k exclusion fixes chain parities and requires every face to be shortest. At k=5, an exact search can remove both restrictions: each cap of H is two diamonds and a path in series, so it can be summarized by its behavior at two terminals.",
+  "confirmed": false,
+  "sandbox_runs": 71
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At k=5 the old core is exhausted. The octahedron has no two-vertex separator, so its path constraints must be satisfied jointly rather than cap by cap. It has only 64 branch-vertex masks, making an exact search practical to formulate.",
+  "confirmed": false,
+  "sandbox_runs": 72
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The octahedron search found one-hub caps that ruled out every C\u2081\u2081 map but still admitted an (11:5)-coloring. Test whether two caps can force incompatible fractional colorings of the same 13-cycle. Using both path parities at each spoke gives a lower and an upper bound on the same overlap.",
+  "confirmed": false,
+  "sandbox_runs": 74
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The fixed rim coloring settles independent hubs, but not adjacent hubs: each may extend individually while competing for the same colors. Splitting one hub into two adjacent hubs tests this coupling while keeping the rim small enough for an exact calculation.",
+  "confirmed": false,
+  "sandbox_runs": 75
+ },
+ {
+  "epoch": 13,
+  "action": "synth",
+  "reason": "The hub caps share a rim coloring with each other, and the near-tight doubles admit cycle maps, but neither result establishes a common rim coloring across those two families. An \u03b1=56 double has only 1/11 of expected independent-set slack at the target ratio, giving a sharp test for incompatibility.",
+  "confirmed": false,
+  "sandbox_runs": 113
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The k=6 lifts with a verified 106-vertex support of independence number 49 miss the certificate threshold by one: 6\u00b7106\u221213\u00b749=\u22121. Gluing two along a facial 15-cycle gives a new exact test using just 15 boundary masks per face.",
+  "confirmed": false,
+  "sandbox_runs": 114
+ }
+]

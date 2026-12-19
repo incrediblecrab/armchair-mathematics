@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Order 7 without the multiplier remains open at s=15. The two factor orbits through the fixed edge uv force a partition of just 13 edge orbits, giving an exact search that does not assume affine factors or multiplier symmetry.",
+  "hypothesis": {
+    "idea": "Test a cyclic shift on A_i,B_i (i modulo 7) fixing u,v. Normalize the two factor seeds X,Y through uv to contain uA_0 and uB_0 respectively. Search them jointly rather than enumerating arbitrary 2-factors.",
+    "why": "Odd-order averaging permits an invariant signing; normalize the uv sign to + in both seeds. Each nonidentity translate of X meets X once outside uv. Thus its nonfixed edge-orbit counts satisfy Σn(n−1)=6. A triply occupied orbit is impossible: each pair of its three signs would have to be opposite. So X has three opposite-signed doubletons, with shift gaps ±1, ±2, ±3, and nine singletons; likewise Y. Each seed therefore uses 12 of the 17 nonfixed edge orbits. Since X meets every translate of Y once outside uv, Σn_X n_Y=7. Their overlap must be exactly seven singleton orbits. The edges at u and v occupy the two private singleton orbits of each seed, because every adjacent edge pair occurs in exactly one factor. Hence the 13 edge orbits internal to A∪B split into three doubled by X, three doubled by Y, and seven shared.",
+    "compute": "Enumerate the 3+3+7 partitions and cyclic offsets. On the seven shared orbits require opposite signs and require the seven X-to-Y offsets to cover every residue modulo 7 exactly once. Impose degree two and consistent cycle orientations on both seeds. For surviving pairs, extend by the remaining 13 factor orbits using translated intersection and signing constraints. Accept only an explicit lift N with both sums 16 and NNᵀ=15I+J−P on all 242 points; an exhaustive failure excludes only this order-7 action."
+  }
+}

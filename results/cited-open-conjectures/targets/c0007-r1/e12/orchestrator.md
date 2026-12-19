@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A red K₄ exposes six overlapping red-triangle-free neighbourhoods, rather than just one. In the tightest degree case all six have 10–12 vertices, so the existing exact catalogues can constrain their orders simultaneously.",
+  "hypothesis": {
+    "idea": "At (5,6), anchor a red K₄ S of minimum blue-degree sum s and classify each outside vertex by its blue neighbours in S. The resulting classes may exclude both 25-vertex budgets without assuming a 12-vertex core exists.",
+    "why": "Every outside vertex sees at least one anchor in blue. The vertices seeing only anchor i form a blue clique together with i, so each of the four singleton classes has size at most four. Thus at least five of the 21 outside vertices see multiple anchors, and s≥26. At s=26 there are exactly four singleton classes of size four and five vertices seeing exactly two anchors. For each anchor pair i,j, their two singleton classes, the anchors i,j, and the class seeing exactly {i,j} form the common red neighbourhood of the complementary pair. It is red-triangle-free and has size 10–12. Also, replacing i by any vertex in its singleton class preserves the red K₄, so minimality forces that vertex's blue degree to be at least d_B(i).",
+    "compute": "Enumerate class-size profiles up to anchor permutation, starting at s=26. For each of the six pair neighbourhoods, use its ordered catalogue when available and direct constraints otherwise. Require agreement on shared edges and one common vertex order; then solve the remaining edges with the full red K₅ and blue AP₆ tests at budgets 89 and 90. Retain all larger feasible s until excluded. Verify any witness by subset enumeration; claim the downward counterexample only with checked exclusions covering every profile at both budgets."
+  }
+}

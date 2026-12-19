@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Aim for an absolute order bound rather than screening rank 107 alone. The bridge structure and the summed deletion inequalities together appear to force R to grow linearly in core order while radius grows only sublinearly.",
+  "hypothesis": {
+    "idea": "A least-rank, then least-order violator has only one cyclic component after bridges are deleted. For a bridge ab with cycles on both sides, choose the b-side to have smaller endpoint eccentricity H, allowing ties. Replace that side by a path of length H starting at b. Eccentricities on the a-side are unchanged, and no new path vertex beats a as a center, so radius is preserved.",
+    "why": "Apply the Yang–Lu diameter bound R ≥ diam/2 + √2 − 1 to the b-side with a temporary leaf at b. Its diameter is at least H+1, so its index is at least that of the replacement path with the same temporary leaf. Restoring a's actual degree subtracts (1−1/√d_a)/√d_b from the original index and (1−1/√d_a)/√2 from the replacement. Thus replacement cannot increase R, yet lowers rank and retains a cycle.",
+    "compute": "After the logged pendant reductions, let N be the single core's order, k_v its internal degrees and b_v=d_v−k_v. Sum the exact positive deletion increments over all core edges. Verify the resulting bound Σ k_v/(8 d_v^(3/2)√Δ) < Σ b_v/(2√d_v): it uses 1/2−(d−1)(√(d/(d−1))−1) ≥ 1/(8d). Leaf stripping gives Σ b_v/√d_v < 3, including the possible two-edge arm, and k_v ≥ d_v/2. Hence Σ_core 1/√d_v < 24√Δ. Cauchy then gives 2R ≥ N²/(24Δ). On a core diameter path take every third vertex: their neighborhoods are disjoint, so their count p satisfies p³ ≤ n(24√Δ)². With Δ ≤ N+1, n ≤ N+t+1 and rad ≤ 3p+2, derive and optimize an explicit absolute cutoff on N. This would bound every remaining rank without treating a numerical box as a witness."
+  }
+}

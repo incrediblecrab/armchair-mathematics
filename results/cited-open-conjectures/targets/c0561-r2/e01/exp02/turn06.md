@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample was found. The 1,828-member seed has VC-dimension exactly 6, not 4.** Take \(X=[4]\) and \(Y=\{5,6,7\}\) in \([16]\). The seed contains the 4-sets disjoint from \(X\cup Y\), the 5-sets meeting \(X\) at most once and \(Y\) at least twice, and the 6-sets meeting \(X\) at least three times. These ranks contribute \(126+756+946=1828>\binom{16}{4}=1820\). But on \(S=\{1,2,3,5,8,9\}\), direct enumeration gave **64 distinct traces out of 64**. No larger set is shattered because every member has size at most 6.
+
+**Overlapping stars:** For the proposed three cutoffs, the exact search covered every \(a,b\), overlap, and \(n\ge 2d\) for \(4\le d\le16\). Of 18,447 canonical parameter choices across those dimensions, 1,469 exceeded the size bound for some tail size. **Every one already shattered a \((d+1)\)-set at its first oversized tail size.** That witness persists as the tail grows. The other 16,978 choices never exceeded the bound.
+
+**Cycle and Fano perturbations:** For \(4\le d\le10\) and every \(n\ge2d\), no orbit rank assignment beat \(\binom nd\) under cyclic or dihedral six-cycle symmetry, cyclic or full Fano-plane symmetry, or any of the four overlap symmetries of the seed. This was not just a finite sweep in \(n\): from tail size \(m_0=2d+1\) onward, feasible ranks stabilize as \(i\) or \(m-i\), and exact coefficient bounds in the basis \(\binom{m-m_0}{t}\) cover every larger tail.
+
+At \((n,d)=(16,4)\), the best family using more than one total set size across these models had **1,816** members, four short. This is attained by replacing the five 4-subsets of a fixed 5-set in the complete 4-layer with that 5-set. The proposed constructions are therefore ruled out in the stated ranges; the computation does not settle the unrestricted conjecture.

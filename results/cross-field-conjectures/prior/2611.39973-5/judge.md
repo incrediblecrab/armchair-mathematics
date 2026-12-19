@@ -1,0 +1,33 @@
+{
+  "verdict": "settled",
+  "flags": [
+    {"id":"arXiv:2610.26419","kind":"settles","why":"Setting q=1, x=u, A=T and B={v} in the proved finite-graph inequality gives (3) exactly for every nonempty T."},
+    {"id":"10.48550/arxiv.2610.26419","kind":"settles","why":"This is the DOI record for the same theorem, whose independent-percolation case with singleton target B={v} is (3)."},
+    {"id":"arXiv:2610.30063","kind":"settles","why":"The note explicitly presents OpenAI’s proof of the named Kozma–Nitzan conjecture."},
+    {"id":"10.48550/arxiv.2610.30063","kind":"settles","why":"This is the DOI record for the same exposition of OpenAI’s proof, not a separate proof claim."},
+    {"id":"arXiv:2610.10502","kind":"settles","why":"The authors claim a proof of the Kozma–Nitzan conjectures used to derive θ(p_c)=0, though the abstract does not enumerate them individually."},
+    {"id":"10.48550/arxiv.2610.10502","kind":"settles","why":"This is the DOI record for the same reconstruction claiming to prove the conjectures themselves, not just their critical-percolation consequence."},
+    {"id":"arXiv:2401.12397","kind":"same or special case","why":"KN24 proposes the inequality and reports numerical evidence and proofs of special cases, not a general proof."},
+    {"id":"10.48550/arxiv.2401.12397","kind":"same or special case","why":"This is the DOI record for the original paper stating the conjecture and proving special cases."},
+    {"id":"10.5281/zenodo.24062185","kind":"related","why":"It presents a proof of a joint gluing inequality for independent percolation, but the excerpt does not state a formula from which (3) can be identified."},
+    {"id":"10.5281/zenodo.24062184","kind":"related","why":"This record describes the same joint gluing proof without specifying how its relay-vertex statement implies (3)."},
+    {"id":"10.5281/zenodo.24168178","kind":"related","why":"The formal comparison explicitly concerns KN24 Conjecture 3, not Conjecture 1, and the continuity result does not itself prove (3)."},
+    {"id":"10.5281/zenodo.24203354","kind":"related","why":"The same formal-checking description identifies Conjecture 3 as the statement compared with Lean and makes no corresponding claim for Conjecture 1."},
+    {"id":"10.5281/zenodo.24263990","kind":"related","why":"The authors transfer an existing finite-graph gluing inequality to a Poisson model to prove absence of critical percolation in the continuum."},
+    {"id":"10.5281/zenodo.24263989","kind":"related","why":"This record likewise treats the finite-graph inequality as an input to a continuum result, not as the result being proved."},
+    {"id":"arXiv:2611.01490","kind":"related","why":"It adapts an argument driven by a Kozma–Nitzan gluing inequality to prove a long-range critical-percolation result."},
+    {"id":"10.48550/arxiv.2609.03492","kind":"related","why":"Its planar bound concerns boundary vertices with associated increasing events, and its counterexample concerns arbitrary increasing events rather than (3)."},
+    {"id":"arXiv:1902.03207","kind":"related","why":"Its correlation-length bound addresses the downstream problem of no percolation at criticality rather than the inequality that KN24 uses to imply it."},
+    {"id":"10.48550/arxiv.1902.03207","kind":"related","why":"This DOI record likewise describes progress toward the critical-percolation consequence, not a proof of (3)."},
+    {"id":"arXiv:2408.08457","kind":"related","why":"It uses decision-tree inequalities to estimate Bernoulli connection probabilities on general graphs but does not state the minimum-over-T bound."},
+    {"id":"10.48550/arxiv.2408.08457","kind":"related","why":"This record describes the same decision-tree estimates without identifying (3) among them."},
+    {"id":"arXiv:2404.08873","kind":"related","why":"It discusses connectedness inequalities obtainable by decision trees but identifies an inequality of Erik Aas rather than (3)."},
+    {"id":"10.48550/arxiv.2404.08873","kind":"related","why":"This record likewise mentions connectedness inequalities without stating the Kozma–Nitzan bound."},
+    {"id":"10.20347/wias.preprint.3276","kind":"related","why":"Its vertex-to-set criterion compares connection probabilities across two percolation models rather than bounding probabilities within one model as in (3)."},
+    {"id":"arXiv:2302.00031","kind":"related","why":"The bunkbed inequality compares connections to two copies of a vertex as p approaches one, not connections through an arbitrary set T."},
+    {"id":"10.48550/arxiv.2302.00031","kind":"related","why":"This is the DOI record for the same limiting result about the bunkbed inequality."},
+    {"id":"arXiv:2406.01790","kind":"related","why":"Its counterexamples refute generalizations of the bunkbed comparison, not the Kozma–Nitzan inequality."},
+    {"id":"arXiv:0811.0949","kind":"related","why":"Its special cases concern the bunkbed comparison between layers, not special cases of (3)."}
+  ],
+  "note":"For independent percolation on a countable graph, the finite-graph result extends by first exhausting the graph for fixed finite T and then exhausting T by finite subsets, with an infimum if the minimum is not attained."
+}

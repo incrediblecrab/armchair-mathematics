@@ -1,0 +1,321 @@
+{
+ "sid": "2611.06621#0",
+ "paper": "2611.06621v1",
+ "title": "The super Weil-Petersson asymptotic expansion and the coefficients",
+ "field": "Mathematics (cross-listed)",
+ "primary": "math.AG",
+ "tier": 1,
+ "label": "§11.3, equation (93) and its accompanying degree observation (unnumbered all-orders question, not a stated conjecture)",
+ "extracted_statement": "Do the following three identities hold for every integer r ≥ 1: deg_q d_r(N,q) = 2r, [q^{2r}]d_r(N,q) = ((−1)^r/r!)∏_{j=1}^{2r}(N−j), and [q^{2r−1}]d_r(N,q) = ((−1)^r/(2(r−1)!))∏_{j=2}^{2r−1}(N−j)? Here [q^k] extracts a coefficient, an empty product is 1, and the degree is taken before specializing N. The polynomials d_r(N,q) ∈ ℚ[N,q], with d_0 = 1, are uniquely defined by the expansion 2^n√g V_{g,n}/((2g+n−3)! π^{2g+n−9/2}) ∼ ∑_{r≥0} d_r(n,1/π)g^{−r} as integer g → ∞ for each fixed integer n ≥ 1. The cusp volumes V_{g,n} have this finite recursive definition: V_{g,n} = J_g(0,…,0) with n zeros. Write a nonempty tuple of nonnegative degrees as (e,a), with tail a indexed by A; a_I is the subtuple indexed by I ⊆ A. Set J_0 = 0, J_1(0) = 1/8, and J_g(e,a) = 0 if D = g−1−e−∑_{i∈A}a_i < 0. In every remaining case, J_g(e,a) = ∑_{L=0}^D b_L (∑_{j∈A}(2a_j+1)J_g(e+a_j+L,a_{A∖{j}}) + 8∑_{u,v≥0: u+v=L+e−1}(J_{g−1}(u,v,a) + ∑_{h=1}^{g−1}∑_{I⊆A}J_h(u,a_I)J_{g−h}(v,a_{A∖I}))), where b_L is the coefficient of s^L in 1/cos(π√s/2).",
+ "statement_quote": "The exact computations at r = 1, 2, 3, 4 have degq drn = 2r and satisfy\n\n                                                     (−1)    r Y\n                                                               2r\n                                    [q   2r\n                                              ]drn =                (n − j),\n                                                        r!\n                                                              j=1\n                                                                                          (93)\n                                                        (−1)r Y\n                                                                2r−1\n                               [q   2r−1\n                                              ]drn =             (n − j).\n                                                       2(r − 1)!\n                                                                    j=2\n\nThe empty product is one. In this document, (93) and the sharper inverse-pi degree 2r are\nveriﬁed only for these four orders. An assertion for every r would require a separate proof of\nthe additional highest-degree cancellations; it is not a consequence of Theorem 3 alone.",
+ "page_hint": "§11.3, “Patterns veriﬁed through order four,” equation (93) and its surrounding sentences, p. 31",
+ "statement_pdf_page": 31,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Here Mg,n is the moduli space of stable n-pointed complex curves of genus g, with 2g −\n2 + n > 0.",
+  "We write Vg,nΘ = V Θ (0, . . . , 0) = [τ n ]Θ for the cusp volume.\n                   g,n                  0 g",
+  "Theorem 2. The universal constant in Theorem 1 is\n\n                                           C = π −9/2 .",
+  "Set q = π −1 , x = g −1 , and write\n\n                             Γ(2g + n − 2)π 2g+n\n                    Kg,n =            √          ,            Θ\n                                                            Vg,n ∼ CKg,n Dn (x),\n                                   2n g\n                                                     X\n                                     Dn (x) = 1 +          drn xr .\n                                                     r≥1\n\nAll identities between asymptotic series below are formal identities in x, interpreted coeﬃcient\nby coeﬃcient. No convergence of these inﬁnite series is asserted.",
+  "For each i ≥ 1, the coeﬃcient din is a polynomial in n of degree 2i, with coeﬃcients in Q[π −1 ],\nand can be computed recursively.",
+  "The empty product is one."
+ ],
+ "definition_pdf_pages": [
+  2,
+  3,
+  4,
+  28,
+  4,
+  31
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "First possible order: r = 5. One wrong rational coefficient of n^i q^9 or n^i q^10, or one nonzero coefficient above q^10, suffices with a derivation from the exact coefficient recurrence through order six.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "The authors verify orders one through four without stating an all-orders conjecture, and I know of no proof or counterexample for the extrapolation.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "Theorem 22 determines the two highest coefficients in n, not in q. A drop in q-degree after setting n = 2 is predicted by the leading product and does not refute the degree claim before specialization.",
+  "where_to_look": "Compute the order-six ratios by §10.1, recover d₅ using (85) and (87), and test first at n = 2, where both predicted coefficients of q⁹ and q¹⁰ vanish.",
+  "promise": 7
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.06621",
+    "kind": "same or special case",
+    "why": "The source verifies degree 2r and both coefficients in (93) for r = 1, 2, 3, 4 and explicitly says that Theorem 3 does not imply the cancellations required at every order."
+   },
+   {
+    "id": "10.48550/arxiv.2501.07848",
+    "kind": "related",
+    "why": "It proves that the super-volume expansion exists and gives an algorithm for polynomial coefficients, but it does not state their sharp inverse-π degree or either formula in (93)."
+   },
+   {
+    "id": "arXiv:2501.07848",
+    "kind": "related",
+    "why": "The two conjectural formulas it confirms are not identified in the abstract as either of the coefficient identities in (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2402.07276",
+    "kind": "related",
+    "why": "It proposes large-genus asymptotics preserving super-volume polynomiality without specifying the top two inverse-π coefficients at each order."
+   },
+   {
+    "id": "arXiv:2402.07276",
+    "kind": "related",
+    "why": "Its proposal covers arbitrary boundary lengths, which is not the same as determining the two coefficients in (93) for arbitrary r."
+   },
+   {
+    "id": "10.48550/arxiv.2412.20388",
+    "kind": "related",
+    "why": "It proves the uniform leading BGW asymptotics used at the source paper’s endpoint, not the highest-degree cancellations in the super-volume expansion."
+   },
+   {
+    "id": "10.3929/ethz-c-000810124",
+    "kind": "related",
+    "why": "The all-subleading-corrections claim concerns Witten–Kontsevich intersection numbers, while the stated Theta-class results do not identify the coefficients in (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2309.03143",
+    "kind": "related",
+    "why": "It studies resurgent intersection-number asymptotics but does not state an all-orders inverse-π degree or coefficient formula for super volumes."
+   },
+   {
+    "id": "10.5281/zenodo.24700295",
+    "kind": "related",
+    "why": "Its expansion to arbitrary truncation order is for a two-point BGW correlator deficit, and its three-point obstruction concerns that expansion rather than (93)."
+   },
+   {
+    "id": "10.5281/zenodo.24700294",
+    "kind": "related",
+    "why": "The two-point theorem and three-point obstruction concern normalized BGW deficits, not the polynomials in (93)."
+   },
+   {
+    "id": "10.5281/zenodo.24701392",
+    "kind": "related",
+    "why": "It identifies the first coefficient surviving inclusion–exclusion in a BGW correlator as one entry grows, not either highest inverse-π coefficient of a super-volume expansion."
+   },
+   {
+    "id": "10.5281/zenodo.24701390",
+    "kind": "related",
+    "why": "The displayed leading coefficient belongs to a full difference of normalized BGW series, a different quantity from the coefficients in (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2611.06675",
+    "kind": "related",
+    "why": "The BGW conjecture it resolves is about monotonicity of normalized correlators, not their contribution to the inverse-π degree of super-volume coefficients."
+   },
+   {
+    "id": "10.48550/arxiv.2501.06421",
+    "kind": "related",
+    "why": "Its inverse-π polynomiality claim concerns ordinary Weil–Petersson volumes, and the withdrawal notice says a proof gap leaves even that claim unestablished."
+   },
+   {
+    "id": "10.48550/arxiv.2008.04458",
+    "kind": "related",
+    "why": "It analyzes extreme-degree terms in volume recursions and their super analogues, not the two highest inverse-π powers at each inverse-genus order."
+   },
+   {
+    "id": "arXiv:2008.04458",
+    "kind": "related",
+    "why": "The top- and lowest-degree identities in the abstract come from volume recursions and are not identified with (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2109.06582",
+    "kind": "related",
+    "why": "Its cut-and-join recursion computes intersection numbers for super volumes but does not state the resulting all-orders cancellations."
+   },
+   {
+    "id": "arXiv:2109.06582",
+    "kind": "related",
+    "why": "Recursive computability of the relevant intersection numbers does not by itself give the degree or either product formula in (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2611.01497",
+    "kind": "related",
+    "why": "It derives a topological recursion for Theta-, psi-, and kappa-class intersections encoding higher super volumes without identifying the coefficients in (93)."
+   },
+   {
+    "id": "arXiv:2611.01497",
+    "kind": "related",
+    "why": "Its recursion concerns higher super volumes, but the abstract gives no sharp inverse-π degree for their large-genus coefficients."
+   },
+   {
+    "id": "10.48550/arxiv.2501.05806",
+    "kind": "related",
+    "why": "It extends the super-volume recursion to higher-degree kappa classes rather than determining the inverse-π degree at each asymptotic order."
+   },
+   {
+    "id": "arXiv:2501.05806",
+    "kind": "related",
+    "why": "The degree generalized in this recursion is kappa-class degree, not the degree in (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2412.17272",
+    "kind": "related",
+    "why": "It connects super volumes with Ramond punctures to the generalized BGW tau function and proves a recursion, not the all-orders coefficient identities."
+   },
+   {
+    "id": "arXiv:2412.17272",
+    "kind": "related",
+    "why": "Its Stanford–Witten recursion for super volumes with Ramond punctures does not state the cancellations needed for (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2312.14558",
+    "kind": "related",
+    "why": "It constructs super-volume polynomials and a recursion with Ramond boundary behavior but does not address the inverse-π degree of their asymptotic coefficients."
+   },
+   {
+    "id": "arXiv:2312.14558",
+    "kind": "related",
+    "why": "Its polynomiality and recursion statements concern super volumes themselves rather than the two coefficients in (93)."
+   },
+   {
+    "id": "arXiv:2606.20796",
+    "kind": "related",
+    "why": "It derives super-volume recursions from a spectral curve but states no consequence for the top inverse-π powers at arbitrary order."
+   },
+   {
+    "id": "10.48550/arxiv.2007.09606",
+    "kind": "related",
+    "why": "It connects super volumes with the BGW model and computes a genus expansion of a one-point function, not the identities in (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2510.12431",
+    "kind": "related",
+    "why": "Its q is a deformation parameter, and its top-degree comparison concerns Okuyama’s quasi-polynomials rather than the inverse-π coefficients in (93)."
+   },
+   {
+    "id": "arXiv:2510.12431",
+    "kind": "related",
+    "why": "The q-deformed volume recursions and top-degree comparison do not concern the inverse-π grading of the source’s asymptotic coefficients."
+   },
+   {
+    "id": "10.48550/arxiv.2610.13899",
+    "kind": "related",
+    "why": "The fixed-degree polynomials are candidate q-deformed super volumes recovered in a scaled limit, not the order-r coefficients in (93)."
+   },
+   {
+    "id": "arXiv:2610.13899",
+    "kind": "related",
+    "why": "Its fixed-degree statement concerns spectral-edge volume polynomials with a deformation parameter q, not inverse-π degree 2r."
+   },
+   {
+    "id": "10.48550/arxiv.2610.13667",
+    "kind": "related",
+    "why": "It constructs discrete super volumes that are quasi-polynomial in boundary lengths, a different polynomiality from (93)."
+   },
+   {
+    "id": "arXiv:2610.13667",
+    "kind": "related",
+    "why": "Its finite-q checks and all-genus interpretation concern discrete super volumes rather than the inverse-π coefficients of the large-genus expansion."
+   },
+   {
+    "id": "10.48550/arxiv.2511.21421",
+    "kind": "related",
+    "why": "Its top-degree theorem identifies q-deformed ordinary volumes inside Okuyama’s polynomials, not the leading inverse-π terms of super-volume coefficients."
+   },
+   {
+    "id": "arXiv:2511.21421",
+    "kind": "related",
+    "why": "The theorem upgrading small-case checks concerns q-zeta coefficients and a deformation limit for ordinary volumes, not (93)."
+   },
+   {
+    "id": "10.48550/arxiv.1112.1151",
+    "kind": "related",
+    "why": "It proves polynomial dependence on n in an inverse-genus expansion of ordinary volumes, not exact inverse-π coefficients for super volumes."
+   },
+   {
+    "id": "arXiv:1112.1151",
+    "kind": "related",
+    "why": "Its all-orders polynomiality theorem concerns ordinary Weil–Petersson volumes and gives neither product in (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2011.14889",
+    "kind": "related",
+    "why": "It proves a large-genus expansion for ordinary volume polynomials and computes its second term, not a special case for super volumes."
+   },
+   {
+    "id": "arXiv:2011.14889",
+    "kind": "related",
+    "why": "The explicit correction is for ordinary hyperbolic volume polynomials rather than the super-volume coefficients in (93)."
+   },
+   {
+    "id": "arXiv:2607.20341",
+    "kind": "related",
+    "why": "It refines bounds on expansion coefficients of ordinary volume polynomials rather than identifying exact highest-degree terms for super volumes."
+   },
+   {
+    "id": "10.5281/zenodo.23414478",
+    "kind": "related",
+    "why": "Its adjacent-coefficient result concerns ratios in the ordinary one-boundary volume polynomial, not the top two inverse-π coefficients in (93)."
+   },
+   {
+    "id": "10.5281/zenodo.23414477",
+    "kind": "related",
+    "why": "It gives uniform ordinary-volume asymptotics and adjacent coefficient ratios without a corresponding statement for super volumes."
+   },
+   {
+    "id": "10.5281/zenodo.23666953",
+    "kind": "related",
+    "why": "Its uniformity in cusp count and polynomial degree concerns ordinary volumes, not the sharp degree at arbitrary order in the super expansion."
+   },
+   {
+    "id": "10.48550/arxiv.2610.35492",
+    "kind": "related",
+    "why": "It gives a uniform inverse-genus expansion and coefficient-ratio asymptotics for ordinary volumes, not the super-volume identities."
+   },
+   {
+    "id": "arXiv:2610.35492",
+    "kind": "related",
+    "why": "The adjacent coefficients it compares belong to ordinary Weil–Petersson volume polynomials, not to the inverse-π polynomials in (93)."
+   },
+   {
+    "id": "10.48550/arxiv.2610.33752",
+    "kind": "related",
+    "why": "It determines the leading normalization constant for ordinary Weil–Petersson volumes rather than the two leading inverse-π powers at each super-volume order."
+   },
+   {
+    "id": "arXiv:2610.33752",
+    "kind": "related",
+    "why": "Its transport argument resolves a question about the ordinary Weil–Petersson constant, not (93)."
+   },
+   {
+    "id": "10.48550/arxiv.0812.0544",
+    "kind": "related",
+    "why": "It gives numerical large-genus predictions for ordinary volumes and psi-class intersections rather than identities for super-volume coefficients."
+   },
+   {
+    "id": "arXiv:0812.0544",
+    "kind": "related",
+    "why": "The reported computations concern ordinary large-genus asymptotics, not the four verified orders or their extension in (93)."
+   },
+   {
+    "id": "10.24350/cirm.v.20099103",
+    "kind": "related",
+    "why": "It discusses obtaining ordinary Weil–Petersson large-genus asymptotics by topological recursion and resurgence without stating a super-volume coefficient identity."
+   },
+   {
+    "id": "10.48550/arxiv.math/9902051",
+    "kind": "related",
+    "why": "It derives an asymptotic expression for ordinary Weil–Petersson volumes from a generating function, not the inverse-π terms in (93)."
+   },
+   {
+    "id": "arXiv:math/9902051",
+    "kind": "related",
+    "why": "Its generating-function and asymptotic results concern ordinary higher Weil–Petersson volumes rather than the stated super-volume expansion."
+   }
+  ],
+  "note": "No supplied excerpt proves the cancellation of powers above 2r and both coefficient identities for every r, or exhibits an order at which any of them fails."
+ },
+ "prior_hits_file": "prior/2611.06621-0/hits.json",
+ "pdf": "papers/pdf/2611.06621.pdf"
+}

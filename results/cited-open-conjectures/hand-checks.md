@@ -25,10 +25,27 @@ Verdicts:
 | c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | KNOWN by complementation (arXiv:2610.39461v1, Theorem 1.3 with Construction 5.1 and Lemma 5.2, at k = 48; that paper does not mention Saegusa); Saegusa's original not read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
 | c0061-r2 | Stanley's conjecture in Makhlin's n-variable form (MathOverflow 190646), the corrected statement | HOLDS (λ = (10,8,6,4,2,0) in six variables: coefficient −t¹¹ on s_(6,6,6,4,4,4); nothing earlier found) |
+| c0061-p1 | Stanley's n-variable conjecture, second witness | HOLDS (n = 12, coefficient −2 at t⁵² recomputed) |
+| c0168-r1 | Cazenave Conjecture 2 (#20829), λ₂ ≤ µ₁ − 2, from arXiv:2611.03879v1 | KNOWN (Van Ness, November 28, 2026; Wang–Zhu, dated November 27, 2026; both with 11-vertex counterexamples, and Wang–Zhu with a family at every order ≥ 11) |
+| c0467-r1 | Stapledon, Equivariant Ehrhart theory (arXiv:1003.5875v3), Conjecture 12.2, cited in 2610.17988v1 Remark 8.9 | HOLDS (G = S₃ × C₅: φ[t] effective, φ[1] not a permutation character; no earlier refutation found) |
+| c0084-r2 | Boe–Graham strengthened parabolic Lookup Conjecture [BG03, Conj. 1.2], as paraphrased in 2611.33572v1 §1.2 | HOLDS-WEAK (true only if the upward neighbours must themselves lie in M_J; in the parabolic Bruhat graph the coset of z is a neighbour of x with defect 1; BG03 itself could not be read) |
+| c0202-p1 | Degni–Drisko, Gray-ordered binary necklaces (EJC 14 (2007) #R7), Conjecture 3.12 | FAILS (misreading: the predecessor x = (0¹⁸1)² is a power of an odd prime Gray necklace, the exception the conjecture makes) |
+| c0120-r1 | Chen, arXiv:2601.21496, Conjecture 5.11(1) (= Conjecture 1.1(1) of 2610.09312v3): cluster monomials of type A_n, n ≥ 4, are log-concave and unimodal | HOLDS (A₇, M = p₂₉p₃₇¹⁴ in a non-fan seed; slice 189189, 93522, 48048; also answers Question 8.2 negatively; no earlier record) |
+| c0084-r4 | as c0084-r2 | HOLDS-WEAK (the same F₄ witness as r2, in other notation; correction written to `targets/c0084/statement-corrected.md`) |
 | c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
+| c0399-r2, c0399-p1 | Chin's conjecture, corrected statement (generic labelings) | HOLDS-WEAK (generic, but each witness is a disjoint union of two tensor products whose periods differ; every component satisfies the conjecture exactly) |
 | c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
 | c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
 | c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
+| c0121-r2 | Chen, arXiv:2610.09312v3, Conjecture 1.1(2) / Question 8.2 (seed independence), and with it the unimodality half of Chen's Conjecture 5.11(1) (arXiv:2601.21496) | HOLDS (A₇, M = p₁₈¹⁹p₃₆: a positive slice 27C, 26C, 27C, with C = 5,370,856,920, that falls and then rises, so it is not unimodal; M is a single monomial in the comparison seed; no earlier record) |
+| c0121-r3 | Chen, arXiv:2610.09312v3, Conjecture 1.1(2) / Question 8.2, and the unimodality half of Chen's Conjecture 5.11 (arXiv:2601.21496) | HOLDS (redundant): the same M = p₁₈¹⁹p₃₆ in the same seed as c0121-r2; its slice 157,966,380·(120, 116, 119) is one of the three non-unimodal slices already listed for c0121-r2 |
+| c0121-r4 | Chen, arXiv:2610.09312v3, Conjecture 1.1(2) / Question 8.2, and the unimodality half of Chen's Conjecture 5.11 (arXiv:2601.21496) | HOLDS (redundant in substance): a different monomial p₂₉p₃₇p₀₂²⁸p₇₉⁴ (degree 34) and non-fan seed, recomputed; slice 62,790·(2728, 2697, 2755) in the p₀₅ direction; the same mechanism as c0121-r2, and no smaller |
+| c0121-r5 | Chen, arXiv:2610.09312v3, Conjecture 1.1(2) (log-concavity part) / Question 8.2 | HOLDS (redundant): type A₉ (12-gon), M = p₀₅¹⁴p₁₄p₅₇²p₇₉, a decreasing row 1716·(60, 15, 4) that fails log-concavity only; seed dependence of log-concavity is already shown in A₇ by our merged witnesses |
+| f013-r1 | Clarke–Kölbl, arXiv:2412.06524v2, Conjecture 1.5 (effective polynomial H*), in Stapledon's fixed-interior-point special case | HOLDS: 19-dimensional free sum of the parity cube and a weighted simplex (q = (1⁹, 4³, 6³, 10, 13)) under an involution; H* effective and polynomial; H*₁₀ = 44·sign with trivial multiplicity 0 |
+| f017-r1 | Benedetti–Menara, arXiv:2611.08071v1, Question 9.3 in dimension 4 (d = 5) | HOLDS: pure normal 4-complex, 13 vertices, 18 facets, fd = 1, diameter 9 > 8; a three-window lift of our E5 Δ₃, which itself lifts Δ₂; the same lift with side-dependent cuts gives witnesses for d = 6 (16 vertices, diameter 11 > 10) and d = 7 (19 vertices, 13 > 12); all d not proved |
+| f015-r1 | Ziegler (Zenodo 23202549), Question 8.2, under our corrected reading | HOLDS-WEAK: the group has order 36; no involution is a witness and h*/(1 + t) = (1 + t)¹⁰; it meets only the over-broad finite-group clause of our corrected statement, not the note's order-two question |
+| f019-r1 | Chen, arXiv:2601.21496, Conjecture 5.11(1), unimodality half, in ranks 4–6 | HOLDS: type A₅ (E6 seed), M = p₂₇²·p₃₅²⁰⁰⁰, a row of 5 entries with a strict dip, ratios (1377/1334, 1, 17084441/16572282); the first unimodality failure below A₇; no smaller exponent up to m = 144 |
+| c0115-r1 | Bhunia–Fernández-Córdoba–Vela–Villanueva rank-and-kernel conjecture (Des. Codes Cryptogr. 92 (2024), "for any t ≥ 3 and p prime"), cited in §9 of 2610.18409v1; corrected statement | KNOWN in substance: the pair H^{3,4,0} and H^{2,1,2,2} (p = 2, t = 16, both with rank 51 and kernel dimension 8, inequivalent) is correct, but Wang–Shi, arXiv:2610.34730v2 (November 19, 2026), already exhibit inequivalent same-s pairs with equal rank and kernel at t = 33 and t = 21 without naming the conjecture; our pair is smaller and crosses s |
 
 One item holds outright, with no prior record found so far: c0413. Four are already known: c0599 and c0110 from arXiv:2610.39461v1 (c0110 by complementation), c0105 from a public repository note (mxym/math), and c0035 from another (Javiops/conjeturas-resultados, December 1, 2026). The novelty status was re-checked on December 2, 2026. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
 
@@ -344,6 +361,206 @@ One item holds outright, with no prior record found so far: c0413. Four are alre
     - A GitHub code search for "190646" found nothing relevant.
     - Not searched: papers citing the MathOverflow post (no citation index covers it), and OpenAlex (daily budget exhausted).
 
+- **c0399-r2 and c0399-p1, Chin's conjecture on the corrected statement (`targets/c0399/statement-corrected.md`, generic labelings only). Added on December 2, 2026.**
+  - *Witnesses.*
+    - r2: six vertices (black b, p, q; white w, u, v). Γ edges w–b, u–p, v–q; Δ edges p–v, q–u. Start at (b, w; p, q, u, v) = (1, 3; 1, 2, 3, 5).
+      - This is the disjoint union of A₂ ⊗ A₁ (the edge b–w, with Δ two isolated vertices) and A₂ ⊗ A₂ (the square).
+      - Γ = 3A₂, so h_Γ = 3 and n = 6.
+    - p1: five vertices (black b, c; white w, u, v). Γ has no edges; Δ edges b–w, c–u, c–v. Start at (2, 1, 1, 1, 2).
+      - This is A₁ ⊗ A₂ ⊔ A₁ ⊗ A₃, so Γ = 5A₁, h_Γ = 2 and n = 5.
+  - *Recomputation (sandbox, exact integers).* τ is applied as "all black, then all white", using x_k ← max(Γ-sum, Δ-sum) − x_k. A mutation is red if the Γ-sum is larger, blue if the Δ-sum is larger, and a tie otherwise.
+    - r2: the least joint period is 30 sweeps, with 96 red, 84 blue and no ties. The edge component alone has least period 5 with 6 red and 4 blue. The square alone has least period 6 with 12 red and 12 blue.
+    - p1: the least joint period is 30 sweeps, with 54 red, 96 blue and no ties. A₁ ⊗ A₂ alone has period 5 with 4 red. A₁ ⊗ A₃ alone has period 6 with 6 red.
+    - Both labelings are generic, so neither depends on ties, and the run's counts are correct.
+  - *Each component satisfies the conjecture exactly.*
+    - r2: 6 = 3·2 on the edge and 12 = 3·4 on the square.
+    - p1: 4 = 2·2 and 6 = 2·3.
+    - The excess (96 against 18, and 54 against 10) arises only because the components have different periods: 5 = h(A₂) + h(A₁) and 6 = h(A₂) + h(A₂) in r2, and 5 = 2 + 3 and 6 = 2 + 4 in p1. "One period" of the union is then the least common multiple, 30, and the count over 30 sweeps is a sum of whole component periods.
+  - *The framework.*
+    - Chin's Theorem 1.1 (2510.18031, rendered page 2) bounds the period by "h_Γ + h_Δ, where h_Γ, h_Δ are the Coxeter numbers of Γ, Δ".
+    - Corollary 3.15 (page 17) proves the common Coxeter number only "in a connected admissible Dynkin biagram": "all irreducible components of Γ (resp. Δ) have the same Coxeter number h_Γ (resp. h_Δ)".
+    - Chin's Conjecture 6.1 (page 43) colours mutations "for one period h_Γ + h_Δ". The citing paper fixes "one period" the same way (2610.02548, page 11: "The Coxeter number for A₂ is h = 3, so the length of one period is 5").
+    - In both witnesses the Δ-components have different Coxeter numbers (A₁ and A₂ in r2; A₂ and A₃ in p1). So h_Δ, and with it "one period", is not defined for them.
+    - The citing paper also states Conjecture 1.2 as "equivalent to the statement that f is homomesic under τ" (page 3). Homomesy holds for both unions: the average number of red mutations per sweep is 6/5 + 12/6 = 3.2 = 96/30 for r2, and 4/5 + 6/6 = 1.8 = 54/30 for p1.
+  - *Verdict: HOLDS-WEAK (literal wording only).* The labelings are generic, so this is not the tie issue of round 1. But the witnesses refute only the reading "count over the least joint period" for a disconnected quiver whose components have incompatible periods.
+    - That reading lies outside Chin's framework, where h_Δ is defined for connected biagrams.
+    - It disagrees with the citing paper's own equivalent homomesy form.
+    - Every connected piece satisfies h_Γ·n exactly.
+    - This is not a counterexample to the conjecture as intended. At most, the statement in 2610.02548 should say "connected".
+  - *Novelty.* GitHub issue and code searches for 2610.02548, "Chin red mutations" and "homomesy tropical T-system" found only arXiv feed mirrors, and Zenodo has nothing. Nothing addresses disconnected unions.
+
+- **c0061-p1, Stanley's n-variable conjecture, a second witness. Added on December 2, 2026.**
+  - *Witness.* n = 12, λ = (22, 20, …, 2, 0), with all gaps 2 and last entry 0, and μ = (13, 11, …, 11, 9), which has 12 parts and |μ| = 132 = |λ|.
+  - *Recomputation (search runner).* A different route from the run's DFS: the Schur coefficient was written as a signed sum, over permutations σ with σ(μ + δ) − λ a possible score vector, of tournament polynomials Σ t^(number of pairs i < j won by j). Those were counted by a memoized recursion over vertices.
+    - The routine was first validated on n = 6, where it reproduces t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ from c0061-r2.
+    - For n = 12 the full coefficient of s_μ is 6t⁵⁰ + 12t⁵¹ − 2t⁵² + 6t⁵³ + 6t⁵⁴ + 5t⁵⁵ + 4t⁵⁶ + 4t⁵⁷ + 4t⁵⁸ + 3t⁵⁹ + 2t⁶⁰ + 2t⁶¹ + 2t⁶² + t⁶³. Its only negative coefficient is −2 at t⁵², as claimed.
+  - *Verdict: HOLDS.* It is a second, independent member of the family refuting Stanley's conjecture. Here the negative coefficient sits in the middle of the polynomial, not at its top. c0061-r2 remains the main result.
+
+- **c0168-r1, Cazenave, arXiv:2611.03879v1 (posted November 2, 2026), §7, Conjecture 2 (corpus entry #20829). Added on December 2, 2026.**
+  - *Statement as printed.* Read from rendered page 10: "Conjecture 2 (#20829). λ₂ ≤ µ₁ − 2. It is asymptotically tight on paths (λ₂ → 2, µ₁ → 4)."
+    - Setting (page 1): "All graphs are simple, undirected and connected, with n ≥ 2 vertices". λ₂ is the second adjacency eigenvalue and µ₁ the largest Laplacian eigenvalue.
+    - The section heading is "The most interesting unrefuted conjectures". Page 10 says they were tested "on all connected graphs with at most 9 vertices", on structured families up to n = 2000 (including "dumbbells"), and on closed-form families. Conjectures 1 and 7, not 2, were also run on all graphs with 10 vertices.
+    - The conjecture is machine-generated: one of 305,755 corpus entries of Duhamel and Cazenave. The statement in `targets/c0168/statement.md` is faithful.
+  - *Witness.* Two copies of K₁₆, each with edge {1, 2} deleted, plus a vertex z adjacent to vertex 1 of each copy (n = 33).
+  - *Recomputation (sandbox, exact rationals).*
+    - With U the two copy indicators, UᵀU = 16I and UᵀAU = 238I. By Courant–Fischer, λ₂ ≥ 119/8.
+    - An exact LDLᵀ factorization shows (67/4)I − L is positive definite, so µ₁ < 67/4. As a control, (66/4)I − L is not positive definite.
+    - Hence λ₂ − (µ₁ − 2) > 119/8 − 59/4 = 1/8. Floating point gives λ₂ ≈ 14.8815 and µ₁ ≈ 16.6373, a gap of about 0.244.
+    - The same hub-with-deleted-edges construction violates the conjecture for every clique size k = 6, 8, …, 20, already at n = 13. Two cliques joined by a single edge (the dumbbells the paper tested) do not.
+  - *Verdict: KNOWN.* The witness is correct and the statement is faithful, but the conjecture was refuted in public before our run, by three independent records:
+    - **Henry Van Ness**, "An eleven-vertex counterexample to Cazenave's adjacency–Laplacian conjecture", dated 28 November 2026, at github.com/henryvn27/cazenave-20829 (created November 29, 2026 UTC), with Lean. His graph is two copies of K₄ minus an edge (two "diamonds") joined by a four-edge path, with a certified violation greater than 13/888 (rendered page 1).
+    - **Jiayuan Wang and Qirui Zhu**, "A Minimal Counterexample to Cazenave's Spectral Graph Conjecture and the Sharp Universal Bound", hexagon:2611.01139v1 (hexagonmath.org), dated November 27, 2026 (rendered page 1). It gives an explicit 11-vertex counterexample, proves it is the unique smallest up to isomorphism, gives an infinite family with counterexamples of every order ≥ 11, and proves "the infimum of µ₁ − λ₂ over the stated class of graphs is exactly one, and it is not attained".
+    - **andyst-dev/conjecture-hunting**, `cases/cazenave-spectral` (December 1–2, 2026), reproduces Wang–Zhu and screens all connected graphs on 11 vertices.
+    - Our gap of about 0.244 is consistent with Wang–Zhu's bound: µ₁ − λ₂ is always greater than 1, so λ₂ − (µ₁ − 2) < 1.
+  - *Other records.* the-omega-institute/trureturing #26790 ("Preregister screen: Cazenave Conjecture 2 #20829", November 5, 2026) ended unresolved. Zenodo and DataCite searches for 2611.03879 returned nothing.
+
+- **c0467-r1, Stapledon, "Equivariant Ehrhart theory", arXiv:1003.5875v3, Conjecture 12.2 (cited in Clarke, arXiv:2610.17988v1, Remark 8.9; run on `targets/c0467/statement-corrected.md`). Added on December 2, 2026.**
+  - *Original.* Read from rendered page 37: "Conjecture 12.2. If φ[t] is effective, then φ[1] is a permutation representation."
+    - Page 36 adds: "When φ[t] is effective, the ungraded character φ[1] = Σ_i φ_i has non-negative integer values (Proposition 6.4), and if G is cyclic of prime order, then this guarantees that φ[1] is a permutation representation."
+    - The standing setting is any finite group acting linearly on M′ = M ⊕ ℤ, with equivariant height and a G-invariant lattice polytope. That is quoted in the corrected statement, which is faithful.
+    - Clarke (rendered page 39, Remark 8.9) treats the conjecture as open and notes it holds for cyclic groups of prime order.
+  - *Witness.* G = S₃ × C₅ and P = join(Q, R), 14-dimensional.
+    - Q is the pyramid over the hull of ±-shifted unit vectors, with S₃ permuting coordinates and C₅ trivial.
+    - R = conv(2f₁, …, 2f₁₀) in the lattice where both five-coordinate blocks have even sum. C₅ rotates the blocks, and odd elements of S₃ swap them.
+  - *Recomputation (sandbox, exact).*
+    - The cone over the join is the product of the two cones, with heights adding, so φ_P = φ_Q·φ_R. Each factor was recomputed from scratch.
+    - **φ_Q.** The facets of Q were found and checked exactly. Fixed lattice points in kQ were counted for k ≤ 12: identity 1, 9, 43, 139, 351, …; transposition 1, 5, 19, 47, 97, …; 3-cycle 1, 3, 7, 13, 21, …. Multiplying by det(I − tρ) gives 1 + 4t + 8t² + 4t³ + t⁴, 1 + 2t + 6t² + 2t³ + t⁴ and 1 + t + 2t² + t³ + t⁴, with every coefficient from t⁵ to t¹² zero.
+    - **φ_R.** Fixed points were counted by a dynamic program over the cycles of each group element, up to height 24. The results are 1 + 20t + 110t² + 100t³ + 25t⁴ at the identity and the 3-cycle, 1 + 10t² + 5t⁴ at a transposition, and 1 at every (g, z^j) with j ≠ 0. Coefficients 10 to 23 are zero.
+    - **Effective.** The multiplicities of all 15 irreducible characters of S₃ × C₅ are nonnegative in every degree from 0 to 8. They match the run's table, e.g. (16, 14, 4) in degree 2 for each nontrivial C₅ character.
+    - **Not a permutation character.** φ[1] takes the values 4608, 192 and 1536 at (g, 1), and 18, 12 and 6 at (g, z^j) for j ≠ 0.
+      - If φ[1] were the character of a G-set X, then, because ord(g) is prime to 5, ⟨(g, z)⟩ = ⟨g⟩ × ⟨z⟩.
+      - So g ↦ φ[1](g, z) = |(X^z)^g| would be a permutation character of S₃.
+      - But its sign multiplicity is (18 − 3·12 + 2·6)/6 = −1. Hence φ[1] is not a permutation representation.
+  - *Verdict: HOLDS.* The witness satisfies Stapledon's hypotheses, and the conclusion fails. As Stapledon's own remark predicts, a counterexample needs a group that is not cyclic of prime order.
+    - The automatic audit also rates it clean. It notes that P lacks the integer decomposition property, which the conjecture does not assume.
+  - *Novelty (December 2, 2026).* Nothing found that refutes Conjecture 12.2.
+    - Elia–Kim–Supina (arXiv:2205.05900), Santos–Stapledon (arXiv:2311.17273), Ardila–Schindler–Vindas-Meléndez (arXiv:1911.11159, which lists 12.2 as Conjecture 5.6), Clarke–Kölbl (arXiv:2412.06524, which lists it as open), and Clarke's Parts I and II (arXiv:2209.00755, 2610.17988) refute or discuss Conjectures 12.1, 12.3 and 12.4, but not 12.2.
+    - GitHub issue and code searches: trureturing #26306 and #26354 are Clarke's Conjectures 8.5 and 8.7; Linked-Liszt/formal-math-exploration `results/clarke-questions` covers Clarke's questions only.
+    - Nothing in the trees of mxym/math, Javiops, 1337isnot1337, s66lem, kolinhuang0427 or PrincipiaMathOrg. lefttosolve returns 404. Zenodo, DataCite and the web had nothing.
+
+- **c0084-r2, Boe–Graham strengthened parabolic Lookup Conjecture [BG03, Conj. 1.2], as paraphrased by Gaetz–Gao, arXiv:2611.33572v1, §1.2. Added on December 2, 2026.**
+  - *Statements.*
+    - BG03 (Amer. J. Math. 125 (2003), 317–356) could not be read: it is not on arXiv, and Project MUSE, Boe's home page and CiteSeerX gave no text.
+    - Gaetz–Gao, rendered page 2, after defining W^J as "minimal-length representatives of right W_J-cosets" and using edges "x → y if txW_J = yW_J": "When W_J is finite, write M_J for the set of maximal representatives of right W_J-cosets. For x ≤ w in M_J, their assertion asks whether positive defect somewhere in [x,w] forces positive defect at x or at an upward reflection neighbor that also belongs to M_J."
+    - Their Corollary 1.3 proves the full (non-parabolic) Lookup Conjecture in every finite Weyl group.
+    - Carrell–Kuttler (arXiv:math/0404393, rendered page 5) state Boe–Graham's parabolic form for Schubert varieties X ⊂ G/P as: rationally smooth at x "if and only if |E(X,y)| = dim X for all y on an edge of Γ(X) containing x", where Γ(X) is the T-curve graph in G/P.
+  - *Recomputation (sandbox, my own exact W(F₄)).*
+    - |W| = 1152, ℓ(w) = 22, |[e,w]| = 1064, ℓ(x) = 12, x and w in M_J (right descents contain J = {b,c}), |W_J| = 8 and q_w(x) = 0.
+    - [x,w] has 200 elements, 16 with positive defect, 8 of them in M_J.
+    - x has 10 upward neighbours tx ≤ w. The 4 that lie in M_J all have defect 0, so the run's claim is correct under the literal paraphrase.
+    - But the neighbour u = s_(e₂+e₄)x (length 13, q = 1) is not in M_J, and its coset uW_J has maximal representative z = ub (length 14, q = 1). The same holds for the reflection with normal (½, −½, ½, −½).
+    - In the G/P Bruhat graph the coset xW_J is joined to these cosets. The G/P defect of a coset equals q_w at its maximal representative: the degree drops by the 4 reflections of W_J, and so does the dimension.
+    - So under the coset (G/P) reading, x has an upward neighbour of positive defect, the hypothesis fails, and the example is not a counterexample. Under the full non-parabolic reading the hypothesis fails too, as Gaetz–Gao's theorem requires.
+  - *Verdict: HOLDS-WEAK.* The witness refutes only the reading in which the neighbour tx must itself lie in M_J. It does not refute the natural parabolic form, where neighbours are cosets txW_J (T-curves in G/P), represented by their maximal elements.
+    - Which reading BG03's Conjecture 1.2 uses cannot be settled without BG03.
+    - Boe and Graham report verifying their conjectures in finite Weyl groups of small rank (as cited by Gaetz–Gao). An F₄ counterexample to their actual Conjecture 1.2 would conflict with that, which favours the coset reading.
+    - Treat this as unconfirmed until BG03's wording is read.
+  - *Novelty.* GitHub issue and code searches for 2611.33572, "lookup conjecture" and Boe–Graham found only feed mirrors and kolinhuang0427's notes for a different Gaetz paper. lefttosolve returns 404, and Zenodo, DataCite and the web had nothing.
+
+- **c0202-p1, Degni–Drisko, "Gray-ordered binary necklaces", Electron. J. Combin. 14 (2007) #R7, Conjecture 3.12 (cited in arXiv:2610.24758v1). Added on December 2, 2026.**
+  - *Original.* Read from rendered pages 7 and 11. Page 7: "Note that the only places where more than one bit flip is required to get from α to the next necklace occur when α = β^k for some odd necklace β and some k > 1. We have verified that this observation holds for all n ≤ 37".
+    - Page 11: "Conjecture 3.12. Let α ∈ V^n be a Gray necklace which is not a power of an odd prime Gray necklace, and let β ∈ V^n be the least Gray necklace greater than α in the Gray order. Then ham(α, β) = 1."
+    - "Odd" is parity of weight (page 3: "We say that α is even (respectively, odd) if par(α) = 0 (respectively, par(α) = 1)"). A prime Gray necklace is one strictly less than all its conjugates (page 7).
+    - The conjecture is for every n.
+    - The citing paper (rendered page 2) paraphrases it as "except immediately after powers of odd primes (in their sense)".
+  - *The run's reading.* The run tested an "odd-prime-exponent" reading, exempting only predecessors whose repetition exponent is an odd prime. That is not what Degni and Drisko wrote. The exemption concerns powers of odd-weight prime necklaces.
+  - *Recomputation (sandbox).* In the citing paper's convention (BRGC rank, smallest-rank rotation as first occurrence), with n = 38:
+    - x = (0¹⁸1)² and y = (0¹⁷11)² have minimum rotation ranks 1048574 and 1048578.
+    - The three words of intervening rank all have earlier rotations, so x and y are consecutive.
+    - The minimum Hamming distance between their necklaces is 2. The run's arithmetic is correct.
+    - But x = w² with w = 0¹⁸1 of weight 1 (odd), primitive, and its own first occurrence: a prime necklace of odd weight. So x is a power of an odd prime Gray necklace, and the step after it is exactly the case Conjecture 3.12 exempts.
+    - The verifier and the automatic audit say the same: "degenerate: True … precisely the word-power exception".
+    - The length 38 is also composite, so the citing paper's Conjecture 1 (prime n) is not touched either.
+  - *Verdict: FAILS.* This is not a counterexample. The witness needs a reading Degni and Drisko did not intend.
+  - *Related record.* sparklesviii23/solved-conjectures issue #15 ("Degni–Drisko Conjecture 3.12", closed December 2, 2026) reports Conjecture 3.12 "Proved for all lengths (written)", with manuscript, Lean and audit links. It is unrefereed and was not checked here.
+
+- **c0120-r1, Z. Chen, "Log-concavity and unimodality of cluster monomials of type A₃", arXiv:2601.21496 (v1 January 29, 2026; v4 May 13, 2026), Conjecture 5.11(1). Cited as Conjecture 1.1(1) of Chen, arXiv:2610.09312v3. Added on December 2, 2026.**
+  - *Original.* Read from rendered pages 7, 9 and 22 of 2601.21496. Page 22: "Conjecture 5.11. We conjecture that the following two statements hold. (1) The cluster monomials of type A_n with n ⩾ 4 are log-concave and unimodal. (2) The strongly isomorphism of cluster algebras keeps the log-concavity and unimodality of cluster monomials of type A_n with n ⩾ 4. Namely, the log-concavity and the unimodality of cluster monomials are independent of the choice of the initial seed."
+    - Log-concavity (Definition 3.1, page 7) is coordinatewise: a²_{…,i_j,…} ⩾ a_{…,i_j−1,…}·a_{…,i_j+1,…} for every j, with zeros outside the box.
+    - Definition 3.5 (page 9): "a cluster monomial is called log-concave (unimodal) if it is log-concave (unimodal) as a Laurent polynomial with respect to the initial cluster x". The initial seed is any vertex t₀ of the cluster pattern (page 5).
+    - So the conjecture covers all cluster monomials, not just cluster variables, and coordinatewise coefficients of the Laurent expansion, not the F-polynomial.
+    - Its intended scope is every initial seed. The citing paper, by the same author, says so (rendered page 23): "A positive answer to Question 8.2, together with Theorem 1.3, would prove part (1) of Conjecture 1.1 for every initial seed." Its Theorem 1.3 proves the fan case.
+    - The extracted statement and conventions in `targets/c0120/statement.md` are faithful. Unimodality is a separate clause, so refuting log-concavity suffices.
+  - *Witness.* A decagon with boundary edges 1 (type A₇). The initial triangulation (a, b, c, d, e, f, z) = (p₀₄, p₁₃, p₁₄, p₆₈, p₀₆, p₀₈, p₀₅) is not a fan: 06, 68 and 08 bound an internal triangle. M = p₂₉·p₃₇¹⁴, where the diagonals 29 and 37 do not cross.
+  - *Recomputation (search runner, exact integers, my own code).*
+    - All 35 diagonals were obtained from the initial triangulation by Ptolemy flips (breadth-first over triangulations). Each was checked by multiplying back. p₂₉ has 14 Laurent terms and p₃₇ has 12, all positive.
+    - p₃₇¹⁴ has 87,788 terms, and M has 342,804.
+    - The slice [a⁻⁶b⁷c⁻⁸d⁻¹⁴e¹³f⁰]M is 189189z⁻⁹ + 93522z⁻⁸ + 48048z⁻⁷. At z⁻⁸, 93522² − 189189·48048 = −343,788,588 < 0, as claimed.
+    - Over all exponents and directions, M has 127 log-concavity violations.
+  - *Verdict: HOLDS.* This refutes Conjecture 5.11(1) (Conjecture 1.1(1)) in its intended all-seeds scope.
+    - Theorem 1.3 of 2610.09312v3 says every cluster monomial is log-concave in fan coordinates. So this M is log-concave in a fan seed but not in this one, which also answers the citing paper's Question 8.2 and Conjecture 5.11(2) (seed independence) in the negative.
+    - Unimodality is not addressed: the exhibited slice is unimodal.
+    - The automatic audit is clean.
+  - *Novelty (December 2, 2026).*
+    - the-omega-institute/trureturing #34246 ("Preregister: Chen Question 8.2 on seed independence in type A", November 25, 2026, still open) probed types A₄, A₅ and A₆ up to total monomial degree four and found "no seed disagreement". The question is left unresolved there. Our witness is in A₇ with degree 15.
+    - No other record: searches of trureturing, open-math-agents, 1337isnot1337, sparklesviii23, kolinhuang0427, s66lem, Javiops and mxym/math issues and code turned up nothing, and lefttosolve returns 404 for both papers. Zenodo and DataCite list only the two papers.
+    - The ids appear on GitHub only in arXiv feed mirrors.
+
+- **c0084-r4, the second Boe–Graham witness. Added on December 2, 2026.**
+  - It is the same F₄ example as c0084-r2: the same w = (−I)AD, and x(v) = (−c, −d, a, b), i.e. x(e_i) = (e₃, e₄, −e₁, −e₂). Its certificate lists the same four neighbours in M_J (normals e₄, e₃ − e₄, e₃, e₃ + e₄, all of degree 22).
+  - So the same objection applies: the neighbour s_(e₂+e₄)x lies outside M_J, but its coset's maximal element z has q_w(z) = 1.
+  - *Verdict: HOLDS-WEAK,* for the same reason as r2.
+  - *Correction written.* BG03 is still unreadable, so `targets/c0084/statement-corrected.md` quotes the two readable restatements:
+    - Carrell–Kuttler, arXiv:math/0404393, page 5, giving the G/P form ("a Schubert variety X in G/P is rationally smooth at x if and only if |E(X,y)| = dim X for all y on an edge of Γ(X) containing x");
+    - the citing paper's own definition of the parabolic Bruhat graph (edges x → y "if txW_J = yW_J").
+  - It states the coset form, which needs zero defect at the maximal element of every neighbouring coset txW_J. It records that Carrell–Kuttler is a paraphrase, not BG03's wording.
+
+- **c0121-r2, Z. Chen, "Log-concavity and unimodality of cluster monomials in fan coordinates of type A_n", arXiv:2610.09312v3, Conjecture 1.1(2) and Question 8.2 (seed independence). It also bears on Chen, arXiv:2601.21496v4, Conjecture 5.11(1)–(2). Added on December 3, 2026.**
+  - *Statements, read on the rendered pages.*
+    - 2610.09312v3, page 3: "Conjecture 1.1 ([CHS26, Conjecture 5.5], [Che26, Conjecture 5.11]). Let n ≥ 4. (1) Cluster monomials of type A_n are log-concave and unimodal. (2) For each cluster monomial of type A_n, these properties are independent of the choice of the initial seed."
+    - The same paper, page 23: "Question 8.2. Let n ≥ 4 and M be an arbitrary cluster monomial of type A_n. Are log-concavity and unimodality of its Laurent expansion independent of the choice of initial seed?"
+    - Pages 2–3 (§1.2): "Unless otherwise specified, log-concavity of a Laurent polynomial refers to its coefficients along each coordinate direction, with all other exponents fixed. Unimodality is understood in the same way; see Definition 3.7."
+    - Page 9, Definition 3.7: "We call f unimodal if, for every nonzero coordinate slice a = {a_q}_{q∈ℤ}, we can choose an integer q₀ such that a_q ≤ a_{q+1} (q < q₀), a_q ≥ a_{q+1} (q ≥ q₀). Note that we choose q₀ after fixing the other exponents. Thus, different slices may have different modes." Definition 3.1 (page 7) says the same for sequences.
+    - 2601.21496v4, page 22: "Conjecture 5.11. We conjecture that the following two statements hold. (1) The cluster monomials of type A_n with n ⩾ 4 are log-concave and unimodal. (2) [...] Namely, the log-concavity and the unimodality of cluster monomials are independent of the choice of the initial seed."
+    - Chen's own definition of unimodality (2601.21496v4, (3.3), page 8) puts "there exists l_j ⩽ k_j ⩽ n_j" before "for any i₁, …, i_{j−1}, i_{j+1}, … i_m", which could be read as one mode per direction. The slice below has no mode at all, so it fails under either reading.
+  - *Witness (from the run).* Use the coefficient-free decagon model with boundary edges equal to 1. The failing seed is (a, b, c, z, d, e, f) = (p₀₂, p₂₄, p₀₄, p₀₅, p₅₇, p₇₉, p₅₉) and M = p₁₈¹⁹ p₃₆. The slice fixes the exponents of (a, b, c, d, e, f) at (−11, 8, −9, 4, −19, 3) and varies z. The comparison seed is {13, 36, 68, 18, 16, 35, 08}.
+  - *Recomputation.* The script is new, reusing the c0120-r1 Laurent arithmetic, and ran on the runner (`drive.py search`, 58 s).
+    - All 35 diagonals were computed as Laurent polynomials in the failing seed by Ptolemy flips with exact division. All 210 four-point Ptolemy relations hold identically, and every diagonal has positive coefficients. The failing seed's seven diagonals are pairwise noncrossing, and 18 and 36 do not cross.
+    - M has 1,050,198 terms. Its coefficient sum, 672,749,994,932,560,009,201, equals (sum for p₁₈)¹⁹ × (sum for p₃₆).
+    - The slice is z⁻⁹, z⁻⁸, z⁻⁷ ↦ 145,013,136,840, 139,642,279,920, 145,013,136,840, that is C·(27, 26, 27) with C = 5,370,856,920. It is zero at z⁻¹⁰ and z⁻⁶. This matches the run's certificate exactly.
+    - At q = −8, a_q² − a_{q−1}a_{q+1} = −1,528,843,514,920,929,979,200 = −53C² < 0, so the slice is not log-concave.
+    - The slice is positive on an interval (no internal zeros) and strictly falls and then strictly rises, so no q₀ satisfies Definition 3.7: it is not unimodal. The unimodality test was checked on planted sequences: (2, 1, 2) and (1, 0, 1) fail, and (1, 3, 3, 2) and (5) pass.
+    - Over all 6,704,569 coordinate slices of M in this seed, exactly 3 are not unimodal, all in direction z. The other two are (−10, 7, −8, 3, −19, 5), with values 40,281,426,900, 38,938,712,670, 42,966,855,360, and (−10, 6, −7, 2, −19, 6), with values 18,955,965,600, 18,324,100,080, 18,797,999,220. There are 100 log-concavity violations at nonzero points, and no internal zeros in any direction.
+    - In the comparison seed, recomputed from scratch, M is the single monomial x₃₆ x₁₈¹⁹. Every nonzero slice is a singleton, so M is log-concave and unimodal there. The same holds in any fan seed by the paper's Theorem 1.3, which does not need to be invoked here.
+  - *Verdict: HOLDS.*
+    - It answers Question 8.2 negatively for unimodality as well as for log-concavity, so Conjecture 1.1(2) and Chen's 5.11(2) fail for each property separately. The same M is unimodal and log-concave in the comparison seed and fails both in the failing seed.
+    - It also refutes the unimodality half of Chen's Conjecture 5.11(1) (= Conjecture 1.1(1)), in the all-seeds scope used for c0120-r1. The merged c0120-r1 witness refutes only log-concavity: its slice 189,189, 93,522, 48,048 is decreasing, hence unimodal. The same caveat applies as there: if 5.11(1) were read as a statement about fan seeds only, Theorem 1.3 proves it and this witness does not refute it. The text of 5.11(2) and Question 8.2 shows that arbitrary initial seeds are meant.
+    - The failing seed is not a fan (no vertex lies on all seven diagonals), so it does not contradict Theorem 1.3.
+  - *Novelty (December 3, 2026).*
+    - the-omega-institute/trureturing #34246 (Question 8.2, November 25, 2026, still open; three comments, the last on November 25) probed A₄ to A₆ through total monomial degree four. It found "no seed disagreement" and left the question unresolved. This M is in A₇ with degree 20.
+    - GitHub issue search for both arXiv ids, "Chen Question 8.2", "cluster monomial unimodal" and "unimodality cluster monomial seed" returned only #34246. One further query hit the secondary rate limit and was not retried.
+    - The file trees of open-math-agents, 1337isnot1337, mxym/math, Javiops, kolinhuang0427, s66lem, sparklesviii23 and PrincipiaMathOrg have no matching folder. trureturing's tree listing is truncated, so it was covered only by the issue search.
+    - lefttosolve returns 404 for both papers. DataCite lists only the two arXiv papers. Zenodo phrase searches found nothing relevant. A web search found no reported counterexample.
+    - The arXiv versions are unchanged: 2610.09312 is at v3 (November 11, 2026) and 2601.21496 at v4 (May 13, 2026).
+
+- **c0115-r1, the Z_{p^s}-linear GH rank-and-kernel conjecture, run on the corrected statement. Added on December 3, 2026.**
+  - *Definitions, read on rendered pages.*
+    - Published [6], Des. Codes Cryptogr. 92 (2024), page 2 of the open-access PDF: the codes are C = Φ_s(𝒞) for a Z_{p^s}-additive 𝒞 of type (n; t₁, …, t_s), with Carlet's Gray map φ_s(u) = (u_{s−1}, …, u_{s−1}) + (u₀, …, u_{s−2})Y_{s−1}. "Two codes of length n over Z_p, C₁ and C₂, are equivalent if there is a vector a ∈ Z_p^n and a permutation of coordinates π ∈ S_n such that C₂ = {a + π(c) : c ∈ C₁}." The conjecture is on page 20 (quoted in `targets/c0115/statement-corrected.md`) and compares codes of the same length with any s.
+    - Citing paper (2610.18409v1): Definition 3.1 (page 7), "A code H^{t₁,...,t_s} with s ≥ 2 is called reduced if t₁ ≥ 2". Theorem 7.2 (page 17): two reduced codes of the same length are equivalent if and only if s = s′ and t_i = t′_i. Corollary 7.9 (page 20) says the equivalence notions of [8], [19, 6] and the citing paper give the same classification.
+  - *The pair.* A = H^{3,4,0} (s = 3) and B = H^{2,1,2,2} (s = 4).
+    - Both have t + 1 = Σ (s − i + 1) t_i = 17, so t = 16 and length 2^16.
+    - Both are reduced (t₁ ≥ 2) and nonlinear: for p = 2, the only linear reduced codes have s = 2 and t₁ = 2, and the kernel dimension 8 is below 17.
+    - The types differ, so by Theorem 7.2 the codes are inequivalent. The run's construction is the canonical generator matrix (all-ones row, then t₁ − 1 rows of order 2^s, t₂ rows with entries in 2Z, and so on, with all columns) under Carlet's Gray map.
+  - *Recomputation.* The script is new and ran on the runner (`drive.py search`, 378 s). Both codes were built as 131,072 explicit binary words of length 65,536.
+    - Rank: bit-packed elimination gives 51 for both.
+    - Kernel: exact. Membership in C uses an injective 64-coordinate projection plus a full-vector comparison, and every codeword was tested as a kernel candidate after a 64-word prefilter. |K| = 256, so the kernel dimension is 8, for both.
+    - Kernel blocks: 128 blocks of 512 coordinates in each code. The local rank is 11 on every block of A and 14 on every block of B. This profile is invariant under translation and permutation, so it gives an independent proof of inequivalence.
+    - Controls: H^{1,0,3} is linear with rank = kernel dimension = 6. H^{2,0,0} has kernel dimension 3, as in FVV Example 4.2. The Z₄ code H^{3,2} has rank 9 and kernel dimension 6, as the Z₄ formulas give.
+  - *Formula checks.*
+    - The Z₈ closed rank formula gives 51 for A, and Wang–Shi's Theorem 1 with their Table 3 (ρ₄, transcribed from the rendered page 14) gives 51 for B.
+    - The FVV kernel formula ker = σ + Σt_i (arXiv:1801.05189, Theorem 4.2, rendered pages 12–13, σ = 1 for reduced codes) gives 8 for both.
+    - The local ranks agree with the descent to H^{3,4} (rank 11) and H^{2,1,2} (rank 14) proved in Bhunia, arXiv:2610.00142v2, and restated in Wang–Shi §3.4.
+  - *Earlier results, and why the verdict is KNOWN.*
+    - X. Wang and M. Shi, "The rank of Z_{2^s}-linear Hadamard codes", arXiv:2610.34730. v1 is from October 26, 2026 and already has the Z₁₆ coefficient table; v2 is from November 19, 2026. In v2, §5 (rendered page 16) states: "the two codes H^{2,8,0,2} and H^{5,0,7,0}, which have the same total rank 674 and the same kernel dimension 13". It also gives H^{2,1,0,4,0} and H^{2,0,3,1,1}, both of length 2^21 and kernel dimension 8, with I₅ starting at 175 for both. In each pair the types differ and are reduced, so the codes are inequivalent by Theorem 7.2.
+    - These pairs refute the published conjecture at t = 33 and t = 21, even with s fixed. Wang–Shi use them only to illustrate their rank-sequence invariant, and they do not mention the conjecture of [6].
+    - I recomputed the s = 4 pair from their Table 3: rank 674 and kernel dimension 13 for both, with t = 33. The s = 5 pair's ranks were not recomputed, because their Table 4 was not transcribed.
+    - No paper found proves that rank and kernel classify the codes for p = 2 across all s. Wang–Shi report that they do classify the Z₄ and the Z₈ families each on their own. [6] reports a check only for t ≤ 11 when p = 2.
+  - *Verdict: KNOWN (in substance).* The run's pair is correct and refutes the conjecture as published. It is smaller (t = 16) and mixes s = 3 with s = 4. Whether t = 16 is the smallest failing length was not checked; [6] rules out t ≤ 11.
+  - *Searches.*
+    - Semantic Scholar and OpenAlex citations of the DCC paper: 13 citing works in OpenAlex, of which the relevant ones are Bhunia's four 2026 preprints and 2610.18409. Wang–Shi was found through arXiv search.
+    - The zbMATH API was tried and returned no usable result.
+    - GitHub issue searches for the arXiv ids and topic phrases, and the trees of the AI-result repositories, turned up nothing relevant. Lefttosolve returned 404 for all three ids. Zenodo lists only FVV 2019.
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -354,7 +571,371 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0522 should not be listed as a counterexample: its witness is disconnected.
 - c0413 can be listed as verified by hand.
 - c0599 should move to "already known": it is the k = 28 case of arXiv:2610.39461v1, Theorem 1.3.
+- c0399-r2 and c0399-p1 are generic but disconnected: at most a note that 2610.02548's Conjecture 1.2 should say "connected". c0061-p1 holds as a second witness. c0168-r1 is KNOWN (Van Ness; Wang–Zhu).
+- c0467-r1 holds (Stapledon 12.2 refuted, no prior record found). c0084-r2 is weak until BG03 is read. c0202-p1 is not a counterexample.
+- c0120-r1 holds: it refutes Chen's Conjecture 5.11(1) for arbitrary initial seeds and answers Question 8.2 negatively. c0084-r4 duplicates r2; the corrected c0084 statement uses the coset (G/P) form.
+- c0121-r2 holds: the same family of problem as c0120-r1, but with a slice that is not unimodal (27C, 26C, 27C). It refutes the unimodality half of Chen's Conjecture 5.11(1), which c0120-r1 does not, and answers Question 8.2 negatively for unimodality too (M is a single monomial in the comparison seed).
+- c0115-r1 is correct but KNOWN in substance: Wang–Shi (arXiv:2610.34730v2, November 19, 2026) already list inequivalent reduced Z_{2^s}-linear Hadamard codes with equal rank and kernel (t = 33 and t = 21). Our pair (t = 16, s = 3 against s = 4) is smaller and could be reported as a note, not as a first refutation.
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
 - The round-1 line below on c0061 is superseded where it disagrees.
 - c0061 should not be listed as a counterexample to Stanley's conjecture. At most it is a note that the paraphrase in 2610.41155v1, §1.3, and in the symmetric functions catalogue, omits the fixed number of variables.
+
+- **c0084-r3 (Boe–Graham parabolic lookup conjecture).** Recorded from the automatic audit (`audit/c0084-r3.md`), not a separate recomputation: the witness lives in an affine Weyl group, while BG03's conjecture concerns finite type, and the run used the uncorrected extracted statement (the corrected one, `targets/c0084/statement-corrected.md`, was written after it started). Not a counterexample to the conjecture as posed. Verdict: FAILS (outside the conjecture's setting).
+
+- **c0084-r5 (Boe–Graham parabolic lookup conjecture).** Recorded from the automatic audit (`audit/c0084-r5.md`): the same weakness as c0084-r2 and r4. The witness needs the citing paper's "upward neighbour that also belongs to M_J" test; a single reflection reaches a coset of positive defect, so under the G/P Bruhat-graph form (Carrell–Kuttler's restatement, used in `targets/c0084/statement-corrected.md`) it is not a counterexample. Verdict: HOLDS-WEAK. The runs on the corrected statement (c0084-o1 to o3) decide this target.
+
+- **c0467-p1 (Stapledon Conjecture 12.2), second witness.** Recorded from the automatic audit (`audit/c0467-p1.md`: independent check REFUTES, hypothesis screen clean), not yet recomputed by hand. The paired replicate found a variant of c0467-r1's construction: the same group S₃ × C₅ and the same first summand, joined with a second polytope of ten points (±1, ēⱼ, 1) in ℤ ⊕ Λ ⊕ ℤ, Λ = ℤ⁵/ℤ(1,1,1,1,1). It supports c0467-r1 and is not a separate result.
+
+- **c0467-r2 (Stapledon Conjecture 12.2), third witness.** Recorded from the automatic audit (`audit/c0467-r2.md`: independent check REFUTES, hypothesis screen clean), not yet recomputed by hand. Another replicate rebuilt the same family: S₃ × C₅, the same first summand Q, freely joined with the simplex on e₁, …, e₁₀ in a lattice L = ℤ¹⁰ + {(a, −a)/3 : Σaᵢ ≡ 0 mod 3}. Three independent replicates (c0467-r1, -r2, -p1) reaching the same mechanism supports c0467-r1; it is not a separate result.
+
+- **c0084-p2 (Boe–Graham parabolic lookup conjecture).** Recorded from the automatic audit (`audit/c0084-p2.md`): like c0084-r3, the witness is in affine type A, outside BG03's finite-type conjecture and outside the citing paper's affine Grassmannian theorem; it refutes only an extrapolation of the extracted statement. Verdict: FAILS (outside the conjecture's setting).
+
+## Statement corrections checked against the originals (December 3, 2026)
+
+These are the four corrections drafted for selection 3. Each was read against the rendered original. Each `targets/<cid>/statement-corrected.md` now ends with a paragraph marked "Added by a person after reading the original", and was copied over `targets/<cid>-r1/statement.md`; none of the four r1 runs had started.
+
+- **c0115 (Bhunia–Fernández-Córdoba–Vela–Villanueva, rank and kernel classify the Z_{p^s}-linear GH codes).** The draft was wrong. It quoted the arXiv preprint (2203.15407v1, page 21), which states the conjecture for p = 3 and t ≥ 11 only. The citing paper's reference [6] is the published version (Designs, Codes and Cryptography 92 (2024), doi:10.1007/s10623-023-01325-2). On page 20 of its open-access PDF, that version says "We conjecture that this is true in general, for any t ≥ 3 and p prime", after checks for p = 2 (t ≤ 11), p = 3 (t ≤ 10) and p = 5 (t ≤ 8). The extracted statement's scope (any prime) is therefore right, and the target stands. The rewritten paragraph quotes the published text. Using the citing paper's Corollary 7.8, it phrases a counterexample as two different nonlinear reduced codes of the same length p^t, with t ≥ 3, that have equal rank and equal kernel dimension. Primes p ≥ 7 at small t are unchecked. The draft's sentence ruling out other primes was removed.
+- **c0138 (Müller–Taktikos approximation gain below 3/2).** Right in substance. The quotes of Definition 2.6 (page 13) and the closing conjecture (page 16) match the rendered pages of 2601.11376v2. Definition 2.6 puts ln min(p^s, kq^s) in the numerator, while the paper's own proofs (pages 13 and 15) and the citing paper use the larger term, log c. One condition, min(p^s, kq^s)² > (|d|pkq)³, covers both readings. Three edits were made. The second reading is now written as a formula, not as "b": at 2/1 for 25^{1/3}, the smaller non-|d| term is a. "At least 3/2" became "exceeds 3/2", and a note shows that equality is impossible under the hypotheses. A last note says that gcd(p, k) = 1 comes from the citing paper; the original divides by g_n = gcd(kq³, d) instead (page 4), so the target is a sub-case.
+- **c0274 (Lam, Conjecture 8.10).** Right: Lam's Section 8 (arXiv:2412.06705v4, page 30) opens "In this section we consider an affine oriented matroid (M, 0)", with no further hypothesis. The conjecture is therefore posed for all affine oriented matroids, and only non-realizable ones can refute it. One quote was fixed. Rendered at 220 dpi, Conjecture 8.10's matrix is barred, \overline{⟨·,·⟩}_B, which on page 31 means that b_E = 1. A sentence was added saying this leaves (1) unchanged, because the bounded block and both sides of (1) are free of b_0. Another notes that the citing paper's assumption that M is simple is narrower than Lam's.
+- **c0275 (Eberhardt–Mautner, Conjecture 1.12).** Right: the open statement is Conjecture 1.12, for generic (normal crossing) affine oriented matroids, and real arrangements are covered by the citing paper's Theorem 1.4. The citing paper's [EM26] is the published version (Algebraic Combinatorics 9 (2026) 499–512, doi:10.5802/alco.474), and the quotes now come from its pages 499, 501 and 502. The draft had quoted the preprint, whose wording differs ("any d hyperplanes with nonempty intersection", "S_q(C)").
+  - The exponents reconcile. The published exponent β(M/K)μ⁺(M(K)*), with M(K) the restriction (page 507), is exactly the citing paper's β(M_{0,K})μ⁺((M_0^K)^*).
+  - The preprint's μ⁺(K) is a different number in general (for M(K) = U_{2,3}, 2 against 1), and the published version supersedes it. Witnesses should be checked against (2) only.
+  - Two further notes were added. EM's genericity condition is equivalent to the citing paper's Definition 5.1. EM's Appendix A.2–A.3 already verified two non-realizable examples: the pseudoline arrangement on the cover of Oriented Matroids and a Vámos lifting.
+
+Three lines of `selection-3.md` are now out of date and were not edited. Line 93 says c0115 is for p = 3 only, and line 126 says deciding c0115 needs t ≥ 11. Line 95 says the c0275 exponents were not reconciled.
+
+## Extensions of merged results
+
+Three extensions of folders already merged in this repository, proposed by a follow-up model (GPT-6.2 Astra) without computation. Each claim was treated as wrong until it was recomputed exactly. The scripts were new, ran on the runner through `drive.py sandbox` (300 s), and were checked with planted defects. Statements were read on rendered pages. Added on December 3, 2026.
+
+- **E1. Chains of the Benedetti–Menara witness (`results/normal-complexes-hirsch-fd1`).**
+  - *Construction.* Take t copies of Δ = {012, 123, 034, 025, 145, 345, 036, 136, 056, 156} and glue boundary edge 35 of copy i to boundary edge 01 of copy i + 1. Both orientations were built: 3 → 0, 5 → 1, and 3 → 1, 5 → 0.
+  - *Computed, t = 1 to 10, both orientations, identical results.*
+    - n = 5t + 2, with 10t facets and 18t − (t − 1) edges, so only the glued edge is identified.
+    - Every facet has three distinct vertices, and no two facets have the same vertex set.
+    - The complex is pure, normal (the star of every face, including the empty face, is connected in the dual graph) and has fd = 1.
+    - The diameter, by BFS from every facet, is exactly 6t − 1. It is realized by 012 in the first copy and 345 in the last.
+    - diam/n = 0.714, 0.917, 1.000, 1.045, 1.074, 1.094, 1.108, 1.119, 1.128, 1.135 for t = 1, …, 10, tending to 6/5. It exceeds 1.05n from t = 5 (n = 27, diameter 29).
+  - *Controls.* Gluing at one vertex only is rejected as not normal. Two triangles meeting at a vertex are rejected as not normal. A strip of 8 triangles has diameter 7 = n − 3 and fd = 0. The single copy reproduces the merged certificate (diameter 5, fd = 1).
+  - *What the paper says* (arXiv:2611.08071v1, page 2, rendered): "However, all known counterexamples to such a linear bound exceed it only by a small constant factor: to our knowledge, no pure normal complex is known whose dual graph has diameter larger than 1.05n, and whether such complexes exist is still open [San13, §5]."
+  - *Context.*
+    - The 1.05 matches Santos's survey (arXiv:1307.5900, text layer, not rendered), whose introduction says the known counterexamples exceed the Hirsch bound "by a constant and small factor (25% in the case of unbounded polyhedra, 5% for bounded polytopes)". Santos's §5, the reference given, sets a larger target: "Even the construction of polytopes (or pure, normal simplicial complexes, for that matter) with diameter exceeding 2n seems an extremely ambitious goal at this point."
+    - Hähnle's conjecture (quoted in Criado–Santos, arXiv:1603.06238) bounds normal (d − 1)-complexes by dn, that is 3n here.
+    - Benedetti–Menara's own Main Theorem B gives 2(n − 3) for these complexes. The chain is consistent with all three.
+    - Criado–Santos's superlinear constructions are pure complexes and pseudo-manifolds, not normal ones.
+  - *Verdict: HOLDS, modestly.* The chain is a pure normal 2-complex with fd = 1 and diameter larger than 1.05n for every t ≥ 5, approaching 1.2n. This answers, in the positive, the existence question as worded on page 2.
+  - *Caveats.*
+    - The construction is elementary. Chaining any normal complex along a ridge gives the ratio (δ + 1)/(n − d + 1) in the limit, which is above 1 for any non-Hirsch example. In dimension 2 this may be folklore that the authors' "to our knowledge" overlooks.
+    - It does not approach Santos's 2n, and it says nothing about polytopes.
+    - Prior work searched: GitHub issues for the arXiv id and the authors (only trureturing #29020, about Question 9.1, which is unrelated), and a web search. Nothing found.
+- **E2. Pushing the quandle-ring idempotent into one conjugacy class (`results/quandle-ring-idempotent-augmentation`).**
+  - *Construction.* F_g(i, j) = (g(i), j + 1) on {0, …, 4} × ℤ/30, a permutation of 150 points.
+  - *Computed.*
+    - g ↦ F_g is injective on A₅. Every F_g has cycle type 30⁵, so all 60 images lie in one conjugacy class C of S₁₅₀, and they are odd permutations.
+    - F(y x y⁻¹) = F(y) F(x) F(y)⁻¹ holds for all 3,600 pairs, so the image is a subquandle.
+    - The pushforward F_*(u), squared with every product computed in S₁₅₀ (not through A₅), equals F_*(u). It is nonzero with augmentation 0. A planted change of one coefficient breaks idempotence.
+    - Since the product of two image elements stays in the image, ℤ[image] is a subring of ℤ[C], so the subquandle inclusion suffices. The direct computation confirms it.
+  - *C is connected.* C is closed under conjugation, so ⟨C⟩ is a normal subgroup of S₁₅₀ containing odd permutations, hence all of S₁₅₀. Inn(C) acts by conjugation by ⟨C⟩, which is transitive on C. This step is a proof, not a computation.
+  - *Scope in the sources* (rendered).
+    - ENS (arXiv:2207.09257v1) poses Conjecture 6.2 for every quandle and does not single out connected ones. Their page 2 calls the data support for "triviality of idempotents of integral quandle rings of finite latin quandles", which is their separate Conjecture 3.10 of [8].
+    - Ta (arXiv:2610.20306v1, page 2): "While the idempotent conjecture is false in general, Conjectures 1.1 and 1.2 remain open in general." Ta does not name connected quandles as a separate case either. C is not semi-latin (x commutes with x⁷, which lies in C), so it is outside Ta's semi-latin setting too.
+  - *Verdict: HOLDS, as a strengthening.* ENS Conjecture 6.2 fails already for a finite connected quandle, C with |C| = 150!/(30⁵·5!).
+  - *Caveats.*
+    - This is not a new refutation: the conjecture as posed has no connectedness hypothesis, and our merged result already refutes it.
+    - The embedding trick is elementary and works for any finite group in place of A₅, given a large enough cyclic factor.
+    - Prior work: GitHub issue search for the ENS id and for "quandle ring idempotent augmentation" turned up nothing relevant. The web search found the Jabłonowski counterexamples to the idempotent conjecture (Alexander quandles, which satisfy 6.2), and nothing on augmentation 0 for connected quandles.
+- **E3. Hlavinka's page 49 refinement (`results/hlavinka-weak-boolean-patterns`).**
+  - *The statement* (arXiv:2611.12751v1, page 49, rendered, after the proof of Lemma 5.4): "Indeed, a refinement of the argument above (which we omit due to space and relevance to the work writ large) shows that if w admits a reduced expression which uses every elementary transposition but one at most 3 times, and which uses the remaining transposition only twice, then any single letter deletion of w is weak 3-boolean."
+  - *Computed.*
+    - W = w ⊕ 321 = 5 6 4 3 7 11 10 9 8 2 1 14 13 12 ∈ S₁₄ is the product of w's 30-letter word followed by s₁₂s₁₃s₁₂. The word has length 33 = inv(W), so it is reduced. Its letter counts are s₁ to s₁₀ three times each, s₁₁ never, s₁₂ twice and s₁₃ once, so the refinement's hypothesis holds literally.
+    - Deleting the entry 7 gives D = 5 6 4 3 10 9 8 7 2 1 13 12 11 = w′ ⊕ 321, with inv(D) = 31. The count alone does not exclude D, since 31 ≤ 3 × 12.
+    - D is not weak 3-boolean, because D maps {1, …, 10} to itself. Each letter of a reduced word adds one inversion of D. A letter s₁₀ would swap a value ≤ 10 with a value > 10, an inversion D does not have, so s₁₀ never occurs. The word then splits into commuting parts, and its s₁ … s₉ part is a reduced word for w′. Since inv(w′) = 28 > 27 = 3 × 9, some letter occurs at least four times.
+  - *Verdict: HOLDS-WEAK.* This refutes the refinement as literally worded. But the witness is decomposable: the letter used twice sits in a separate block and plays no role in the failure. A search for an indecomposable witness found none: dropping one letter of w's word and keeping it reduced never left an entry in at most one inversion.
+  - *Caveats.*
+    - The refinement is an unnumbered remark whose proof is omitted, so this is a correction to a side claim. It is not a new refutation of Conjecture 5.5, which the merged witness already refutes.
+    - Prior work: GitHub issue search for the arXiv id and for "weak boolean permutation pattern" turned up nothing relevant. The web search found only the paper itself and Gao–Hänni.
+
+- **E4. f004-r1: Hlavinka's Conjecture 5.5 for k ≥ 4, and a family for every k ≥ 3 (`results/hlavinka-weak-boolean-patterns`; target f004). Added on December 3, 2026.**
+  - *The run's k = 4 witness, recomputed* (runner, `drive.py sandbox`). Apply the word R³R⁻(7, 8)L³L⁻ as position swaps from the identity of S₁₅, with R = (9, 11, 13, 10, 12, 14, 8), L = (2, 4, 6, 1, 3, 5, 7) and B⁻ = B without its last letter.
+    - The product is w = 15 14 6 5 4 3 1 2 7 13 12 11 10 9 8.
+    - The word has length 56 = inv(w), so it is reduced, and each of s₁, …, s₁₄ occurs exactly 4 times.
+    - The entry 7 lies in exactly 2 inversions, with 15 and 14. Deleting it gives w′ = 14 13 6 5 4 3 1 2 12 11 10 9 8 7, with inv(w′) = 54.
+    - A word over s₁, …, s₁₃ using each letter at most 4 times has at most 52 letters, so w′ is not weak 4-boolean. The claim is correct as stated.
+  - *A family for every k ≥ 3.* Put n = 4k − 1 and use two bipartite Coxeter words:
+    - L = (2, 4, …, 2k − 2, 1, 3, …, 2k − 1) on s₁, …, s_{2k−1}.
+    - R = (2k + 1, 2k + 3, …, 4k − 3, 2k + 2, …, 4k − 2, 2k) on s_{2k}, …, s_{4k−2}.
+    - The word R^{k−1}R⁻(2k − 1, 2k)L^{k−1}L⁻ uses every letter exactly k times. Its product is w_k = (4k−1, 4k−2, 2k−2, 2k−3, …, 3, 1, 2, 2k−1, 4k−3, 4k−4, …, 2k).
+  - *Proof for all k ≥ 3.*
+    - By Steinberg's theorem, the alternating word c₊c₋c₊c₋… with h factors is a reduced word for w₀ in a finite Coxeter group, where h is the Coxeter number. In S_{2k}, h = 2k, so L^k = w₀ on positions 1, …, 2k and R^k = w₀ on positions 2k, …, 4k − 1.
+    - Since L ends in s_{2k−1} and R in s_{2k} (each commuting with the rest of its parity class), the word equals w₀^{[2k,4k−1]} s_{2k} · s_{2k−1}s_{2k} · w₀^{[1,2k]} s_{2k−1}. Following positions through this product gives the one-line formula above.
+    - Counting inversions block by block gives inv(w_k) = (8k − 5) + C(2k−4, 2) + 2(2k − 4) + C(2k−2, 2) = 4k² − 2k = k(n − 1). That equals the word length, so the word is reduced.
+    - The entry 2k − 1 is inverted only with 4k − 1 and 4k − 2. Deleting it leaves k(n − 1) − 2 inversions on n − 1 entries. That exceeds the capacity k(n − 2) exactly when k ≥ 3.
+    - So weak k-booleanness is not closed under patterns for any k ≥ 3, and Conjecture 5.5 fails for every k ≥ 3. For k = 2 the deletion gives exactly 2(n − 2), consistent with the paper's Lemma 5.4.
+  - *Computation.* On the runner, for every k = 2, …, 40: the product equals the closed form, the word is reduced, every letter occurs k times, the entry 2k − 1 lies in 2 inversions, and the deletion exceeds the capacity exactly for k ≥ 3. A non-reduced word is detected as a control.
+  - *Relation to the merged result.*
+    - The family's k = 4 member is exactly the run's witness.
+    - Its k = 3 member, 11 10 4 3 1 2 5 9 8 7 6, is the inverse of our merged witness 5 6 4 3 7 11 10 9 8 2 1. Inversion reverses reduced words and preserves the weak k-boolean property and pattern containment.
+    - So the family is the merged witness carried to every k.
+  - *Prior work.*
+    - Gao–Hänni, "Boolean elements in the Bruhat order", Combinatorial Theory 5(3) (2025) #13, page 18 (rendered) prove that strong k-booleanness is not a pattern condition for k ≥ 3. They ask "Question 4.5. Is there another notion of k-boolean permutations that can be characterized by pattern avoidance, for general k?" The family shows that Hlavinka's weak notion is not such a notion, for any k ≥ 3. (The arXiv v1 of Gao–Hänni has no Question 4.5.)
+    - Tenner's "Repetition in reduced decompositions" (arXiv:1106.2839) and "The range of repetition in reduced decompositions" (arXiv:2002.10503) bound repetitions by 321- and 3412-patterns and compute, one letter at a time, the minimum number of occurrences of σ_k. Neither treats a simultaneous cap on all letters.
+    - OpenAlex lists no citing works for Hlavinka (arXiv:2611.12751). Of the 8 works citing Gao–Hänni, the only one about this notion is Hlavinka itself.
+    - GitHub issue search for "weak k-boolean", "weak 4-boolean" and "Hlavinka Conjecture 5.5", and the trees of the AI-result repositories, turned up nothing but our own folder. Lefttosolve's page for the paper lists only the abstract-level statement. Semantic Scholar was rate-limited and is not counted.
+  - *Verdict: HOLDS.* The k = 4 claim is correct, and the family refutes Conjecture 5.5 for every k ≥ 3. A merged update of `results/hlavinka-weak-boolean-patterns` could state the all-k result, with the proof above and the k = 2, …, 40 computation.
+- **E5. f005-r1: Benedetti–Menara Question 9.3 for 3-dimensional complexes (d = 4; target f005). Added on December 3, 2026.**
+  - *Statement, rendered page 21 of arXiv:2611.08071v1.* "Question 9.3. Do normal complexes with fd(∆) = 1 satisfy the Hirsch bound? By Main Theorem B and Proposition 8.3, the maximum of diam(∆) over normal 3-dimensional complexes with fd = 1 on n vertices lies between n − 7 (for n ≥ 14) and 2(n − 4)." Proposition 8.3 (page 17) gives the family M_{n,4} with diam = n − 7. The paper reports no normal fd = 1 complex above the Hirsch bound in this dimension.
+  - *The witness, recomputed* (runner, `drive.py sandbox`; new general-dimension code). The complex has the 14 facets 0127, 0257, 1237, 0258, 1367, 0568, 1368, 0368, 1568, 0348, 1569, 0349, 1459, 3459 on n = 10 vertices.
+    - The facets are distinct 4-sets, so this is a pure simplicial 3-complex, with f-vector (1, 10, 37, 40, 14).
+    - It is normal: for every face, including the empty one, the facets containing it induce a connected subgraph of the dual graph.
+    - fd = 1: the only face with a non-flag link is the empty face (missing triangle 013, whose edges are all present), and every nonempty face has a flag link (every clique of its 1-skeleton is a face).
+    - The diameter, by BFS from every facet, is 7, realized by 0127 and 3459, against n − d = 6.
+    - Controls: our 2-dimensional witness again gives normal, fd = 1 and diameter 5. Two tetrahedra sharing a vertex are rejected as not normal. A stacked 3-ball is flag (fd = 0) with diameter 3. The boundary of the 4-simplex gives fd = 3, because the link of an edge is an empty triangle.
+  - *Holmes's 3-dimensional examples have fd = 2.* B. Holmes, arXiv:1611.07354v3 (published in EJC 2018 as "On the diameter of dual graphs of Stanley–Reisner rings and Hirsch type bounds on abstractions of polytopes"), works with (S₂) complexes, which by his Theorem 2.16 are the normal ones. I built his d = 4 complexes from the rendered figures and proofs.
+    - Figure 8 (page 15) has 18 facets on A–H: n = 8, diameter 6 = n − d + 2, normal, fd = 2. The link of vertex H has the missing triangle ABF with all edges present.
+    - Proposition A.12 (Figure 8 plus EFGI) gives n = 9, diameter 7, fd = 2.
+    - Proposition A.13 (appending EFGx₁, FGx₁x₂, …), for j = 1, …, 4, gives diameter n − d + 2 with fd = 2.
+    - Theorem 5.1 (k copies glued facet to facet, EFGH of one copy to ABCD of the next), for k = 2 and 3, gives n = 4k + 4, diameter 6k and fd = 2.
+    - All are normal and violate Hirsch by more than the witness does, but none has fd = 1. Holmes never computes fd.
+  - *Other prior work.*
+    - OpenAlex lists no works citing Benedetti–Menara. It lists six citing Holmes's EJC paper, all in commutative algebra; I read only their titles, not their constructions.
+    - Santos's survey says nothing about flag deficiency.
+    - In the AI-result repositories, s66lem/conjectures has a folder on Benedetti–Menara Conjecture 7.1 (r = 2), and trureturing has a refutation of normality preservation under flag completion (the paper's Question 9.1). Neither concerns Question 9.3.
+    - GitHub issue searches for the question and for "locally flag normal complex Hirsch" found nothing. Lefttosolve's page for the paper lists only the abstract.
+  - *Verdict: HOLDS, with a caveat on scope.* The complex is a genuine negative answer to Question 9.3 in dimension 3, the dimension the paper's sentence after the question has in view. No earlier fd = 1 example was found: Holmes's 3-dimensional examples all have fd = 2. The caveat is that the six works citing Holmes were checked by title only.
+  - *Not done.* I did not check whether chaining the witness raises the ratio above 1. It violates Hirsch by 1 at n = 10.
+- **E6. f008-r1: Chen's Conjecture 3.10 in rank 5 (target f008). Added on December 3, 2026.**
+  - *Statement, rendered page 10 of arXiv:2601.21496.* "Conjecture 3.10 ([CHS26, Conjecture 5.5]). The cluster monomials of type A_n (n ⩾ 3) are log-concave." As in the corrected statement, log-concavity is with respect to the initial cluster, and the initial seed is arbitrary. The conjecture is one statement for all n ≥ 3. The paper proves n = 3 (Theorem 5.1), and arXiv:2610.09312 proves it for fan seeds in every rank.
+  - *Recomputation* (runner, the c0120/c0121 Ptolemy code).
+    - Setup: octagon with boundary edges 1, and the initial cluster (a, b, c, d, f) = (p₀₄, p₁₃, p₁₄, p₄₆, p₀₆). This is a valid triangulation and not a fan.
+    - All 20 diagonals were computed as Laurent polynomials. All 70 Ptolemy relations hold and every coefficient is positive.
+    - 27 and 35 do not cross, and {02, 25, 26, 27, 35} is a triangulation, so M = p₂₇·p₃₅²⁴ is a cluster monomial.
+    - M has 9,776 terms. Its coefficient sum equals the product formula.
+    - The row with (a, b, d, f)-exponents (−8, 7, −16, 7) is 85,189,605,930, 26,293,088,250, 8,413,788,240 at c⁻⁹, c⁻⁸, c⁻⁷, which is 1,051,723,530 · (81, 25, 8). At c⁻⁸, a² − a₋a₊ = −25,440,814,821,780,200,700 < 0, so M is not log-concave there.
+    - M has 12 violations in total, all in the c direction. The row is decreasing, so unimodality is not violated.
+    - For this pair, p₂₇·p₃₅^m first fails at m = 24. This is consistent with our earlier exploratory search, which found nothing in A₅ up to degree 10.
+  - *Relation to our merged result.*
+    - It is the same phenomenon as c0120-r1 in a smaller rank: a non-fan seed, and a product of two compatible cluster variables with one of them to a high power, failing in one coordinate direction.
+    - As printed, Conjecture 3.10 (n ≥ 3) and Conjecture 5.11(1) (n ≥ 4) are single statements over all ranks, and the merged A₇ witness already refutes both. This witness refutes nothing that the merged result leaves standing.
+    - What it adds is the rank: the conjecture fails already in type A₅, so the smallest failing rank is 4 or 5 (n = 3 is proved).
+    - It also refutes the corrected f008 target, ranks 4 to 6, at n = 5. Rank 4 remains open.
+  - *Prior work.*
+    - trureturing #34246 probed A₄ to A₆ only up to total degree 4.
+    - OpenAlex lists one work citing 2601.21496, namely 2610.09312.
+    - GitHub issue searches found only a lefttosolve review of the Chen–Huang–Sun paper (2408.03792) that does not concern this conjecture. The AI-result repositories have nothing on it.
+  - *Verdict: HOLDS* as a rank-5 counterexample. It is a strengthening of the merged result in rank, not a new refutation of the conjecture as printed.
+- **E7. Rank 4 search: Chen's Conjecture 3.10 in type A₄ (the heptagon). Added on December 3, 2026.**
+  - *Why rank 4.* Rank 3 is proved (Theorem 5.1 of arXiv:2601.21496) and rank 5 fails (E6), so A₄ is the one rank left open. This is a systematic search. It found no failure, which is evidence and not a proof.
+  - *Seeds.* The 42 triangulations of the heptagon fall into 4 classes under the dihedral group of order 14. The count was computed, not recalled. The classes are the fan {02, 03, 04, 05}, {02, 03, 04, 46}, the zigzag {02, 03, 36, 46}, and {02, 03, 05, 35}. The last is the only class with an internal triangle (035).
+  - *Monomials, fixed before the run.* In each seed, p ranges over the 10 non-initial diagonals, and each product below is checked at every a = 1, …, 60.
+    - Pure powers: p^a.
+    - Pairs: p^a q^b for every non-initial q ≠ p compatible with p, with b = 1, 2, 3.
+    - Triples: p^a q^b r^c for every pair {q, r} of non-initial diagonals compatible with each other and with p, with b, c ∈ {1, 2, 3}.
+    - Initial diagonals are left out: multiplying by an initial variable only translates exponents.
+    - In total there are 4,393 chains (40 pure powers, 708 pairs and 3,645 triples), that is, 263,580 products checked. A monomial whose exponents are all at most 3 is reached once for each choice of the powered factor, so there are somewhat fewer distinct monomials. Their number was not computed.
+  - *Check.* Each monomial is tested for log-concavity in each of the 4 coordinate directions at every exponent (Definition 3.1 of arXiv:2610.09312v3), and internal zeros count as failures. Unimodality needs no separate pass. A positive log-concave row with no internal zeros is unimodal, and every unimodality failure contains a log-concavity failure where its valley begins.
+  - *Method* (runner, `drive.py search`: four jobs of 258, 342, 414 and 718 s).
+    - The Laurent polynomials of all 14 diagonals were computed by Ptolemy flips with exact integers. In each seed all 35 four-point Ptolemy relations hold as Laurent identities, and every coefficient is positive.
+    - The exchange matrix B has determinant 1 in all four seeds. So the map from F-polynomial exponents u to Laurent exponents, e₀ + B·u, is one-to-one, and each Laurent coefficient of M is a single coefficient of the product of F-polynomials.
+    - Products were computed as dense float64 arrays in u-coordinates, at most 67⁴ entries. The direction e_j becomes the integer shift B⁻¹e_j. All coefficients are sums of positive terms, so there is no cancellation.
+    - A point is flagged if c² ≤ (1 + 10⁻⁹)·c₋c₊. Flagged points that are not clear failures were to be settled in exact arithmetic, but none arose.
+  - *Validation.*
+    - E6 was reproduced with exact integers in the octagon seed. p₂₇·p₃₅^m first fails at m = 24, and M has 9,776 terms, with coefficient sum equal to the product formula. All 12 violations are in the c direction, and the row (−8, 7, −16, 7) is 85,189,605,930, 26,293,088,250, 8,413,788,240.
+    - GPT-6.2 Astra wrote a second, independent implementation: Laurent polynomials by Schiffler's T-paths (not Ptolemy), and single rows by a pruned multinomial convolution. Run on the runner, its polynomials equal the Ptolemy ones for every diagonal in all 42 heptagon triangulations and in the E6 seed (608 seed–diagonal pairs). Its row code reproduces the E6 row.
+    - The float pipeline was compared with an exact check in Laurent exponents, built on the T-path polynomials, for a ≤ 8 (pairs with b ≤ 2, triples with b = c = 1). All 7,336 products agree, though no violation occurred on either side.
+    - In 174 planted defects, one coefficient of a real 4-dimensional product was divided by 3 or set to 0. 137 of these created violations. The float and exact counts agree on every plant, and the one float near-tie was, in exact arithmetic, not a violation.
+    - At a = 60, 24 random rows (two diagonals per seed, each times a partner cubed) were recomputed exactly by the T-path row code. The worst relative error of the floats was 3.9 × 10⁻¹⁶, against the 10⁻⁹ flag margin.
+    - The fan seed passes, as Theorem 1.3 of 2610.09312 requires.
+  - *Result: no failure.* Across all 263,580 products there is no log-concavity violation, no internal zero, and no near-tie within 10⁻⁹, in any direction. So every row is also unimodal. The largest coefficient is about 9.2 × 10⁵³.
+  - *A₅: does the E6 failure appear at a lower power with another second diagonal? No.* In the E6 seed, p₃₅^m alone and p₃₅^m · q^b were checked in exact integers, for every one of the 12 non-initial q compatible with 35, b = 1, 2, 3 and m ≤ 60.
+    - Only q = 27 fails. It first fails at m = 24 for b = 1, m = 35 for b = 2 and m = 46 for b = 3, always in the c (p₁₄) direction.
+    - The other 11 partners, and the pure power, have no failure up to m = 60.
+    - Only p₃₅ was the powered diagonal, and only pairs were tried. Other powered diagonals and triples in the E6 seed were not checked.
+  - *Where an A₄ failure would sit, and why there may be none.*
+    - In the printed failing rows of the A₅ search, the whole nonzero row is short. It has 3, 5 and 7 entries for b = 1, 2 and 3, that is 2b + 1. So the failures sit at the edge of the support, as the search hypothesis assumed. This was observed only in the rows printed.
+    - All the failures found so far (E6 in A₅; c0120-r1 and c0121-r2 in A₇) are in odd rank, in seeds with an internal triangle.
+    - In odd rank B is singular, so distinct F-polynomial exponents can merge into one Laurent coefficient. In A₄ B is unimodular, and they cannot.
+    - The merging explanation was proposed by Astra and is a hypothesis: whether merging produces the E6 row was not checked.
+    - The one A₄ seed with an internal triangle, {02, 03, 05, 35}, was covered and passes.
+  - *Not covered.*
+    - Exponents a > 60.
+    - Second or third factors with exponent above 3.
+    - Products of four non-initial diagonals, which form a whole cluster disjoint from the seed.
+    - Ranks above 5 apart from the merged A₇ results.
+    - The screen is in floating point. It is exact in effect only because the measured error is more than six orders of magnitude below the flag margin and nothing was flagged.
+  - *Verdict: NO COUNTEREXAMPLE FOUND* in the stated range. Rank 4 remains open, and the smallest failing rank is still 4 or 5.
+- **E8. f011-r1: Stapledon's Conjecture 12.4 in the special case of a G-fixed interior lattice point (target f011). Added on December 3, 2026.** (E7 is reserved for the rank-4 search.)
+  - *Statements, read on rendered pages.*
+    - A. Stapledon, "Equivariant Ehrhart theory", arXiv:1003.5875v3. Page 2 gives the definition: "Σ_{m≥0} χ_{mP} t^m = φ[t] / ((1 − t) det[I − ρt]) in R(G)[[t]]".
+    - Page 37 gives the conjecture: "Conjecture 12.4. If φ[t] is a polynomial and h*_i > 0, then the trivial representation occurs with non-zero multiplicity in φ_i. It may also be interesting to consider the above conjecture in the special case when P contains a G-fixed lattice point in its interior (in this case, h_i > 0 for 0 ≤ i ≤ d)."
+    - The special-case sentence is in this 2011 paper, page 37. `targets/f011/statement-corrected.md` places it on page 37 of arXiv:2311.17273v3, which is wrong; I did not edit that file.
+    - Two later restatements are stronger in their hypotheses. Stapledon's own (arXiv:2311.17273v3, Conjecture 1.3) asks for the coefficient to be "nonzero and effective". Clarke–Kölbl (arXiv:2412.06524v2, Conjecture 1.5) assume H*(P; G)[t] "is an effective polynomial".
+  - *The construction, checked by hand.*
+    - P = conv((E, 0) ∪ (0, Q)) in M = N ⊕ K, with E = [−1, 1]³, N = {x ≡ y ≡ z mod 2}, K = Z³²/Zw and w = (1³⁰, 2, 8). Q is the simplex on the images of the 32 basis vectors.
+    - The cube vertices lie in N and the q_j lie in K, so P is a lattice polytope in M of dimension 3 + 31 = 34.
+    - σ negates x. It is linear on M, preserves N, E and Q, and fixes the origin, which is interior because both summands contain 0 in their interiors (w > 0).
+  - *Computation* (runner, `drive.py search`).
+    - h*_Q was computed two ways: by box points, and by counting lattice points of kQ through minimal representatives c = a + t*w, with an exact Ehrhart series and no box formula. Both give the same 33 coefficients, summing to 40 = Σw, with h*_Q(−1) = 0.
+    - The cube counts (m + 1)³ + m³ (all points) and (2⌊m/2⌋ + 1)² (σ-fixed points) were confirmed by brute force for m ≤ 5.
+    - For the free sum, a lattice point (u, v) lies in mP exactly when gauge_E(u) + gauge_Q(v) ≤ m, and gauge_E = max|u_i| is an integer on N. This gives Σ_m L(mP)(g) tᵐ = (1 − t)·S_E(g)·S_Q, which was checked against brute-force enumeration on a small analogue (the cube plus the simplex with w = (1, 1, 2)) for m ≤ 3.
+    - Hence φ[t](1) = h*_E·h*_Q, with h*_E = 1 + 5t + 5t² + t³. Also φ[t](σ) = (1 + 6t² + t⁴)·h*_Q/(1 + t), using det(I − σt) = (1 + t)(1 − t)³³ on M.
+    - Both are polynomials of degree 34. The power series vanish from degree 35 to 99. Polynomiality holds exactly because h*_Q(−1) = 0, since P^σ is not a lattice polytope.
+    - φ₁₃(1) = h*₁₃ = 17 and φ₁₃(σ) = −17, so φ₁₃ is 17 copies of the sign character with trivial multiplicity 0. The same happens in degree 21, by symmetry.
+    - φ[t] is not effective: in degrees 11, 15, 19 and 23 the trivial multiplicity is negative (−1, −4, −4, −1), and in degrees 8, 10, 12, 14, 16, 18, 20, 22, 24 and 26 the sign multiplicity is negative. This is consistent, because polynomiality and effectiveness are separate conditions.
+  - *Smaller examples.* A search over the same construction (cube ⊕ Q(w)) over every weight vector with Σw ≤ 40 finds the smallest dimension 17, for instance w = (6, 1¹⁴), with a zero trivial multiplicity in degree 10 where φ₁₀ is effective. The search used the box formula only, which agreed with the independent count on the claimed w. Weight vectors with Σw > 40 and other constructions were not searched. The claimed dimension 34 is far from minimal; the construction is engineered, but correct.
+  - *Prior work.*
+    - Stapledon's Example 4.35 (arXiv:2311.17273v3), its rewording in Clarke (arXiv:2610.17988, §5), and Clarke–Kölbl's hypersimplices (arXiv:2412.06524, Example 1.6) all have effective φ[t] and no interior lattice point.
+    - Elia–Kim–Supina (arXiv:2205.05900) note an example that "supports [Sta11, Conjecture 12.4]".
+    - Clarke–Higashitani–Kölbl (arXiv:2209.00755, order-two symmetries), Uchiumi (arXiv:2610.41529), Davis–De Loera–Garber et al. (arXiv:2511.10373) and D'Alì–Delucchi (arXiv:2312.14088) do not discuss Conjecture 12.4 or the special case.
+    - The arXiv search for "equivariant Ehrhart" found no paper by Chalmers or Ziegler–Chalmers.
+    - No paper found addresses the fixed-interior-point special case.
+  - *Verdict: HOLDS, for the conjecture as written.* It refutes Conjecture 12.4 in Stapledon's fixed-interior-point special case, in the original 2011 wording (φ[t] polynomial, h*₁₃ > 0). It also refutes the special case of his 2023 restatement, since φ₁₃ is nonzero and effective. It does not refute Clarke–Kölbl's version, which assumes the whole φ[t] is effective.
+- **E9. f001-r1: Makhlin's monomial positivity of P_λ(x₁,…,xₙ; −t), MathOverflow 190646 revision 4 (target f001; relation to `results/hall-littlewood-schur-positivity`). Added on December 3, 2026.**
+  - *The claim.* Take n = 12, λ = 2ρ₁₂ = (22, 20, …, 2, 0), and the coefficient of (x₁⋯x₁₂)¹¹t³⁰ in P_λ(x₁, …, x₁₂; −t). Every gap is 2, as revision 4 requires, and there are exactly 12 variables. The claimed value is −18,757,452,859,977,172,637,621,779.
+  - *Recomputation.* All computation ran on the runner (`drive.py`). I used two different branching formulas from Macdonald III (5.11′), each implemented in Python with exact integers and again in C (compiled on the runner with gcc).
+    - The ψ-form expands P directly: factors (1 − t^{m_j(ν)}) where m_j(ν) = m_j(μ) + 1.
+    - The φ-form expands Q: factors (1 − t^{m_i(μ)}) where m_i(μ) = m_i(ν) + 1, with Q_(a)(x₁) = (1 − t)x₁ᵃ. It is then divided by b_λ = (1 − t)ⁿ⁻¹.
+  - *Validation chain.*
+    1. Against the defining sum. Brute-force symmetrisation with sympy, Σ_σ σ(x^λ Π(x_i − t x_j)/(x_i − x_j)), was compared with both branchings at every partition weight for λ = (4,2,0), (6,4,2,0), (5,2,0), (6,3,1,0), (5,3,1,0); all agree. For λ = (2,2,0,0) they differ exactly by Macdonald's normalisation v_λ = (1 + t)².
+    2. Stanley's P_(2,2) from the thread: 1 + t on m_(2,1,1) and 2 + 3t − t³ on m_(1,1,1,1).
+    3. A Schur route at n = 6. The tournament antisymmetrisation of the merged check (which reproduces t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ on s_(6,6,6,4,4,4)), times Kostka numbers, equals the branching at all 338 partition weights.
+    4. The ψ- and φ-forms agree for every n ≤ 11 at the weight ((n−1)ⁿ). The fast versions (numpy and C, modulo six primes with CRT, plus one prime as a check) reproduce the exact n = 9 and n = 11 polynomials.
+  - *Result at n = 12, from the C code, ψ-form and φ-form agreeing.* Coefficients t⁰ to t³⁰ were computed; degrees 31 to 66 were not.
+    - t⁰ = K_{2ρ,(11¹²)} = 32,834,193,098,697,741,359,313.
+    - t²⁹ = 374,788,676,306,364,574,513,742,376.
+    - t³⁰ = −18,757,452,859,977,172,637,621,779.
+    - This is the only negative coefficient among t⁰ to t³⁰, and it matches the claim digit for digit, together with the claimed t²⁹.
+    - The run's DP visited 25,653, 198,391, 176,185, … states at levels 11, 10, 9, …, with 4.0 × 10⁸ transitions in all.
+  - *Smallest case in this family.*
+    - For λ = 2ρₙ at the weight ((n−1)ⁿ), the whole polynomial in t has no negative coefficient for n ≤ 11 (all degrees, both forms).
+    - For λ = 2ρₙ at every partition weight, n ≤ 7, no negative coefficient was found.
+    - So n = 12 is the first n in this family at this weight, and t³⁰ is its first negative t-power below 31.
+    - Other λ satisfying the gap condition, and other weights for 8 ≤ n ≤ 11, were not searched.
+  - *Geometric reading.* By the Weyl character formula, P_{2ρ}(x; −t) = Σ_w w(e^{2ρ} Π_{α>0}(1 + t e^{−α})/(1 − e^{−α})), and its t^k coefficient is the G-equivariant Euler characteristic of a homogeneous bundle on SL₁₂/B. The endpoints match t⁰ ↔ L_{2ρ} = Λ^{66}T and t^{66} ↔ O = Λ⁰T, so t^k ↔ χ(SL₁₂/B, Λ^{66−k}T_{G/B}). I checked only these endpoints of the identification.
+    - On that reading, the zero-weight multiplicity of χ(Λ³⁶T) is negative, so some odd cohomology H^{odd}(SL₁₂/B, Λ³⁶T) is nonzero.
+    - Higher cohomology of polyvector fields on G/B is known to occur: Jeralds (PAMS 153 (2025), arXiv:2404.10266) gives type D₄, H¹(G/B, Λ³T) = V(ϖ₂), in Example 4.9(b) on the rendered page 10. His Proposition 4.6 shows the total Σ_i(−1)ⁱH^i(Λ^•T) = V(ρ) ⊗ V(ρ) is an honest module (the t = 1 specialisation, P_λ(x; −1)).
+    - Belmans (arXiv:2506.09811, §1) points to [Negron–Schedler, Remark 2.2] and [Jeralds, Example 4.9(b)] for full flag varieties. I did not read Negron–Schedler's remark. No source found reports a negative weight multiplicity of a graded piece in type A.
+  - *Prior work on the conjecture.*
+    - The MathOverflow thread (all 12 comments and both answers) contains no refutation of revision 4.
+    - lefttosolve lists `mo-190646` as open. Its agent brief of December 3, 2026 shows only the formalisation, open-math-agents pull request #122846 (merged December 1, 2026). The Lean target there is that every coefficient of P with P · vandermonde = antisym is nonnegative, which this witness would refute. I could not fetch the Lean file itself: GitHub rate limit.
+    - Alexandersson's symmetric functions catalogue lists the "MathOverflow conjecture" with no resolution.
+    - Bhattacharya–Dai–Hou–Tong (arXiv:2610.41155, §1.3, rendered pages 3–4) only cite it. Their results (Theorems 1.3 and 1.4) concern their own Conjecture 1.2 on b_{λ,µ}(t + 1, t), not Makhlin's.
+    - Four further arXiv papers from a web search for the post (2407.14652, 2610.35708, 2605.20954, 2610.16756) do not mention it, and GitHub searches for "mo-190646" and "Makhlin Hall-Littlewood" found only the formalisation pull request.
+  - *Verdict: HOLDS.* The witness refutes Makhlin's own monomial statement in exactly n = 12 variables. It is stronger news than the merged result: `results/hall-littlewood-schur-positivity` refutes only Stanley's Schur-positivity strengthening (n = 6), and its README states that Makhlin's question is not refuted. This witness would let that folder, or a new one, settle `mo-190646`.
+  - *Caveats.*
+    - All recomputations use Macdonald's branching rules: two different forms, several implementations. Agreement with the defining sum was checked directly only up to n = 4, and through the Schur route at n = 6. A third method at n = 12 itself (Schur–Kostka over all µ, or the Euler characteristic) was not run, and the claimed coefficient has not been checked in Lean.
+- **E10. c0121-r3: another A₇ witness against Chen's Conjecture 5.11 and Question 8.2 (`results/chen-cluster-monomial-log-concavity`). Added on December 3, 2026.**
+  - *Claim.* The run uses M = p₁₈¹⁹p₃₆ in the seed (a, b, c, d, e, f, h) = (p₀₂, p₂₄, p₀₄, p₅₇, p₇₉, p₅₉, p₀₅), varying h with the other exponents fixed at (−10, 6, −7, 2, −19, 6). The claimed slice is 157,966,380·h⁻¹⁰(120 + 116h + 119h²). The good seed is {13, 16, 17, 18, 19, 35, 36}.
+  - *Recomputed.* This is the c0121-r2 monomial and seed with the variables reordered (h is c0121-r2's z = p₀₅). The runner recheck of c0121-r2 (the c0121-r2 section above, `drive.py search`) listed exactly this slice among the three non-unimodal ones: (−10, 6, −7, 2, −19, 6) with values 18,955,965,600, 18,324,100,080 and 18,797,999,220. These equal 157,966,380·(120, 116, 119), and 116² = 13,456 < 14,280 = 120·119.
+  - The good seed {13, 16, 17, 18, 19, 35, 36} is pairwise noncrossing and contains 18 and 36, so M is a single monomial there, as in c0121-r2's comparison seed {13, 36, 68, 18, 16, 35, 08}.
+  - *What it adds.* Nothing. It has the same monomial, exponents and bad seed, the same direction (the p₀₅ coordinate) and the same mechanism, and its dip (120, 116, 119) is shallower than the merged one (27, 26, 27). The only difference is another trivially good seed containing both factors.
+  - *Verdict: HOLDS (redundant).*
+- **E11. c0121-r4: a third A₇ witness against Chen's Conjecture 5.11 and Question 8.2 (`results/chen-cluster-monomial-log-concavity`). Added on December 3, 2026.**
+  - *Claim.* The run uses M = p₂₉·p₃₇·p₀₂²⁸·p₇₉⁴. Its good seed U = (29, 37, 02, 79, 27, 35, 36) contains all four factors. Its bad seed is T = (05, 14, 15, 24, 08, 68, 58), and the slice varies p₀₅ with the exponents of (14, 15, 24, 08, 68, 58) fixed at (−19, −10, 18, 0, −5, −4).
+  - *Recomputed* (runner, `drive.py search`, the c0120/c0121 Ptolemy code).
+    - T and U are triangulations, and T is not a fan. All 210 Ptolemy relations hold. M has 154,660 terms in T.
+    - The slice is 171,291,120, 169,344,630, 172,986,450 at p₀₅⁸, p₀₅⁹, p₀₅¹⁰, that is 62,790·(2728, 2697, 2755). Its log-concavity test gives −953,439,055,487,100, so it falls and then rises and is not unimodal.
+    - In T, M has exactly one non-unimodal slice (this one, in the p₀₅ direction) and 23 log-concavity violations. In U it is a single monomial.
+  - *What it adds.* A different monomial (four compatible factors instead of two) and a different non-fan bad seed. It is not new in substance: the mechanism is the same as c0121-r2, a dip along the p₀₅ coordinate of a non-fan seed against a seed containing the factors, and nothing is smaller (degree 34 and top exponent 28, against degree 20 and top exponent 19 for p₃₆·p₁₈¹⁹, or degree 15 for p₂₉p₃₇¹⁴). It neither refutes nor sharpens anything beyond the merged results.
+  - *Verdict: HOLDS (redundant in substance).*
+- **E12. c0121-r5: seed dependence of log-concavity in type A₉ (`results/chen-cluster-monomial-log-concavity`). Added on December 3, 2026.**
+  - *Claim.* The run works on the 12-gon (type A₉) with M = p₀₅¹⁴p₁₄p₅₇²p₇₉.
+    - In the comparison seed (05, 14, 57, 79, 04, 07, 09, 0 10, 13), M is a single monomial.
+    - In the test seed (02, 26, 35, 36, 68, 69, 6 10, 6 11, 06), the row at (7, −8, 6, q, −1, 0, −1, −1, 6) is 102,960, 25,740, 6,864, which is 1716·(60, 15, 4). Since 15² = 225 < 240 = 60·4, it fails log-concavity.
+    - The row is decreasing, hence unimodal. The run says so itself, and claims only seed dependence of log-concavity.
+  - *Not recomputed.* It is not genuinely new, so only the arithmetic of the reduced row was checked by hand.
+  - *What it adds.* Nothing over the merged results. Seed dependence of log-concavity, and the failure of Chen's Conjecture 5.11(1)/Conjecture 1.1(1) for log-concavity, are already shown in the smaller rank A₇: by c0120-r1 (a decreasing row 189,189, 93,522, 48,048, failing log-concavity in a non-fan seed, while M is log-concave in fan seeds by Theorem 1.3) and by p₃₆·p₁₈¹⁹, which fails both properties.
+    - The mechanism is the same: one high power times compatible factors, in a seed not containing them, with a decreasing row that is not log-concave. The rank is larger (A₉ against A₇), and the total degree (18) is between ours (15 and 20).
+    - Below A₇, E6 records a log-concavity failure in A₅. Nothing in this run is smaller or covers a new direction or seed type.
+  - *Verdict: HOLDS (redundant).*
+- **E13. f013-r1: Clarke–Kölbl Conjecture 1.5 (effective φ[t]) in Stapledon's fixed-interior-point special case (target f013). Added on December 4, 2026.**
+  - *Statement, rendered page 4 of arXiv:2412.06524v2.* "Conjecture 1.5 ([22, Conjecture 12.4]). Let P be a G-invariant polytope. Assume H*(P; G)[t] is an effective polynomial. If the coefficient of t^m in h*_P(t) is positive, then the coefficient of t^m in H*(P; G)[t] contains the trivial representation with non-zero multiplicity."
+    - Definition 2.5 (page 7): an element of R(G) "is effective if it is a representation", and H* is effective if every H*_m is.
+    - Page 7: H* is "the equivariant H*-polynomial" if its coefficients are eventually zero.
+    - Setup (pages 5–6): G ≤ GL_{n+1}(Z) finite, fixing a primitive lattice vector a, with P in the affine slice at height k. Also EES_P[t] = Σ χ_m t^m = H*[t]/det(I_{n+1} − tρ). This is Stapledon's setup (linear action, height 1 here).
+    - As printed, 1.5 is already false, by the authors' own Example 1.6 (Δ_{2,n} under S_n, n ≥ 4) and Stapledon's Example 4.35 (arXiv:2311.17273v3). Both have effective H* and no interior lattice point. So a counterexample here refutes 1.5 only in the new case, Stapledon's special case of a G-fixed interior lattice point (arXiv:1003.5875v3, page 37).
+  - *The construction.* P is the free sum of the cube [−1, 1]³, in the parity lattice L = {x ≡ y ≡ z mod 2}, with the simplex S on the images of the basis vectors in Z¹⁷/Zq, q = (1⁹, 4, 4, 4, 6, 6, 6, 10, 13) (Σq = 62). It has dimension 3 + 16 = 19. σ negates x. This is the same family as E8, with a different weight vector.
+  - *Recomputed* (runner, `drive.py search`; the E8 script with q changed and effectiveness checks added).
+    - P is a lattice polytope: the cube vertices lie in L and the simplex vertices in the quotient lattice. σ preserves L, the cube and S. The origin is a σ-fixed interior lattice point, since q > 0 and gcd(q) = 1.
+    - h*_S two ways: box points, and an independent lattice-point count of kS by minimal representatives. Both give [1, 1, 1, 1, 2, 6, 6, 12, 2, 2, 12, 6, 5, 2, 1, 1, 1], summing to 62, with h*_S(−1) = 0.
+    - Cube counts were checked by brute force. The free-sum count (gauge_E + gauge_S ≤ m, gauge_E an integer on L) was checked by brute force on a small analogue for m ≤ 3.
+    - This gives H*(e) = (1 + 5t + 5t² + t³)·h*_S and H*(σ) = (1 + 6t² + t⁴)·h*_S/(1 + t), with det(I − tσ) = (1 + t)(1 − t)¹⁹. The product form agrees with the shell count, so the two computations agree.
+    - Both are polynomials of degree 19, and the series vanish from degree 20 to 99.
+    - Trivial multiplicities, degrees 0–19: 1, 3, 9, 6, 11, 13, 31, 54, 52, 76, **0**, 76, 51, 52, 25, 16, 7, 9, 3, 1.
+    - Sign multiplicities: 0, 3, 2, 6, 2, 9, 16, 20, 46, 2, **44**, 2, 46, 17, 17, 5, 6, 2, 3, 0.
+    - All are nonnegative integers, so H* is effective and polynomial. H*₁₀ = 44·sign with h*₁₀ = 44 > 0, which is the run's claim exactly.
+    - Unlike E8, no product formula from Stapledon (Prop. 6.12 / Lemma 2.22) was used. The factorisation comes from the gauge decomposition of the free sum, verified as above.
+  - *What it adds beyond E8.* E8's series was polynomial but not effective (negative trivial multiplicities in degrees 11, 15, 19, 23). So it refuted Stapledon's 2011 wording and his 2023 coefficient-wise wording, but not Clarke–Kölbl's version, which assumes the whole H* effective. Here every coefficient is effective, so this refutes Conjecture 1.5 exactly as Clarke–Kölbl print it, in Stapledon's fixed-interior-point special case. It is also smaller (dimension 19 against 34).
+  - *Prior work.*
+    - Clarke (arXiv:2610.17988): §5 repeats Stapledon's Example 4.35 as the counterexample to 12.4 (no interior lattice point). §9 records two counterexamples to the effectiveness conjecture 12.1.
+      - Chalmers's S₃ example: reflexive, so it has an interior point. Its φ is not effective, and restricted to a transposition its trivial part occurs in every degree.
+      - Ziegler's free joins R(Q) of a reflected unit square with a simplex Q with h*_Q(−1) = 0: φ = (1 + t + t²)q·χ₀ + tq·χ₁ with q = h*_Q/(1 + t). When φ is effective (q ≥ 0), the trivial part vanishes only where h*_m = 0. So that family cannot refute 1.5.
+      - Ziegler's free-join mechanism (h*_Q(−1) = 0 cancelling the pole at t = −1) is the same device as here, applied to a free sum with a cube instead.
+    - Ziegler (Zenodo 23202549) treats 12.1 only. The Ziegler–Chalmers manuscript "Stapledon's effectiveness conjecture holds in dimension three and fails in dimension four" is known to me only through its Lean record (Zenodo 24217749); I could not read the manuscript. Chalmers's preprint (ResearchGate) was not accessible.
+    - Kölbl's thesis (Osaka 2025, Chapter 6 = Clarke–Higashitani–Kölbl, arXiv:2209.00755) has interior-point families. For the symmetric edge polytopes of cycles, Theorem 3.6 (rendered page 11) gives trivial multiplicity (h_j + g_j)/2 under S₂ with g_j ≥ 0, and for D_{2p} the trivial (ψ₁) coefficient is (p + h_j − 1)/(2p) or (h_j − 1 + p(g_j + 1))/(2p), all positive. So no counterexample there. Its rational cross-polytopes are not lattice polytopes.
+    - Elia–Kim–Supina and Uchiumi do not address 12.4 in this case. No equivariant Ehrhart work by Badalov was found.
+    - Zenodo search finds only the Ziegler and Chalmers records, and DataCite search for Stapledon found nothing further. GitHub issue searches and the AI-result repositories turned up nothing. Lefttosolve returns 404 for 2412.06524.
+  - *Verdict: HOLDS.* This is the first example found that refutes Conjecture 1.5 with an effective polynomial H* in Stapledon's fixed-interior-point special case.
+  - *Caveats.*
+    - The mechanism (a free sum with a cube in the parity lattice, h*_S(−1) = 0) is engineered and close to Ziegler's join device.
+    - P has no G-invariant lattice triangulation (audit: the square face z = 1), so Stapledon's triangulation variant is untouched.
+    - Not yet in Lean.
+- **E14. f017-r1: Benedetti–Menara Question 9.3 in dimension 4 (d = 5), and a lifting rule checked through d = 7 (target f017). Added on December 4, 2026.**
+  - *The witness, recomputed* (runner, `drive.py sandbox`/`search`; the E5 dimension-general code).
+    - 18 facets on 13 vertices: 0127a, 0257a, 1237a, 0258a, 1367a, 0258b, 1367b, 0568b, 1368b, 0368b, 1568b, 0348b, 1569b, 0348c, 1569c, 0349c, 1459c, 3459c. The facets are distinct, incomparable 5-sets, so the complex is pure; its downward closure has f-vector (1, 13, 63, 101, 70, 18).
+    - It is normal: every face, including ∅, has a connected star in the dual graph.
+    - fd = 1: the only non-flag link is that of ∅, through the missing triangle 013.
+    - The diameter, by all-pairs BFS, is 9 (0127a to 3459c), against n − d = 8. The claim holds as stated.
+  - *Structure: a three-window lift.* Let L₀, …, L_D be the BFS layers from the start facet A of a witness Δ, with each facet on the "0-side" (containing vertex 0 but not 1, or both or neither) or on the "1-side" (containing 1 but not 0). Choose cut layers (i, j) on the 0-side and (i′, j′) on the 1-side. Then cone each facet with new vertices: with a if its layer is ≤ its side's first cut, with b if it lies between the two cuts (inclusive), and with c if it is ≥ the second cut. Facets in a cut layer get two cones. The new complex has dimension one higher, three more vertices and four more facets.
+    - With equal cuts (2, 5) on both sides, the lift of our E5 Δ₃ is exactly this witness.
+    - With cuts (1, 4) on the 0-side and (2, 3) on the 1-side, the lift of our merged 2-dimensional Δ₂ is exactly E5's Δ₃.
+    - So the 3- and 4-dimensional witnesses all come from the 7-vertex 2-dimensional one by this rule.
+  - *Higher d, computed.*
+    - Equal cuts on both sides fail from this witness: all 45 pairs give non-normal complexes or fd ≥ 2.
+    - Side-dependent cuts succeed. For d = 6, all 45² pairs were tried and 16 give witnesses; for example cuts (2, 5)/(3, 8) give a normal complex with fd = 1 on 16 vertices with 22 facets and diameter 11 > 10 = n − d. Its facets are 0127ad, 0257ad, 0258ad, 0258ae, 0258be, 0348bf, 0348cf, 0349cf, 0368be, 0368bf, 0568be, 1237ad, 1367ad, 1367bd, 1367be, 1368be, 1459ce, 1459cf, 1568be, 1569be, 1569ce and 3459cf.
+    - For d = 7, a restricted search over 900 pairs, cut off by the time budget, found 9 witnesses: 19 vertices, 26 facets, diameter 13 > 12. The cuts (3, 8)/(3, 8) are among them.
+    - In every case the excess over the Hirsch bound stays exactly 1, since each lift adds 3 vertices, 1 to d and 2 to the diameter. The successful cuts so far satisfy i + i′ = d₀ and j + j′ = 3d₀ − 2, where d₀ is the facet size of the complex being lifted (D = 2d₀ − 1).
+  - *Prior work.*
+    - Holmes's higher-dimensional normal non-Hirsch complexes are cones (Remark 5.6 adds new variables to every facet), and his d = 4 examples have fd = 2 (E5), so they do not have fd = 1.
+    - Benedetti–Menara's own fd = 1 family M_{n,d} lies below the Hirsch bound.
+    - Santos's survey does not treat flag deficiency.
+    - Searches turned up nothing on Question 9.3, or on lifting non-Hirsch normal complexes while keeping links flag: Zenodo ("flag deficiency" has no records; the Benedetti–Menara hits concern Conjecture 7.1), arXiv (the author "Ferudun" has nothing relevant), GitHub issues, and the AI-result repositories (only Conjecture 7.1 and Question 9.1 entries, as in E5).
+  - *Verdict: HOLDS* for d = 5. It is a negative answer to Question 9.3 in dimension 4, and together with E5 and the d = 6, 7 lifts, in dimensions 2 to 6.
+  - *Caveat.* A family for every d is not proved: the lift is checked by computation through d = 7 only, and the cut rule is an observed pattern, not a theorem.
+- **E15. f015-r1: Ziegler's Question 8.2 under our corrected reading (target f015). Added on December 4, 2026.**
+  - *Recomputed* (runner, `drive.py sandbox`). P is the join of 11 unit squares (blocks (u_i, x_i, y_i)), and G = (Z/3)² × (Z/2)².
+    - The block formulas were checked by brute-force fixed-point counts: a plain square gives 1 + t, a 3-cycle on three squares gives 1 + t³, and a reflected square gives (1 + t²)/(1 + t).
+    - Every character value is a polynomial, and the character (k, p, q) ↦ (−1)^{p+q} has multiplicity −1 in degree 3, as claimed.
+    - Restricted to each of the three involution subgroups, the series is effective in every degree.
+    - The ordinary h*_P = (1 + t)¹¹, so h*/(1 + t) = (1 + t)¹⁰ has no negative coefficient.
+  - *Why it does not answer the question.* Ziegler's note (Zenodo 23202549, §1) fixes "Throughout, G = {e, g} has order two", which governs the first sentence of Question 8.2. The second sentence asks for an IDP Q whose h*_Q(t)/(1 + t) has a negative coefficient. The run's group has order 36. None of its involutions is a witness, and its ordinary quotient is positive, so it answers neither sentence. The audit's diagnosis (DOES-NOT-REFUTE) is confirmed.
+  - *The reading was flawed.* `targets/f015/statement-corrected.md` ends by admitting "an explicit action of a finite group" with a negative multiplicity as a counterexample. That clause drops the note's order-two convention, and the run satisfied only that clause. The corrected statement should restrict to G of order two (or to the second sentence), and the run should not count.
+  - *Verdict: HOLDS-WEAK* (it satisfies only our over-broad paraphrase). It is not a counterexample to Question 8.2 as posed.
+- **E16. f019-r1: the unimodality half of Chen's Conjecture 5.11(1) in rank 5 (target f019). Added on December 4, 2026.**
+  - *Claim.* The run works in type A₅ (octagon, coefficient-free) in the E6 seed (a, b, c, d, e) = (p₀₄, p₁₃, p₁₄, p₄₆, p₀₆), with M = p₂₇²·p₃₅²⁰⁰⁰. Its slice fixes the exponents of (a, b, d, e) at (−1820, 98, −1900, 1818), and the coefficients at c = −102, −101, −100 dip and then rise.
+  - *Recomputed* (runner, `drive.py search`, the c0120/c0121 Ptolemy code).
+    - The seed is a triangulation and not a fan. All 70 Ptolemy relations hold and every coefficient is positive.
+    - 27 and 35 are compatible, so {02, 25, 26, 27, 35} is a triangulation and M is a cluster monomial.
+    - The Laurent polynomials of p₂₇ and p₃₅ equal the run's closed forms, p₃₅ = b/c + 1/d + e/(ad) + 1/(ac) and p₂₇ = ((a + d)(1 + ab + c) + ce(1 + c))/(abce).
+  - *Two methods.*
+    - The slice coefficient is a sum over the terms of p₂₇². Each term fixes the multiplicities of the four p₃₅ terms by solving the 6 × 4 linear system exactly, and contributes the term's coefficient times a multinomial coefficient.
+    - This formula equals the full expansion of p₂₇²·p₃₅^m on every term for m = 3, 7 and 12 (246, 1060 and 3375 terms). At m = 2000 only the formula is feasible.
+  - *Result at m = 2000.*
+    - The slice has five nonzero entries, at c = −102, …, −98, each about 10³¹⁷.
+    - The middle entry at c = −101 equals K = 202·C(2001, 100)·C(1901, 1820) exactly. The neighbours are K·1377/1334 and K·17084441/16572282, as claimed.
+    - So the row falls strictly and then rises strictly. It is not unimodal, and it also fails log-concavity at c = −101.
+  - *Smaller exponents: none found.* By full expansion in exact integers, checking every slice in all five directions:
+    - p₂₇·p₃₅^m has no non-unimodal slice for m ≤ 173;
+    - p₂₇²·p₃₅^m has none for m ≤ 144.
+    - Both scans stopped at the time budget. So the least exponent for this pair lies between 145 and 2000, and was not determined.
+  - *Relation to merged results.*
+    - The merged unimodality failures are in A₇ (p₃₆·p₁₈¹⁹, c0121-r2). The log-concavity failure in A₅ (E6) is in this same seed, with p₂₇·p₃₅²⁴, but its row is decreasing and so unimodal.
+    - This is the first unimodality failure below A₇. With rank 3 proved (Theorem 5.1 of arXiv:2601.21496) and E7 finding no log-concavity failure, hence no unimodality failure, in its A₄ search, the least rank where unimodality fails is now 4 or 5.
+    - It refutes the unimodality half of Conjecture 5.11(1) in rank 5, and the f019 target (ranks 4–6) at n = 5.
+  - *Prior work.* As for E6 and E7. trureturing #34246 is unchanged (still open, last comment November 25, 2026; probes to total degree 4 only). GitHub issue searches for the arXiv id and topic phrases turned up nothing new.
+  - *Verdict: HOLDS* (rank 5, unimodality).
+  - *Caveat.* The witness needs a very large power. The margin is only about 3% (1377/1334 ≈ 1.032), and no smaller exponent was found up to 144.
+
+- **c0330-r1 (Zhang–You–Zhao conjecture on sat(n, K_s ∨ P_k), cited as Conjecture 1.1 of arXiv:2610.34990v1). Checked by hand on December 3, 2026.** The audit's diagnosis is confirmed on the rendered pages. The citing paper (page 1) and the original preprint (arXiv:2511.20213v1, abstract, page 1) both define H-saturated with "for any edge e ∈ E(Ḡ)", the missing edges. The bar was lost in the text layer, so our extracted statement printed E(G). The run's witnesses, the edgeless graphs on 6 and 3 vertices for K₃ ∨ P₃ and P₃, are saturated only under that misprint. Adding any missing edge gives a graph with one edge, which contains neither target, so neither host is saturated. By hand at k = s = 3 and n = 6: K₃ ∨ P₃ is K₆ minus an edge, so a 6-vertex graph is K₃ ∨ P₃-saturated exactly when it has 13 edges, and sat(3, P₃) = 1 (one edge plus an isolated vertex). Both sides equal 13 = 3 + 9 + 1, as the citing paper's Theorem 1.2 (s = 3, proved) also gives. The run also targeted s = 3, which that theorem settles. Verdict: FAILS (statement misprint from the text layer; not a counterexample). `targets/c0330/statement-corrected.md` now restores E(Ḡ), quotes Conjecture 5.2 of the preprint (page 25), and restricts the open target to s ≥ 4.
+
+**Correction, December 3, 2026 (E1 and the merged normal-complexes result).** A later prior-work search found Brent Holmes, *Lower bounds for the diameter of the dual graph of a normal complex*, Electronic Journal of Combinatorics 25(1) P1.60 (2018), arXiv:1611.07354. Its Figure 4 is the merged 7-vertex witness up to relabelling, already published as a normal complex beyond the Hirsch bound; Holmes does not compute flag deficiency, so only "fd = 1" (and with it the answer to Benedetti–Menara Question 9.3 as printed) is new. His Theorem 5.3 already exceeds 1.05n, with ratio tending to 5/4, so E1 is not new either. The earlier "nothing found" verdicts above were wrong; the folder is relabelled "Partly known".

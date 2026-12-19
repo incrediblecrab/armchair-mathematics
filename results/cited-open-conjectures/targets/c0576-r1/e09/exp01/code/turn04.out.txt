@@ -1,0 +1,58 @@
+/tmp/tmpd50y00cg/s.cpp: In function ‘int main()’:
+/tmp/tmpd50y00cg/s.cpp:120:22: error: reference to ‘tm’ is ambiguous
+  120 |  if(scanf("%d%d",&T,&tm)!=2)return 2;
+      |                      ^~
+In file included from /usr/include/time.h:43,
+                 from /usr/include/c++/15/ctime:47,
+                 from /usr/include/c++/15/bits/chrono.h:43,
+                 from /usr/include/c++/15/chrono:45,
+                 from /tmp/tmpd50y00cg/s.cpp:4:
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/tmpd50y00cg/s.cpp:12:7: note:                 ‘int tm’
+   12 | int T,tm,nI,maskL[28],maskH[41],ii[28],ib[6],B,req;
+      |       ^~
+/tmp/tmpd50y00cg/s.cpp:147:38: error: reference to ‘tm’ is ambiguous
+  147 |    if(maskH[f]==T){lo[28+f]=hi[28+f]=tm;continue;}
+      |                                      ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/tmpd50y00cg/s.cpp:12:7: note:                 ‘int tm’
+   12 | int T,tm,nI,maskL[28],maskH[41],ii[28],ib[6],B,req;
+      |       ^~
+/tmp/tmpd50y00cg/s.cpp:148:28: error: reference to ‘tm’ is ambiguous
+  148 |    lo[28+f]=b;hi[28+f]=min(tm,b+2);
+      |                            ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/tmpd50y00cg/s.cpp:12:7: note:                 ‘int tm’
+   12 | int T,tm,nI,maskL[28],maskH[41],ii[28],ib[6],B,req;
+      |       ^~
+/tmp/tmpd50y00cg/s.cpp:122:29: warning: ignoring return value of ‘int scanf(const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  122 |  for(int j=0;j<28;j++){scanf("%d",maskL+j);if((maskL[j]&T)==maskL[j])ii[j]=nI++;}
+      |                        ~~~~~^~~~~~~~~~~~~~
+/tmp/tmpd50y00cg/s.cpp:124:8: warning: ignoring return value of ‘int scanf(const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  124 |   scanf("%d",maskH+f);
+      |   ~~~~~^~~~~~~~~~~~~~
+/tmp/tmpd50y00cg/s.cpp:131:14: warning: ignoring return value of ‘int scanf(const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  131 |   int n;scanf("%d",&n);R[z].resize(n);
+      |         ~~~~~^~~~~~~~~
+/tmp/tmpd50y00cg/s.cpp:132:25: warning: ignoring return value of ‘int scanf(const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  132 |   for(auto&r:R[z]){scanf("%d%d",&r.k,&r.n);if(r.n>12)return 3;
+      |                    ~~~~~^~~~~~~~~~~~~~~~~~
+/tmp/tmpd50y00cg/s.cpp:133:31: warning: ignoring return value of ‘int scanf(const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  133 |    for(int a=0;a<r.n;a++)scanf("%d%d",r.j+a,r.w+a);}
+      |                          ~~~~~^~~~~~~~~~~~~~~~~~~~
+/tmp/tmpd50y00cg/s.cpp:138:30: warning: ignoring return value of ‘int scanf(const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  138 |   for(int u=0;u<nI;u++){scanf("%d",ib+u);int b=ib[u];pc-=b*(b-1)/2;
+      |                         ~~~~~^~~~~~~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 273, in <module>
+    subprocess.run(["g++","-O3","-std=c++17",str(path/"s.cpp"),"-o",str(path/"s")],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-O3', '-std=c++17', '/tmp/tmpd50y00cg/s.cpp', '-o', '/tmp/tmpd50y00cg/s']' returned non-zero exit status 1.
+[exit 1]

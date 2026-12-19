@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (ν,k)=(24,6), look for an irregular counterexample obtained by adding one vertex w to a cyclic 23-vertex core. In the complement H, give the core four undirected cyclic distances and let w have an arbitrary neighborhood D of size at most 9. Then δ(G)≥14.",
+    "why": "The last vertex need not respect any symmetry. Its entire neighborhood can be solved for exactly rather than sampled: extendability gives a hitting-set problem, and indispensability of every edge at w gives the corresponding minimality condition.",
+    "compute": "There are 30 distance choices up to multiplication modulo 23. Let K be the core in G. For each 11-set U compute B(U)={u∈U : K[U−u] has a perfect matching} and q(U) indicating whether K[V(K)−U] has one. With N=V(K)−D, complementary-half closure is exactly (N intersects B(U)) iff q(U). Enumerate D by subset masks, retaining only solutions where each v∈N is the unique hit of some B(U) with q(U)=1. Use rotations to generate the constraints; run the remaining edge checks only on survivors.",
+    "progress_signal": "A surviving D already certifies extendability and every deletion at w. A counterexample additionally needs, for each core edge xy, a 12-set S containing x,y with P(Sᶜ)>0 and P(S)=P(S−{x,y})>0. The four distances and D specify the graph."
+  },
+  {
+    "idea": "At (24,6), test signed two-vertex fibres over the hexagonal prism F=C₆□K₂. In G, leave each fibre independent, put all four edges over each prism edge, and put one of the two perfect matchings over every other pair of fibres. Every vertex has degree 3·2+8=14.",
+    "why": "Inconsistent choices of parallel and crossed matchings can prevent any relabelling of the fibres from recovering two uniform layers. This tests whether alternating-cycle reroutings can be blocked without twins or the almost-complete cross join of the cubic-bridge construction.",
+    "compute": "Require only simultaneous rotation of the two hexagons. The non-prism pairs have nine rotation orbits, giving 512 signatures before symmetry reduction. Discard signatures equivalent to a constant one by fibre flips. Screen one edge xy per orbit: a witness needs five disjoint companion edges ab, none allowing xy and ab to be replaced by xa,yb or xb,ya. If this necessary matching screen passes, use exact subset DP on 12-sets modulo rotation and simultaneous fibre flip.",
+    "progress_signal": "Record separately the number of mismatched complementary halves and the edge orbits with an exact forcing witness. Only zero mismatches and a witness for every orbit count; the nine signature bits and witness masks make a hit reproducible."
+  },
+  {
+    "idea": "At (32,8), use eight points and 24 lines, the lines being the edges of K₈ minus a fixed perfect matching. In H make the points a clique and join points to lines by incidence. Choose line–line edges as a union of orbits under the permutations preserving the fixed matching.",
+    "why": "The eight points are independent in G, so points in a residual half must take distinct line partners. This can constrain which lines remain available to match each other. Each point has H-degree 7+6=13, exactly the budget for the forbidden degree δ(G)=18; the construction does not prescribe any unmatchable half.",
+    "compute": "There are five line–line pair orbits, of valencies 1,2,4,8,8. Test the at most 32 unions, rejecting total valency above 11 since each line also has two point neighbors in H. For exact matching DP, canonicalize the 24-bit line masks under the 384 point permutations first, then attach the 8-bit point masks. Reuse this orbit table across unions. Check complementary 16-sets and retain one deletion witness per edge orbit.",
+    "progress_signal": "The useful diagnostic is whether both point–line and line–line edges can be forced on halves with matchable complements. A hit requires every present orbit to pass and zero complementary-half mismatches; the orbit union and witness masks then certify a connected graph of minimum degree 18."
+  }
+]

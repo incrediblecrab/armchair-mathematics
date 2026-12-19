@@ -1,0 +1,6 @@
+REPORT:
+**The proposed family is ruled out.** For every one of the 26 involutions, the exact maximum was **0 of 6** individually critical heavy-arc representatives. By self-converse symmetry, all 12 heavy arcs are individually dispensable in every strongly 4-connected completion. Thus exactly 51 of 63 arcs are critical, short of minimality.
+
+The obstruction arises before testing strong connectivity. For each three-vertex separator \(S\), I enumerated all ordered nonempty shores \(P,Q\) of the remaining vertices. If the target heavy arc is the only fixed arc from \(P\) to \(Q\), it is the only crossing arc precisely when \(A\) vanishes on \((P_X\times Q_X)\cup(Q_Y\times P_Y)\), where the subscripts denote index sets. **None of the \(26\times6=156\) involution–representative pairs** admitted such a cut compatible with the prescribed matrix margins. No connectivity constraints had to be added to obtain this exclusion.
+
+An explicit maximizer is the identity involution with \(A\)-row bitmasks \((112,112,88,114,44,7,15)\), where bit \(j\) denotes column \(j\). It passed all 470 vertex-deletion tests. Repeating the connectivity test after each single-arc deletion confirmed that precisely the 51 nonheavy deletions destroy strong 4-connectivity. This is not a counterexample; the \(k=2\) assertion and the general higher-\(k\) question are unaffected.

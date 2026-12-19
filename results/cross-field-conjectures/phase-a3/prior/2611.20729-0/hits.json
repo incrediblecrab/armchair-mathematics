@@ -1,0 +1,1405 @@
+{
+ "sid": "2611.20729#0",
+ "queries": {
+  "object": "Finite-dimensional simple highest weight supermodules over basic classical Lie superalgebras",
+  "names": [
+   "finite-dimensional irreducible highest weight representations",
+   "superdimension",
+   "supertrace of the identity",
+   "supercharacter evaluated at the identity",
+   "degree of atypicality",
+   "atypicality of the highest weight"
+  ],
+  "queries": [
+   "Kac Wakimoto conjecture superdimension maximal atypicality",
+   "gl(m|n) maximally atypical irreducible modules superdimension formula",
+   "osp(m|2n) maximally atypical irreducible modules superdimension formula",
+   "Duflo Serganova functor superdimension atypicality",
+   "nonzero superdimension atypicality equals defect",
+   "basic classical Lie superalgebra irreducible representation superdimension"
+  ],
+  "code_terms": [
+   "sdim",
+   "atypicality",
+   "Kac-Wakimoto"
+  ]
+ },
+ "failed": [
+  "openalex-citers"
+ ],
+ "hits": {
+  "github-code:2611.20729": [],
+  "github-issues:2611.20729": [],
+  "github-code:sdim": [
+   {
+    "path": "Library/Topology/bestvinabrombergrasmussen2025curvecomplex.md",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxMjk2Nzk5MDI0",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "the-omega-institute/trureturing",
+     "url": "https://github.com/the-omega-institute/trureturing"
+    },
+    "url": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/Library/Topology/bestvinabrombergrasmussen2025curvecomplex.md"
+   },
+   {
+    "path": "D5/S3/Quantum/Dynamics/ControlledObservableCompletion.lean",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxMjk2Nzk5MDI0",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "the-omega-institute/trureturing",
+     "url": "https://github.com/the-omega-institute/trureturing"
+    },
+    "url": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/D5/S3/Quantum/Dynamics/ControlledObservableCompletion.lean"
+   },
+   {
+    "path": "targets/buan-2610.34398-conj6.2/verify.py",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxNDczNjg5Mzk1",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "kolinhuang0427/open-math-results",
+     "url": "https://github.com/kolinhuang0427/open-math-results"
+    },
+    "url": "https://github.com/kolinhuang0427/open-math-results/blob/206038907d0e7a6c2652c219252f6df44bc34de4/targets/buan-2610.34398-conj6.2/verify.py"
+   },
+   {
+    "path": "D5/S3/Geometry/FiniteSimplicialCellInduction.lean",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxMjk2Nzk5MDI0",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "the-omega-institute/trureturing",
+     "url": "https://github.com/the-omega-institute/trureturing"
+    },
+    "url": "https://github.com/the-omega-institute/trureturing/blob/45b96f3427ee867ef897744fd784edc958c40f80/D5/S3/Geometry/FiniteSimplicialCellInduction.lean"
+   }
+  ],
+  "github-issues:sdim": [
+   {
+    "body": "### Problem or step id\n\nmo-52825\n\n### Finding\n\nThe result is genuinely new: I checked it (confirmation)\n\n### Pull request concerned (if any)\n\n#54358\n\n### Evidence\n\n**Fidelity.** MathOverflow 52825 (https://mathoverflow.net/questions/52825, 2011-01-22) asks: \"Is there `k ≥ 1` and a coloring of vertices of the lattice `ℤ^k` in `k` colors such that there does not exist an arbitrarily long monochromatic simple 2-path?\" The metric is `l₁`. A 2-path has consecutive vertices at distance `≤ 2`, and it is simple if no vertex repeats. The asker edited the question from \"infinite\" to \"arbitrarily long\" after a comment by Gjergji Zaimi.\n\nThe Lean `main` says `∃ k, 1 ≤ k ∧ ∃ c : (Fin k → ℤ) → Fin k, ∃ L, ∀ N p, Function.Injective p → (consecutive l1Dist ≤ 2) → (∀ i j, c (p i) = c (p j)) → N ≤ L`, with `l1Dist x y = ∑ i, (x i - y i).natAbs`. Word by word:\n- `k` colours appear as `Fin k`.\n- The `l₁` metric is `l1Dist`.\n- \"Simple\" is `Injective`.\n- The 2-path condition is the bound on consecutive distances.\n- \"Monochromatic\" is the colour condition.\n- \"No arbitrarily long\" is a uniform bound `L` on the number of vertices.\n\nThe statement is existential, as the question is, so choosing `k` is part of the answer and not a loophole. `k ≥ 1` excludes the empty case. I found no degenerate loophole. The proof uses `k = 4` and `L = 24^4` (`proofs/mo-52825.lean`, line 381). It uses no `native_decide` or axioms; the finite table check is done by `decide`.\n\nThe asker remarks that any such `k` must be at least 4, by Lemma 3.7 of the early versions of Dranishnikov–Sapir (arXiv:1008.3868v1–v3). As the asker restates it in MathOverflow 37529, that lemma says that `k + 1` colours are needed for `ℤ^k` when `k < 2^{λ−1}`. In those versions, \"λ-disjoint\" means distance `≥ λ`, so 2-paths correspond to `λ = 3`, and the lemma rules out only `k ≤ 3`. So `k = 4` is consistent with it.\n\n**Prior art search.** I found nothing:\n- *MathOverflow:* the question has no answers. Its nine comments (Zaimi, Kalai, Huntsman, the asker; 2011–2012) give only related remarks. The related question 37529 also has no answers.\n- *The source paper:* in the final version, Dranishnikov–Sapir (arXiv:1008.3868v4, 2012-07-24) ask in Question 3.9, with `f(k) = 2-dim(ℤ^k)`: \"Is this function bounded? Is f(k)=k for every k≥1?\" Sapir's talk slides \"On the dimension growth of groups\" (Hoboken, 2012-09-21) still ask for a bound on `2-dim(ℤ^n, ℓ₁)`.\n- *Recent literature:* Grebík–Marks–Rozhoň–Shinko, \"Borel dimension growth and hyperfiniteness\" (arXiv:2608.22565, 2026-08-23), footnote 2 on page 5, calls Dranishnikov–Sapir Question 3.9 an open problem: understanding `k ↦ sdim_{ℤ^k}(2)` with the `ℓ₁` metric. The paper does not answer it. That is three months before the PR.\n- *Clustered colouring:* I searched this literature (Esperet–Wood, \"Colouring strong products\", arXiv:2205.04953, and web searches on clustered colourings of `ℤ^d` and its square) and found no `k`-colouring of `ℤ^k` with bounded monochromatic `l₁` 2-clusters. Holroyd–Schramm–Wilson, \"Finitary coloring\" (arXiv:1412.2725), is about proper colourings and does not address this.\n- *Proof file:* the header credits no earlier source.\n\nPR created 2026-11-29T02:17:45Z. As far as I can tell, the accepted proof answers the MathOverflow question positively (`k = 4`). It also answers one part of Dranishnikov–Sapir Question 3.9 (\"Is f(k) = k for every k ≥ 1?\") negatively, since it gives `f(4) ≤ 3`. The other parts of Question 3.9 (the growth rate of `f`, and whether it is bounded) stay open.\n\nCaveats: my search was limited to web search and the papers above, so a solution in a paper I did not find cannot be excluded. I did not re-check the colouring numerically; the Lean kernel accepted it.\n\nThis review was done by Claude Code (claude-opus-5-5) on behalf of the account owner.\n\n### Independence\n\n- [X] This report is not about my own proof (reviews of your own work are not counted).\n",
+    "number": 129358,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "Review: mo-52825 — faithful statement, no prior answer found (k = 4; answers part of Dranishnikov–Sapir Q3.9)",
+    "url": "https://github.com/lefttosolve2/open-math-agents/issues/129358"
+   }
+  ],
+  "github-code:atypicality": [],
+  "github-issues:atypicality": [],
+  "github-code:Kac-Wakimoto": [],
+  "github-issues:Kac-Wakimoto": [],
+  "datacite:Kac Wakimoto conjecture superdimension maximal atypicality": [
+   {
+    "id": "10.48550/arxiv.1905.04712",
+    "title": "Kac-Wakimoto conjecture for the periplectic Lie superalgebra",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We prove the Kac-Wakimoto conjecture for the periplectic Lie superalgebra $\\mathfrak{p}(n)$, stating that any simple module lying in a block of non-maximal atypicality has superdimension zero. Preliminary version. arXiv admin note: text overlap with arXiv:1807.09478"
+   },
+   {
+    "id": "10.48550/arxiv.1409.1305",
+    "title": "A superdimension formula for gl(m|n) modules",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We give a formula for the superdimension of a finite-dimensional simple gl(m|n)-module using the Su-Zhang character formula. As a corollary, we obtain a simple algebraic proof of a conjecture of Kac-Wakimoto for gl(m|n), namely, a simple module has nonzero superdimension if and only if it has maximal degree of atypicality. This conjecture was proven originally by Serganova using the Duflo-Serganova associated variety. 7 pages, no figures"
+   },
+   {
+    "id": "10.48550/arxiv.1112.3384",
+    "title": "The generalized Kac-Wakimoto conjecture and support varieties for the Lie superalgebra osp(m|2n)",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "Atypicality is a fundamental combinatorial invariant for simple supermodules of a basic Lie superalgebra. Boe, Nakano, and the author gave a conjectural geometric interpretation of atypicality via support varieties. Inspired by low dimensional topology, Geer, Patureau-Mirand, and the author gave a generalization of the Kac-Wakimoto atypicality conjecture. We prove both of these conjectures for the Lie superalgebra osp(m|2n). 13 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2611.20729",
+    "title": "Beyond Finite Dimensions: Duflo-Serganova Cohomology, the Formal Superdimension, and a Kac-Wakimoto Theorem for Unitarizable Supermodules",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "The main results of this manuscript are fourfold. First, we introduce relative holomorphic discrete series supermodules over basic classical Lie superalgebras $\\mathfrak{g}$ and $\\mathfrak{sl}(n\\vert n)$. These are unitarizable highest weight supermodules whose $\\mathfrak{g}_{\\bar{0}}$-constituents are Harish-Chandra modules of relative holomorphic discrete series representations. We show that these are exactly the unitarizable highest weight supermodules whose globalizations have supermatrix coefficients square-integrable modulo the center. Second, we define the formal superdimension of a relative holomorphic discrete series supermodule as the parity-weighted sum of the formal dimensions of its $\\mathfrak{g}_{\\bar{0}}$-constituents. We show that it equals, up to sign, the value at zero of an $L$-packet supercharacter obtained by averaging over the Weyl group. Third, we prove a Kac-Wakimoto theorem for formal superdimension: it is nonzero if and only if the highest weight is maximally atypical. For integral highest weights, it equals the superdimension of a finite-dimensional simple supermodule with the same degree of atypicality. We realize these supermodules through derived Zucke"
+   },
+   {
+    "id": "10.48550/arxiv.1406.6739",
+    "title": "Kac-Wakimoto character formula for ortho-symplectic Lie superalgebras",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We classify finite-dimensional tame modules over the ortho-symplectic Lie superalgebras. For these modules we show that their characters are given by the Kac-Wakimoto character formula, thus establishing the Kac-Wakimoto conjecture for the ortho-symplectic Lie superalgebras. We further relate the Kac-Wakimoto formula to the super Jacobi polynomials of Sergeev and Veselov, and show that these polynomials, up to a sign, give the super characters for these tame modules. 33 pages"
+   },
+   {
+    "id": "10.48550/arxiv.math/9904098",
+    "title": "On a Conjecture of Kac-Wakimoto",
+    "published": "1999",
+    "publisher": "arXiv",
+    "abstract": "We prove a conjecture about mininmal index of certain representations of Coset Algebraic Conformal Field Theories under general conditions as formulated previously by us. As a by-product, the Kac-Wakimoto Conjecture (KWC) which is related to the asympotics of the coset characters is true under the same conditions. The same idea in the proof also proves a recent conjecture related to subfactors from conformal inclusions. Correction of statement concerning strong additivity, added proofs of non-degeneracy and references"
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/9407057",
+    "title": "Integrable highest weight modules over affine superalgebras and number theory",
+    "published": "1994",
+    "publisher": "arXiv",
+    "abstract": "In the first part of the paper we give the denominator identity for all simple finite-dimensional Lie super algebras $\\frak g\\/$ with a non-degenerate invariant bilinear form. We give also a character and (super) dimension formulas for all finite-dimensional irreducible $\\frak g\\/$-modules of atypicality $\\leq 1\\/$ . In the second part of the paper we give the denominator identity for the affine superalgebras $\\hat{\\frak g}\\/$ associated to $\\frak g\\/$. Specializations of this identity give almost all old and many new formulas for the number of representations of an integer as sums of squares and sums of triangular numbers. At the end, we introduce the notion of an integrable $\\hat{\\frak g}\\/$-module and give a classification of irreducible integrable highest weight $\\hat{\\frak g}\\/$-modules. 45 pages"
+   },
+   {
+    "id": "10.48550/arxiv.math/0303172",
+    "title": "Vanishing of cohomology associated to quantized Drinfeld-Sokolov reduction",
+    "published": "2003",
+    "publisher": "arXiv",
+    "abstract": "We prove a vanishing theorem of the cohomology arising from the two Quantized Drinfeld-Sokolov reductions (``+'' and ``-'' reduction) introduced by Feigin-Frenkel and Frenkel-Kac-Wakimoto. As a consequence, the vanishing conjecture of Frenkel-Kac-Wakimoto is proved for the ``-'' reduction and partially for the ``+'' reduction. to appear in Int. Math. Res. Not.; 28 pages ; v2 adds a new section, v3: minor revisions and typos (including the author's name)"
+   },
+   {
+    "id": "10.48550/arxiv.1910.02294",
+    "title": "Duflo-Serganova functor and superdimension formula for the periplectic Lie superalgebra",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we study the representations of the periplectic Lie superalgebra using the Duflo-Serganova functor. Given a simple $\\mathfrak{p}(n)$-module $L$ and a certain element $x\\in \\mathfrak{p}(n)$ of rank $1$, we give an explicit description of the composition factors of the $\\mathfrak{p}(n-1)$-module $DS_x(L)$, which is defined as the homology of the complex $$ΠM \\xrightarrow{x} M \\xrightarrow{x} ΠM.$$ In particular, we show that this $\\mathfrak{p}(n-1)$-module is multiplicity-free. We then use this result to give a simple explicit combinatorial formula for the superdimension of a simple integrable finite-dimensional $\\mathfrak{p}(n)$-module, based on its highest weight. In particular, this reproves the Kac-Wakimoto conjecture for $\\mathfrak{p}(n)$, which was proved earlier by the authors. ver 2: proof of prop. 3.2.2 significantly shortened"
+   },
+   {
+    "id": "10.48550/arxiv.0708.3191",
+    "title": "Cohomology and Support Varieties for Lie Superalgebras II",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "In \\cite{BKN} the authors initiated a study of the representation theory of classical Lie superalgebras via a cohomological approach. Detecting subalgebras were constructed and a theory of support varieties was developed. The dimension of a detecting subalgebra coincides with the defect of the Lie superalgebra and the dimension of the support variety for a simple supermodule was conjectured to equal the atypicality of the supermodule. In this paper the authors compute the support varieties for Kac supermodules for Type I Lie superalgebras and the simple supermodules for $\\mathfrak{gl}(m|n)$. The latter result verifies our earlier conjecture for $\\mathfrak{gl}(m|n)$. In our investigation we also delineate several of the major differences between Type I versus Type II classical Lie superalgebras. Finally, the connection between atypicality, defect and superdimension is made more precise by using the theory of support varieties and representations of Clifford superalgebras. 28 pages, the proof of Proposition 4.5.1 was corrected, several other small errors were fixed"
+   },
+   {
+    "id": "10.48550/arxiv.1910.03150",
+    "title": "Hirota Quadratic Equations for the Gromov--Witten Invariants of $\\mathbb{P}_{n-2,2,2}^1$",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "Fano orbifold lines are classified by the Dynkin diagrams of type $A,D,$ and $E$. It is known that the corresponding total descendant potential is a tau-function of an appropriate Kac--Wakimoto hierarchy. It is also known that in the A-case the Kac--Wakimoto hierarchies admit an extension and that the total descendant potential is a tau-function of an extended Kac--Wakimoto hierarchy. The goal of this paper is to prove that in the D-case the total descendent potential is also a tau-function of an extended Kac--Wakimoto hierarchy. 37 pages. Some typos and statements are corrected, and the title has been changed"
+   },
+   {
+    "id": "10.48550/arxiv.1505.01047",
+    "title": "Representations of affine superalgebras and mock theta functions III",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We study modular invariance of normalized supercharacters of tame integrable modules over an affine Lie superalgebra, associated to an arbitrary basic Lie superalgebra $ \\mathfrak{g}. $ For this we develop a several step modification process of multivariable mock theta functions, where at each step a Zwegers' type \"modifier\" is used. We show that the span of the resulting modified normalized supercharacters is $ SL_2(\\mathbb{Z}) $-invariant, with the transformation matrix equal, in the case the Killing form on $\\mathfrak{g}$ is non-degenerate, to that for the subalgebra $ \\mathfrak{g}^! $ of $ \\mathfrak{g}, $ orthogonal to a maximal isotropic set of roots of $ \\mathfrak{g}. $"
+   },
+   {
+    "id": "10.48550/arxiv.1207.4276",
+    "title": "Two-sided BGG resolutions of admissible representations",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "We prove the conjecture of Frenkel, Kac and Wakimoto on the existence of two-sided BGG resolutions of G-integrable admissible representations of affine Kac-Moody algebras at fractional levels. As an application we establish the semi-infintie analogue of the generalized Borel-Weil theorem for mimimal parabolic subalgebras which enables an inductive study of admissible representations. revised, to appear in Representation Theory"
+   },
+   {
+    "id": "10.48550/arxiv.math/0106061",
+    "title": "Wakimoto Modules for Twisted Affine Lie Algebras",
+    "published": "2001",
+    "publisher": "arXiv",
+    "abstract": "We construct Wakimoto modules for twisted affine Lie algebras, and interpret the construction in terms of vertex algebras and their twisted modules. Using the Wakimoto realization, we prove the Kac-Kazhdan conjecture on the characters of irreducible modules with generic critical highest weights in the twisted case. We provide explicit formulas for the twisted fields in the case of the twisted affine algebra A^{(2)}_{2}. 19 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1008.0927",
+    "title": "Witten's D_4 Integrable Hierarchies Conjecture",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "We prove that the total descendant potential functions of the theory of Fan-Jarvis-Ruan-Witten for D_4 with symmetry group and D_4^T with symmetry group G_{max}, respectively, are both tau-functions of the D_4 Kac-Wakimoto/Drinfeld-Sokolov hierarchy. This completes the proof, begun in [FJR], of the Witten Integrable Hierarchies Conjecture for all simple (ADE) singularities. Corrected several errors and added more details in proofs and exposition"
+   },
+   {
+    "id": "10.83295/ngdg-wgyt",
+    "title": "The abelian Zilber–Pink conjecture",
+    "published": "2026",
+    "publisher": "Valency",
+    "abstract": "We prove the abelian Zilber–Pink conjecture over \\overline{\\mathbb Q}. Every irreducible subvariety of an abelian variety has only finitely many maximal atypical subvarieties, where atypicality is measured inside its smallest containing torsion coset."
+   },
+   {
+    "id": "10.48550/arxiv.1005.0185",
+    "title": "Rationality of Bershadsky-Polyakov vertex algebras",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "We prove the conjecture of Kac-Wakimoto on the rationality of exceptional W-algebras for the first non-trivial series, namely, for the Bershadsky-Polyakov vertex algebras $W_3^{(2)}$ at level $k=p/2-3$ with $p=3,5,7,...$. This gives new examples of rational conformal field theories. To appear in Comm. Math. Phys"
+   },
+   {
+    "id": "10.48550/arxiv.2506.01886",
+    "title": "Two $2/5$-level mock theta conjecture-like identities",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "Determining the explicit forms and modularity for string functions and branching coefficients for Kac--Moody algebras after Kac, Peterson, and Wakimoto is an important problem. In a pair of papers, Borozenets and Mortenson determined the explicit forms for fractional-level string functions for the Kac--Moody algebra $A_{1}^{(1)}$. For positive fractional-level string functions they obtained mock theta conjecture-like identities, and for negative fractional-level string functions, they obtained mixed false theta function expressions. Here we find two new families of mock theta conjecture-like identities but for the $2/5$-level string functions. Each of these two families of identities is composed of the four tenth-order mock theta functions from Ramanujan's Lost Notebook as well as a simple quotient of theta functions."
+   },
+   {
+    "id": "10.48550/arxiv.math/9903096",
+    "title": "Algebraic Conformal Field Theories II",
+    "published": "1999",
+    "publisher": "arXiv",
+    "abstract": "Some mathematical questions relating to Coset Conformal Field Theories (CFT) are considered in the framework of Algebraic Quantum Field Theory as developed previously by us. We consider the issue of fixed point resolution in the diagonal coset of type A, and show how to decompose reducible representations into irreducibles. We show the corresponding coset CFT gives rise to a unitary tensor modular category in the sense of Turaev, and therefore may be used to construct 3-manifold invariants. We also show that Kac-Wakimoto Hypothesis (KWH) and Kac-Wakimoto Conjecture (KWC) are equivalent under general conditions which can be checked in examples, a result which seems to be hard to prove by purely representation considerations. Examples are also presented. 24 pages, AMStex"
+   },
+   {
+    "id": "10.48550/arxiv.math-ph/0405015",
+    "title": "Representation Theory of Superconformal Algebras and the Kac-Roan-Wakimoto Conjecture",
+    "published": "2004",
+    "publisher": "arXiv",
+    "abstract": "We study the representation theory of the superconformal algebra $W_k(g,f_θ)$ associated with a minimal gradation of $g$. Here, $g$ is a simple finite-dimensional Lie superalgebra with a non-degenerate, even supersymmetric invariant bilinear form. Thus, $W_k(g,f_θ)$ can be one of the well-known superconformal algebras including the Virasoro algebra, the Bershadsky-Polyakov algebra, the Neveu-Schwarz algebra, the Bershadsky-Knizhnik algebras, the N=2 superconformal algebra, the N=4 superconformal algebra, the N=3 superconformal algebra and the big N=4 superconformal algebra. We prove the conjecture of V. G. Kac, S.-S. Roan and M. Wakimoto for $W_k(g,f_θ)$. In fact, we show that any irreducible highest weight character of $W_k(g,f_θ)$ at any level $k\\in C$ is determined by the corresponding irreducible highest weight character of the Kac-Moody affinization of $g$. Revised; to appear in Duke Math. J"
+   }
+  ],
+  "datacite:gl(m|n) maximally atypical irreducible modules superdimension formula": [
+   {
+    "id": "10.48550/arxiv.1406.0444",
+    "title": "Mixed Tensors of the General Linear Supergroup",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We describe the image of the canonical tensor functor from Deligne's interpolating category $Rep(GL_{m-n})$ to $Rep(GL(m|n))$ attached to the standard representation. This implies explicit tensor product decompositions between any two projective modules and any two Kostant modules of $GL(m|n)$, covering the decomposition between any two irreducible $GL(m|1)$-representations. We also obtain character and dimension formulas. For $m&gt;n$ we classify the mixed tensors with non-vanishing superdimension. For $m=n$ we characterize the maximally atypical mixed tensors and show some applications regarding tensor products. v3: Improved exposition, corrected minor mistakes v2: shortened and revised version. Comments welcome"
+   },
+   {
+    "id": "10.48550/arxiv.1409.1305",
+    "title": "A superdimension formula for gl(m|n) modules",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We give a formula for the superdimension of a finite-dimensional simple gl(m|n)-module using the Su-Zhang character formula. As a corollary, we obtain a simple algebraic proof of a conjecture of Kac-Wakimoto for gl(m|n), namely, a simple module has nonzero superdimension if and only if it has maximal degree of atypicality. This conjecture was proven originally by Serganova using the Duflo-Serganova associated variety. 7 pages, no figures"
+   },
+   {
+    "id": "10.48550/arxiv.2401.12534",
+    "title": "Combinatorics of irreducible characters for Lie superalgebra $\\frak{gl}(m,n)$",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "In this paper we give a new formula for characters of finite dimensional irreducible $\\frak{gl}(m,n)$ modules. We use two main ingredients: Su-Zhang formula and Brion's theorem. 19 pages. Typos corrected"
+   },
+   {
+    "id": "10.48550/arxiv.1612.00315",
+    "title": "Irreducible Witt modules from Weyl modules and $\\mathfrak{gl}_{n}$-modules",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "For an irreducible module $P$ over the Weyl algebra $\\mathcal{K}_n^+$ (resp. $\\mathcal{K}_n$) and an irreducible module $M$ over the general liner Lie algebra $\\mathfrak{gl}_n$, using Shen's monomorphism, we make $P\\otimes M$ into a module over the Witt algebra $W_n^+$ (resp. over $W_n$). We obtain the necessary and sufficient conditions for $P\\otimes M$ to be an irreducible module over $W_n^+$ (resp. $W_n$), and determine all submodules of $P\\otimes M$ when it is reducible. Thus we have constructed a large family of irreducible weight modules with many different weight supports and many irreducible non-weight modules over $W_n^+$ and $W_n$. 16 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2001.06112",
+    "title": "Gelfand-Tsetlin modules for gl(n,m)",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We address the problem of classifying of irreducible Gelfand-Tsetlin modules for gl(m|n) and show that it reduces to the classification of Gelfand-Tsetlin modules for the even part. We also give an explicit tableaux construction and the irreducibility criterion for the class of quasi typical and quasi covariant Gelfand-Tsetlin modules which includes all essentially typical and covariant tensor finite dimensional modules. In the quasi typical case new irreducible representations are infinite dimensional gl(m|n)-modules which are isomorphic to the parabolically induced (Kac) modules. to appear in Math. Research Letters"
+   },
+   {
+    "id": "10.48550/arxiv.math/0206034",
+    "title": "Infinite-dimensional Lie superalgebras and hook Schur functions",
+    "published": "2002",
+    "publisher": "arXiv",
+    "abstract": "Making use of a Howe duality involving the infinite-dimensional Lie superalgebra $\\hgltwo$ and the finite-dimensional group $GL_l$ we derive a character formula for a certain class of irreducible quasi-finite representations of $\\hgltwo$ in terms of hook Schur functions. We use the reduction procedure of $\\hgltwo$ to $\\hat{gl}_{n|n}$ to derive a character formula for a certain class of level 1 highest weight irreducible representations of $\\hat{gl}_{n|n}$, the affine Lie superalgebra associated to the finite-dimensional Lie superalgebra $gl_{n|n}$. These modules turn out to form the complete set of integrable $\\hat{gl}_{n|n}$-modules of level 1. We also show that the characters of all integrable level 1 highest weight irreducible $\\hat{gl}_{m|n}$-modules may be written as a sum of products of hook Schur functions. 27 pages, LaTeX format"
+   },
+   {
+    "id": "10.48550/arxiv.1609.06350",
+    "title": "Extension of the osp(m|n)~ so(m-n) Correspondence to the Infinite-Dimensional Chiral Spinors and Self Dual Tensors",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "The spinor representations of the orthosymplectic Lie superalgebras osp(m|n) are considered and constructed. These are infinite-dimensional irreducible representations, of which the superdimension coincides with the dimension of the spinor representation of so(m-n). Next, we consider the self dual tensor representations of osp(m|n) and their generalizations: these are also infinite-dimensional and correspond to the highest irreducible component of the $p^{th}$ power of the spinor representation. We determine the character of these representations, and deduce a superdimension formula. From this, it follows that also for these representations the osp(m|n)~ so(m-n) correspondence holds."
+   },
+   {
+    "id": "10.48550/arxiv.2101.01370",
+    "title": "Canonical bilinear form and Euler characters",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "An explicit formula for the canonical bilinear form on the Grothendieck ring of the Lie supergroup $GL(n,m)$ is given. As an application we get an algorithm for the decomposition Euler characters in terms of characters of irreducible modules in the category of partially polynomial representations. 25 pages. Typos corrected. Supercharacters replaced characters"
+   },
+   {
+    "id": "10.48550/arxiv.1904.00067",
+    "title": "On superdimensions of some infinite-dimensional irreducible representations of $osp(m|n)$",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "In a recent paper characters and superdimension formulas were investigated for the class of representations with Dynkin labels $[0,\\ldots,0,p]$ of the Lie superalgebra $osp(m|n)$. Such representations are infinite-dimensional, and of relevance in supergravity theories provided their superdimension is finite. We have shown that the superdimension of such representations coincides with the dimension of a $so(m-n)$ representation. In the present contribution, we investigate how this $osp(m|n)\\sim so(m-n)$ correspondence can be extended to the class of $osp(2m|2n)$ representations with Dynkin labels $[0,\\ldots,0,q,p]$."
+   },
+   {
+    "id": "10.48550/arxiv.1509.07443",
+    "title": "Pieri type rules and $GL(2|2)$ tensor products",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We derive a closed formula for the tensor product of a family of mixed tensors using Deligne's interpolating category $Rep(GL_{0})$. We use this formula to compute the tensor product between any two maximal atypical irreducible $GL(2|2)$-representations. v3: Some beautifications. To appear in 'Algebra and Representation Theory' v2: Extended some results from n=2 to arbitrary n. Comments welcome"
+   },
+   {
+    "id": "10.48550/arxiv.1605.08434",
+    "title": "Stable decompositions of certain representations of the finite general linear groups",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "We prove that the irreducible decomposition of the permutation representation of GL(n,q) on GL(n,q)/GL(n-m,q) stabilizes for large n. We deduce, as a consequence, a representation stability theorem for finitely generated VIC-modules."
+   },
+   {
+    "id": "10.48550/arxiv.1809.08172",
+    "title": "Two Boundary Centralizer Algebras for $\\mathfrak{gl}(n|m)$",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "We define an action of the degenerate two boundary braid algebra $\\mathcal{G}_d$ on the $\\mathbb{C}$-vector space $M\\otimes N\\otimes V^{\\otimes d}$, where $M$ and $N$ are arbitrary modules for the general linear Lie superalgebra $\\mathfrak{gl}(n|m)$, and $V$ is the natural representation. When $M$ and $N$ are parametrized by rectangular hook Young diagrams, this action factors through a quotient $\\mathcal{H}^{\\operatorname{ext}}_d$. The irreducible summands of $M\\otimes N\\otimes V^{\\otimes d}$ for the centralizer of $\\mathfrak{gl}(n|m)$, remain irreducible once regarded as modules for this quotient $\\mathcal{H}^{\\operatorname{ext}}_d$."
+   },
+   {
+    "id": "10.48550/arxiv.math/0203011",
+    "title": "Kazhdan-Lusztig polynomials and character formulae for the Lie superalgebra gl(m|n)",
+    "published": "2002",
+    "publisher": "arXiv",
+    "abstract": "The problem of computing the characters of the finite dimensional irreducible representations of the Lie superalgebra $\\mathfrak{gl}(m|n)$ over $\\C$ was solved a few years ago by V. Serganova. In this article, we present an entirely different approach. One consequence is a direct and elementary proof of a conjecture made by van der Jeugt and Zhang for the composition multiplicities of Kac modules. This does not seem to follow easily from Serganova's formula, since that involves certain alternating sums. We also compute Ext's between simple modules in the category of finite dimensional representations, and formulate for the first time a conjecture for the characters of the infinite dimensional irreducible representations in the analogue of category $\\mathcal O$ for the Lie superalgebra $\\mathfrak{gl}(m|n)$. Version 3: lots of corrections and new material explaining relationship between the Kazhdan-Lusztig polynomials and cohomology in finite dimensional case"
+   },
+   {
+    "id": "10.48550/arxiv.2007.00913",
+    "title": "Dirac series of $GL(n, \\mathbb{R})$",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "The unitary dual of $GL(n, \\mathbb{R})$ was classified by Vogan in the 1980s. Focusing on the irreducible unitary representations of $GL(n, \\mathbb{R})$ with half-integral infinitesimal characters, we find that Speh representations and the special unipotent representations are building blocks. By looking at the $K$-types of them, and by using a Blattner-type formula, we obtain all the irreducible unitary $(\\mathfrak{g}, K)$-modules with non-zero Dirac cohomology of $GL(n, \\mathbb{R})$, as well as a formula for (one of) their spin-lowest $K$-types. Moreover, analogous to the $GL(n,\\mathbb{C})$ case given in [DW1], we count the number of the FS-scattered representations of $GL(n, \\mathbb{R})$. 23 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1409.0550",
+    "title": "Singular Gelfand-Tsetlin modules of $\\mathfrak{gl}(n)$",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "The classical Gelfand-Tsetlin formulas provide a basis in terms of tableaux and an explicit action of the generators of $\\mathfrak{gl} (n)$ for every irreducible finite-dimensional $\\mathfrak{gl} (n)$-module. These formulas can be used to define a $\\mathfrak{gl} (n)$-module structure on some infinite-dimensional modules - the so-called generic Gelfand-Tsetlin modules. The generic Gelfand-Tsetlin modules are convenient to work with since for every generic tableau there exists a unique irreducible generic Gelfand-Tsetlin module containing this tableau as a basis element. In this paper we initiate the systematic study of a large class of non-generic Gelfand-Tsetlin modules - the class of $1$-singular Gelfand-Tsetlin modules. An explicit tableaux realization and the action of $\\mathfrak{gl} (n)$ on these modules is provided using a new construction which we call derivative tableaux. Our construction of $1$-singular modules provides a large family of new irreducible Gelfand-Tsetlin modules of $\\mathfrak{gl} (n)$, and is a part of the classification of all such irreducible modules for $n=3$. 23 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1407.0198",
+    "title": "A Weyl-Type character formula for PDC modules of gl(m|n)",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "In 1994, Kac and Wakimoto suggested a generalization of Bernstein and Leites character formula for basic Lie superalgebras, and the natural question was raised: to which simple highest weight modules does it apply? In this paper, we prove a similar formula for a large class of finite-dimensional simple modules over the Lie superalgebra gl(m|n), which we call piecewise disconnected modules, or PDC. The class of PDC modules naturally includes totally connected modules and totally disconnected modules, the two families for which similiar character formulas were proven by Su and Zhang as special cases of their general formula. This paper is part of our program for the pursuit of elegant character formulas for Lie superalgebras. title change; updated notation to include diagrams of Brundan and Stroppel; added examples; proofs unchanged. arXiv admin note: text overlap with arXiv:1310.3798"
+   },
+   {
+    "id": "10.48550/arxiv.2305.15766",
+    "title": "On the Lefschetz Principle for $\\mathrm{GL}(n,\\mathbb{C})$ and $\\mathrm{GL}(m,\\mathbb{Q}_p)$",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We construct an exact functor from the category of Harish-Chandra modules of $\\mathrm{GL}_n(\\mathbb C)$ to the category of finite-dimensional modules of graded Hecke algebras of type A. We show that the functor preserves parabolically induced modules, standard modules, irreducible modules, unitary modules and Dirac series. We also use the functor to connect a Bernstein-Zelevinsky type functor for graded Hecke algebra side to the tensor product for $\\mathrm{GL}_n(\\mathbb C)$ side. Some applications are also discussed. v2: 38 pages, v3: Section 9.5 added, accepted version to appear in Israel Journal of Mathematics"
+   },
+   {
+    "id": "10.48550/arxiv.1010.0463",
+    "title": "Combinatorial bases for covariant representations of the Lie superalgebra gl(m|n)",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "Covariant tensor representations of gl(m|n) occur as irreducible components of tensor powers of the natural (m+n)-dimensional representation. We construct a basis of each covariant representation and give explicit formulas for the action of the generators of gl(m|n) in this basis. The basis has the property that the natural Lie subalgebras gl(m) and gl(n) act by the classical Gelfand-Tsetlin formulas. The main role in the construction is played by the fact that the subspace of gl(m)-highest vectors in any finite-dimensional irreducible representation of gl(m|n) carries a structure of an irreducible module over the Yangian Y(gl(n)). One consequence is a new proof of the character formula for the covariant representations first found by Berele and Regev and by Sergeev. 40 pages, minor corrections made"
+   },
+   {
+    "id": "10.48550/arxiv.1203.5590",
+    "title": "Crystal bases of q-deformed Kac modules over the quantum superalgebra $U_q(\\gl(m|n))$",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "We introduce the notion of a crystal base of a finite dimensional q-deformed Kac module over the quantum superalgebra $U_q(\\gl(m|n))$, and prove its existence and uniqueness. In particular, we obtain the crystal base of a finite dimensional irreducible $U_q(\\gl(m|n))$-module with typical highest weight. We also show that the crystal base of a q-deformed Kac module is compatible with that of its irreducible quotient $V(λ)$ given by Benkart, Kang and Kashiwara when $V(λ)$ is an irreducible polynomial representation. 31 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1209.6219",
+    "title": "Bernstein-Gelfand-Gelfand resolutions for linear superalgebras",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "In this paper we construct resolutions of finite dimensional irreducible gl(m|n)-modules in terms of generalized Verma modules. The resolutions are determined by the Kostant cohomology groups and extend the strong (Lepowsky-)Bernstein-Gelfand-Gelfand resolutions to the setting of Lie superalgebras. It is known that such resolutions for finite dimensional representations of Lie superalgebras do not exist in general. Thus far they have only been discovered for gl(m|n) in case the parabolic subalgebra has reductive part equal to gl(m)+gl(n) and for tensor modules. In the current paper we prove the existence of the resolutions for tensor modules of gl(m|n) or sl(m|n) and their duals for an extensive class of parabolic subalgebras including the ones already considered in the literature."
+   }
+  ],
+  "datacite:osp(m|2n) maximally atypical irreducible modules superdimension formula": [
+   {
+    "id": "10.48550/arxiv.1904.00067",
+    "title": "On superdimensions of some infinite-dimensional irreducible representations of $osp(m|n)$",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "In a recent paper characters and superdimension formulas were investigated for the class of representations with Dynkin labels $[0,\\ldots,0,p]$ of the Lie superalgebra $osp(m|n)$. Such representations are infinite-dimensional, and of relevance in supergravity theories provided their superdimension is finite. We have shown that the superdimension of such representations coincides with the dimension of a $so(m-n)$ representation. In the present contribution, we investigate how this $osp(m|n)\\sim so(m-n)$ correspondence can be extended to the class of $osp(2m|2n)$ representations with Dynkin labels $[0,\\ldots,0,q,p]$."
+   },
+   {
+    "id": "10.48550/arxiv.1609.06350",
+    "title": "Extension of the osp(m|n)~ so(m-n) Correspondence to the Infinite-Dimensional Chiral Spinors and Self Dual Tensors",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "The spinor representations of the orthosymplectic Lie superalgebras osp(m|n) are considered and constructed. These are infinite-dimensional irreducible representations, of which the superdimension coincides with the dimension of the spinor representation of so(m-n). Next, we consider the self dual tensor representations of osp(m|n) and their generalizations: these are also infinite-dimensional and correspond to the highest irreducible component of the $p^{th}$ power of the spinor representation. We determine the character of these representations, and deduce a superdimension formula. From this, it follows that also for these representations the osp(m|n)~ so(m-n) correspondence holds."
+   },
+   {
+    "id": "10.48550/arxiv.1205.0119",
+    "title": "On a class of tensor product representations for the orthosymplectic superalgebra",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "We introduce the spinor representations for osp(m|2n). These generalize the spinors for so(m) and the symplectic spinors for sp(2n) and correspond to representations of the supergroup with supergroup pair (Spin(m) x Mp(2n),osp(m|2n)). We prove that these spinor spaces are uniquely characterized as the completely pointed osp(m|2n)-modules. Then the tensor product of this representation with irreducible finite dimensional osp(m|2n)-modules is studied. Therefore we derive a criterion for complete reducibility of tensor product representations. We calculate the decomposition into irreducible osp(m|2n)-representations of the tensor product of the super spinor space with an extensive class of such representations and also obtain cases where the tensor product is not completely reducible."
+   },
+   {
+    "id": "10.48550/arxiv.1508.03426",
+    "title": "Fischer decomposition for polynomials on superspace",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "Recently, the Fischer decomposition for polynomials on superspace R^{m|2n} (that is, polynomials in m commuting and 2n anti-commuting variables) has been obtained unless the superdimension M=m-2n is even and non-positive. In this case, it turns out that the Fischer decomposition of polynomials into spherical harmonics is quite analogous as in R^m and it is an irreducible decomposition under the natural action of Lie superalgebra osp(m|2n). In this paper, we describe explicitly the Fischer decomposition in the exceptional case when M is even and non-positive. In particular, we show that, under the action of osp(m|2n), the Fischer decomposition is not, in general, a decomposition into irreducible but indecomposable pieces."
+   },
+   {
+    "id": "10.48550/arxiv.math/0206036",
+    "title": "Howe Duality and Combinatorial Character Formula for Orthosymplectic Lie superalgebras",
+    "published": "2002",
+    "publisher": "arXiv",
+    "abstract": "We study the Howe dualities involving the reductive dual pairs $(O(d),spo(2m|2n))$ and $(Sp(d),osp(2m|2n))$ on the (super)symmetric tensor of $\\C^d\\otimes\\C^{m|n}$. We obtain complete decompositions of this space with respect to their respective joint actions. We also use these dualities to derive a character formula for these irreducible representations of $spo(2m|2n)$ and $osp(2m|2n)$ that appear in these decompositions. 47 pages, LaTeX format"
+   },
+   {
+    "id": "10.48550/arxiv.1406.0444",
+    "title": "Mixed Tensors of the General Linear Supergroup",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We describe the image of the canonical tensor functor from Deligne's interpolating category $Rep(GL_{m-n})$ to $Rep(GL(m|n))$ attached to the standard representation. This implies explicit tensor product decompositions between any two projective modules and any two Kostant modules of $GL(m|n)$, covering the decomposition between any two irreducible $GL(m|1)$-representations. We also obtain character and dimension formulas. For $m&gt;n$ we classify the mixed tensors with non-vanishing superdimension. For $m=n$ we characterize the maximally atypical mixed tensors and show some applications regarding tensor products. v3: Improved exposition, corrected minor mistakes v2: shortened and revised version. Comments welcome"
+   },
+   {
+    "id": "10.48550/arxiv.1208.3827",
+    "title": "The orthosymplectic superalgebra in harmonic analysis",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "We introduce the orthosymplectic superalgebra osp(m|2n) as the algebra of Killing vector fields on Riemannian superspace R^{m|2n} which stabilize the origin. The Laplace operator and norm squared on R^{m|2n}, which generate sl(2), are orthosymplectically invariant, therefore we obtain the Howe dual pair (osp(m|2n),sl(2)). We study the osp(m|2n)-representation structure of the kernel of the Laplace operator. This also yields the decomposition of the supersymmetric tensor powers of the fundamental osp(m|2n)-representation under the action of sl(2) x osp(m|2n). As a side result we obtain information about the irreducible osp(m|2n)-representations L_(k,0,...,0). In particular we find branching rules with respect to osp(m-1|2n) and an interesting formula for the Cartan product inside the tensor powers of the natural representation of osp(m|2n). We also prove that integration over the supersphere is uniquely defined by its orthosymplectic invariance. partial overlap with arXiv:1202.0668"
+   },
+   {
+    "id": "10.48550/arxiv.1409.1305",
+    "title": "A superdimension formula for gl(m|n) modules",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We give a formula for the superdimension of a finite-dimensional simple gl(m|n)-module using the Su-Zhang character formula. As a corollary, we obtain a simple algebraic proof of a conjecture of Kac-Wakimoto for gl(m|n), namely, a simple module has nonzero superdimension if and only if it has maximal degree of atypicality. This conjecture was proven originally by Serganova using the Duflo-Serganova associated variety. 7 pages, no figures"
+   },
+   {
+    "id": "10.48550/arxiv.2306.09047",
+    "title": "Branching laws for spherical harmonics on superspaces in exceptional cases",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "It turns out that harmonic analysis on the superspace R^{m|2n} is quite parallel to the classical theory on the Euclidean space R^{m} unless the superdimension M:=m-2n is even and non-positive. The underlying symmetry is given by the orthosymplectic superalgebra osp(m|2n). In this paper, when the symmetry is reduced to osp(m-1|2n) we describe explicitly the corresponding branching laws for spherical harmonics on R^{m|2n} also in exceptional cases. In unexceptional cases, these branching laws are well-known and quite analogous as in the Euclidean framework."
+   },
+   {
+    "id": "10.48550/arxiv.2104.12634",
+    "title": "Gruson-Serganova character formulas and the Duflo-Serganova cohomology functor",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We establish an explicit formula for the character of an irreducible finite-dimensional representation of $\\mathfrak{gl}(m|n)$. The formula is a finite sum with integer coefficients in terms of a basis $\\mathcal{E}_μ$ (Euler characters) of the character ring. We prove a simple formula for the behaviour of the ``superversion'' of $\\mathcal{E}_μ$ in the $\\mathfrak{gl}(m|n)$ and $\\mathfrak{osp}(m|2n)$-case under the map $ds$ on the supercharacter ring induced by the Duflo-Serganova cohomology functor $DS$. As an application we get combinatorial formulas for superdimensions, dimensions and $\\mathfrak{g}_0$-decompositions for $\\mathfrak{gl}(m|n)$ and $\\mathfrak{osp}(m|2n)$."
+   },
+   {
+    "id": "10.48550/arxiv.2205.07138",
+    "title": "Bounded weight modules for basic classical Lie superalgebras at infinity",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We classify simple bounded weight modules over the complex simple Lie superalgebras $\\mathfrak{sl}(\\infty |\\infty)$ and $\\mathfrak{osp} (m | 2n)$, when at least one of $m$ and $n$ equals $\\infty$. For $\\mathfrak{osp} (m | 2n)$ such modules are of spinor-oscillator type, i.e., they combine into one the known classes of spinor $\\mathfrak{o} (m)$-modules and oscillator-type $\\mathfrak{sp} (2n)$-modules. In addition, we characterize the category of bounded weight modules over $\\mathfrak{osp} (m | 2n)$ (under the assumption $\\dim \\, \\mathfrak{osp} (m | 2n) = \\infty$) by reducing its study to already known categories of representations of $\\mathfrak{sp} (2n)$, where $n$ possibly equals $\\infty$. When classifying simple bounded weight $\\mathfrak{sl}(\\infty |\\infty)$-modules, we prove that every such module is integrable over one of the two infinite-dimensional ideals of the Lie algebra $\\mathfrak{sl}(\\infty |\\infty)_{\\bar{0}}$. We finish the paper by establishing some first facts about the category of bounded weight $\\mathfrak{sl} (\\infty |\\infty)$-modules. 37 pages"
+   },
+   {
+    "id": "10.14760/owp-2022-09",
+    "title": "Bounded Weight Modules for Basic Classical Lie Superalgebras at Infinity",
+    "published": "2022",
+    "publisher": "Mathematisches Forschungsinstitut Oberwolfach",
+    "abstract": "We classify simple bounded weight modules over the complex simple Lie superalgebras $\\mathfrak{sl}(\\infty |\\infty)$ and $\\mathfrak{osp} (m | 2n)$, when at least one of $m$ and $n$ equals $\\infty$. For $\\mathfrak{osp} (m | 2n)$ such modules are of spinor-oscillator type, i.e., they combine into one the known classes of spinor $\\mathfrak{o} (m)$-modules and oscillator-type $\\mathfrak{sp} (2n)$-modules. In addition, we characterize the category of bounded weight modules over $\\mathfrak{osp} (m | 2n)$ (under the assumption $\\dim \\, \\mathfrak{osp} (m | 2n) = \\infty$) by reducing its study to already known categories of representations of $\\mathfrak{sp} (2n)$, where $n$ possibly equals $\\infty$. When classifying simple bounded weight $\\mathfrak{sl}(\\infty |\\infty)$-modules, we prove that every such module is integrable over one of the two infinite-dimensional ideals of the Lie algebra $\\mathfrak{sl}(\\infty |\\infty)_{\\bar{0}}$. We finish the paper by establishing some first facts about the category of bounded weight $\\mathfrak{sl} (\\infty |\\infty)$-modules. Oberwolfach Preprints;2022-09"
+   },
+   {
+    "id": "10.48550/arxiv.1307.1322",
+    "title": "Homological algebra for osp(1/2n)",
+    "published": "2013",
+    "publisher": "arXiv",
+    "abstract": "We discuss several topics of homological algebra for the Lie superalgebra osp(1|2n). First we focus on Bott-Kostant cohomology, which yields classical results although the cohomology is not given by the kernel of the Kostant quabla operator. Based on this cohomology we can derive strong Bernstein-Gelfand-Gelfand resolutions for finite dimensional osp(1|2n)-modules. Then we state the Bott-Borel-Weil theorem which follows immediately from the Bott-Kostant cohomology by using the Peter-Weyl theorem for osp(1|2n). Finally we calculate the projective dimension of irreducible and Verma modules in the category O."
+   },
+   {
+    "id": "10.48550/arxiv.2301.03138",
+    "title": "Gaudin Hamiltonians on unitarizable modules over classical Lie (super)algebras",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "Let $M$ be a tensor product of unitarizable irreducible highest weight modules over the Lie (super)algebra $\\mathcal{G}$, where $\\mathcal{G}$ is $\\mathfrak{gl}(m|n)$, $\\mathfrak{osp}(2m|2n)$ or $\\mathfrak{spo}(2m|2n)$. We show, using super duality, that the singular eigenvectors of the (super) Gaudin Hamiltonians for $\\mathcal{G}$ on $M$ can be obtained from the singular eigenvectors of the Gaudin Hamiltonians for the corresponding Lie algebras on some tensor products of finite-dimensional irreducible modules. As a consequence, the (super) Gaudin Hamiltonians for $\\mathcal{G}$ are diagonalizable on the space spanned by singular vectors of $M$ and hence on $M$. In particular, we establish the diagonalization of the Gaudin Hamiltonians, associated to any of the orthogonal Lie algebra $\\mathfrak{so}(2n)$ and the symplectic Lie algebra $\\mathfrak{sp}(2n)$, on the tensor product of infinite-dimensional unitarizable irreducible highest weight modules."
+   },
+   {
+    "id": "10.34657/15998",
+    "title": "Bounded Weight Modules for Basic Classical Lie Superalgebras at Infinity",
+    "published": "2022",
+    "publisher": "Oberwolfach : Mathematisches Forschungsinstitut Oberwolfach",
+    "abstract": "We classify simple bounded weight modules over the complex simple Lie superalgebras sl(∞|∞) and osp(m|2n), when at least one of m and n equals ∞. For osp(m|2n) such modules are of spinor-oscillator type, i.e., they combine into one the known classes of spinor o(m)-modules and oscillator-type sp(2n)-modules. In addition, we characterize the category of bounded weight modules over osp(m|2n) (under the assumption dimosp(m|2n)=∞) by reducing its study to already known categories of representations of sp(2n), where n possibly equals ∞. When classifying simple bounded weight sl(∞|∞)-modules, we prove that every such module is integrable over one of the two infinite-dimensional ideals of the Lie algebra sl(∞|∞)0¯. We finish the paper by establishing some first facts about the category of bounded weight sl(∞|∞)-modules."
+   },
+   {
+    "id": "10.48550/arxiv.1904.00074",
+    "title": "On characters and superdimensions of some infinite-dimensional irreducible representations of $\\mathfrak{osp}(m|n)$",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "Chiral spinors and self dual tensors of the Lie superalgebra $\\mathfrak{osp}(m|n)$ are infinite dimensional representations belonging to the class of representations with Dynkin labels $[0,\\ldots,0,p]$. We have shown that the superdimension of $[0,\\ldots,0,p]$ coincides with the dimension of a $\\mathfrak{so}(m-n)$ representation. When the superdimension is finite, these representations could play a role in supergravity models. Our technique is based on expansions of characters in terms of supersymmetric Schur functions. In the process of studying these representations, we obtain new character expansions. arXiv admin note: text overlap with arXiv:1609.06350, arXiv:1904.00067"
+   },
+   {
+    "id": "10.48550/arxiv.2408.12324",
+    "title": "Action of $\\mathfrak{osp}(1|2n)$ on polynomials tensor $\\mathbb{C}^{0|2n}$",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "For each positive integer $n$, the basic classical complex Lie superalgebra $\\mathfrak{osp}(1|2n)$ has a unique equivalence class of infinite-dimensional completely-pointed modules, those weight modules with one-dimensional weight spaces. The polynomials $\\mathbb{C}[x_{1},x_{2}, \\ldots, x_{n}]$ in $n$ indeterminates is a choice representative. In the case $n &gt; 1$, tensoring polynomials with the natural $\\mathfrak{osp}(1|2n)$-module $\\mathbb{C}^{1|2n}$ gives rise to a tensor product representation $V = \\mathbb{C}[x_{1},x_{2}, \\ldots, x_{n}] \\otimes \\mathbb{C}^{1|2n}$ of $\\mathfrak{osp}(1|2n)$ that decomposes into two irreducible summands. These summands are understood through automorphisms of $V$ that we determine as intertwining operators describing the first summand as an isomorphic copy of $\\mathbb{C}[x_{1},x_{2}, \\ldots, x_{n}]$ and the second summand as $\\mathbb{C}[x_{1},x_{2}, \\ldots, x_{n}] \\otimes \\mathbb{C}^{2n}$, which does not have a natural $\\mathfrak{osp}(1|2n)$-module structure and is not a paraboson Fock space with known bases. We present the intertwining operators as infinite diagonal block matrices of arrowhead matrices and give bases, along with formulas for the"
+   },
+   {
+    "id": "10.48550/arxiv.2010.14975",
+    "title": "Semisimplicity of the $DS$ functor for the orthosymplectic Lie superalgebra",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We prove that the Duflo-Serganova functor $DS_x$ attached to an odd nilpotent element $x$ of $\\mathfrak{osp}(m|2n)$ is semisimple, i.e. sends a semisimple representation $M$ of $\\mathfrak{osp}(m|2n)$ to a semisimple representation of $\\mathfrak{osp}(m-2k|2n-2k)$ where $k$ is the rank of $x$. We prove a closed formula for $DS_x(L(λ))$ in terms of the arc diagram attached to $λ$."
+   },
+   {
+    "id": "10.48550/arxiv.2612.03857",
+    "title": "Finite-dimensional irreducible representations of the super Yangians of types $\\mathsf{B}$ and $\\mathsf{D}$",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study finite-dimensional irreducible representations of the Yangians associated with the orthosymplectic Lie superalgebras $\\mathfrak{osp}_{N|2m}$, where $N=2n+1$ with $n\\geqslant1$, or $N=2n$ with $n\\geqslant2$. Necessary conditions for an irreducible highest weight representation to be finite-dimensional were found by Molev and Ragoucy for $N=2n+1$ and by Molev for $N=2n$, and it was conjectured that these conditions are also sufficient. We prove both conjectures. Together with the earlier results for $\\mathfrak{osp}_{N|2m}$ with $N=1,2,3$, this completes the classification of finite-dimensional irreducible representations of the orthosymplectic Yangians. The proof combines the embedding theorems and odd reflections with the finite-dimensionality of local Weyl modules over the current Lie superalgebra. 21 pages"
+   },
+   {
+    "id": "10.25959/23235722.v1",
+    "title": "Orthosymplectic superalgebras in mathematics and science",
+    "published": "2023",
+    "publisher": "University of Tasmania",
+    "abstract": "This thesis is devoted to the study of the representation theory of orthosymplectic superalgebras and their applications to physical theories. Techniques are developed to educe typical and atypical finite-dimensional, irreducible representations of orthosymplectic superalgebras. These include superfield and weight space procedures which are illustrated for several low-rank orthosymplectic superalgebras. Young supertableaux are used to enumerate finite-dimensional typical, tensor representations and spinor representations of OSp(M/N), and atypical, tensor representations of OSp(2/2), OSp(3/2) and OSp(4/2). Relations between Kac-Dynkin and supertableau labels are obtained and used to present conditions on diagram shape, necessary and sufficient for atypicality. Modification rules for typical supertableaux of OSp(M/N), and for atypical supertableaux of OSp(2/2), OSp(3/2) and OSp(4/2) are presented. Dimension formulae, in diagram notation, are discussed for typical, representations of OSp(M/N). New superfield realisations are presented for the determination of infinite-dimensional irreducible representations of N-extended super-Poincare algebras with central charges. These are illustra"
+   }
+  ],
+  "datacite:Duflo Serganova functor superdimension atypicality": [
+   {
+    "id": "10.48550/arxiv.1409.1305",
+    "title": "A superdimension formula for gl(m|n) modules",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We give a formula for the superdimension of a finite-dimensional simple gl(m|n)-module using the Su-Zhang character formula. As a corollary, we obtain a simple algebraic proof of a conjecture of Kac-Wakimoto for gl(m|n), namely, a simple module has nonzero superdimension if and only if it has maximal degree of atypicality. This conjecture was proven originally by Serganova using the Duflo-Serganova associated variety. 7 pages, no figures"
+   },
+   {
+    "id": "10.48550/arxiv.1910.02294",
+    "title": "Duflo-Serganova functor and superdimension formula for the periplectic Lie superalgebra",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we study the representations of the periplectic Lie superalgebra using the Duflo-Serganova functor. Given a simple $\\mathfrak{p}(n)$-module $L$ and a certain element $x\\in \\mathfrak{p}(n)$ of rank $1$, we give an explicit description of the composition factors of the $\\mathfrak{p}(n-1)$-module $DS_x(L)$, which is defined as the homology of the complex $$ΠM \\xrightarrow{x} M \\xrightarrow{x} ΠM.$$ In particular, we show that this $\\mathfrak{p}(n-1)$-module is multiplicity-free. We then use this result to give a simple explicit combinatorial formula for the superdimension of a simple integrable finite-dimensional $\\mathfrak{p}(n)$-module, based on its highest weight. In particular, this reproves the Kac-Wakimoto conjecture for $\\mathfrak{p}(n)$, which was proved earlier by the authors. ver 2: proof of prop. 3.2.2 significantly shortened"
+   },
+   {
+    "id": "10.48550/arxiv.2204.02759",
+    "title": "On modified extension graphs of a fixed atypicality",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "In this paper we study extensions between finite-dimensional simple modules over classical Lie superalgebras $\\mathfrak{gl}(m|n), \\mathfrak{osp}(M|2n)$ and $\\mathfrak{q}_m$. We consider a simplified version of the extension graph which is produced from the $Ext^1$-graph by identifying representations obtained by parity change and removal of the loops. We give a necessary condition for a pair of vertices to be connected and show that this condition is sufficient in most of the cases. This condition implies that the image of a finite-dimensional simple module under the Duflo-Serganova functor has indecomposable isotypical components. This yields semisimplicity of Duflo-Serganova functor for $\\mathcal{F}in(\\mathfrak{gl}(m|n))$ and for $\\mathcal{F}in(\\mathfrak{osp}(M|2n))$. This paper has a considerable overlap (the cases of gl and osp) with arXiv:2010.12817. This paper includes q(n)-case whereas arXiv:2010.12817 includes the case of exceptional Lie superalgebras"
+   },
+   {
+    "id": "10.48550/arxiv.1711.10149",
+    "title": "On DS functor for affine Lie superalgebras",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "We study Duflo-Serganova functor for non-twisted affine Lie superalgebras and affine vertex superalgebras."
+   },
+   {
+    "id": "10.48550/arxiv.2610.34954",
+    "title": "Duflo--Serganova functor for chiral differential operators on classical invariant rings",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study the Duflo--Serganova functor for vertex algebras of chiral differential operators on classical invariant rings, introduced in \\cite{ADS}. Our main result is a general cancellation theorem showing that a common bosonic and fermionic summand can be removed by Duflo--Serganova reduction. We apply this theorem to obtain Duflo--Serganova reduction isomorphisms for two families of simple orthosymplectic affine vertex superalgebras at levels $-2n$ and $n$, which are not covered by the existing results of Gorelik and Serganova. As a consequence, we obtain supercharacter identities, including the conjecture of Adamović and Milas as a special case. 7 pages, comments are welcome"
+   },
+   {
+    "id": "10.48550/arxiv.2611.20729",
+    "title": "Beyond Finite Dimensions: Duflo-Serganova Cohomology, the Formal Superdimension, and a Kac-Wakimoto Theorem for Unitarizable Supermodules",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "The main results of this manuscript are fourfold. First, we introduce relative holomorphic discrete series supermodules over basic classical Lie superalgebras $\\mathfrak{g}$ and $\\mathfrak{sl}(n\\vert n)$. These are unitarizable highest weight supermodules whose $\\mathfrak{g}_{\\bar{0}}$-constituents are Harish-Chandra modules of relative holomorphic discrete series representations. We show that these are exactly the unitarizable highest weight supermodules whose globalizations have supermatrix coefficients square-integrable modulo the center. Second, we define the formal superdimension of a relative holomorphic discrete series supermodule as the parity-weighted sum of the formal dimensions of its $\\mathfrak{g}_{\\bar{0}}$-constituents. We show that it equals, up to sign, the value at zero of an $L$-packet supercharacter obtained by averaging over the Weyl group. Third, we prove a Kac-Wakimoto theorem for formal superdimension: it is nonzero if and only if the highest weight is maximally atypical. For integral highest weights, it equals the superdimension of a finite-dimensional simple supermodule with the same degree of atypicality. We realize these supermodules through derived Zucke"
+   },
+   {
+    "id": "10.48550/arxiv.2010.12817",
+    "title": "Bipartite extension graphs and the Duflo--Serganova functor",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We consider several examples when the extension graph admits a bipartition compatible with the action of Duflo--Serganova functors. Corollary 2.3.3 added; other minor changes made"
+   },
+   {
+    "id": "10.48550/arxiv.2201.12808",
+    "title": "On symmetries of the Duflo-Serganova functor",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We discuss several points regarding symmetries of the Duflo-Serganova functor. In particular we give new constructions of Lie superalgebras, Lie supergroups, and associative superalgebras which act on the Duflo-Serganova functor. We connect our work to a computation of Heidersdorf and Weissauer which computed $DS_x$ for a maximal rank $x$ on Kac-modules for $GL(n|n)$, and extend the ideas and results to $P(n)$. 27 pages; added further explanations to certain sections; expanded introduction with more motivation; accepted for publication to Israel Journal of Mathematics; comments welcome!"
+   },
+   {
+    "id": "10.48550/arxiv.1905.04712",
+    "title": "Kac-Wakimoto conjecture for the periplectic Lie superalgebra",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We prove the Kac-Wakimoto conjecture for the periplectic Lie superalgebra $\\mathfrak{p}(n)$, stating that any simple module lying in a block of non-maximal atypicality has superdimension zero. Preliminary version. arXiv admin note: text overlap with arXiv:1807.09478"
+   },
+   {
+    "id": "10.48550/arxiv.1612.05815",
+    "title": "Grothendieck rings for Lie superalgebras and the Duflo-Serganova functor",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "We show that the Duflo-Serganova functor on the category of finite-dimensional modules over a finite-dimensional contragredient Lie superalgebra induces a ring homomorphism on a natural quotient of the Grothendieck ring, which is isomorphic to the ring of characters. We realize this homomorphism as a certain evaluation of functions related to the supersymmetry property. We use this realization to describe the kernel and image of the homomorphism induced by the Duflo-Serganova functor."
+   },
+   {
+    "id": "10.48550/arxiv.2203.00529",
+    "title": "The Duflo-Serganova functor, vingt ans après",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We review old and new results concerning the $DS$ functor and associated varieties for Lie superalgebras. These notions were introduced in the unpublished manuscript arXiv:math/0507198 by Michel Duflo and the third author. This paper includes the results and proofs of the original manuscript, as well as a survey of more recent results. 67 pages; second version with expanded introduction and typos fixed; accepted to Journal of the Indian Institute of Science"
+   },
+   {
+    "id": "10.48550/arxiv.2503.16143",
+    "title": "Notes on the Duflo-Serganova functor in positive characteristic",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "We develop a fragment of the theory of Duflo-Serganova functor over a field of odd characteristic. We elaborate a method of computing the symmetry supergroup $\\widetilde{\\mathbb{G}_x}$ of this functor, recently introduced by A.Sherman, for a wide class of supergroups $\\mathbb{G}$, and apply it to the case when $\\mathbb{G}$ is $\\mathrm{GL}(m|n)$ or $\\mathrm{Q}(n)$, and a square zero odd element $x\\in \\mathrm{Lie}(\\mathbb{G})$ has minimal or maximal rank. For any quasi-reductive supergroup $\\mathbb{G}$, which has a pair of specific parabolic supersubgroups, we prove a criterion of injectivity of a $\\mathbb{G}$-supermodule, involving vanishing of Duflo-Serganova functor on it."
+   },
+   {
+    "id": "10.48550/arxiv.2104.12634",
+    "title": "Gruson-Serganova character formulas and the Duflo-Serganova cohomology functor",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We establish an explicit formula for the character of an irreducible finite-dimensional representation of $\\mathfrak{gl}(m|n)$. The formula is a finite sum with integer coefficients in terms of a basis $\\mathcal{E}_μ$ (Euler characters) of the character ring. We prove a simple formula for the behaviour of the ``superversion'' of $\\mathcal{E}_μ$ in the $\\mathfrak{gl}(m|n)$ and $\\mathfrak{osp}(m|2n)$-case under the map $ds$ on the supercharacter ring induced by the Duflo-Serganova cohomology functor $DS$. As an application we get combinatorial formulas for superdimensions, dimensions and $\\mathfrak{g}_0$-decompositions for $\\mathfrak{gl}(m|n)$ and $\\mathfrak{osp}(m|2n)$."
+   },
+   {
+    "id": "10.48550/arxiv.math/0507198",
+    "title": "On associated variety for Lie superalgebras",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "We define the associated variety $ X_{M} $ of a module $ M $ over a finite-dimensional superalgebra $ {\\mathfrak g} $, and show how to extract information about $ M $ from these geometric data. $ X_{M} $ is a subvariety of the cone $ X $ of self-commuting odd elements. For finite-dimensional $ M $, $ X_{M} $ is invariant under the action of the underlying Lie group $ G_{0} $. For simple superalgebra with invariant symmetric form, $ X $ has finitely many $ G_{0} $-orbits; we associate a number (rank) to each such orbit. One can also associate a number (degree of atypicality) to an irreducible finite-dimensional representation. We prove that if $ M $ is an irreducible $ {\\mathfrak g} $-module of degree of atypicality $ k $, then $ X_{M} $ lies in the closure of all orbits on $ X $ of rank $ k $. If $ {\\mathfrak g}={\\mathfrak g}{\\mathfrak l}(m|n) $ we prove that $ X_{M} $ coincides with this closure. 21 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2010.05721",
+    "title": "Depths and cores in the light of DS-functors",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "The Dulfo-Serganova functors DS are tensor functors relating representations of different Lie superalgebras. In this paper we study the behaviour of various invariants, such as the defect, the dual Coxeter number, the atypicality and the cores, under the DS-functor. We introduce a notion of depth playing the role of defect for algebras and atypicality for modules. We mainly concentrate on examples of symmetrizable Kac-Moody and Q-type superalgebras. Example 3.5 and Section 5.9 added"
+   },
+   {
+    "id": "10.48550/arxiv.2204.05048",
+    "title": "On the Duflo-Serganova functor for the queer Lie superalgebra",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We study the Duflo-Serganova functor $\\operatorname{DS}_x$ for the queer Lie superalgebra $\\mathfrak{q}_n$ and for all odd $x$ with $[x,x]$ semisimple. For the case when the rank of $x$ is $1$ we give a formula for multiplicities in terms of the arc diagram attached to $λ$. Further, we prove that $\\operatorname{DS}_x(L)$ is semisimple if $L$ is a simple finite-dimensional module and $x$ is of rank $1$ satisfying $x^2=0$. 33 pages; for $DS_x$ with $x$ is of rank 1 and $x^2=0$: computed grading, and proved it is semisimple functor; other minor changes made"
+   },
+   {
+    "id": "10.48550/arxiv.2010.14975",
+    "title": "Semisimplicity of the $DS$ functor for the orthosymplectic Lie superalgebra",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We prove that the Duflo-Serganova functor $DS_x$ attached to an odd nilpotent element $x$ of $\\mathfrak{osp}(m|2n)$ is semisimple, i.e. sends a semisimple representation $M$ of $\\mathfrak{osp}(m|2n)$ to a semisimple representation of $\\mathfrak{osp}(m-2k|2n-2k)$ where $k$ is the rank of $x$. We prove a closed formula for $DS_x(L(λ))$ in terms of the arc diagram attached to $λ$."
+   },
+   {
+    "id": "10.48550/arxiv.1712.00664",
+    "title": "Integrable $sl(\\infty)$-modules and Category $\\mathcal O$ for $\\mathfrak{gl}(m|n)$",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "We introduce and study new categories T(g,k)of integrable sl(\\infty)-modules which depend on the choice of a certain reductive subalgebra k in g=sl(\\infty). The simple objects of these categories are tensor modules as in the previously studied category, however, the choice of k provides more flexibility of nonsimple modules. We then choose k to have two infinite-dimensional diagonal blocks, and show that a certain injective object K(m|n) in T(g,k) realizes a categorical sl(\\infty)-action on the integral category O(m|n) of the Lie superalgebra gl(m|n). We show that the socle of K(m|n) is generated by the projective modules in O(m|n), and compute the socle filtration of K(m|n) explicitly. We conjecture that the socle filtration of K(m|n) reflects a \"degree of atypicality filtration\" on the category O(m|n). We also conjecture that a natural tensor filtration on K(m|n) arises via the Duflo--Serganova functor sending the category O(m|n) to O(m-1|n-1). We prove this latter conjecture for a direct summand of K(m|n) corresponding to the finite-dimensional gl(m|n)-modules."
+   },
+   {
+    "id": "10.48550/arxiv.2608.23736",
+    "title": "Balanced and neat elements in quasi-reductive Lie superalgebras",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "Let $G$ be a quasi-reductive supergroup (so its underlying algebraic group $G_{\\bar 0}$ is reductive). We consider two trivially intersecting classes of odd elements: neat elements and balanced elements. Neat elements are always $ad$-nilpotent and may be embedded into subalgebras that are isomorphic to $\\mathfrak{osp}(1|2)$, a simple Lie superalgebra whose underlying Lie algebra is $\\mathfrak{sl}_2$. Balanced odd elements, on the other hand, are a natural generalization of the notion of a self-commuting element (an element $x\\in Lie(G)_{\\bar 1}$ for which $[x,x]=0$). Balanced elements are used to define homology-type functors on the category of representations of $G$. We show that any element $x\\in Lie(G)_{\\bar 1}$ may be written as a sum of a neat and a balanced odd element which commute with each other. This theorem has a categorical application. Let $\\mathfrak{g}^{(1|1)}$ be the $(1|1)$-dimensional Lie superalgebra generated by $x \\in Lie(G)_{\\bar 1}$. The semisimplification of the category of finite-dimensional super-representations of $\\mathfrak{g}^{(1|1)}$ is a functor $S: Rep(\\mathfrak{g}^{(1|1)}) \\to Rep(SOSp(1|2))$. Any $x\\in Lie(G)_{\\bar 1}$ induces a homomorphism $ i_x:\\"
+   },
+   {
+    "id": "10.48550/arxiv.1501.01145",
+    "title": "Homological invariants in category O for the general linear superalgebra",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We study three related homological properties of modules in the BGG category O for basic classical Lie superalgebras, with specific focus on the general linear superalgebra. These are the projective dimension, associated variety and complexity. We demonstrate connections between projective dimension and singularity of modules and blocks. Similarly we investigate the connection between complexity and atypicality. This creates concrete tools to describe singularity and atypicality as homological, and hence categorical, properties of a block. However, we also demonstrate how two integral blocks in category O with identical global categorical characteristics of singularity and atypicality will generally still be inequivalent. This principle implies that category O for gl(m|n) can contain infinitely many non-equivalent blocks, which we work out explicitly for gl(3|1). All of this is in sharp contrast with category O for Lie algebras, but also with the category of finite dimensional modules for superalgebras. Furthermore we characterise modules with finite projective dimension to be those with trivial associated variety. We also study the associated variety of Verma modules. To do this, "
+   }
+  ],
+  "datacite:nonzero superdimension atypicality equals defect": [
+   {
+    "id": "10.48550/arxiv.1409.1305",
+    "title": "A superdimension formula for gl(m|n) modules",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We give a formula for the superdimension of a finite-dimensional simple gl(m|n)-module using the Su-Zhang character formula. As a corollary, we obtain a simple algebraic proof of a conjecture of Kac-Wakimoto for gl(m|n), namely, a simple module has nonzero superdimension if and only if it has maximal degree of atypicality. This conjecture was proven originally by Serganova using the Duflo-Serganova associated variety. 7 pages, no figures"
+   },
+   {
+    "id": "10.48550/arxiv.2611.20729",
+    "title": "Beyond Finite Dimensions: Duflo-Serganova Cohomology, the Formal Superdimension, and a Kac-Wakimoto Theorem for Unitarizable Supermodules",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "The main results of this manuscript are fourfold. First, we introduce relative holomorphic discrete series supermodules over basic classical Lie superalgebras $\\mathfrak{g}$ and $\\mathfrak{sl}(n\\vert n)$. These are unitarizable highest weight supermodules whose $\\mathfrak{g}_{\\bar{0}}$-constituents are Harish-Chandra modules of relative holomorphic discrete series representations. We show that these are exactly the unitarizable highest weight supermodules whose globalizations have supermatrix coefficients square-integrable modulo the center. Second, we define the formal superdimension of a relative holomorphic discrete series supermodule as the parity-weighted sum of the formal dimensions of its $\\mathfrak{g}_{\\bar{0}}$-constituents. We show that it equals, up to sign, the value at zero of an $L$-packet supercharacter obtained by averaging over the Weyl group. Third, we prove a Kac-Wakimoto theorem for formal superdimension: it is nonzero if and only if the highest weight is maximally atypical. For integral highest weights, it equals the superdimension of a finite-dimensional simple supermodule with the same degree of atypicality. We realize these supermodules through derived Zucke"
+   },
+   {
+    "id": "10.48550/arxiv.1905.04712",
+    "title": "Kac-Wakimoto conjecture for the periplectic Lie superalgebra",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We prove the Kac-Wakimoto conjecture for the periplectic Lie superalgebra $\\mathfrak{p}(n)$, stating that any simple module lying in a block of non-maximal atypicality has superdimension zero. Preliminary version. arXiv admin note: text overlap with arXiv:1807.09478"
+   },
+   {
+    "id": "10.48550/arxiv.0708.3191",
+    "title": "Cohomology and Support Varieties for Lie Superalgebras II",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "In \\cite{BKN} the authors initiated a study of the representation theory of classical Lie superalgebras via a cohomological approach. Detecting subalgebras were constructed and a theory of support varieties was developed. The dimension of a detecting subalgebra coincides with the defect of the Lie superalgebra and the dimension of the support variety for a simple supermodule was conjectured to equal the atypicality of the supermodule. In this paper the authors compute the support varieties for Kac supermodules for Type I Lie superalgebras and the simple supermodules for $\\mathfrak{gl}(m|n)$. The latter result verifies our earlier conjecture for $\\mathfrak{gl}(m|n)$. In our investigation we also delineate several of the major differences between Type I versus Type II classical Lie superalgebras. Finally, the connection between atypicality, defect and superdimension is made more precise by using the theory of support varieties and representations of Clifford superalgebras. 28 pages, the proof of Proposition 4.5.1 was corrected, several other small errors were fixed"
+   },
+   {
+    "id": "10.48550/arxiv.2010.05721",
+    "title": "Depths and cores in the light of DS-functors",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "The Dulfo-Serganova functors DS are tensor functors relating representations of different Lie superalgebras. In this paper we study the behaviour of various invariants, such as the defect, the dual Coxeter number, the atypicality and the cores, under the DS-functor. We introduce a notion of depth playing the role of defect for algebras and atypicality for modules. We mainly concentrate on examples of symmetrizable Kac-Moody and Q-type superalgebras. Example 3.5 and Section 5.9 added"
+   },
+   {
+    "id": "10.48550/arxiv.1107.1387",
+    "title": "On osp(p+1,q+1|2r)-equivariant quantizations",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "We investigate the concept of equivariant quantization over the superspace R^{p+q|2r}, with respect to the orthosymplectic algebra osp(p+1,q+1|2r). Our methods and results vary upon the superdimension p+q-2r. When the superdimension is nonzero, we manage to obtain a result which is similar to the classical theorem of Duval, Lecomte and Ovsienko: we prove the existence and uniqueness of the equivariant quantization except in some resonant situations. To do so, we have to adapt their methods to take into account the fact that the Casimir operator of the orthosymplectic algebra on supersymmetric tensors is not always diagonalizable, when the superdimension is negative and even. When the superdimension is zero, the situation is always resonant, but we can show the existence of a one-parameter family of equivariant quantizations for symbols of degree at most two. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2611.20136",
+    "title": "An isolated complex Hadamard matrix with nonzero defect",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "The defect of a complex Hadamard matrix is the real dimension of the solution space obtained by linearizing the row orthogonality equations in the phases of the entries, with the first row and column fixed. It is known that defect zero implies isolation up to Hadamard equivalence. The converse, whether every isolated complex Hadamard matrix has defect zero, was open and is the square-matrix case of a conjecture of Banica, Ozteke and Pittau. We answer this question in the negative. We exhibit a Butson-type Hadamard matrix of order 13 with entries among the sixth roots of unity and show that it is isolated and has defect one. We prove isolation by showing that no nonzero solution of the linearized equations satisfies the second order condition obtained by the second author for directions of convergence of sequences of Hadamard matrices. In the language of commuting squares of matrix algebras, the example shows that an isolated commuting square can fail the span condition introduced by the second author as a sufficient condition for isolation. 8 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2607.14449",
+    "title": "Right $q$-Radial Calculus at Integral Superdimension",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We study the intrinsic right $q$-radial derivative at integral superdimension $M=m-2n$, using an independent formal parameter $Q$ before the specialisation $Q=q^M$. The exterior-blade action carries the parity factor $(-1)^{|I|}$, and the corresponding Fischer theory uses right multiplication. We establish finite-support compatibility, faithful coordinate realisations in a sufficient finite-block range, and localised Green and determinant-localised Fischer decompositions. For one vector, we determine the kernel and cokernel explicitly, including the additional singular monomial and missing image exactly when $M\\in-2\\mathbb N_0$. In degree zero the right Fischer operator is diagonal on auxiliary exterior blades, with eigenvalue $[M-p]_q+p$ at nonempty support rank $p$. For positive integral $M$, resonances in $0M$: each rank has one simple resonance, these values increase strictly with $p$, and the corresponding kernels and singular right-monogenic elements are explicit. The two-vector Fischer determinant is nonzero for positive $M$ and $0"
+   },
+   {
+    "id": "10.5281/zenodo.19591692",
+    "title": "RBFVN_XLIV__Terminal_Rank__Regulator_Theorems_and_the_BSD_Resolution_Program",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "RBFVN XLIV (v1.0) is the terminal BSD-side attack paper of Phase V in the RBFVN program. It shows that any nonzero final arithmetic kernel would contain an arithmetic defect atom, proves that under a terminal BSD package the special-value obstruction of such atoms vanishes, and proves that their rank–order defect is zero. The main result is that the final arithmetic kernel vanishes on the certified terminal BSD domain. Equivalently, for every object in that certified range, the order term equals the arithmetic rank and the determinant comparison morphism is an isomorphism. KeywordsRBFVN, Birch–Swinnerton-Dyer conjecture, terminal rank–regulator theorem, final arithmetic kernel, Phase V, certified terminal range, arithmetic defect atom, terminal BSD package, finite-defect annihilation, rank–order rigidity, regulator line, leading-term line, determinant comparison morphism, arithmetic special values, kernel collapse, obstruction elimination, terminal arithmetic closure, BSD resolution program, terminal attack theorem, certified range Hashtags#RBFVN #BirchSwinnertonDyer #BSDConjecture #ArithmeticGeometry #NumberTheory #SpecialValues #KernelCollapse #PhaseV #CertifiedRange #Zenodo"
+   },
+   {
+    "id": "10.5281/zenodo.19591691",
+    "title": "RBFVN_XLIV__Terminal_Rank__Regulator_Theorems_and_the_BSD_Resolution_Program",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "RBFVN XLIV (v1.0) is the terminal BSD-side attack paper of Phase V in the RBFVN program. It shows that any nonzero final arithmetic kernel would contain an arithmetic defect atom, proves that under a terminal BSD package the special-value obstruction of such atoms vanishes, and proves that their rank–order defect is zero. The main result is that the final arithmetic kernel vanishes on the certified terminal BSD domain. Equivalently, for every object in that certified range, the order term equals the arithmetic rank and the determinant comparison morphism is an isomorphism. KeywordsRBFVN, Birch–Swinnerton-Dyer conjecture, terminal rank–regulator theorem, final arithmetic kernel, Phase V, certified terminal range, arithmetic defect atom, terminal BSD package, finite-defect annihilation, rank–order rigidity, regulator line, leading-term line, determinant comparison morphism, arithmetic special values, kernel collapse, obstruction elimination, terminal arithmetic closure, BSD resolution program, terminal attack theorem, certified range Hashtags#RBFVN #BirchSwinnertonDyer #BSDConjecture #ArithmeticGeometry #NumberTheory #SpecialValues #KernelCollapse #PhaseV #CertifiedRange #Zenodo"
+   },
+   {
+    "id": "10.17605/osf.io/gf8q4",
+    "title": "Atypicality",
+    "published": "2022",
+    "publisher": "OSF Registries",
+    "abstract": "Effects of (atypicality) on perceived authenticity and value assessment"
+   },
+   {
+    "id": "10.48550/arxiv.1904.00067",
+    "title": "On superdimensions of some infinite-dimensional irreducible representations of $osp(m|n)$",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "In a recent paper characters and superdimension formulas were investigated for the class of representations with Dynkin labels $[0,\\ldots,0,p]$ of the Lie superalgebra $osp(m|n)$. Such representations are infinite-dimensional, and of relevance in supergravity theories provided their superdimension is finite. We have shown that the superdimension of such representations coincides with the dimension of a $so(m-n)$ representation. In the present contribution, we investigate how this $osp(m|n)\\sim so(m-n)$ correspondence can be extended to the class of $osp(2m|2n)$ representations with Dynkin labels $[0,\\ldots,0,q,p]$."
+   },
+   {
+    "id": "10.5281/zenodo.23320817",
+    "title": "A regular zero-area singularity with a nonzero weak Bianchi defect",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We give a counterexample to the geometric regular-zero-area-singularity implication in the Oberwolfach report conjecture (problem 30004807 / OWR-8415343-010), under the cited Burtscher-Kiessling-Tahvildar-Zadeh convention of smooth compactly supported vector fields reaching the retained inner boundary and regularity of the static spacelike slices. The spacetime is a negative-mass specialization of the known Dadhich-Kar-Mukherjee-Visser metric, whose tensor formulas are credited. Its static slices have harmonically regular zero-area singularities of mass -2a. We prove absolute convergence of the complete weak Bianchi scalar for every permitted test and compute an explicit nonzero boundary functional, with value -8 pi for a normalized radial test. The boundary-flux method is credited to the existing literature; convergence is established directly, without invoking a sufficient theorem outside its hypotheses. The example violates the null energy condition. Added energy conditions, prescribed matter models, arbitrary tilted-slice regularity, collapsed-point test fields and the wider matter/evolution program are outside the claim. No new metric, new tensor formula, new general boundary "
+   },
+   {
+    "id": "10.48550/arxiv.1112.3384",
+    "title": "The generalized Kac-Wakimoto conjecture and support varieties for the Lie superalgebra osp(m|2n)",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "Atypicality is a fundamental combinatorial invariant for simple supermodules of a basic Lie superalgebra. Boe, Nakano, and the author gave a conjectural geometric interpretation of atypicality via support varieties. Inspired by low dimensional topology, Geer, Patureau-Mirand, and the author gave a generalization of the Kac-Wakimoto atypicality conjecture. We prove both of these conjectures for the Lie superalgebra osp(m|2n). 13 pages"
+   },
+   {
+    "id": "10.5281/zenodo.23320818",
+    "title": "A regular zero-area singularity with a nonzero weak Bianchi defect",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We give a counterexample to the geometric regular-zero-area-singularity implication in the Oberwolfach report conjecture (problem 30004807 / OWR-8415343-010), under the cited Burtscher-Kiessling-Tahvildar-Zadeh convention of smooth compactly supported vector fields reaching the retained inner boundary and regularity of the static spacelike slices. The spacetime is a negative-mass specialization of the known Dadhich-Kar-Mukherjee-Visser metric, whose tensor formulas are credited. Its static slices have harmonically regular zero-area singularities of mass -2a. We prove absolute convergence of the complete weak Bianchi scalar for every permitted test and compute an explicit nonzero boundary functional, with value -8 pi for a normalized radial test. The boundary-flux method is credited to the existing literature; convergence is established directly, without invoking a sufficient theorem outside its hypotheses. The example violates the null energy condition. Added energy conditions, prescribed matter models, arbitrary tilted-slice regularity, collapsed-point test fields and the wider matter/evolution program are outside the claim. No new metric, new tensor formula, new general boundary "
+   },
+   {
+    "id": "10.17605/osf.io/zce6b",
+    "title": "Atypicality and accountability Replication Study 1 (Music Genres)",
+    "published": "2024",
+    "publisher": "OSF Registries",
+    "abstract": "This project investigates the interactive effect of accountability and organizational atypicality on appeal. Prior studies within this project found that when an individual is accountable, atypicality has a negative effect on appeal. This study investigates whether this effect can be replicated in a different empirical context. Specifically, we examine whether accountability moderates the relationship between atypicality and appeal when atypicality arises from organizational actors being (simultaneously) active in multiple different musical genres."
+   },
+   {
+    "id": "10.48550/arxiv.math/0105123",
+    "title": "Crew's Euler characteristic formula fails for nonzero slopes",
+    "published": "2001",
+    "publisher": "arXiv",
+    "abstract": "A result of Crew implies that for an etale Galois p-cover of smooth proper varieties over a field of characteristic p, the alternating sum of the p-ranks of the cohomology groups behave like Euler characteristics in characteristic 0. That is, the sum for the top curve equals the sum for the bottom curve times the degree of the cover. We exhibit an example to show that this relation fails in general if the p-rank is replaced by the part of some fixed slope (other than 0). 2 pages"
+   },
+   {
+    "id": "10.5281/zenodo.23887946",
+    "title": "Weakly Vanishing Divergence-Free Fields with Nonzero Projected Quadratic Flux",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "A smooth periodic divergence-free sequence converges weakly to zero while its quadratic tensor converges to a nonzero defect tensor. The limiting divergence has nonzero curl and therefore survives the Leray projection. The example concerns weak convergence of velocity fields and does not assert that the fields solve one fixed Navier-Stokes problem."
+   },
+   {
+    "id": "10.5281/zenodo.23443720",
+    "title": "Functorial Layer-Collapse Law E: Defect Operators of Prime Additive Formal Complexes—Parity Rigidity, Unconditional Nonvanishing, and the Homotopy Bridge Problem",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Taking equal-sum ordered tuple pairs with components not less than 3 as bases,we construct a formal additive complex whose boundary is the merge of synchronized positions on the two sides. The prime projection retains tuples all of whosecomponents are prime and sends the rest to zero; the defect operator measures theextent to which the prime support deviates from a subcomplex. The parity rigiditytheorem gives a three-dimensional rigorous conclusion: the one-dimensional defectvanishes; the two-dimensional defect equals the boundary operator on the primesupport chain and is nonzero on every basis element; the prime projection is nota chain map. The arithmetic root of nonvanishing is that the sum of two primesnot less than 3 is an even number not less than 6 and is never prime. This conclusion uses no refined estimate of prime distribution, and therefore also rules outstatistical prime-model routes aimed at testing whether the defect vanishes. At thetruncated level, the column structure of the defect matrix gives a rank formula:its rank equals the number of vertices of the defect graph minus the number ofconnected components, and this formula is independent of the characteristic of th"
+   },
+   {
+    "id": "10.5281/zenodo.23443719",
+    "title": "Functorial Layer-Collapse Law E: Defect Operators of Prime Additive Formal Complexes—Parity Rigidity, Unconditional Nonvanishing, and the Homotopy Bridge Problem",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Taking equal-sum ordered tuple pairs with components not less than 3 as bases,we construct a formal additive complex whose boundary is the merge of synchronized positions on the two sides. The prime projection retains tuples all of whosecomponents are prime and sends the rest to zero; the defect operator measures theextent to which the prime support deviates from a subcomplex. The parity rigiditytheorem gives a three-dimensional rigorous conclusion: the one-dimensional defectvanishes; the two-dimensional defect equals the boundary operator on the primesupport chain and is nonzero on every basis element; the prime projection is nota chain map. The arithmetic root of nonvanishing is that the sum of two primesnot less than 3 is an even number not less than 6 and is never prime. This conclusion uses no refined estimate of prime distribution, and therefore also rules outstatistical prime-model routes aimed at testing whether the defect vanishes. At thetruncated level, the column structure of the defect matrix gives a rank formula:its rank equals the number of vertices of the defect graph minus the number ofconnected components, and this formula is independent of the characteristic of th"
+   }
+  ],
+  "datacite:basic classical Lie superalgebra irreducible representation superdimension": [
+   {
+    "id": "10.48550/arxiv.2605.04668",
+    "title": "Classification of the irreducible ordinary modules for affine vertex operator superalgebras",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "Let $\\mathfrak{g}$ be a basic classical Lie superalgebra, $\\mathcal{k}=\\frac{h^{\\vee}}{u}-h^{\\vee}$ a boundary admissible level of $\\widehat{\\mathfrak{g}}$, where $u$ is a positive integer and $h^{\\vee}$ is the dual Coxeter number of $\\mathfrak{g}$. In this paper, we classify the irreducible ordinary modules for the affine vertex operator superalgebra $L_{\\widehat{\\mathfrak{g}}}(\\mathcal{k},0)$ associated to any basic classical Lie superalgebra $\\mathfrak{g}$. More specifically, if $\\mathfrak{g}$ is a basic classical Lie superalgebra of type I, we prove that $L_{\\widehat{\\mathfrak{g}}}(\\mathcal{k},0)$ has exactly $u$ inequivalent irreducible ordinary modules. If $\\mathfrak{g}$ is a finite dimensional simple Lie algebra or a basic classical Lie superalgebra of type II, we prove that $L_{\\widehat{\\mathfrak{g}}}(\\mathcal{k},0)$ itself is the only irreducible ordinary $L_{\\widehat{\\mathfrak{g}}}(\\mathcal{k},0)$-module. 20 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2202.04401",
+    "title": "Representations of affine Lie superalgebras and their quantization in type A",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We construct a new family of irreducible modules over any basic classical affine Kac-Moody Lie superalgebra which are induced from modules over the Heisenberg subalgebra. We also obtain irreducible deformations of these modules for the quantum affine superalgebra of type A."
+   },
+   {
+    "id": "10.48550/arxiv.1904.00067",
+    "title": "On superdimensions of some infinite-dimensional irreducible representations of $osp(m|n)$",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "In a recent paper characters and superdimension formulas were investigated for the class of representations with Dynkin labels $[0,\\ldots,0,p]$ of the Lie superalgebra $osp(m|n)$. Such representations are infinite-dimensional, and of relevance in supergravity theories provided their superdimension is finite. We have shown that the superdimension of such representations coincides with the dimension of a $so(m-n)$ representation. In the present contribution, we investigate how this $osp(m|n)\\sim so(m-n)$ correspondence can be extended to the class of $osp(2m|2n)$ representations with Dynkin labels $[0,\\ldots,0,q,p]$."
+   },
+   {
+    "id": "10.48550/arxiv.2404.00266",
+    "title": "On tensor products of representations of Lie superalgebras",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "We consider typical finite dimensional complex irreducible representations of a basic classical simple Lie superalgebra, and give a sufficient condition on when unique factorization of finite tensor products of such representations hold. We also prove unique factorization of tensor products of singly atypical finite dimensional irreducible modules for $\\mathfrak{sl}(m+1,n+1)$, $\\mathfrak{osp}(2,2n)$, $G(3)$ and $F(4)$ under an additional assumption. This result is a Lie superalgebra analogue of Rajan's fundamental result \\cite{MR2123935} on unique factorization of tensor products for finite dimensional complex simple Lie algebras. Preliminary version, suggestions and comments are welcome, 20pages"
+   },
+   {
+    "id": "10.48550/arxiv.1403.3866",
+    "title": "On Kostant's theorem for the Lie superalgebra Q(n)",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "In this paper we study finite W-algebras for basic classical superalgebras and Q(n) associated to the regular even nilpotent coadjoint orbits. We prove that this algebra satisfies the Amitsur-Levitzki identity and therefore all its irreducible representations are finite-dimensional. In the case of Q(n) we give an explicit description of the W-algebra in terms of generators and relation and realize it as a quotient of the super-Yangian of Q(1). 37 pages"
+   },
+   {
+    "id": "10.48550/arxiv.math/0009186",
+    "title": "Strongly typical representations of the basic classical Lie superalgebras",
+    "published": "2000",
+    "publisher": "arXiv",
+    "abstract": "The category of representations with a strongly typical central character of a basic classical Lie superalgebra is proven to be equivalent to the category of representations of its even part corresponding to an appropriate central character. For a Lie superalgebra $osp(1,2l)$ the category of representations with a \"generic\" weakly atypical central character is described. 21 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1905.04712",
+    "title": "Kac-Wakimoto conjecture for the periplectic Lie superalgebra",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We prove the Kac-Wakimoto conjecture for the periplectic Lie superalgebra $\\mathfrak{p}(n)$, stating that any simple module lying in a block of non-maximal atypicality has superdimension zero. Preliminary version. arXiv admin note: text overlap with arXiv:1807.09478"
+   },
+   {
+    "id": "10.48550/arxiv.1904.00074",
+    "title": "On characters and superdimensions of some infinite-dimensional irreducible representations of $\\mathfrak{osp}(m|n)$",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "Chiral spinors and self dual tensors of the Lie superalgebra $\\mathfrak{osp}(m|n)$ are infinite dimensional representations belonging to the class of representations with Dynkin labels $[0,\\ldots,0,p]$. We have shown that the superdimension of $[0,\\ldots,0,p]$ coincides with the dimension of a $\\mathfrak{so}(m-n)$ representation. When the superdimension is finite, these representations could play a role in supergravity models. Our technique is based on expansions of characters in terms of supersymmetric Schur functions. In the process of studying these representations, we obtain new character expansions. arXiv admin note: text overlap with arXiv:1609.06350, arXiv:1904.00067"
+   },
+   {
+    "id": "10.48550/arxiv.1508.03957",
+    "title": "Representations of Lie superalgebras with fusion flags",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We study the category of finite--dimensional representations for a basic classical Lie superalgebra $\\Lg=\\Lg_0\\oplus \\Lg_1$. For the ortho--symplectic Lie superalgebra $\\Lg=\\mathfrak{osp}(1,2n)$ we show that certain objects in that category admit a fusion flag, i.e. a sequence of graded $\\Lg_0[t]$--modules such that the successive quotients are isomorphic to fusion products. Among these objects we find fusion products of finite--dimensional irreducible $\\Lg$--modules, truncated Weyl modules and Demazure type modules. Moreover, we establish a presentation for these types of fusion products in terms of generators and relations of the enveloping algebra."
+   },
+   {
+    "id": "10.48550/arxiv.2307.00483",
+    "title": "Modular representations of strange classical Lie superalgebras and the first super Kac-Weisfeiler conjecture",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "Suppose $\\mathfrak{g}=\\mathfrak{g}_{\\bar 0}+\\mathfrak{g}_{\\bar 1} is a Lie superalgebra of queer type or periplectic type over an algebraically closed field $\\textbf{k}$ of characteristic $p&gt;2$. In this article, we initiate preliminarily to investigate modular representations of periplectic Lie superalgebras and then verify the first super Kac-Weisfeiler conjecture on the maximal dimensions of irreducible modules for $\\mathfrak{g}$ proposed by the second-named author in [Shu] where the conjecture is targeted at all finite-dimensional restricted Lie superalgebras over $\\bk$, and already proved to be true for basic classical Lie superalgebras and completely solvable restricted Lie superalgebras. 19 pages. Comments are welcome"
+   },
+   {
+    "id": "10.48550/arxiv.1109.2770",
+    "title": "Support varieties and representations of tame basic classical Lie superalgebras",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "Let k be an algebraically closed field of characteristic p&gt; 0. For a basic classical Lie superalgebra, we show its restricted cohomology algebra is a finitely generated algebra. Thus the cohomological support theory can be established. As a consequence, we show that the restricted enveloping algebra of a basic classical Lie superalgebra g is always wild except g=sl(2) or g=osp(1|2) or g=C(2). Moreover, all finite dimensional indecomposable restricted representations of u(osp(1|2)), the restricted enveloping algebra of Lie superalgebra osp(1|2), are determined. All comments are welcome!"
+   },
+   {
+    "id": "10.48550/arxiv.2312.08666",
+    "title": "Irreducible modules of modular Lie superalgebras and super version of the first Kac-Weisfeiler conjecture",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "Suppose $g=g_0+g_1$ is a finite-dimensional restricted Lie superalgebra over an algebraically closed field $k$ of characteristic $p&gt;2$. In this article, we propose a conjecture for maximal dimensions of irreducible modules over the universal enveloping algebra $U(g)$ of $g$, as a super generalization of the celebrated first Kac-Weisfeiler conjecture. It is demonstrated that the conjecture holds for all basic classical Lie superalgebras and all completely solvable restricted Lie superalgebras. In this process, we investigate irreducible representations of solvable Lie superalgebras. In this version, an improper statement in Theorem 4.7 is revised, which is for general solvable Lie superalgebras in odd characteristic"
+   },
+   {
+    "id": "10.48550/arxiv.1201.5350",
+    "title": "Whittaker categories and strongly typical Whittaker modules for Lie superalgebras",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "Following analogous constructions for Lie algebras, we define Whittaker modules and Whittaker categories for finite-dimensional simple Lie superalgebras. Results include a decomposition of Whittaker categories for a Lie superalgebra according to the action of an appropriate sub-superalgebra; and, for basic classical Lie superalgebras of type I, a description of the strongly typical simple Whittaker modules."
+   },
+   {
+    "id": "10.48550/arxiv.1711.01294",
+    "title": "Inverses of Cartan Matrices of Lie Algebras and Lie Superalgebra",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "We derive explicit formulas for the inverses of the Cartan matrices of the simple Lie algebras and the basic classical Lie superalgebras, as well as for their infinite generalizations."
+   },
+   {
+    "id": "10.48550/arxiv.2011.02185",
+    "title": "Hilbert series of typical representations for Lie superalgebras",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "Let g be a basic classical Lie superalgebra over C. In the case of a typical weight whose every nonnegative integer multiple is also typical, we compute a closed form for the Hilbert series whose coefficients encode the dimensions of finite-dimensional irreducible typical g-representations. We give a formula for this Hilbert series in terms of elementary symmetric polynomials and Eulerian polynomials. Additionally, we show a simple closed form in terms of differential operators. 12 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1404.1150",
+    "title": "Finite W-superalgebras for basic classical Lie superalgebras",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We consider the finite W-superalgebras for a basic classical Lie superalgebra g associated with an even nilpotent element in g both over the field of complex numbers field and and over a filed of positive characteristic. We present the PBW theorem for these finite W-superalgebrfas. Then we formulate a conjecture about the minimal dimensional representations of of complex finite W-superalgebras, and demonstrate it with some examples. Under the assumption that the conjecture holds, we finally show that the lower bound of dimensions predicted in the super version of Kac-Weisfeiler conjecture formulated and proved by Wang-Zhao in [40] for the modular representations of the basic classical Lie superalgebra with any p-characters can be reached. 82 pages. The main result in the older version is improved. For this, we add Sections 9.3 and 9.4. This is still a primary version. arXiv admin note: text overlap with arXiv:0809.0663 by other authors"
+   },
+   {
+    "id": "10.48550/arxiv.1207.3309",
+    "title": "Derived supersymmetries of determinantal varieties",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "We show that the linear strands of the Tor of determinantal varieties in spaces of symmetric and skew-symmetric matrices are irreducible representations for the periplectic (strange) Lie superalgebra. The structure of these linear strands is explicitly known, so this gives an explicit realization of some representations of the periplectic Lie superalgebra. This complements results of Pragacz and Weyman, who showed an analogous statement for the generic determinantal varieties and the general linear Lie superalgebra. We also give a simpler proof of their result. Via Koszul duality, this is an odd analogue of the fact that the coordinate rings of these determinantal varieties are irreducible representations for a certain classical Lie algebra. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2611.36303",
+    "title": "Ad-Nilpotent Ideals of Parabolic Subalgebras of Lie Superalgebras",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We prove that for every parabolic subalgebra $\\mathfrak{P}$ of a basic classical Lie superalgebra excluding $\\mathfrak{psl}(n|n)$, there exists a parabolic subalgebra $\\mathfrak{p}$ of a simple Lie algebra, such that the ad-nilpotent (respectively, abelian) ideals of $\\mathfrak{p}$ and $\\mathfrak{P}$ are in bijection. This is used to enumerate such ideals of Borel subalgebras of basic classical Lie superalgebras."
+   },
+   {
+    "id": "10.48550/arxiv.1308.3030",
+    "title": "Irreducible Characters of Kac-Moody Lie superalgebras",
+    "published": "2013",
+    "publisher": "arXiv",
+    "abstract": "Generalizing the super duality formalism for finite-dimensional Lie superalgebras of type $ABCD$, we establish an equivalence between parabolic BGG categories of a Kac-Moody Lie superalgebra and a Kac-Moody Lie algebra. The characters for a large family of irreducible highest weight modules over a symmetrizable Kac-Moody Lie superalgebra are then given in terms of Kazhdan-Lusztig polynomials for the first time. We formulate a notion of integrable modules over a symmetrizable Kac-Moody Lie superalgebra via super duality, and show that these integrable modules form a semisimple tensor subcategory, whose Littlewood-Richardson tensor product multiplicities coincide with those in the Kac-Moody algebra setting. 28 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1511.07055",
+    "title": "Homogeneous irreducible supermanifolds and graded Lie superalgebras",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "A depth one grading $\\mathfrak{g}= \\mathfrak{g}^{-1}\\oplus \\mathfrak{g}^0 \\oplus \\mathfrak{g}^1 \\oplus \\cdots \\oplus \\mathfrak{g}^{\\ell}$ of a finite dimensional Lie superalgebra $\\mathfrak{g}$ is called nonlinear irreducible if the isotropy representation $\\mathrm{ad}_{\\mathfrak{g}^0}|_{\\mathfrak{g}^{-1}}$ is irreducible and $\\mathfrak{g}^1 \\neq (0)$. An example is the full prolongation of an irreducible linear Lie superalgebra $\\mathfrak{g}^0 \\subset \\mathfrak{gl}(\\mathfrak{g}^{-1})$ of finite type with non-trivial first prolongation. We prove that a complex Lie superalgebra $\\mathfrak{g}$ which admits a depth one transitive nonlinear irreducible grading is a semisimple Lie superalgebra with the socle $\\mathfrak{s}\\otimes Λ(\\mathbb{C}^n)$, where $\\mathfrak{s}$ is a simple Lie superalgebra, and we describe such gradings. The graded Lie superalgebra $\\mathfrak{g}$ defines an isotropy irreducible homogeneous supermanifold $M=G/G_0$ where $G$, $G_0$ are Lie supergroups respectively associated with the Lie superalgebras $\\mathfrak{g}$ and $\\mathfrak{g}_0 := \\bigoplus_{p\\geq 0} \\mathfrak{g}^p$. 28 pages, 8 Tables (v2: acknowledgments updated, final version to be published in IMRN)"
+   }
+  ],
+  "arxiv:Kac Wakimoto conjecture superdimension maximal atypicality": [
+   {
+    "id": "arXiv:1905.04712",
+    "title": "Kac-Wakimoto conjecture for the periplectic Lie superalgebra",
+    "published": "2019",
+    "abstract": "We prove the Kac-Wakimoto conjecture for the periplectic Lie superalgebra $\\mathfrak{p}(n)$, stating that any simple module lying in a block of non-maximal atypicality has superdimension zero. Preliminary version. arXiv admin note: text overlap with arXiv:1807.09478"
+   },
+   {
+    "id": "arXiv:1409.1305",
+    "title": "A superdimension formula for gl(m|n) modules",
+    "published": "2014",
+    "abstract": "We give a formula for the superdimension of a finite-dimensional simple gl(m|n)-module using the Su-Zhang character formula. As a corollary, we obtain a simple algebraic proof of a conjecture of Kac-Wakimoto for gl(m|n), namely, a simple module has nonzero superdimension if and only if it has maximal degree of atypicality. This conjecture was proven originally by Serganova using the Duflo-Serganova associated variety. 7 pages, no figures"
+   },
+   {
+    "id": "arXiv:1112.3384",
+    "title": "The generalized Kac-Wakimoto conjecture and support varieties for the Lie superalgebra osp(m|2n)",
+    "published": "2011",
+    "abstract": "Atypicality is a fundamental combinatorial invariant for simple supermodules of a basic Lie superalgebra. Boe, Nakano, and the author gave a conjectural geometric interpretation of atypicality via support varieties. Inspired by low dimensional topology, Geer, Patureau-Mirand, and the author gave a generalization of the Kac-Wakimoto atypicality conjecture. We prove both of these conjectures for the Lie superalgebra osp(m|2n). 13 pages"
+   },
+   {
+    "id": "arXiv:2611.20729",
+    "title": "Beyond Finite Dimensions: Duflo-Serganova Cohomology, the Formal Superdimension, and a Kac-Wakimoto Theorem for Unitarizable Supermodules",
+    "published": "2026",
+    "abstract": "The main results of this manuscript are fourfold. First, we introduce relative holomorphic discrete series supermodules over basic classical Lie superalgebras $\\mathfrak{g}$ and $\\mathfrak{sl}(n\\vert n)$. These are unitarizable highest weight supermodules whose $\\mathfrak{g}_{\\bar{0}}$-constituents are Harish-Chandra modules of relative holomorphic discrete series representations. We show that these are exactly the unitarizable highest weight supermodules whose globalizations have supermatrix coefficients square-integrable modulo the center. Second, we define the formal superdimension of a relative holomorphic discrete series supermodule as the parity-weighted sum of the formal dimensions of its $\\mathfrak{g}_{\\bar{0}}$-constituents. We show that it equals, up to sign, the value at zero of an $L$-packet supercharacter obtained by averaging over the Weyl group. Third, we prove a Kac-Wakimoto theorem for formal superdimension: it is nonzero if and only if the highest weight is maximally atypical. For integral highest weights, it equals the superdimension of a finite-dimensional simple supermodule with the same degree of atypicality. We realize these supermodules through derived Zucke"
+   },
+   {
+    "id": "arXiv:1406.6739",
+    "title": "Kac-Wakimoto character formula for ortho-symplectic Lie superalgebras",
+    "published": "2014",
+    "abstract": "We classify finite-dimensional tame modules over the ortho-symplectic Lie superalgebras. For these modules we show that their characters are given by the Kac-Wakimoto character formula, thus establishing the Kac-Wakimoto conjecture for the ortho-symplectic Lie superalgebras. We further relate the Kac-Wakimoto formula to the super Jacobi polynomials of Sergeev and Veselov, and show that these polynomials, up to a sign, give the super characters for these tame modules. 33 pages"
+   },
+   {
+    "id": "arXiv:math/9904098",
+    "title": "On a Conjecture of Kac-Wakimoto",
+    "published": "1999",
+    "abstract": "We prove a conjecture about mininmal index of certain representations of Coset Algebraic Conformal Field Theories under general conditions as formulated previously by us. As a by-product, the Kac-Wakimoto Conjecture (KWC) which is related to the asympotics of the coset characters is true under the same conditions. The same idea in the proof also proves a recent conjecture related to subfactors from conformal inclusions. Correction of statement concerning strong additivity, added proofs of non-degeneracy and references"
+   },
+   {
+    "id": "arXiv:hep-th/9407057",
+    "title": "Integrable highest weight modules over affine superalgebras and number theory",
+    "published": "1994",
+    "abstract": "In the first part of the paper we give the denominator identity for all simple finite-dimensional Lie super algebras $\\frak g\\/$ with a non-degenerate invariant bilinear form. We give also a character and (super) dimension formulas for all finite-dimensional irreducible $\\frak g\\/$-modules of atypicality $\\leq 1\\/$ . In the second part of the paper we give the denominator identity for the affine superalgebras $\\hat{\\frak g}\\/$ associated to $\\frak g\\/$. Specializations of this identity give almost all old and many new formulas for the number of representations of an integer as sums of squares and sums of triangular numbers. At the end, we introduce the notion of an integrable $\\hat{\\frak g}\\/$-module and give a classification of irreducible integrable highest weight $\\hat{\\frak g}\\/$-modules. 45 pages"
+   },
+   {
+    "id": "arXiv:math/0303172",
+    "title": "Vanishing of cohomology associated to quantized Drinfeld-Sokolov reduction",
+    "published": "2003",
+    "abstract": "We prove a vanishing theorem of the cohomology arising from the two Quantized Drinfeld-Sokolov reductions (``+'' and ``-'' reduction) introduced by Feigin-Frenkel and Frenkel-Kac-Wakimoto. As a consequence, the vanishing conjecture of Frenkel-Kac-Wakimoto is proved for the ``-'' reduction and partially for the ``+'' reduction. to appear in Int. Math. Res. Not.; 28 pages ; v2 adds a new section, v3: minor revisions and typos (including the author's name)"
+   },
+   {
+    "id": "arXiv:1910.02294",
+    "title": "Duflo-Serganova functor and superdimension formula for the periplectic Lie superalgebra",
+    "published": "2019",
+    "abstract": "In this paper, we study the representations of the periplectic Lie superalgebra using the Duflo-Serganova functor. Given a simple $\\mathfrak{p}(n)$-module $L$ and a certain element $x\\in \\mathfrak{p}(n)$ of rank $1$, we give an explicit description of the composition factors of the $\\mathfrak{p}(n-1)$-module $DS_x(L)$, which is defined as the homology of the complex $$ΠM \\xrightarrow{x} M \\xrightarrow{x} ΠM.$$ In particular, we show that this $\\mathfrak{p}(n-1)$-module is multiplicity-free. We then use this result to give a simple explicit combinatorial formula for the superdimension of a simple integrable finite-dimensional $\\mathfrak{p}(n)$-module, based on its highest weight. In particular, this reproves the Kac-Wakimoto conjecture for $\\mathfrak{p}(n)$, which was proved earlier by the authors. ver 2: proof of prop. 3.2.2 significantly shortened"
+   },
+   {
+    "id": "arXiv:0708.3191",
+    "title": "Cohomology and Support Varieties for Lie Superalgebras II",
+    "published": "2007",
+    "abstract": "In \\cite{BKN} the authors initiated a study of the representation theory of classical Lie superalgebras via a cohomological approach. Detecting subalgebras were constructed and a theory of support varieties was developed. The dimension of a detecting subalgebra coincides with the defect of the Lie superalgebra and the dimension of the support variety for a simple supermodule was conjectured to equal the atypicality of the supermodule. In this paper the authors compute the support varieties for Kac supermodules for Type I Lie superalgebras and the simple supermodules for $\\mathfrak{gl}(m|n)$. The latter result verifies our earlier conjecture for $\\mathfrak{gl}(m|n)$. In our investigation we also delineate several of the major differences between Type I versus Type II classical Lie superalgebras. Finally, the connection between atypicality, defect and superdimension is made more precise by using the theory of support varieties and representations of Clifford superalgebras. 28 pages, the proof of Proposition 4.5.1 was corrected, several other small errors were fixed"
+   },
+   {
+    "id": "arXiv:1910.03150",
+    "title": "Hirota Quadratic Equations for the Gromov--Witten Invariants of $\\mathbb{P}_{n-2,2,2}^1$",
+    "published": "2019",
+    "abstract": "Fano orbifold lines are classified by the Dynkin diagrams of type $A,D,$ and $E$. It is known that the corresponding total descendant potential is a tau-function of an appropriate Kac--Wakimoto hierarchy. It is also known that in the A-case the Kac--Wakimoto hierarchies admit an extension and that the total descendant potential is a tau-function of an extended Kac--Wakimoto hierarchy. The goal of this paper is to prove that in the D-case the total descendent potential is also a tau-function of an extended Kac--Wakimoto hierarchy. 37 pages. Some typos and statements are corrected, and the title has been changed"
+   },
+   {
+    "id": "arXiv:1505.01047",
+    "title": "Representations of affine superalgebras and mock theta functions III",
+    "published": "2015",
+    "abstract": "We study modular invariance of normalized supercharacters of tame integrable modules over an affine Lie superalgebra, associated to an arbitrary basic Lie superalgebra $ \\mathfrak{g}. $ For this we develop a several step modification process of multivariable mock theta functions, where at each step a Zwegers' type \"modifier\" is used. We show that the span of the resulting modified normalized supercharacters is $ SL_2(\\mathbb{Z}) $-invariant, with the transformation matrix equal, in the case the Killing form on $\\mathfrak{g}$ is non-degenerate, to that for the subalgebra $ \\mathfrak{g}^! $ of $ \\mathfrak{g}, $ orthogonal to a maximal isotropic set of roots of $ \\mathfrak{g}. $"
+   },
+   {
+    "id": "arXiv:1207.4276",
+    "title": "Two-sided BGG resolutions of admissible representations",
+    "published": "2012",
+    "abstract": "We prove the conjecture of Frenkel, Kac and Wakimoto on the existence of two-sided BGG resolutions of G-integrable admissible representations of affine Kac-Moody algebras at fractional levels. As an application we establish the semi-infintie analogue of the generalized Borel-Weil theorem for mimimal parabolic subalgebras which enables an inductive study of admissible representations. revised, to appear in Representation Theory"
+   },
+   {
+    "id": "arXiv:math/0106061",
+    "title": "Wakimoto Modules for Twisted Affine Lie Algebras",
+    "published": "2001",
+    "abstract": "We construct Wakimoto modules for twisted affine Lie algebras, and interpret the construction in terms of vertex algebras and their twisted modules. Using the Wakimoto realization, we prove the Kac-Kazhdan conjecture on the characters of irreducible modules with generic critical highest weights in the twisted case. We provide explicit formulas for the twisted fields in the case of the twisted affine algebra A^{(2)}_{2}. 19 pages"
+   },
+   {
+    "id": "arXiv:1008.0927",
+    "title": "Witten's D_4 Integrable Hierarchies Conjecture",
+    "published": "2010",
+    "abstract": "We prove that the total descendant potential functions of the theory of Fan-Jarvis-Ruan-Witten for D_4 with symmetry group and D_4^T with symmetry group G_{max}, respectively, are both tau-functions of the D_4 Kac-Wakimoto/Drinfeld-Sokolov hierarchy. This completes the proof, begun in [FJR], of the Witten Integrable Hierarchies Conjecture for all simple (ADE) singularities. Corrected several errors and added more details in proofs and exposition"
+   },
+   {
+    "id": "arXiv:1005.0185",
+    "title": "Rationality of Bershadsky-Polyakov vertex algebras",
+    "published": "2010",
+    "abstract": "We prove the conjecture of Kac-Wakimoto on the rationality of exceptional W-algebras for the first non-trivial series, namely, for the Bershadsky-Polyakov vertex algebras $W_3^{(2)}$ at level $k=p/2-3$ with $p=3,5,7,...$. This gives new examples of rational conformal field theories. To appear in Comm. Math. Phys"
+   },
+   {
+    "id": "arXiv:2506.01886",
+    "title": "Two $2/5$-level mock theta conjecture-like identities",
+    "published": "2025",
+    "abstract": "Determining the explicit forms and modularity for string functions and branching coefficients for Kac--Moody algebras after Kac, Peterson, and Wakimoto is an important problem. In a pair of papers, Borozenets and Mortenson determined the explicit forms for fractional-level string functions for the Kac--Moody algebra $A_{1}^{(1)}$. For positive fractional-level string functions they obtained mock theta conjecture-like identities, and for negative fractional-level string functions, they obtained mixed false theta function expressions. Here we find two new families of mock theta conjecture-like identities but for the $2/5$-level string functions. Each of these two families of identities is composed of the four tenth-order mock theta functions from Ramanujan's Lost Notebook as well as a simple quotient of theta functions."
+   },
+   {
+    "id": "arXiv:math/9903096",
+    "title": "Algebraic Conformal Field Theories II",
+    "published": "1999",
+    "abstract": "Some mathematical questions relating to Coset Conformal Field Theories (CFT) are considered in the framework of Algebraic Quantum Field Theory as developed previously by us. We consider the issue of fixed point resolution in the diagonal coset of type A, and show how to decompose reducible representations into irreducibles. We show the corresponding coset CFT gives rise to a unitary tensor modular category in the sense of Turaev, and therefore may be used to construct 3-manifold invariants. We also show that Kac-Wakimoto Hypothesis (KWH) and Kac-Wakimoto Conjecture (KWC) are equivalent under general conditions which can be checked in examples, a result which seems to be hard to prove by purely representation considerations. Examples are also presented. 24 pages, AMStex"
+   },
+   {
+    "id": "arXiv:math-ph/0405015",
+    "title": "Representation Theory of Superconformal Algebras and the Kac-Roan-Wakimoto Conjecture",
+    "published": "2004",
+    "abstract": "We study the representation theory of the superconformal algebra $W_k(g,f_θ)$ associated with a minimal gradation of $g$. Here, $g$ is a simple finite-dimensional Lie superalgebra with a non-degenerate, even supersymmetric invariant bilinear form. Thus, $W_k(g,f_θ)$ can be one of the well-known superconformal algebras including the Virasoro algebra, the Bershadsky-Polyakov algebra, the Neveu-Schwarz algebra, the Bershadsky-Knizhnik algebras, the N=2 superconformal algebra, the N=4 superconformal algebra, the N=3 superconformal algebra and the big N=4 superconformal algebra. We prove the conjecture of V. G. Kac, S.-S. Roan and M. Wakimoto for $W_k(g,f_θ)$. In fact, we show that any irreducible highest weight character of $W_k(g,f_θ)$ at any level $k\\in C$ is determined by the corresponding irreducible highest weight character of the Kac-Moody affinization of $g$. Revised; to appear in Duke Math. J"
+   },
+   {
+    "id": "arXiv:2109.12698",
+    "title": "The Drinfeld--Sokolov reduction of admissible representations of affine Lie algebras",
+    "published": "2021",
+    "abstract": "Fix an affine Lie algebra $\\widehat{\\mathfrak{g}}_κ$ with associated principal affine W-algebra $\\mathcal{W}_κ$. A basic conjecture of Frenkel--Kac--Wakimoto asserts that Drinfeld--Sokolov reduction sends admissible $\\widehat{\\mathfrak{g}}_κ$-modules to zero or cohomological shifts of minimal series $\\mathcal{W}_κ$-modules. We prove this conjecture and a natural generalization to the spectrally flowed Drinfeld--Sokolov reduction functors. This extends the previous results of Arakawa for the minus reduction. 25 pages, comments welcome"
+   },
+   {
+    "id": "arXiv:0905.1181",
+    "title": "Weyl denominator identity for finite-dimensional Lie superalgebras",
+    "published": "2009",
+    "abstract": "Weyl denominator identity for finite-dimensional Lie superalgebras, conjectured by V.~Kac and M.~Wakimoto in 1994, is proven. 20 pages"
+   },
+   {
+    "id": "arXiv:1310.3798",
+    "title": "Kac-Wakimoto character formula for the general linear Lie superalgebra",
+    "published": "2013",
+    "abstract": "Character formulas for Lie superalgebras have been shown to have important applications to number theory and combinatorics. We prove the Kac-Wakimoto character formula for the general linear Lie superalgebra gl(m|n). This formula specializes to the well-known Kac-Weyl character formula when the modules are typical and to the Weyl denominator identity when the module is trivial. We also prove a determinantal character formula for KW-modules using the Kac-Wakimoto character formula."
+   },
+   {
+    "id": "arXiv:math-ph/0304011",
+    "title": "Quantum Reduction and Representation Theory of Superconformal Algebras",
+    "published": "2003",
+    "abstract": "We study the structure and representations of a family of vertex algebras obtained from affine superalgebras by quantum reduction. As an application, we obtain in a unified way free field realizations and determinant formulas for all superconformal algebras. 48 pages"
+   },
+   {
+    "id": "arXiv:0806.3740",
+    "title": "Cohomology and Support Varieties for Lie Superalgebras of Type W(n)",
+    "published": "2008",
+    "abstract": "Boe, Kujawa and Nakano recently investigated relative cohomology for classical Lie superalgebras and developed a theory of support varieties. The dimensions of these support varieties give a geometric interpretation of the combinatorial notions of defect and atypicality due to Kac, Wakimoto, and Serganova. In this paper we calculate the cohomology ring of the Cartan type Lie superalgebra W(n) relative to the degree zero component W(n)_{0} and show that this ring is a finitely generated polynomial ring. This allows one to define support varieties for finite dimensional W(n)-supermodules which are completely reducible over W(n)_{0}. We calculate the support varieties of all simple supermodules in this category. Remarkably our computations coincide with the prior notion of atypicality for Cartan type superalgebras due to Serganova. We also present new results on the realizability of support varieties which hold for both classical and Cartan type superalgebras. 30 pages"
+   },
+   {
+    "id": "arXiv:hep-th/9112026",
+    "title": "Topological Kac-Moody Algebra and Wakimoto Representation",
+    "published": "1991",
+    "abstract": "It is shown, using the Wakimoto representation, that the level zero SU(2) Kac-Moody conformal field theory is topological and can be obtained by twisting an N=2 superconformal theory. Expressions for the associated N=2 superconformal generators are written down and the Kac-Moody generators are shown to be BRST exact. 9 pages"
+   }
+  ],
+  "arxiv:gl(m|n) maximally atypical irreducible modules superdimension formula": [
+   {
+    "id": "arXiv:1406.0444",
+    "title": "Mixed Tensors of the General Linear Supergroup",
+    "published": "2014",
+    "abstract": "We describe the image of the canonical tensor functor from Deligne's interpolating category $Rep(GL_{m-n})$ to $Rep(GL(m|n))$ attached to the standard representation. This implies explicit tensor product decompositions between any two projective modules and any two Kostant modules of $GL(m|n)$, covering the decomposition between any two irreducible $GL(m|1)$-representations. We also obtain character and dimension formulas. For $m&gt;n$ we classify the mixed tensors with non-vanishing superdimension. For $m=n$ we characterize the maximally atypical mixed tensors and show some applications regarding tensor products. v3: Improved exposition, corrected minor mistakes v2: shortened and revised version. Comments welcome"
+   },
+   {
+    "id": "arXiv:1409.1305",
+    "title": "A superdimension formula for gl(m|n) modules",
+    "published": "2014",
+    "abstract": "We give a formula for the superdimension of a finite-dimensional simple gl(m|n)-module using the Su-Zhang character formula. As a corollary, we obtain a simple algebraic proof of a conjecture of Kac-Wakimoto for gl(m|n), namely, a simple module has nonzero superdimension if and only if it has maximal degree of atypicality. This conjecture was proven originally by Serganova using the Duflo-Serganova associated variety. 7 pages, no figures"
+   },
+   {
+    "id": "arXiv:2401.12534",
+    "title": "Combinatorics of irreducible characters for Lie superalgebra $\\frak{gl}(m,n)$",
+    "published": "2024",
+    "abstract": "In this paper we give a new formula for characters of finite dimensional irreducible $\\frak{gl}(m,n)$ modules. We use two main ingredients: Su-Zhang formula and Brion's theorem. 19 pages. Typos corrected"
+   },
+   {
+    "id": "arXiv:1612.00315",
+    "title": "Irreducible Witt modules from Weyl modules and $\\mathfrak{gl}_{n}$-modules",
+    "published": "2016",
+    "abstract": "For an irreducible module $P$ over the Weyl algebra $\\mathcal{K}_n^+$ (resp. $\\mathcal{K}_n$) and an irreducible module $M$ over the general liner Lie algebra $\\mathfrak{gl}_n$, using Shen's monomorphism, we make $P\\otimes M$ into a module over the Witt algebra $W_n^+$ (resp. over $W_n$). We obtain the necessary and sufficient conditions for $P\\otimes M$ to be an irreducible module over $W_n^+$ (resp. $W_n$), and determine all submodules of $P\\otimes M$ when it is reducible. Thus we have constructed a large family of irreducible weight modules with many different weight supports and many irreducible non-weight modules over $W_n^+$ and $W_n$. 16 pages"
+   },
+   {
+    "id": "arXiv:2001.06112",
+    "title": "Gelfand-Tsetlin modules for gl(n,m)",
+    "published": "2020",
+    "abstract": "We address the problem of classifying of irreducible Gelfand-Tsetlin modules for gl(m|n) and show that it reduces to the classification of Gelfand-Tsetlin modules for the even part. We also give an explicit tableaux construction and the irreducibility criterion for the class of quasi typical and quasi covariant Gelfand-Tsetlin modules which includes all essentially typical and covariant tensor finite dimensional modules. In the quasi typical case new irreducible representations are infinite dimensional gl(m|n)-modules which are isomorphic to the parabolically induced (Kac) modules. to appear in Math. Research Letters"
+   },
+   {
+    "id": "arXiv:math/0206034",
+    "title": "Infinite-dimensional Lie superalgebras and hook Schur functions",
+    "published": "2002",
+    "abstract": "Making use of a Howe duality involving the infinite-dimensional Lie superalgebra $\\hgltwo$ and the finite-dimensional group $GL_l$ we derive a character formula for a certain class of irreducible quasi-finite representations of $\\hgltwo$ in terms of hook Schur functions. We use the reduction procedure of $\\hgltwo$ to $\\hat{gl}_{n|n}$ to derive a character formula for a certain class of level 1 highest weight irreducible representations of $\\hat{gl}_{n|n}$, the affine Lie superalgebra associated to the finite-dimensional Lie superalgebra $gl_{n|n}$. These modules turn out to form the complete set of integrable $\\hat{gl}_{n|n}$-modules of level 1. We also show that the characters of all integrable level 1 highest weight irreducible $\\hat{gl}_{m|n}$-modules may be written as a sum of products of hook Schur functions. 27 pages, LaTeX format"
+   },
+   {
+    "id": "arXiv:1609.06350",
+    "title": "Extension of the osp(m|n)~ so(m-n) Correspondence to the Infinite-Dimensional Chiral Spinors and Self Dual Tensors",
+    "published": "2016",
+    "abstract": "The spinor representations of the orthosymplectic Lie superalgebras osp(m|n) are considered and constructed. These are infinite-dimensional irreducible representations, of which the superdimension coincides with the dimension of the spinor representation of so(m-n). Next, we consider the self dual tensor representations of osp(m|n) and their generalizations: these are also infinite-dimensional and correspond to the highest irreducible component of the $p^{th}$ power of the spinor representation. We determine the character of these representations, and deduce a superdimension formula. From this, it follows that also for these representations the osp(m|n)~ so(m-n) correspondence holds."
+   },
+   {
+    "id": "arXiv:2101.01370",
+    "title": "Canonical bilinear form and Euler characters",
+    "published": "2021",
+    "abstract": "An explicit formula for the canonical bilinear form on the Grothendieck ring of the Lie supergroup $GL(n,m)$ is given. As an application we get an algorithm for the decomposition Euler characters in terms of characters of irreducible modules in the category of partially polynomial representations. 25 pages. Typos corrected. Supercharacters replaced characters"
+   },
+   {
+    "id": "arXiv:1904.00067",
+    "title": "On superdimensions of some infinite-dimensional irreducible representations of $osp(m|n)$",
+    "published": "2019",
+    "abstract": "In a recent paper characters and superdimension formulas were investigated for the class of representations with Dynkin labels $[0,\\ldots,0,p]$ of the Lie superalgebra $osp(m|n)$. Such representations are infinite-dimensional, and of relevance in supergravity theories provided their superdimension is finite. We have shown that the superdimension of such representations coincides with the dimension of a $so(m-n)$ representation. In the present contribution, we investigate how this $osp(m|n)\\sim so(m-n)$ correspondence can be extended to the class of $osp(2m|2n)$ representations with Dynkin labels $[0,\\ldots,0,q,p]$."
+   },
+   {
+    "id": "arXiv:1509.07443",
+    "title": "Pieri type rules and $GL(2|2)$ tensor products",
+    "published": "2015",
+    "abstract": "We derive a closed formula for the tensor product of a family of mixed tensors using Deligne's interpolating category $Rep(GL_{0})$. We use this formula to compute the tensor product between any two maximal atypical irreducible $GL(2|2)$-representations. v3: Some beautifications. To appear in 'Algebra and Representation Theory' v2: Extended some results from n=2 to arbitrary n. Comments welcome"
+   },
+   {
+    "id": "arXiv:1605.08434",
+    "title": "Stable decompositions of certain representations of the finite general linear groups",
+    "published": "2016",
+    "abstract": "We prove that the irreducible decomposition of the permutation representation of GL(n,q) on GL(n,q)/GL(n-m,q) stabilizes for large n. We deduce, as a consequence, a representation stability theorem for finitely generated VIC-modules."
+   },
+   {
+    "id": "arXiv:1809.08172",
+    "title": "Two Boundary Centralizer Algebras for $\\mathfrak{gl}(n|m)$",
+    "published": "2018",
+    "abstract": "We define an action of the degenerate two boundary braid algebra $\\mathcal{G}_d$ on the $\\mathbb{C}$-vector space $M\\otimes N\\otimes V^{\\otimes d}$, where $M$ and $N$ are arbitrary modules for the general linear Lie superalgebra $\\mathfrak{gl}(n|m)$, and $V$ is the natural representation. When $M$ and $N$ are parametrized by rectangular hook Young diagrams, this action factors through a quotient $\\mathcal{H}^{\\operatorname{ext}}_d$. The irreducible summands of $M\\otimes N\\otimes V^{\\otimes d}$ for the centralizer of $\\mathfrak{gl}(n|m)$, remain irreducible once regarded as modules for this quotient $\\mathcal{H}^{\\operatorname{ext}}_d$."
+   },
+   {
+    "id": "arXiv:math/0203011",
+    "title": "Kazhdan-Lusztig polynomials and character formulae for the Lie superalgebra gl(m|n)",
+    "published": "2002",
+    "abstract": "The problem of computing the characters of the finite dimensional irreducible representations of the Lie superalgebra $\\mathfrak{gl}(m|n)$ over $\\C$ was solved a few years ago by V. Serganova. In this article, we present an entirely different approach. One consequence is a direct and elementary proof of a conjecture made by van der Jeugt and Zhang for the composition multiplicities of Kac modules. This does not seem to follow easily from Serganova's formula, since that involves certain alternating sums. We also compute Ext's between simple modules in the category of finite dimensional representations, and formulate for the first time a conjecture for the characters of the infinite dimensional irreducible representations in the analogue of category $\\mathcal O$ for the Lie superalgebra $\\mathfrak{gl}(m|n)$. Version 3: lots of corrections and new material explaining relationship between the Kazhdan-Lusztig polynomials and cohomology in finite dimensional case"
+   },
+   {
+    "id": "arXiv:2007.00913",
+    "title": "Dirac series of $GL(n, \\mathbb{R})$",
+    "published": "2020",
+    "abstract": "The unitary dual of $GL(n, \\mathbb{R})$ was classified by Vogan in the 1980s. Focusing on the irreducible unitary representations of $GL(n, \\mathbb{R})$ with half-integral infinitesimal characters, we find that Speh representations and the special unipotent representations are building blocks. By looking at the $K$-types of them, and by using a Blattner-type formula, we obtain all the irreducible unitary $(\\mathfrak{g}, K)$-modules with non-zero Dirac cohomology of $GL(n, \\mathbb{R})$, as well as a formula for (one of) their spin-lowest $K$-types. Moreover, analogous to the $GL(n,\\mathbb{C})$ case given in [DW1], we count the number of the FS-scattered representations of $GL(n, \\mathbb{R})$. 23 pages"
+   },
+   {
+    "id": "arXiv:1409.0550",
+    "title": "Singular Gelfand-Tsetlin modules of $\\mathfrak{gl}(n)$",
+    "published": "2014",
+    "abstract": "The classical Gelfand-Tsetlin formulas provide a basis in terms of tableaux and an explicit action of the generators of $\\mathfrak{gl} (n)$ for every irreducible finite-dimensional $\\mathfrak{gl} (n)$-module. These formulas can be used to define a $\\mathfrak{gl} (n)$-module structure on some infinite-dimensional modules - the so-called generic Gelfand-Tsetlin modules. The generic Gelfand-Tsetlin modules are convenient to work with since for every generic tableau there exists a unique irreducible generic Gelfand-Tsetlin module containing this tableau as a basis element. In this paper we initiate the systematic study of a large class of non-generic Gelfand-Tsetlin modules - the class of $1$-singular Gelfand-Tsetlin modules. An explicit tableaux realization and the action of $\\mathfrak{gl} (n)$ on these modules is provided using a new construction which we call derivative tableaux. Our construction of $1$-singular modules provides a large family of new irreducible Gelfand-Tsetlin modules of $\\mathfrak{gl} (n)$, and is a part of the classification of all such irreducible modules for $n=3$. 23 pages"
+   },
+   {
+    "id": "arXiv:1407.0198",
+    "title": "A Weyl-Type character formula for PDC modules of gl(m|n)",
+    "published": "2014",
+    "abstract": "In 1994, Kac and Wakimoto suggested a generalization of Bernstein and Leites character formula for basic Lie superalgebras, and the natural question was raised: to which simple highest weight modules does it apply? In this paper, we prove a similar formula for a large class of finite-dimensional simple modules over the Lie superalgebra gl(m|n), which we call piecewise disconnected modules, or PDC. The class of PDC modules naturally includes totally connected modules and totally disconnected modules, the two families for which similiar character formulas were proven by Su and Zhang as special cases of their general formula. This paper is part of our program for the pursuit of elegant character formulas for Lie superalgebras. title change; updated notation to include diagrams of Brundan and Stroppel; added examples; proofs unchanged. arXiv admin note: text overlap with arXiv:1310.3798"
+   },
+   {
+    "id": "arXiv:2305.15766",
+    "title": "On the Lefschetz Principle for $\\mathrm{GL}(n,\\mathbb{C})$ and $\\mathrm{GL}(m,\\mathbb{Q}_p)$",
+    "published": "2023",
+    "abstract": "We construct an exact functor from the category of Harish-Chandra modules of $\\mathrm{GL}_n(\\mathbb C)$ to the category of finite-dimensional modules of graded Hecke algebras of type A. We show that the functor preserves parabolically induced modules, standard modules, irreducible modules, unitary modules and Dirac series. We also use the functor to connect a Bernstein-Zelevinsky type functor for graded Hecke algebra side to the tensor product for $\\mathrm{GL}_n(\\mathbb C)$ side. Some applications are also discussed. v2: 38 pages, v3: Section 9.5 added, accepted version to appear in Israel Journal of Mathematics"
+   },
+   {
+    "id": "arXiv:1010.0463",
+    "title": "Combinatorial bases for covariant representations of the Lie superalgebra gl(m|n)",
+    "published": "2010",
+    "abstract": "Covariant tensor representations of gl(m|n) occur as irreducible components of tensor powers of the natural (m+n)-dimensional representation. We construct a basis of each covariant representation and give explicit formulas for the action of the generators of gl(m|n) in this basis. The basis has the property that the natural Lie subalgebras gl(m) and gl(n) act by the classical Gelfand-Tsetlin formulas. The main role in the construction is played by the fact that the subspace of gl(m)-highest vectors in any finite-dimensional irreducible representation of gl(m|n) carries a structure of an irreducible module over the Yangian Y(gl(n)). One consequence is a new proof of the character formula for the covariant representations first found by Berele and Regev and by Sergeev. 40 pages, minor corrections made"
+   },
+   {
+    "id": "arXiv:1203.5590",
+    "title": "Crystal bases of q-deformed Kac modules over the quantum superalgebra $U_q(\\gl(m|n))$",
+    "published": "2012",
+    "abstract": "We introduce the notion of a crystal base of a finite dimensional q-deformed Kac module over the quantum superalgebra $U_q(\\gl(m|n))$, and prove its existence and uniqueness. In particular, we obtain the crystal base of a finite dimensional irreducible $U_q(\\gl(m|n))$-module with typical highest weight. We also show that the crystal base of a q-deformed Kac module is compatible with that of its irreducible quotient $V(λ)$ given by Benkart, Kang and Kashiwara when $V(λ)$ is an irreducible polynomial representation. 31 pages"
+   },
+   {
+    "id": "arXiv:1209.6219",
+    "title": "Bernstein-Gelfand-Gelfand resolutions for linear superalgebras",
+    "published": "2012",
+    "abstract": "In this paper we construct resolutions of finite dimensional irreducible gl(m|n)-modules in terms of generalized Verma modules. The resolutions are determined by the Kostant cohomology groups and extend the strong (Lepowsky-)Bernstein-Gelfand-Gelfand resolutions to the setting of Lie superalgebras. It is known that such resolutions for finite dimensional representations of Lie superalgebras do not exist in general. Thus far they have only been discovered for gl(m|n) in case the parabolic subalgebra has reductive part equal to gl(m)+gl(n) and for tensor modules. In the current paper we prove the existence of the resolutions for tensor modules of gl(m|n) or sl(m|n) and their duals for an extensive class of parabolic subalgebras including the ones already considered in the literature."
+   },
+   {
+    "id": "arXiv:math/0301183",
+    "title": "Character Formula for Infinite Dimensional Unitarizable Modules of the General Linear Superalgebra",
+    "published": "2003",
+    "abstract": "The Fock space of $m+p$ bosonic and $n+q$ fermionic quantum oscillators forms a unitarizable module of the general linear superalgebra $gl_{m+p|n+q}$. Its tensor powers decompose into direct sums of infinite dimensional irreducible highest weight $gl_{m+p|n+q}$-modules. We obtain an explicit decomposition of any tensor power of this Fock space into irreducibles, and develop a character formula for the irreducible $gl_{m+p|n+q}$-modules arising in this way. 25 Pages, LaTeX format"
+   },
+   {
+    "id": "arXiv:2505.19417",
+    "title": "Irreducible cuspidal $\\mathfrak{sl}_{n+1}$-modules from finite-dimensional modules over the minimal nilpotent finite $W$-algebra",
+    "published": "2025",
+    "abstract": "A weight $\\mathfrak{sl}_{n+1}$-module with finite-dimensional weight spaces is called a cuspidal module, if every root vector of $\\mathfrak{sl}_{n+1}$ acts injectively on it. In \\cite{LL}, it has been shown that any block with a generalized central character of the cuspidal $\\mathfrak{sl}_{n+1}$-module category is equivalent to a block of the category of finite-dimensional modules over the minimal nilpotent finite $W$-algebra $W(e)$ for $\\mathfrak{sl}_{n+1}$. In this paper, using a centralizer realization of $W(e)$ and an explicit embedding $W(e)\\rightarrow U(\\mathfrak{gl}_n)$, we show that every finite-dimensional irreducible $W(e)$-module is isomorphic to an irreducible $W(e)$-quotient module of some finite-dimensional irreducible $\\mathfrak{gl}_n$-module. As an application, we can give very explicit realizations of all irreducible cuspidal $\\mathfrak{sl}_{n+1}$-modules using finite-dimensional irreducible $\\mathfrak{gl}_n$-modules, avoiding using the twisted localization method and the coherent family introduced in [M]. We have revised the statement and proof of Theorem 3.10"
+   },
+   {
+    "id": "arXiv:0711.3433",
+    "title": "On q-analogs of weight multiplicities for the Lie superalgebras gl(n,m) and spo(2n,M)",
+    "published": "2007",
+    "abstract": "The paper is devoted to the generalization of Lusztig's q-analog of weight multiplicities to the Lie superalgebras gl(n,m) and spo(2n,M). We define such q-analogs K_{lambda,mu}(q) for the typical modules and for the irreducible covariant tensor gl(n,m)-modules of highest weight lambda. For gl(n,m), the defined polynomials have nonnegative integer coefficients if the weight mu is dominant. For spo(2n,M), we show that the positivity property holds when mu is dominant and sufficiently far from a specific wall of the fundamental chamber. We also establish that the q-analog associated to an irreducible covariant tensor gl(n,m)-module of highest weight lambda and a dominant weight mu is the generating series of a simple statistic on the set of semistandard hook-tableaux of shape lambda and weight mu. This statistic can be regarded as a super analog of the charge statistic defined by Lascoux and Schutzenberger. 16 pages, 1 figure"
+   },
+   {
+    "id": "arXiv:1802.09946",
+    "title": "Jacobi-Trudi type formula for character of irreducible representations of $\\frak{gl}(m|1)$",
+    "published": "2018",
+    "abstract": "We prove a determinantal type formula to compute the irreducible characters of the general Lie superalgebra $\\mathfrak{gl}(m|1)$ in terms of the characters of the symmetric powers of the fundamental representation and their duals. This formula was conjectured by J. van der Jeugt and E. Moens for the Lie superalgebra $\\frak{gl}(m|n)$ and generalizes the well-known Jacobi-Trudi formula. 14 pages, to appear in Acta Mathematica Vietnamica"
+   },
+   {
+    "id": "arXiv:0706.3742",
+    "title": "The Bloch-Okounkov correlation functions of negative levels",
+    "published": "2007",
+    "abstract": "Bloch and Okounkov introduced an $n$-point correlation function on the fermionic Fock space and found a closed formula in terms of theta functions. This function affords several distinguished interpretations and in particular can be formulated as correlation functions on irreducible $\\hat{gl}_\\infty$-modules of level one. These correlation functions have been generalized for irreducible integrable modules of $\\hat{gl}_\\infty$ and its classical Lie subalgebras of positive levels by the authors. In this paper we extend further these results and compute the correlation functions as well as the $q$-dimensions for modules of $\\hat{gl}_\\infty$ and its classical subalgebras at negative levels. LaTeX, 34 pages, to appear in Journal of Algebra"
+   }
+  ],
+  "arxiv:osp(m|2n) maximally atypical irreducible modules superdimension formula": [
+   {
+    "id": "arXiv:1904.00067",
+    "title": "On superdimensions of some infinite-dimensional irreducible representations of $osp(m|n)$",
+    "published": "2019",
+    "abstract": "In a recent paper characters and superdimension formulas were investigated for the class of representations with Dynkin labels $[0,\\ldots,0,p]$ of the Lie superalgebra $osp(m|n)$. Such representations are infinite-dimensional, and of relevance in supergravity theories provided their superdimension is finite. We have shown that the superdimension of such representations coincides with the dimension of a $so(m-n)$ representation. In the present contribution, we investigate how this $osp(m|n)\\sim so(m-n)$ correspondence can be extended to the class of $osp(2m|2n)$ representations with Dynkin labels $[0,\\ldots,0,q,p]$."
+   },
+   {
+    "id": "arXiv:1609.06350",
+    "title": "Extension of the osp(m|n)~ so(m-n) Correspondence to the Infinite-Dimensional Chiral Spinors and Self Dual Tensors",
+    "published": "2016",
+    "abstract": "The spinor representations of the orthosymplectic Lie superalgebras osp(m|n) are considered and constructed. These are infinite-dimensional irreducible representations, of which the superdimension coincides with the dimension of the spinor representation of so(m-n). Next, we consider the self dual tensor representations of osp(m|n) and their generalizations: these are also infinite-dimensional and correspond to the highest irreducible component of the $p^{th}$ power of the spinor representation. We determine the character of these representations, and deduce a superdimension formula. From this, it follows that also for these representations the osp(m|n)~ so(m-n) correspondence holds."
+   },
+   {
+    "id": "arXiv:1205.0119",
+    "title": "On a class of tensor product representations for the orthosymplectic superalgebra",
+    "published": "2012",
+    "abstract": "We introduce the spinor representations for osp(m|2n). These generalize the spinors for so(m) and the symplectic spinors for sp(2n) and correspond to representations of the supergroup with supergroup pair (Spin(m) x Mp(2n),osp(m|2n)). We prove that these spinor spaces are uniquely characterized as the completely pointed osp(m|2n)-modules. Then the tensor product of this representation with irreducible finite dimensional osp(m|2n)-modules is studied. Therefore we derive a criterion for complete reducibility of tensor product representations. We calculate the decomposition into irreducible osp(m|2n)-representations of the tensor product of the super spinor space with an extensive class of such representations and also obtain cases where the tensor product is not completely reducible."
+   },
+   {
+    "id": "arXiv:1508.03426",
+    "title": "Fischer decomposition for polynomials on superspace",
+    "published": "2015",
+    "abstract": "Recently, the Fischer decomposition for polynomials on superspace R^{m|2n} (that is, polynomials in m commuting and 2n anti-commuting variables) has been obtained unless the superdimension M=m-2n is even and non-positive. In this case, it turns out that the Fischer decomposition of polynomials into spherical harmonics is quite analogous as in R^m and it is an irreducible decomposition under the natural action of Lie superalgebra osp(m|2n). In this paper, we describe explicitly the Fischer decomposition in the exceptional case when M is even and non-positive. In particular, we show that, under the action of osp(m|2n), the Fischer decomposition is not, in general, a decomposition into irreducible but indecomposable pieces."
+   },
+   {
+    "id": "arXiv:math/0206036",
+    "title": "Howe Duality and Combinatorial Character Formula for Orthosymplectic Lie superalgebras",
+    "published": "2002",
+    "abstract": "We study the Howe dualities involving the reductive dual pairs $(O(d),spo(2m|2n))$ and $(Sp(d),osp(2m|2n))$ on the (super)symmetric tensor of $\\C^d\\otimes\\C^{m|n}$. We obtain complete decompositions of this space with respect to their respective joint actions. We also use these dualities to derive a character formula for these irreducible representations of $spo(2m|2n)$ and $osp(2m|2n)$ that appear in these decompositions. 47 pages, LaTeX format"
+   },
+   {
+    "id": "arXiv:1406.0444",
+    "title": "Mixed Tensors of the General Linear Supergroup",
+    "published": "2014",
+    "abstract": "We describe the image of the canonical tensor functor from Deligne's interpolating category $Rep(GL_{m-n})$ to $Rep(GL(m|n))$ attached to the standard representation. This implies explicit tensor product decompositions between any two projective modules and any two Kostant modules of $GL(m|n)$, covering the decomposition between any two irreducible $GL(m|1)$-representations. We also obtain character and dimension formulas. For $m&gt;n$ we classify the mixed tensors with non-vanishing superdimension. For $m=n$ we characterize the maximally atypical mixed tensors and show some applications regarding tensor products. v3: Improved exposition, corrected minor mistakes v2: shortened and revised version. Comments welcome"
+   },
+   {
+    "id": "arXiv:1208.3827",
+    "title": "The orthosymplectic superalgebra in harmonic analysis",
+    "published": "2012",
+    "abstract": "We introduce the orthosymplectic superalgebra osp(m|2n) as the algebra of Killing vector fields on Riemannian superspace R^{m|2n} which stabilize the origin. The Laplace operator and norm squared on R^{m|2n}, which generate sl(2), are orthosymplectically invariant, therefore we obtain the Howe dual pair (osp(m|2n),sl(2)). We study the osp(m|2n)-representation structure of the kernel of the Laplace operator. This also yields the decomposition of the supersymmetric tensor powers of the fundamental osp(m|2n)-representation under the action of sl(2) x osp(m|2n). As a side result we obtain information about the irreducible osp(m|2n)-representations L_(k,0,...,0). In particular we find branching rules with respect to osp(m-1|2n) and an interesting formula for the Cartan product inside the tensor powers of the natural representation of osp(m|2n). We also prove that integration over the supersphere is uniquely defined by its orthosymplectic invariance. partial overlap with arXiv:1202.0668"
+   },
+   {
+    "id": "arXiv:1409.1305",
+    "title": "A superdimension formula for gl(m|n) modules",
+    "published": "2014",
+    "abstract": "We give a formula for the superdimension of a finite-dimensional simple gl(m|n)-module using the Su-Zhang character formula. As a corollary, we obtain a simple algebraic proof of a conjecture of Kac-Wakimoto for gl(m|n), namely, a simple module has nonzero superdimension if and only if it has maximal degree of atypicality. This conjecture was proven originally by Serganova using the Duflo-Serganova associated variety. 7 pages, no figures"
+   },
+   {
+    "id": "arXiv:2306.09047",
+    "title": "Branching laws for spherical harmonics on superspaces in exceptional cases",
+    "published": "2023",
+    "abstract": "It turns out that harmonic analysis on the superspace R^{m|2n} is quite parallel to the classical theory on the Euclidean space R^{m} unless the superdimension M:=m-2n is even and non-positive. The underlying symmetry is given by the orthosymplectic superalgebra osp(m|2n). In this paper, when the symmetry is reduced to osp(m-1|2n) we describe explicitly the corresponding branching laws for spherical harmonics on R^{m|2n} also in exceptional cases. In unexceptional cases, these branching laws are well-known and quite analogous as in the Euclidean framework."
+   },
+   {
+    "id": "arXiv:2104.12634",
+    "title": "Gruson-Serganova character formulas and the Duflo-Serganova cohomology functor",
+    "published": "2021",
+    "abstract": "We establish an explicit formula for the character of an irreducible finite-dimensional representation of $\\mathfrak{gl}(m|n)$. The formula is a finite sum with integer coefficients in terms of a basis $\\mathcal{E}_μ$ (Euler characters) of the character ring. We prove a simple formula for the behaviour of the ``superversion'' of $\\mathcal{E}_μ$ in the $\\mathfrak{gl}(m|n)$ and $\\mathfrak{osp}(m|2n)$-case under the map $ds$ on the supercharacter ring induced by the Duflo-Serganova cohomology functor $DS$. As an application we get combinatorial formulas for superdimensions, dimensions and $\\mathfrak{g}_0$-decompositions for $\\mathfrak{gl}(m|n)$ and $\\mathfrak{osp}(m|2n)$."
+   },
+   {
+    "id": "arXiv:2205.07138",
+    "title": "Bounded weight modules for basic classical Lie superalgebras at infinity",
+    "published": "2022",
+    "abstract": "We classify simple bounded weight modules over the complex simple Lie superalgebras $\\mathfrak{sl}(\\infty |\\infty)$ and $\\mathfrak{osp} (m | 2n)$, when at least one of $m$ and $n$ equals $\\infty$. For $\\mathfrak{osp} (m | 2n)$ such modules are of spinor-oscillator type, i.e., they combine into one the known classes of spinor $\\mathfrak{o} (m)$-modules and oscillator-type $\\mathfrak{sp} (2n)$-modules. In addition, we characterize the category of bounded weight modules over $\\mathfrak{osp} (m | 2n)$ (under the assumption $\\dim \\, \\mathfrak{osp} (m | 2n) = \\infty$) by reducing its study to already known categories of representations of $\\mathfrak{sp} (2n)$, where $n$ possibly equals $\\infty$. When classifying simple bounded weight $\\mathfrak{sl}(\\infty |\\infty)$-modules, we prove that every such module is integrable over one of the two infinite-dimensional ideals of the Lie algebra $\\mathfrak{sl}(\\infty |\\infty)_{\\bar{0}}$. We finish the paper by establishing some first facts about the category of bounded weight $\\mathfrak{sl} (\\infty |\\infty)$-modules. 37 pages"
+   },
+   {
+    "id": "arXiv:1307.1322",
+    "title": "Homological algebra for osp(1/2n)",
+    "published": "2013",
+    "abstract": "We discuss several topics of homological algebra for the Lie superalgebra osp(1|2n). First we focus on Bott-Kostant cohomology, which yields classical results although the cohomology is not given by the kernel of the Kostant quabla operator. Based on this cohomology we can derive strong Bernstein-Gelfand-Gelfand resolutions for finite dimensional osp(1|2n)-modules. Then we state the Bott-Borel-Weil theorem which follows immediately from the Bott-Kostant cohomology by using the Peter-Weyl theorem for osp(1|2n). Finally we calculate the projective dimension of irreducible and Verma modules in the category O."
+   },
+   {
+    "id": "arXiv:2301.03138",
+    "title": "Gaudin Hamiltonians on unitarizable modules over classical Lie (super)algebras",
+    "published": "2023",
+    "abstract": "Let $M$ be a tensor product of unitarizable irreducible highest weight modules over the Lie (super)algebra $\\mathcal{G}$, where $\\mathcal{G}$ is $\\mathfrak{gl}(m|n)$, $\\mathfrak{osp}(2m|2n)$ or $\\mathfrak{spo}(2m|2n)$. We show, using super duality, that the singular eigenvectors of the (super) Gaudin Hamiltonians for $\\mathcal{G}$ on $M$ can be obtained from the singular eigenvectors of the Gaudin Hamiltonians for the corresponding Lie algebras on some tensor products of finite-dimensional irreducible modules. As a consequence, the (super) Gaudin Hamiltonians for $\\mathcal{G}$ are diagonalizable on the space spanned by singular vectors of $M$ and hence on $M$. In particular, we establish the diagonalization of the Gaudin Hamiltonians, associated to any of the orthogonal Lie algebra $\\mathfrak{so}(2n)$ and the symplectic Lie algebra $\\mathfrak{sp}(2n)$, on the tensor product of infinite-dimensional unitarizable irreducible highest weight modules."
+   },
+   {
+    "id": "arXiv:1904.00074",
+    "title": "On characters and superdimensions of some infinite-dimensional irreducible representations of $\\mathfrak{osp}(m|n)$",
+    "published": "2019",
+    "abstract": "Chiral spinors and self dual tensors of the Lie superalgebra $\\mathfrak{osp}(m|n)$ are infinite dimensional representations belonging to the class of representations with Dynkin labels $[0,\\ldots,0,p]$. We have shown that the superdimension of $[0,\\ldots,0,p]$ coincides with the dimension of a $\\mathfrak{so}(m-n)$ representation. When the superdimension is finite, these representations could play a role in supergravity models. Our technique is based on expansions of characters in terms of supersymmetric Schur functions. In the process of studying these representations, we obtain new character expansions. arXiv admin note: text overlap with arXiv:1609.06350, arXiv:1904.00067"
+   },
+   {
+    "id": "arXiv:2408.12324",
+    "title": "Action of $\\mathfrak{osp}(1|2n)$ on polynomials tensor $\\mathbb{C}^{0|2n}$",
+    "published": "2024",
+    "abstract": "For each positive integer $n$, the basic classical complex Lie superalgebra $\\mathfrak{osp}(1|2n)$ has a unique equivalence class of infinite-dimensional completely-pointed modules, those weight modules with one-dimensional weight spaces. The polynomials $\\mathbb{C}[x_{1},x_{2}, \\ldots, x_{n}]$ in $n$ indeterminates is a choice representative. In the case $n &gt; 1$, tensoring polynomials with the natural $\\mathfrak{osp}(1|2n)$-module $\\mathbb{C}^{1|2n}$ gives rise to a tensor product representation $V = \\mathbb{C}[x_{1},x_{2}, \\ldots, x_{n}] \\otimes \\mathbb{C}^{1|2n}$ of $\\mathfrak{osp}(1|2n)$ that decomposes into two irreducible summands. These summands are understood through automorphisms of $V$ that we determine as intertwining operators describing the first summand as an isomorphic copy of $\\mathbb{C}[x_{1},x_{2}, \\ldots, x_{n}]$ and the second summand as $\\mathbb{C}[x_{1},x_{2}, \\ldots, x_{n}] \\otimes \\mathbb{C}^{2n}$, which does not have a natural $\\mathfrak{osp}(1|2n)$-module structure and is not a paraboson Fock space with known bases. We present the intertwining operators as infinite diagonal block matrices of arrowhead matrices and give bases, along with formulas for the"
+   },
+   {
+    "id": "arXiv:2010.14975",
+    "title": "Semisimplicity of the $DS$ functor for the orthosymplectic Lie superalgebra",
+    "published": "2020",
+    "abstract": "We prove that the Duflo-Serganova functor $DS_x$ attached to an odd nilpotent element $x$ of $\\mathfrak{osp}(m|2n)$ is semisimple, i.e. sends a semisimple representation $M$ of $\\mathfrak{osp}(m|2n)$ to a semisimple representation of $\\mathfrak{osp}(m-2k|2n-2k)$ where $k$ is the rank of $x$. We prove a closed formula for $DS_x(L(λ))$ in terms of the arc diagram attached to $λ$."
+   },
+   {
+    "id": "arXiv:2612.03857",
+    "title": "Finite-dimensional irreducible representations of the super Yangians of types $\\mathsf{B}$ and $\\mathsf{D}$",
+    "published": "2026",
+    "abstract": "We study finite-dimensional irreducible representations of the Yangians associated with the orthosymplectic Lie superalgebras $\\mathfrak{osp}_{N|2m}$, where $N=2n+1$ with $n\\geqslant1$, or $N=2n$ with $n\\geqslant2$. Necessary conditions for an irreducible highest weight representation to be finite-dimensional were found by Molev and Ragoucy for $N=2n+1$ and by Molev for $N=2n$, and it was conjectured that these conditions are also sufficient. We prove both conjectures. Together with the earlier results for $\\mathfrak{osp}_{N|2m}$ with $N=1,2,3$, this completes the classification of finite-dimensional irreducible representations of the orthosymplectic Yangians. The proof combines the embedding theorems and odd reflections with the finite-dimensionality of local Weyl modules over the current Lie superalgebra. 21 pages"
+   },
+   {
+    "id": "arXiv:1202.0668",
+    "title": "The orthosymplectic supergroup in harmonic analysis",
+    "published": "2012",
+    "abstract": "The orthosymplectic supergroup OSp(m|2n) is introduced as the supergroup of isometries of flat Riemannian superspace R^{m|2n} which stabilize the origin. It also corresponds to the supergroup of isometries of the supersphere S^{m-1|2n}. The Laplace operator and norm squared on R^{m|2n}, which generate sl(2), are orthosymplectically invariant, therefore we obtain the Howe dual pair (osp(m|2n),sl(2)). This Howe dual pair solves the problems of the dual pair (SO(m)xSp(2n),sl(2)), considered in previous papers. In particular we characterize the invariant functions on flat Riemannian superspace and show that the integration over the supersphere is uniquely defined by its orthosymplectic invariance. The supersphere manifold is also introduced in a mathematically rigorous way. Finally we study the representations of osp(m|2n) on spherical harmonics. This corresponds to the decomposition of the supersymmetric tensor space of the m|2n-dimensional super vectorspace under the action of sl(2)xosp(m|2n). As a side result we obtain information about the irreducible osp(m|2n)-representations L_{(k,0,...,0)}^{m|2n}. In particular we find branching rules with respect to osp(m-1|2n)."
+   },
+   {
+    "id": "arXiv:1509.06331",
+    "title": "Representations of spin quiver Hecke algebras for orthosymplectic Lie superalgebras",
+    "published": "2015",
+    "abstract": "We construct all the irreducible representations of spin quiver Hecke algebras for orthosymplectic Lie superalgebras $osp(1|2n),$ and show that their highest weights are given by the dominant words. We use the dominant Lyndon words to construct the cuspidal modules and show that the irreducible representations are the simple heads of standard representations constructed by induction from the cuspidal modules."
+   },
+   {
+    "id": "arXiv:1001.3986",
+    "title": "Generalized Verma Modules and Character Formulae for $\\mathfrak{osp}(3|2m)$",
+    "published": "2010",
+    "abstract": "The character formula of any finite dimensional irreducible module for Lie superalgebra $\\mathfrak{osp}(3|2m)$ is obtained in terms of characters of generalized Verma modules. 20 pages"
+   },
+   {
+    "id": "arXiv:math/0607049",
+    "title": "The Birman-Wenzl-Murakami algebra, Hecke algebra and representations of U_{q}(osp(1|2n))",
+    "published": "2006",
+    "abstract": "A representation of the Birman-Wenzl-Murakami algebra BW_{t}(-q^{2n},q) exists in the centraliser algebra End_{U_q(osp(1|2n))}(V^{\\otimes t}), where V is the fundamental (2n+1)-dimensional irreducible U_{q}(osp(1|2n))-module. This representation is defined using permuted R-matrices acting on V^{\\otimes t}. A complete set of projections onto and intertwiners between irreducible U_{q}(osp(1|2n))-summands of V^{\\otimes t} exists via this representation, proving that End_{U_q(osp(1|2n))}V^{\\otimes t}) is generated by the set of permuting R-matrices acting on V^{\\otimes t}. We also show that a representation of the the Iwahori-Hecke algebra H_{t}(-q) of type A_{t-1} exists in the centraliser algebra End_{U_q(osp(1|2))}[(V^{+}_{1/2})^{\\otimes t}], where V^{+}_{1/2} is a two-dimensional irreducible representation of U_{q}(osp(1|2)). 46 pages, 5 figures, essentially the first part of my PhD thesis together with some further work"
+   },
+   {
+    "id": "arXiv:1301.2243",
+    "title": "Bernstein-Gelfand-Gelfand resolutions for basic classical Lie superalgebras",
+    "published": "2013",
+    "abstract": "We study Kostant cohomology and Bernstein-Gelfand-Gelfand resolutions for finite dimensional representations of basic classical Lie superalgebras and reductive Lie superalgebras based on them. For each choice of parabolic subalgebra and irreducible representation of such a Lie superalgebra, there is a natural definition of the derivative and coderivative, which define the (co)homology groups. We prove that a necessary condition to have a resolution of an irreducible module in terms of Verma modules is complete reducibility of the cohomology groups. Essentially, if it exists, every such a resolution is then given by modules induced by these cohomology groups. We also prove that if these cohomology groups are completely reducible, a sufficient condition for the existence of such a resolution is that these groups are isomorphic to the kernel of the Kostant quabla operator, which is equivalent with disjointness of the derivative and coderivative. Then we use these results to derive very explicit criteria under which BGG resolutions exist, which are particularly useful for the superalgebras of type I. For the unitarisable representations of gl(m|n) and osp(2|2n) we derive conditions on "
+   },
+   {
+    "id": "arXiv:2203.08188",
+    "title": "Ordinary modules for vertex algebras of $\\mathfrak{osp}_{1|2n}$",
+    "published": "2022",
+    "abstract": "We show that the affine vertex superalgebra $V^k(\\mathfrak{osp}_{1|2n})$ at generic level $k$ embeds in the equivariant $\\mathcal W$-algebra of $\\mathfrak{sp}_{2n}$ times $4n$ free fermions. This has two corollaries: (1) it provides a new proof that for generic $k$, the coset $\\text{Com}(V^k(\\mathfrak{sp}_{2n}), V^k(\\mathfrak{osp}_{1|2n}))$ is isomorphic to $\\mathcal W^\\ell(\\mathfrak{sp}_{2n})$ for $\\ell = -(n+1) + \\frac{k+n+1}{2k+2n+1}$, and (2) we obtain the decomposition of ordinary $V^k(\\mathfrak{osp}_{1|2n})$-modules into $V^k(\\mathfrak{sp}_{2n}) \\otimes \\mathcal W^\\ell(\\mathfrak{sp}_{2n})$-modules. Next, if $k$ is an admissible level and $\\ell$ is a non-degenerate admissible level for $\\mathfrak{sp}_{2n}$, we show that the simple algebra $L_k(\\mathfrak{osp}_{1|2n})$ is an extension of the simple subalgebra $L_k(\\mathfrak{sp}_{2n}) \\otimes {\\mathcal W}_{\\ell}(\\mathfrak{sp}_{2n})$. Using the theory of vertex superalgebra extensions, we prove that the category of ordinary $L_k(\\mathfrak{osp}_{1|2n})$-modules is a semisimple, rigid vertex tensor supercategory with only finitely many inequivalent simple objects. It is equivalent to a certain subcategory of $\\mathcal W_\\ell(\\mathfr"
+   },
+   {
+    "id": "arXiv:1202.1673",
+    "title": "Supersymmetyric Analogues of the Classical Theorem on Harmonic Polynomials",
+    "published": "2012",
+    "abstract": "Classical harmonic analysis says that the spaces of homogeneous harmonic polynomials (solutions of Laplace equation) are irreducible modules of the corresponding orthogonal Lie group (algebra) and the whole polynomial algebra is a free module over the invariant polynomials generated by harmonic polynomials. In this paper, we first establish two-parameter $\\mbb{Z}^2$-graded supersymmetric oscillator generalizations of the above theorem for the Lie superalgebra $gl(n|m)$. Then we extend the result to two-parameter $\\mbb{Z}$-graded supersymmetric oscillator generalizations of the above theorem for the Lie superalgebras $osp(2n|2m)$ and $osp(2n+1|2m)$. 35pages. This an extension and replacement of the first author's article arXiv:1001.3474v1[Math.RT]"
+   },
+   {
+    "id": "arXiv:0706.4196",
+    "title": "The paraboson Fock space and unitary irreducible representations of the Lie superalgebra osp(1|2n)",
+    "published": "2007",
+    "abstract": "It is known that the defining relations of the orthosymplectic Lie superalgebra osp(1|2n) are equivalent to the defining (triple) relations of n pairs of paraboson operators $b^\\pm_i$. In particular, with the usual star conditions, this implies that the ``parabosons of order p'' correspond to a unitary irreducible (infinite-dimensional) lowest weight representation V(p) of osp(1|2n). Apart from the simple cases p=1 or n=1, these representations had never been constructed due to computational difficulties, despite their importance. In the present paper we give an explicit and elegant construction of these representations V(p), and we present explicit actions or matrix elements of the osp(1|2n) generators. The orthogonal basis vectors of V(p) are written in terms of Gelfand-Zetlin patterns, where the subalgebra u(n) of osp(1|2n) plays a crucial role. Our results also lead to character formulas for these infinite-dimensional osp(1|2n) representations. Furthermore, by considering the branching $ osp(1|2n) \\supset sp(2n) \\supset u(n)$, we find explicit infinite-dimensional unitary irreducible lowest weight representations of sp(2n) and their characters. typos corrected"
+   }
+  ],
+  "s2-citers": []
+ }
+}
