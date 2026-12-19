@@ -1,0 +1,11 @@
+name = "schur_single_test"
+defaultTargets = ["SchurSingleTest"]
+
+# Lean part of the answer to the final question of Ahmed, Boza and Revuelta (arXiv:2612.27463v1) on the single green test x + y + (k-2)z = t for S(3;2,2,k): the test is not sufficient at S(3;2,2,k) for any k ≥ 13 with k mod 11 ∉ {6,7,8,9} (a uniform construction for k ≥ 21 and kernel-checked colorings for k = 13-16), and for k = 12 it does not preserve the extremal colorings. The value of S(3;2,2,k) is the paper's Theorem 1.1, taken as the definition `Sval`, not proved here. SchurSingleTest/Audit.lean fails the build on sorryAx or any axiom other than propext, Classical.choice and Quot.sound. Same pin as the rest of the repository: Lean and Mathlib v4.36.0 (Mathlib fc4f59e577fe).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SchurSingleTest"
