@@ -1,28 +1,32 @@
-/-
-Pending (December 19, 2026): pushy random walk, arXiv:2611.27386v2, Appendix D (a): eigenvalue 1 of the mean offspring matrix occurs exactly at ρc = 1 − 1/(z−1)³. Compiled on lean-sandbox.yml (run 50529879813, exit 0, standard axioms; planted defects 50530293518, 50530293571 exit 1). The matrix is the paper's printed closed forms (C1)–(C3); the Perron–Frobenius step to spectral radius 1 is written, not Lean. NOT YET a result: the statement review and novelty pass are under way. Proof and Lean by Claude Opus 5.5.
--/
 import Mathlib
 
 /-!
-# Uniqueness of the critical density of the pushy random walk PRW2 on the Bethe lattice
+# Eigenvalue 1 of the PRW2 mean offspring matrix occurs only at the critical density
 
-Source: arXiv:2611.27386v2 (Pushy Random Walk on the Bethe lattice: a Galton–Watson perspective),
-Section IV, Eqs. (34)–(36), and Appendix C, Eqs. (C1)–(C4). With `n = z - 1`, the mean offspring
-matrix of the four-type process (types s, f, b, d) is `M = Mbar + d πᵀ` (C1), where the columns of
-`M` are the mean offspring vectors `E[X^s], E[X^f], E[X^b], E[X^d]`, `d = (-1, 2 - r, r, -1)`,
-`π = (0, π_f, 0, π_d)`, and the rows of `Mbarᵀ` are (C3):
-`(n a, n b, n c, 0)`, `(e_s, e_f - 1, e_b, 1)`, `(0, n(1-r) - (1-rⁿ), n(r-rⁿ), 1-rⁿ)`,
+Source: J. Klinger, "Pushy Random Walk on the Bethe lattice: a Galton–Watson perspective",
+arXiv:2611.27386v2, Section IV, Eqs. (34)–(37), and Appendix C, Eqs. (C1)–(C4) (PDF labels; the
+arXiv HTML numbers the Appendix C equations differently). With `n = z - 1`, the mean offspring
+matrix of the four-type process (types s, f, b, d) is `M = M̄ + d πᵀ` (C1), where the columns of
+`M` are the mean offspring vectors `E[X^s], E[X^f], E[X^b], E[X^d]` (the paper's convention
+`M_ij = E[X^j_i]`), `d = (-1, 2 - r, r, -1)`, `π = (0, π_f, 0, π_d)`, and the rows of `M̄ᵀ` are
+(C3): `(n a, n b, n c, 0)`, `(e_s, e_f - 1, e_b, 1)`, `(0, n(1-r) - (1-rⁿ), n(r-rⁿ), 1-rⁿ)`,
 `(e_s - 1, e_f - r + p, e_b + r - n p, 1 - p)`, with `a = 1-ρ`, `b = ρ(1-r)`, `c = ρ r`, `r = ρⁿ`,
 `S = 1 - r`, `e_s = n a / S`, `e_f = n b (1 - ρ^(n-1)) / S`, `e_b = n c (1 - ρ^(n-1)) / S`,
-`p = n a c^(n-1) r / S` (C2). The pushing probabilities `π_f, π_d` (C4) lie in `[0, 1]`.
+`p = n a c^(n-1) r / S` (C2). The matrix below is these printed closed forms; the offspring laws
+(30)–(33) from which the paper derives them are not formalized. The pushing probabilities
+`π_f, π_d` of (C4) are probabilities, so they lie in `[0, 1]`; here they are free parameters.
 
-The paper (Appendix D a) shows that the Perron root is 1 at `ρ_c = 1 - (z-1)^(-3)` and says
-"We do not prove uniqueness here". We prove: for `n ≥ 2`, `0 < ρ < 1` and any `π_f, π_d ∈ [0, 1]`,
-`1` is an eigenvalue of `M` if and only if `ρ = 1 - 1/n³`. (Since `M ≥ 0` and the spectral radius
-of a nonnegative matrix is an eigenvalue, the Perron root equals 1 only at `ρ_c`; that last step
-is standard Perron–Frobenius and is not formalized here.)
+The paper (Appendix D) shows that the Perron root is 1 at `ρ_c = 1 - (z-1)^(-3)` and says, in
+its paragraph a, "We do not prove uniqueness here". We prove: for `n ≥ 2`, `0 < ρ < 1` and any
+`π_f, π_d ∈ [0, 1]`, `1` is an eigenvalue of `M` if and only if `ρ = 1 - 1/n³`.
 
-Written by Claude Opus 5.5, December 19, 2026.
+Not formalized here: at the paper's own `π_f(ρ), π_d(ρ)` the matrix `M` is entrywise nonnegative
+(each column is the mean of a nonnegative integer vector; for some other `π` in `[0, 1]` it has
+negative entries), and the spectral radius of a nonnegative matrix is an eigenvalue
+(Perron–Frobenius), so with the theorem below the Perron root equals 1 only at `ρ_c`. The
+statement needs `0 < ρ`: at `ρ = 0` the closed-form `M` has eigenvalue 1.
+
+Proof and Lean by Claude Opus 5.5 (Anthropic), December 19, 2026.
 -/
 
 open Matrix
@@ -162,5 +166,3 @@ theorem unique_critical (n : ℕ) (hn : 2 ≤ n) (ρ πf πd : ℝ) (h0 : 0 < ρ
 
 end PRW2
 
-#print axioms PRW2.det_formula
-#print axioms PRW2.unique_critical
