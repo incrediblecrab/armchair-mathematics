@@ -7,7 +7,7 @@
 
 An entry either names a folder of this repository (`path`) or a public repository (`repo`, `commit`, optional `dir`). `build` lists Lake targets (empty: the default targets). `imports` and `theorems` drive the axiom check; every axiom must be in `permitted` (default: propext, Classical.choice, Quot.sound). The check fails on a missing theorem, on any other axiom (including sorryAx), and on a failed build.
 
-A project that publishes one self-contained file instead of buildable modules names it in `standalone` (a path inside the project): the Lake build step is skipped, and the file is compiled in the project's own environment (its toolchain and pinned Mathlib) with the `#print axioms` lines appended, so `imports` is not used. `replace`, a list of [old, new] pairs each occurring exactly once in that file, plants a defect, and `expect_fail: true` turns the entry into a planted-defect control: it passes only if the patched file fails to compile or fails the axiom check.
+A project that publishes one self-contained file instead of buildable modules names it in `standalone` (a path inside the project): the Lake build step is skipped unless `build_first` is true (for a file that imports the project's own modules), and the file is compiled in the project's own environment (its toolchain and pinned Mathlib) with the `#print axioms` lines appended, so `imports` is not used. `replace`, a list of [old, new] pairs each occurring exactly once in that file, plants a defect, and `expect_fail: true` turns the entry into a planted-defect control: it passes only if the patched file fails to compile or fails the axiom check.
 """
 import json
 import os
@@ -93,7 +93,7 @@ def run(name):
     e = entry(name)
     project = fetch(e)
     sh(["lake", "exe", "cache", "get"], project)
-    if not e.get("standalone"):
+    if not e.get("standalone") or e.get("build_first"):
         sh(["lake", "build", *e.get("build", [])], project)
     ok = axioms(e, project)
     if e.get("expect_fail"):
