@@ -6,6 +6,8 @@
   python3 external-checks/check.py --axioms NAME DIR  axiom-check an already built checkout of NAME in DIR (no fetch, no build)
 
 An entry either names a folder of this repository (`path`) or a public repository (`repo`, `commit`, optional `dir`). `build` lists Lake targets (empty: the default targets). `imports` and `theorems` drive the axiom check; every axiom must be in `permitted` (default: propext, Classical.choice, Quot.sound). The check fails on a missing theorem, on any other axiom (including sorryAx), and on a failed build.
+
+A project that publishes one self-contained file instead of buildable modules names it in `standalone` (a path inside the project): the Lake build step is skipped, and the file is compiled in the project's own environment (its toolchain and pinned Mathlib) with the `#print axioms` lines appended, so `imports` is not used. `replace`, a list of [old, new] pairs each occurring exactly once in that file, plants a defect, and `expect_fail: true` turns the entry into a planted-defect control: it passes only if the patched file fails to compile or fails the axiom check.
 """
 import json
 import os
@@ -49,13 +51,24 @@ def fetch(e):
     return work / e["dir"] if e.get("dir") else work
 
 
+def probe_source(e, project):
+    if not e.get("standalone"):
+        return "".join(f"import {m}\n" for m in e["imports"])
+    src = (project / e["standalone"]).read_text()
+    for old, new in e.get("replace", []):
+        if src.count(old) != 1:
+            sys.exit(f"replace pattern occurs {src.count(old)} times, not once: {old[:80]!r}")
+        src = src.replace(old, new)
+    return src
+
+
 def axioms(e, project):
     if not e.get("theorems"):
         print("no theorems listed; axiom check skipped")
         return True
     permitted = set(e.get("permitted", STANDARD))
     probe = project / "ArmchairAxiomCheck.lean"
-    probe.write_text("".join(f"import {m}\n" for m in e["imports"]) + "\n" + "".join(f"#print axioms {t}\n" for t in e["theorems"]))
+    probe.write_text(probe_source(e, project) + "\n" + "".join(f"#print axioms {t}\n" for t in e["theorems"]))
     try:
         r = subprocess.run(["lake", "env", "lean", probe.name], cwd=project, capture_output=True, text=True)
     finally:
@@ -80,8 +93,16 @@ def run(name):
     e = entry(name)
     project = fetch(e)
     sh(["lake", "exe", "cache", "get"], project)
-    sh(["lake", "build", *e.get("build", [])], project)
-    if not axioms(e, project):
+    if not e.get("standalone"):
+        sh(["lake", "build", *e.get("build", [])], project)
+    ok = axioms(e, project)
+    if e.get("expect_fail"):
+        if ok:
+            print(f"FAIL {name}: the planted defect was accepted")
+            sys.exit(1)
+        print(f"PASS {name}: the planted defect was rejected, as it should be")
+        return
+    if not ok:
         sys.exit(1)
     print(f"PASS {name}")
 
