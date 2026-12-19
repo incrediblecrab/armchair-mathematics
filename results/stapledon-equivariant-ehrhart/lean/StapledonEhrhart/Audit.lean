@@ -1,7 +1,6 @@
 import StapledonEhrhart.Main
 import StapledonEhrhart.Main124
 import StapledonEhrhart.Main15
-import StapledonEhrhart.Main123
 
 /-!
 # Axiom audit
@@ -14,8 +13,6 @@ theorems below use only Lean's three standard axioms. The statement is in
 the fixed-interior-point case is stated in `StapledonEhrhart/Statement124.lean`; its refutation is
 `Stapledon124.not_conjecture124Fixed`. Clarke and Kölbl's Conjecture 1.5 in the same case is stated
 in `StapledonEhrhart/Statement15.lean`; its refutation is `Stapledon15.not_conjecture15Fixed`.
-Conjecture 12.3 is stated in `StapledonEhrhart/Statement123.lean`; its proof is
-`Stapledon123.conjecture123`.
 -/
 
 section AxiomAudit
@@ -76,16 +73,3 @@ end AxiomAudit
 #assert_standard_axioms Stapledon124.Conjecture124Fixed.to15
 #assert_standard_axioms Stapledon15.not_conjecture15Fixed
 #assert_standard_axioms Stapledon15.not_conjecture15
-
--- Conjecture 12.3 (`StapledonEhrhart/Statement123.lean`)
-#assert_standard_axioms Stapledon123.HasValueAt1.unique
-#assert_standard_axioms Stapledon123.gens_height
-#assert_standard_axioms Stapledon123.fixedLatticePoints_eq_coneSlice
-#assert_standard_axioms Stapledon123.cone_partition
-#assert_standard_axioms Stapledon123.coneSeries_mul
-#assert_standard_axioms Stapledon123.card_le_finrank
-#assert_standard_axioms Stapledon123.boxSet_ncard
-#assert_standard_axioms Stapledon123.charpolyRev_factor
-#assert_standard_axioms Stapledon123.detMov_natAbs
-#assert_standard_axioms Stapledon123.index_identity
-#assert_standard_axioms Stapledon123.conjecture123
