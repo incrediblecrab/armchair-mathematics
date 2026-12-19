@@ -346,7 +346,7 @@ The setting and φ[t] are those of §4 and §6 (above). Lemma 6.3 (page 16): "Fo
 **Lean runs.** All on the repository's Lean sandbox (Lean v4.36.0 and the pinned Mathlib, network off), December 19, 2026.
 - The proof as a single file, before it was split into modules: run 50529034191, exit 0, standard axioms. Planted defect, with the conclusion changed to the value n + 1/2: run 50529034053, exit 1. The independent statement review recompiled the same file from its bytes (run 50531182762, exit 0) and checked the definitions on examples: setups are satisfiable, `charpolyRev` is det(I − tA) on concrete matrices, and `HasValueAt1` gives the value 1 and refutes 2 for (1 + t²)/(1 + t) and admits no natural-number value for −1/(1 + t) (run 50531769654, exit 0). Its three false variants failed (run 50531415443, exit 1).
 - The modules of this package, inlined into one file in dependency order after `Obstruction.lean` and `Statement.lean`, with the audit lines below: run 50533960916, exit 0. The same file with the conclusion changed to n + 1/2: run 50533994792, exit 1, the audit rejecting `conjecture123` for `sorryAx`.
-- `lake build` of the package on this branch: **[placeholder: run id and result to be filled in after the branch's `lean.yml` run; not yet run.]**
+- `lake build` of the package with the repository's other Lean (`lean.yml` run 50535124664, December 19, 2026): passed; the audit prints `[propext, Classical.choice, Quot.sound]` for all 11 Conjecture 12.3 theorems, `Stapledon123.conjecture123` included.
 
 Audit output of run 50533960916:
 
