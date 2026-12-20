@@ -1,4 +1,5 @@
 import GaussianThermometry.Main
+import GaussianThermometry.RelaxedLemma
 
 /-!
 # Axiom audit
@@ -9,6 +10,8 @@ and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding ce
 theorems below use only Lean's three standard axioms. The statement is
 `GaussianThermometry.MultimodeBound` in `GaussianThermometry/Statement.lean`; its proof is
 `GaussianThermometry.multimodeBound`.
+
+The last two lines audit the remark in `GaussianThermometry/RelaxedLemma.lean`, that the paper's relaxed lemma fails at N′ = 9.
 -/
 
 section AxiomAudit
@@ -35,3 +38,5 @@ end AxiomAudit
 #assert_standard_axioms GaussianThermometry.fisher_le
 #assert_standard_axioms GaussianThermometry.homodyne_lagrangian
 #assert_standard_axioms GaussianThermometry.multimodeBound
+#assert_standard_axioms RelaxedS33.not_relaxedLemma_nine
+#assert_standard_axioms RelaxedS33.not_forall_relaxedLemma
