@@ -105,7 +105,7 @@ TRSConj2.Q7.u_not_standard depends on: [propext, Classical.choice, Quot.sound]
 [exit 0]
 ```
 
-The package's own Lake build in `lean.yml` has not run yet.
+The package's own Lake build, with the repository's other Lean, passed in `lean.yml` run 50573135883 (December 19, 2026), its audit printing only the three standard axioms.
 
 **Planted defects.** Altered copies were compiled in the same sandbox, and every one failed, as it should. A failing proof shows only that the proof depends on the change. That each altered statement is false comes from the reason given.
 

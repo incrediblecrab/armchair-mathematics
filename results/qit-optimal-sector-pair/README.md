@@ -138,7 +138,7 @@ No proof uses `sorry`, `native_decide`, `bv_decide` or `implemented_by`. Finite 
 
 The last three defects are earlier runs on the single file, before clause (iv) and the d = 66 boundary were added. Their Theorem C defects are added theorems (`defectC67`, `defectC100`) that state the false data through the same `FactsC` checker; they are not changed statements in the package file. Each of those files also carries a passing control, which shows that the checker evaluates to false on the planted data rather than getting stuck. Only run 50569768397 is a defect in the package file itself.
 
-The package's Lake build runs in `lean.yml` with the repository's other Lean.
+The package's Lake build passed in `lean.yml` run 50573135883 (December 19, 2026), in the step that builds memory-heavy kernel computations one package at a time (its first build in the shared parallel step was killed, run 50570520151), its audit printing only the three standard axioms.
 
 ## Computations
 
