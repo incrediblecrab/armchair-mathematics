@@ -171,6 +171,8 @@ ConvertibleInterval.three_suffice depends on: [propext, Classical.choice, Quot.s
 
 The `two_suffice`, `root_exists`, `k_suffice` and `three_conv` statement defects fail only where the changed hypothesis or bound is used, so they are shallow failures; that the altered statements are false is argued in the table, not proved in Lean. The first instance's controls (`needs_three` with α < 3/10, `bound_eq_three` with α ≤ 1/3, `three_suffice` with split 1/3) failed in runs 50530035992, 50530787700 and 50530787752.
 
+**Lake build.** The package's own Lake build, with the repository's other Lean, passed in `lean.yml` run 50551151252 (December 19, 2026), its audit printing `[propext, Classical.choice, Quot.sound]` for all 19 audited theorems.
+
 **Other compiles.** The threshold file was first compiled in run 50535529336 and recompiled independently by the reviewer in run 50537244074. The single file with Proposition 5 and the headline compiled in run 50539523072. All three exited 0 with the standard axioms only.
 
 **Reproduce.** From the repository's `lean/` directory, run `lake exe cache get`, then `lake build convertible_goods/ConvertibleGoods`. Never run `lake update`.
