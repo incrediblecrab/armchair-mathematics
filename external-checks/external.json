@@ -175,6 +175,176 @@
         ]
       ],
       "expect_fail": true
+    },
+    {
+      "name": "openai-math-canary-projection",
+      "repo": "openai/math",
+      "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "dir": "lean",
+      "build": [
+        "OAI.Geometry.ProjectionBody.Counterexample"
+      ],
+      "imports": [
+        "OAI.Geometry.ProjectionBody.Counterexample"
+      ],
+      "theorems": [
+        "OAI.ProjectionCounterexample.universal_simplex_upper_bound_false"
+      ]
+    },
+    {
+      "name": "openai-math-beal-flt",
+      "repo": "openai/math",
+      "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "dir": "lean",
+      "standalone": "OAI/NumberTheory/Beal/FermatLastTheorem.lean",
+      "build_first": true,
+      "build": [
+        "OAI.NumberTheory.Beal.GCD"
+      ],
+      "imports": [],
+      "theorems": [
+        "BealConjecture.beal_conjecture",
+        "OAI.NumberTheory.Beal.conjecture",
+        "OAI.NumberTheory.Beal.fermatLastTheorem",
+        "OAI.NumberTheory.Beal.armchair_beal_explicit",
+        "OAI.NumberTheory.Beal.armchair_flt"
+      ],
+      "replace": [
+        [
+          "end OAI.NumberTheory.Beal",
+          "theorem armchair_beal_explicit : ∀ {A B C x y z : ℕ},\n    A ≠ 0 → B ≠ 0 → C ≠ 0 → 2 < x → 2 < y → 2 < z →\n    A^x + B^y = C^z → 1 < Finset.gcd {A, B, C} id := by\n  intro A B C x y z hA hB hC hx hy hz h\n  exact BealConjecture.beal_conjecture hA hB hC hx hy hz h\n\ntheorem armchair_flt : FermatLastTheorem := fermatLastTheorem\n\nend OAI.NumberTheory.Beal"
+        ]
+      ]
+    },
+    {
+      "name": "openai-math-beal-flt-defect",
+      "repo": "openai/math",
+      "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "dir": "lean",
+      "standalone": "OAI/NumberTheory/Beal/FermatLastTheorem.lean",
+      "build_first": true,
+      "build": [
+        "OAI.NumberTheory.Beal.GCD"
+      ],
+      "imports": [],
+      "theorems": [
+        "BealConjecture.beal_conjecture",
+        "OAI.NumberTheory.Beal.conjecture",
+        "OAI.NumberTheory.Beal.fermatLastTheorem",
+        "OAI.NumberTheory.Beal.armchair_beal_explicit",
+        "OAI.NumberTheory.Beal.armchair_flt"
+      ],
+      "replace": [
+        [
+          "end OAI.NumberTheory.Beal",
+          "theorem armchair_beal_explicit : ∀ {A B C x y z : ℕ},\n    A ≠ 0 → B ≠ 0 → C ≠ 0 → 1 < x → 2 < y → 2 < z →\n    A^x + B^y = C^z → 1 < Finset.gcd {A, B, C} id := by\n  intro A B C x y z hA hB hC hx hy hz h\n  exact BealConjecture.beal_conjecture hA hB hC hx hy hz h\n\ntheorem armchair_flt : FermatLastTheorem := fermatLastTheorem\n\nend OAI.NumberTheory.Beal"
+        ]
+      ],
+      "expect_fail": true
+    },
+    {
+      "name": "openai-math-riemann-hypothesis",
+      "repo": "openai/math",
+      "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "dir": "lean",
+      "standalone": "OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean",
+      "build_first": true,
+      "build": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Rational",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip"
+      ],
+      "imports": [],
+      "theorems": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.armchair_rh"
+      ],
+      "replace": [
+        [
+          "end OAI.NumberTheory.ExtendedRiemannHypothesis",
+          "theorem armchair_rh : _root_.RiemannHypothesis := riemannHypothesis\n\nend OAI.NumberTheory.ExtendedRiemannHypothesis"
+        ]
+      ]
+    },
+    {
+      "name": "openai-math-riemann-hypothesis-defect",
+      "repo": "openai/math",
+      "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "dir": "lean",
+      "standalone": "OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean",
+      "build_first": true,
+      "build": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Rational",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.CriticalLine",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Theorem",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Digit.Exists",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Activation.Theorem",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.Comparison.UnboundedGain",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.CriticalStrip"
+      ],
+      "imports": [],
+      "theorems": [
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+        "OAI.NumberTheory.ExtendedRiemannHypothesis.armchair_rh"
+      ],
+      "replace": [
+        [
+          "end OAI.NumberTheory.ExtendedRiemannHypothesis",
+          "theorem armchair_rh : ∀ s : ℂ, riemannZeta s = 0 → s.re = 1 / 2 := riemannHypothesis\n\nend OAI.NumberTheory.ExtendedRiemannHypothesis"
+        ]
+      ],
+      "expect_fail": true
+    },
+    {
+      "name": "openai-math-smooth-poincare-4",
+      "repo": "openai/math",
+      "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "dir": "lean",
+      "standalone": "OAI/Geometry/SmoothPoincare.lean",
+      "build_first": true,
+      "build": [
+        "OAI.Yamabe.ExoticSphere"
+      ],
+      "imports": [],
+      "theorems": [
+        "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false",
+        "OAI.Geometry.SmoothPoincare.armchair_poincare_explicit"
+      ],
+      "replace": [
+        [
+          "end OAI.Geometry.SmoothPoincare",
+          "theorem armchair_poincare_explicit : ¬ ∀ (M : Type) [TopologicalSpace M] [T2Space M]\n    [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M] [IsManifold (𝓡 4) ∞ M],\n    M ≃ₕ (Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1) → Nonempty (M ≃ₘ⟮𝓡 4, 𝓡 4⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin (4 + 1))) 1)) :=\n  smooth_dimension_four_false.{0}\n\nend OAI.Geometry.SmoothPoincare"
+        ]
+      ]
+    },
+    {
+      "name": "openai-math-smooth-poincare-4-defect",
+      "repo": "openai/math",
+      "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+      "dir": "lean",
+      "standalone": "OAI/Geometry/SmoothPoincare.lean",
+      "build_first": true,
+      "build": [
+        "OAI.Yamabe.ExoticSphere"
+      ],
+      "imports": [],
+      "theorems": [
+        "OAI.Geometry.SmoothPoincare.smooth_dimension_four_false",
+        "OAI.Geometry.SmoothPoincare.armchair_poincare_explicit"
+      ],
+      "replace": [
+        [
+          "end OAI.Geometry.SmoothPoincare",
+          "theorem armchair_poincare_explicit : ¬ ∀ (M : Type) [TopologicalSpace M] [T2Space M]\n    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M],\n    M ≃ₕ (Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1) → Nonempty (M ≃ₘ⟮𝓡 3, 𝓡 3⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin (3 + 1))) 1)) :=\n  smooth_dimension_four_false.{0}\n\nend OAI.Geometry.SmoothPoincare"
+        ]
+      ],
+      "expect_fail": true
     }
   ]
 }
