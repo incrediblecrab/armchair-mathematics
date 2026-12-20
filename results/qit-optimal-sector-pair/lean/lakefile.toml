@@ -1,0 +1,11 @@
+name = "qit_sector_pair"
+defaultTargets = ["QitSectorPair"]
+
+# Lean certificates for the two-target sector question of arXiv:2612.18264, Section VIII-B ("identify the optimal pair for 1 ≤ k ≤ d − 2"): at (d, k) = (67, 3) and (100, 3) every optimum of the paper's simplex programme Eq. (38) is supported on (3,2) + (2,2,1), and for k = 1, 2 the paper's Eq. (78) certificate for the column and the balanced sector holds for every d. The paper's Theorem 8 is used as given. QitSectorPair/Audit.lean fails the build on sorryAx or any axiom other than propext, Classical.choice and Quot.sound. Same pin as the rest of the repository: Lean and Mathlib v4.36.0 (Mathlib fc4f59e577fe).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "QitSectorPair"
