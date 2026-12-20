@@ -1,34 +1,20 @@
-/-
-Pending (December 19, 2026): Question 1.1 of Morales and Siqueira, arXiv:2612.19584v1 (is every Galois conjugate of a Misiurewicz point a Misiurewicz point?), answered no at (p, q) = (5, 4) and for every odd p ≥ 7 with q = p − 1. Compiled on lean-sandbox.yml (runs 50543827750, 50548524007, standard axioms; planted defects fail). NOT YET a result: independent review and novelty pass under way. By Claude Opus 5.5.
--/
-import Mathlib
+import MisiurewiczGalois.Defs
 
-/-! Definitions copied verbatim from Misiurewicz54.lean (frozen Statement.lean block). -/
+/-!
+# The counterexamples at (p, p - 1) for every odd p ≥ 7
+
+With `ζ_p = exp(2πi/p)`, the tip is `a = (ζ_p^((p+1)/2) - 1)^(p-1)` (`ζ_p^((p+1)/2) = -e^{iπ/p}`, `theta_eq`) and its Galois conjugate is `a' = (ζ_p - 1)^(p-1)`, the image of `a` under `ζ_p ↦ ζ_p^2`.
+
+- `partB`: for even `q = p - 1 ≥ 6` and a `p`-th root of unity `ζ ≠ 1` with `Re ζ ≥ 119/200`, `b = (ζ - 1)^q` has modulus at most 1, the closed unit disk is trapping (`trap`; `rot` turns any vector into the half-plane `Re ≤ -‖y‖/2` by a `q`-th root of unity, as `q ≥ 3`), and the exit `(2 - ζ)b` lies in it, so the critical point has two bounded forward orbits (`uniform_nonMisiurewicz_conjugate`).
+- `tipA` and `tip_exit`: every exit `a(1 + ρ(ϑ - 1))` with `ρ^q = 1`, `ρ ≠ 1` satisfies `‖1 + ρ(ϑ - 1)‖(δ - 1) > 1`, where `δ = ‖ϑ - 1‖ = 2 cos(π/(2p))` (`theta_norm`), and this forces escape, so the tip is a Misiurewicz point (`uniform_tip_misiurewicz`). This is the paper's Theorem A(2) in this case, proved here directly rather than cited.
+- `galois`: as in the (5, 4) case, through `ζ_p ↦ ζ_p^2`, an automorphism because `p` is odd.
+
+Proofs by Claude Opus 5.5 (Anthropic), December 19, 2026.
+-/
+
+namespace Misiurewicz.Uniform
 
 open Complex Polynomial
-
-namespace Misiurewicz
-
-/-- `w` is an image of `z` under the correspondence `(w - c)^q = z^p` (paper, (1.1)). -/
-def IsImage (p q : ℕ) (c z w : ℂ) : Prop := (w - c) ^ q = z ^ p
-
-/-- A forward orbit of the critical point `0` under `f_c`: it starts at `0` and each term is an image of the previous one. -/
-def IsCriticalOrbit (p q : ℕ) (c : ℂ) (u : ℕ → ℂ) : Prop :=
-  u 0 = 0 ∧ ∀ n, IsImage p q c (u n) (u (n + 1))
-
-/-- Bounded: all points lie in a compact subset of ℂ, equivalently in some closed disk about 0. -/
-def OrbitBounded (u : ℕ → ℂ) : Prop := ∃ R : ℝ, ∀ n, ‖u n‖ ≤ R
-
-/-- Eventually periodic. -/
-def EventuallyPeriodic (u : ℕ → ℂ) : Prop := ∃ l n : ℕ, 0 < n ∧ ∀ j, l ≤ j → u (j + n) = u j
-
-/-- Periodic (from the start). -/
-def IsPeriodicSeq (u : ℕ → ℂ) : Prop := ∃ n : ℕ, 0 < n ∧ ∀ j, u (j + n) = u j
-
-/-- Definition 1.2: exactly one bounded forward orbit of the critical point, and it is strictly preperiodic. -/
-def IsMisiurewicz (p q : ℕ) (a : ℂ) : Prop :=
-  (∃! u : ℕ → ℂ, IsCriticalOrbit p q a u ∧ OrbitBounded u) ∧
-  ∀ u : ℕ → ℂ, IsCriticalOrbit p q a u → OrbitBounded u → EventuallyPeriodic u ∧ ¬ IsPeriodicSeq u
 
 /-! ## Uniform family (Claude Opus 5.5, December 19, 2026): odd p ≥ 7, q = p − 1 -/
 
@@ -764,12 +750,4 @@ theorem uniform_counterexample (p : ℕ) (hp : 7 ≤ p) (hodd : Odd p) :
   obtain ⟨h1, h2, h3⟩ := uniform_core p hp hodd
   exact ⟨h1, h2, uniform_tip_misiurewicz p hp hodd, h3⟩
 
-end Misiurewicz
-
-#print axioms Misiurewicz.uniform_counterexample
-#print axioms Misiurewicz.uniform_tip_misiurewicz
-#print axioms Misiurewicz.uniform_nonMisiurewicz_conjugate
-#print axioms Misiurewicz.tipA
-#print axioms Misiurewicz.tip_exit
-#print axioms Misiurewicz.angle_bd
-#print axioms Misiurewicz.theta_norm
+end Misiurewicz.Uniform

@@ -1,51 +1,20 @@
-/-
-Pending (December 19, 2026): Question 1.1 of Morales and Siqueira, arXiv:2612.19584v1 (is every Galois conjugate of a Misiurewicz point a Misiurewicz point?), answered no at (p, q) = (5, 4) and for every odd p ≥ 7 with q = p − 1. Compiled on lean-sandbox.yml (runs 50543827750, 50548524007, standard axioms; planted defects fail). NOT YET a result: independent review and novelty pass under way. By Claude Opus 5.5.
--/
-import Mathlib
+import MisiurewiczGalois.Defs
 
 /-!
-# Frozen statement (Claude Opus 5.5, December 19, 2026): Question 1.1 of arXiv:2612.19584v1
+# The counterexample at (p, q) = (5, 4)
 
-Morales–Siqueira, "Misiurewicz points of algebraic correspondences", Question 1.1, first sentence:
-"Is every Galois conjugate of a Misiurewicz point a Misiurewicz point?"
+With `ζ = exp(2πi/5)`, the tip `a = (ζ^3 - 1)^4` of `M_{5,4}` (the paper's Theorem A(2) with `ϑ = ζ^3 = -e^{iπ/5}`) is a Misiurewicz point, and its Galois conjugate `a' = (ζ - 1)^4`, the image of `a` under `ζ ↦ ζ^2`, is not (`explicit_counterexample`).
 
-Paper's definitions (Section 1.1): for p > q ≥ 1 the correspondence f_c sends z to every w with
-(w - c)^q = z^p ("w is an image of z"). "A sequence of points z_i for which z_{i+1} is an image of z_i is a
-forward orbit of the correspondence. The orbit is bounded if its points belong to a compact subset of the plane."
-Definition 1.2: "A parameter a ∈ ℂ is a Misiurewicz point if, under the correspondence f_a, the critical point 0
-has exactly one bounded forward orbit and this orbit is strictly preperiodic: it is eventually periodic, but not
-periodic." Galois conjugate (Section 4.2): "a root of the minimal polynomial of a over ℚ".
+- `partA`: for a fifth root of unity `θ` with `-33/40 ≤ Re θ ≤ -4/5`, `(θ - 1)^4` is a Misiurewicz point. The three images of `a` other than `θa` have modulus at least 20 (`branchA`), and from modulus 20 on every forward orbit escapes (`escape`, `orbit_unbounded`), so `0, a, θa, θa, …` is the only bounded critical orbit.
+- `partB`: for a fifth root of unity `ω` with `123/400 ≤ Re ω ≤ 31/100` and `Im ω ≥ 0`, `b = (ω - 1)^4` is not a Misiurewicz point. Every point of the disk `‖z‖ ≤ 3` has an image in that disk (`trap`), and the exit `e = b + i(ω - 1)b` lies in it, so `0, b, e, …` continues to a second bounded critical orbit besides `0, b, ωb, ωb, …`.
+- `galois`: `(ζ - 1)^4` is a root of the minimal polynomial of `(ζ^3 - 1)^4` over ℚ, through `ζ ↦ ζ^2` and `minpoly ℚ (ζ^2) = minpoly ℚ ζ` (both are the fifth cyclotomic polynomial).
 
-The claimed answer is NO, at (p, q) = (5, 4): a = (ζ^3 - 1)^4 (a tip, Theorem A(2)) is a Misiurewicz point and its
-Galois conjugate a' = (ζ - 1)^4 is not, where ζ = exp(2πi/5).
-
-The definitions below must not be changed by the proof files; a proof file copies this block verbatim.
+Proofs by Claude Opus 5.5 (Anthropic), December 19, 2026.
 -/
 
+namespace Misiurewicz.Case54
+
 open Complex Polynomial
-
-namespace Misiurewicz
-
-/-- `w` is an image of `z` under the correspondence `(w - c)^q = z^p` (paper, (1.1)). -/
-def IsImage (p q : ℕ) (c z w : ℂ) : Prop := (w - c) ^ q = z ^ p
-
-/-- A forward orbit of the critical point `0` under `f_c`: it starts at `0` and each term is an image of the previous one. -/
-def IsCriticalOrbit (p q : ℕ) (c : ℂ) (u : ℕ → ℂ) : Prop :=
-  u 0 = 0 ∧ ∀ n, IsImage p q c (u n) (u (n + 1))
-
-/-- Bounded: all points lie in a compact subset of ℂ, equivalently in some closed disk about 0. -/
-def OrbitBounded (u : ℕ → ℂ) : Prop := ∃ R : ℝ, ∀ n, ‖u n‖ ≤ R
-
-/-- Eventually periodic. -/
-def EventuallyPeriodic (u : ℕ → ℂ) : Prop := ∃ l n : ℕ, 0 < n ∧ ∀ j, l ≤ j → u (j + n) = u j
-
-/-- Periodic (from the start). -/
-def IsPeriodicSeq (u : ℕ → ℂ) : Prop := ∃ n : ℕ, 0 < n ∧ ∀ j, u (j + n) = u j
-
-/-- Definition 1.2: exactly one bounded forward orbit of the critical point, and it is strictly preperiodic. -/
-def IsMisiurewicz (p q : ℕ) (a : ℂ) : Prop :=
-  (∃! u : ℕ → ℂ, IsCriticalOrbit p q a u ∧ OrbitBounded u) ∧
-  ∀ u : ℕ → ℂ, IsCriticalOrbit p q a u → OrbitBounded u → EventuallyPeriodic u ∧ ¬ IsPeriodicSeq u
 
 /-- The primitive fifth root of unity used throughout. -/
 noncomputable def ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / 5)
@@ -539,15 +508,4 @@ theorem explicit_counterexample :
     · rw [zeta_re_val]; linarith [sqrt5_lo, sqrt5_hi]
     · rw [zeta_re_val]; linarith [sqrt5_lo, sqrt5_hi]
 
-/-- Answer to Question 1.1 (first sentence): not every Galois conjugate of a Misiurewicz point is one. -/
-theorem question_1_1_negative :
-    ¬ ∀ p q : ℕ, q < p → 1 ≤ q → ∀ a a' : ℂ, IsMisiurewicz p q a →
-      IsIntegral ℚ a → aeval a' (minpoly ℚ a) = 0 → IsMisiurewicz p q a' := by
-  intro h
-  obtain ⟨hint, hroot, hA, hB⟩ := explicit_counterexample
-  exact hB (h 5 4 (by norm_num) (by norm_num) _ _ hA hint hroot)
-
-end Misiurewicz
-
-#print axioms Misiurewicz.explicit_counterexample
-#print axioms Misiurewicz.question_1_1_negative
+end Misiurewicz.Case54
