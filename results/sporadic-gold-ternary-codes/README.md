@@ -126,7 +126,7 @@ SporadicGold.tr_linear depends on: []
 [exit 0]
 ```
 
-The package's own Lake build, with the repository's other Lean in `lean.yml`, had not run when this was written.
+The package's own Lake build, with the repository's other Lean, passed in `lean.yml` run 50560193540 (December 19, 2026), its audit printing only the three standard axioms (or none) for all seven audited theorems.
 
 **Planted defects.** Altered copies were compiled in the same sandbox, and every one failed, as it should. A failing proof shows only that the proof depends on the change. That each altered statement is false comes from the reason given.
 
