@@ -3,7 +3,7 @@ import ConvertibleGoods.Prop5
 /-!
 # The exact two-agent worst case on [1/5, 1/2)
 
-`worst_case_exact` (the headline), `worst_case_three` and `exact_three`.
+`worst_case_exact` (the headline for `1/5 ≤ α < 1/2`; the package's headline is now `worst_case4` in `ConvertibleGoods/FourConversions.lean`), `worst_case_three` and `exact_three`.
 -/
 
 open Finset
