@@ -101,6 +101,80 @@
       ],
       "expect_fail": true,
       "build_first": true
+    },
+    {
+      "name": "formal-math-isp",
+      "repo": "anthropics/formal-math",
+      "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "dir": "isp-hilbert-spaces",
+      "build": [],
+      "imports": [
+        "Solution"
+      ],
+      "theorems": [
+        "Solution.onL2",
+        "Solution.not_ISP",
+        "Solution.hilbert_space_form"
+      ]
+    },
+    {
+      "name": "formal-math-isp-standalone",
+      "repo": "anthropics/formal-math",
+      "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "dir": "isp-hilbert-spaces",
+      "build": [],
+      "imports": [],
+      "theorems": [
+        "Solution.onL2",
+        "Solution.not_ISP",
+        "Solution.hilbert_space_form"
+      ],
+      "standalone": "Solution.lean",
+      "build_first": true
+    },
+    {
+      "name": "formal-math-isp-defect-statement",
+      "repo": "anthropics/formal-math",
+      "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "dir": "isp-hilbert-spaces",
+      "build": [],
+      "imports": [],
+      "theorems": [
+        "Solution.onL2",
+        "Solution.not_ISP",
+        "Solution.hilbert_space_form"
+      ],
+      "standalone": "Solution.lean",
+      "build_first": true,
+      "replace": [
+        [
+          "theorem onL2 : OnL2 :=",
+          "theorem onL2 : ∃ T : L2 →L[ℂ] L2, ∀ M : Submodule ℂ L2, (∀ x ∈ M, T x ∈ M) → M = ⊥ ∨ M = ⊤ :="
+        ]
+      ],
+      "expect_fail": true
+    },
+    {
+      "name": "formal-math-isp-defect-sorry",
+      "repo": "anthropics/formal-math",
+      "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "dir": "isp-hilbert-spaces",
+      "build": [],
+      "imports": [],
+      "theorems": [
+        "Solution.onL2",
+        "Solution.not_ISP",
+        "Solution.hilbert_space_form"
+      ],
+      "standalone": "Solution.lean",
+      "build_first": true,
+      "replace": [
+        [
+          "  IspMinimal.theorem\n",
+          "  sorry\n"
+        ]
+      ],
+      "expect_fail": true
     }
   ]
 }
