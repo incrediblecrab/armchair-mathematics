@@ -1,6 +1,3 @@
-/-
-Pending (December 19, 2026): coding-theory questions from arXiv:2612.21407 (sporadic versus Gold [243, 12, 144] ternary codes; not equivalent) and arXiv:2612.19093 (Conjecture 10, block-length law, odd m ≥ 7). Compiled on lean-sandbox.yml (SporadicGold run 50548885448, BlockLaw run 50544626809, standard axioms; planted defects fail). NOT YET a result: independent review under way. By Claude Opus 5.5.
--/
 import Mathlib
 
 /-!
