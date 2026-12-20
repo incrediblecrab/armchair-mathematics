@@ -37,7 +37,7 @@ The only notion of code equivalence the paper uses is permutation equivalence.
 
 **2. The two dimensions.** Each code is spanned by 12 rows, (Tr(α^i x))\_{x ∈ H_1} and (Tr(α^i F(x)))\_{x ∈ H_1} for i = 0, …, 5. So its Schur square is spanned by the 78 products of two rows [Lean, `schurSq_span`].
 
-- For the Gold code, 68 of the 78 products span all 78, so the dimension is at most 68 [Lean, `schurSq_gold_le`].
+- For the Gold code, every one of the 78 products lies in the span of at most 68 vectors, each itself a product of two rows, so the dimension is at most 68 [Lean, `schurSq_gold_le`].
 - For the sporadic code, 71 of the products are linearly independent, so the dimension is at least 71 [Lean, `schurSq_spor_ge`].
 
 Since 68 < 71, no monomial map carries one code onto the other in either direction.
@@ -86,7 +86,7 @@ theorem sporadic_gold_not_permutation_equivalent :
 
 - `Hc_eq`, `checkRows_S` and `checkRows_G` tie the packed rows to the field-model definitions, entry by entry.
 - `checkCertG` and `coverG` express every product of two Gold rows as an F_3-combination of 68 listed products.
-- `checkInv` takes 71 products of sporadic rows and their values at 71 pivot coordinates, and exhibits a 71 × 71 matrix N with (those values) · N = I over F_3.
+- `checkInv` takes 71 products of sporadic rows and their values at 71 pivot coordinates, and exhibits a linear map to F_3^71 (given by those coordinates and a 71 × 71 matrix N) that sends the 71 products to the standard basis, so they are linearly independent; the kernel needs only that, not that N is the inverse of a pivot submatrix.
 
 **The theorems.**
 
@@ -164,14 +164,14 @@ These exact computations ran on the repository's sandbox workflows. They are sup
 - **Not the method.** The dimension of the Schur square (the square code) is a standard distinguisher in coding theory and code-based cryptography. What is new here is its application to this pair of codes, not the method.
 - **Not everything in Lean.** Lean proves the statement for the span of the 12 generator rows computed from the field model. That this span is the paper's C_{F,1} is a written step plus computation. The independence of the Gold code from t and the reduction of semilinear and Hamming equivalence to monomial equivalence are written. The exact dimensions 68 and 71, the pair-degree histograms, the sporadic codes at t ≠ 1 and the other choices of ρ are computation only. That is why the folder's Lean coverage is marked partial.
 - **Not CCZ equivalence.** That F1 and x^10 are CCZ-inequivalent is the paper's statement, citing Andreoli, Budaghyan, Coulter, Haukenes, Kaleyski and Piccione. It is not used here. Nor does it settle code equivalence by itself, in our reading [written]: for a Dembowski–Ostrom F, C_{F,1} is essentially the extended code of a different function, F restricted to the hyperplane ker Tr, and the paper itself knew of the CCZ inequivalence and still called the question open.
-- **Not fully checked.** One independent reviewer (Claude Opus 5.5) checked the formal statement against the paper and checked the invariance proof. The reviewer also verified that the compiled bytes match the files and independently recomputed the data. The reviewer did not re-derive the kernel certificates by hand; the kernel checks them. The adversarial hand check by a further agent, which this project's rules require, has not been done. No human has checked the result.
+- **Not fully checked.** One independent reviewer (Claude Opus 5.5) checked the formal statement against the paper and checked the invariance proof. The reviewer also verified that the compiled bytes match the files and independently recomputed the data. The reviewer did not re-derive the kernel certificates by hand; the kernel checks them. A further Claude Opus 5.5 agent then made the adversarial hand check of the Lean mathematics (every step proves what this README claims; the two certificate descriptions above were made exact after it) and a journal search on OpenAlex (18 queries) and Crossref (10 queries plus the paper's 25 references), which found no prior proof that these two codes are inequivalent. No human has checked the result.
 - **Not refereed.**
 
 ## Prior work checked (December 19, 2026)
 
 We found no record of this answer. No search proves novelty.
 
-- **The source.** arXiv lists v1 only (December 14, 2026), with no comments or journal reference. DataCite lists DOI 10.48550/arXiv.2612.21407 with no citations, and Semantic Scholar lists none. OpenAlex returned errors and was not checked.
+- **The source.** arXiv lists v1 only (December 14, 2026), with no comments or journal reference. DataCite lists DOI 10.48550/arXiv.2612.21407 with no citations, and Semantic Scholar lists none. OpenAlex at first returned errors; a later search there (18 queries) and on Crossref found nothing relevant, and OpenAlex lists no works citing the five-day-old preprint.
 - **GitHub.** Code and issue searches for the identifier, "2612.21407v1" and the title found only a feed mirror that lists the abstract.
 - **the-omega-institute/trureturing.** Its issues and pull requests (all states) were searched for the identifier, the title, the authors' names, "sporadic planar trinomial", "sporadic Gold ternary", "Gold code equivalence" and "243 12 144". Its default and `dev` branches were searched for the identifier, "sporadic Gold", "planar trinomial", the authors' names and "Schur square". Nothing relevant was found. The repository's other branches were not searched inside. A bare-identifier issue search there was shown to miss an issue whose title contains another arXiv identifier, so these empty results are evidence of absence only to that extent.
 - **Literature.** An alphaXiv search on Gold codes, planar functions, Schur squares and code equivalence found nothing about this pair. Journal literature beyond these indexes was not searched.
