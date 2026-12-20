@@ -128,7 +128,7 @@ Misiurewicz.question_1_1_fails depends on: [propext, Classical.choice, Quot.soun
 [exit 0]
 ```
 
-The package's own Lake build in `lean.The package's own Lake build, with the repository's other Lean, passed in `lean.yml` run 50562579350 (December 19, 2026), its audit printing only the three standard axioms for all eight audited theorems.
+The package's own Lake build, with the repository's other Lean, passed in `lean.yml` run 50562579350 (December 19, 2026), its audit printing only the three standard axioms for all eight audited theorems.
 
 **Earlier compilations.** The same definitions and proofs, as two single files with `#print axioms` in place of the audit and all declarations in one namespace, compiled in the same sandbox: the (5, 4) file in run 50543827750 and the family file in run 50548524007, both with `[propext, Classical.choice, Quot.sound]` for every main theorem. The same bytes were compiled again in runs 50550509491 and 50550541530, and again by the independent reviewer in runs 50551666716 and 50551675735. The package modules take their definitions and proof bodies from those files unchanged; only the namespaces (`Misiurewicz.Case54`, `Misiurewicz.Uniform`, so that the two files' helper lemmas of the same name can coexist), the module comments and the place of `question_1_1_negative` (now in `Main`) differ. Three short corollaries in `Main`, `question_1_1_negative_54`, `question_1_1_negative_odd` and the headline `question_1_1_fails`, were added when the package was assembled; they restate the witnesses pair by pair, were not in the reviewed files, and have not had an independent statement review.
 
