@@ -1,10 +1,10 @@
-import ConvertibleGoods.Headline
+import ConvertibleGoods.FourConversions
 import ConvertibleGoods.FirstInstance
 
 /-!
 # Axiom audit
 
-`#assert_standard_axioms foo` walks the transitive dependencies of `foo` with `Lean.collectAxioms` and fails the build if any axiom other than `propext`, `Classical.choice` and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding certifies that the theorems below use only Lean's three standard axioms. The headline is `ConvertibleGoods.worst_case_exact` in `ConvertibleGoods/Headline.lean`.
+`#assert_standard_axioms foo` walks the transitive dependencies of `foo` with `Lean.collectAxioms` and fails the build if any axiom other than `propext`, `Classical.choice` and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding certifies that the theorems below use only Lean's three standard axioms. The headline is `ConvertibleGoods.worst_case4` in `ConvertibleGoods/FourConversions.lean`, with `ConvertibleGoods.threshold4` and `ConvertibleGoods.threshold3`; `ConvertibleGoods.worst_case_exact` in `ConvertibleGoods/Headline.lean` is the earlier result for `1/5 ≤ α < 1/2`.
 -/
 
 section AxiomAudit
@@ -37,6 +37,18 @@ end AxiomAudit
 #assert_standard_axioms ConvertibleGoods.worst_case_three
 #assert_standard_axioms ConvertibleGoods.exact_three
 #assert_standard_axioms ConvertibleGoods.worst_case_exact
+#assert_standard_axioms ConvertibleGoods.cut_choose
+#assert_standard_axioms ConvertibleGoods.ef_identical
+#assert_standard_axioms ConvertibleGoods.core3
+#assert_standard_axioms ConvertibleGoods.three_suffice_small
+#assert_standard_axioms ConvertibleGoods.needs_four
+#assert_standard_axioms ConvertibleGoods.threshold3
+#assert_standard_axioms ConvertibleGoods.worst_case_small
+#assert_standard_axioms ConvertibleGoods.core4
+#assert_standard_axioms ConvertibleGoods.four_suffice_small
+#assert_standard_axioms ConvertibleGoods.needs_five
+#assert_standard_axioms ConvertibleGoods.threshold4
+#assert_standard_axioms ConvertibleGoods.worst_case4
 #assert_standard_axioms ConvertibleInterval.bound_eq_three
 #assert_standard_axioms ConvertibleInterval.needs_three
 #assert_standard_axioms ConvertibleInterval.three_suffice
